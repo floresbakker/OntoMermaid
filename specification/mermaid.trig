@@ -206,6 +206,15 @@ select $this {
         union
         {
           ?modelComponent owl:unionOf []
+            filter not exists {
+  [] owl:annotatedTarget ?modelComponent.
+  filter(isBlank(?modelComponent))
+  }
+  
+  filter not exists {
+  [] owl:annotatedSource ?modelComponent.
+  filter(isBlank(?modelComponent))
+  }
         }
         union
         {
@@ -357,7 +366,7 @@ CONSTRUCT {
 ?scriptText
   rdf:type html:Text;
   html:fragment """
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
 """.
   
@@ -436,7 +445,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this, shp:SerializableOwlClass.
   }
 }
   '''.
@@ -487,7 +496,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_AllValuesFrom.
   }
 }
  '''.
@@ -558,7 +567,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_SomeValuesFrom.
   }
 }
  '''.
@@ -627,7 +636,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_hasValue.
   }
  }
   '''.
@@ -695,7 +704,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_cardinality.
   }
 }
   '''.
@@ -763,7 +772,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxCardinality.
   }
 }
   '''.
@@ -830,7 +839,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_minCardinality.
   }
 }
   '''.
@@ -897,7 +906,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_qualifiedCardinality.
   }
 }
   '''.
@@ -967,7 +976,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxQualifiedCardinality.
   }
 }
   '''.
@@ -1036,7 +1045,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_minQualifiedCardinality.
   }
 }
   '''.
@@ -1106,7 +1115,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_subClassOf.
   }
 }
 '''.
@@ -1159,7 +1168,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this, shp:Serializable_equivalentClass.
   }
   }
   # Also get any equivalent of some atomic class, the latter being undefined. We will infer the mermaid diagram language for this with an heuristic.
@@ -1229,13 +1238,24 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_unionOf.
   }
    
   # Only classes, not datatypes 
   filter not exists {
    $this rdf:type rdfs:Datatype
    }
+   
+  # Annotations should not be rendered. This is mostly a problem for blank nodes.
+  filter not exists {
+  [] owl:annotatedTarget $this.
+  filter(isBlank($this))
+  }
+  
+  filter not exists {
+  [] owl:annotatedSource $this.
+  filter(isBlank($this))
+  }
 }
   '''.
 
@@ -1295,7 +1315,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_intersectionOf.
   }
   
   # Only classes, not datatypes 
@@ -1361,7 +1381,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_oneOf.
   }
    
   # Only classes, not datatypes 
@@ -1428,7 +1448,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_complementOf.
   }
 }
   '''.
@@ -1484,7 +1504,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:SerializableOwlDisjointClass.
   }
 }
  '''.
@@ -1539,11 +1559,21 @@ select $this {
   # An object property for which underlying class expressions are already serialized to Mermaid diagram language, but which does not have subPropertyOf or equivalentProperty relations.
   
   $this rdf:type rdf:Property.
+  
+  # Design choice to not show a RDF-property if that property is an OWL object property or OWL datatype property, as these are subclass of RDF property.
+  filter not exists {
+  $this rdf:type owl:ObjectProperty.
+  }
+  
+  filter not exists {
+  $this rdf:type owl:DatatypeProperty.
+  }
+  
   filter not exists {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_RDF_Property.
   }
 }
   '''.
@@ -1604,7 +1634,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_datatypeProperty.
   }
 }
   '''.
@@ -1665,7 +1695,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_objectProperty.
   }
 }
   '''.
@@ -1726,7 +1756,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_subPropertyOf.
   }
 }
 '''.
@@ -1777,7 +1807,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_equivalentProperty.
   }
 }
 '''.
@@ -1829,7 +1859,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_inverseOf.
   }
 }
 '''.
@@ -1884,7 +1914,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_Datatype.
   }
   
   filter not exists {
@@ -1951,7 +1981,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_unionOf_Datatype.
   }
 }
   '''.
@@ -2014,7 +2044,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_intersectionOf_Datatype.
   }
 }
   '''.
@@ -2077,7 +2107,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_oneOf_Datatype.
   }
 }
   '''.
@@ -2139,7 +2169,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:Serializable_complementOf_Datatype.
   }
 }
   '''.
@@ -2197,7 +2227,7 @@ select $this {
   ?node 
         rdf:type html:Text;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this.
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_Datatype.
   }
 }
   '''.

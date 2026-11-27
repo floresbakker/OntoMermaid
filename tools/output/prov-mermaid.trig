@@ -20,70 +20,6 @@
 
     prov: a owl:Ontology .
 
-    prov:Bundle a owl:Class ;
-        rdfs:label "Bundle" ;
-        rdfs:comment "Note that there are kinds of bundles (e.g. handwritten letters, audio recordings, etc.) that are not expressed in PROV-O, but can be still be described by PROV-O."@en ;
-        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:subClassOf prov:Entity ;
-        prov:category "expanded" ;
-        prov:definition "A bundle is a named set of provenance descriptions, and is itself an Entity, so allowing provenance of provenance to be expressed."@en ;
-        prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-bundle-entity"^^xsd:anyURI ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-bundle-declaration"^^xsd:anyURI ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Bundle((http://www.w3.org/ns/prov#Bundle)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
-
-    prov:EmptyCollection a owl:Class,
-            owl:NamedIndividual ;
-        rdfs:label "EmptyCollection"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:subClassOf prov:Collection ;
-        prov:category "expanded" ;
-        prov:component "collections" ;
-        prov:definition "An empty collection is a collection without members."@en ;
-        mermaid:fragment """http://www.w3.org/ns/prov#EmptyCollection((http://www.w3.org/ns/prov#EmptyCollection)) -- subClassOf --> http://www.w3.org/ns/prov#Collection((http://www.w3.org/ns/prov#Collection))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
-
-    prov:Organization a owl:Class ;
-        rdfs:label "Organization" ;
-        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:subClassOf prov:Agent ;
-        prov:category "expanded" ;
-        prov:component "agents-responsibility" ;
-        prov:definition "An organization is a social or legal institution such as a company, society, etc." ;
-        prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent"^^xsd:anyURI ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-types"^^xsd:anyURI ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Organization((http://www.w3.org/ns/prov#Organization)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
-
-    prov:Person a owl:Class ;
-        rdfs:label "Person" ;
-        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:subClassOf prov:Agent ;
-        prov:category "expanded" ;
-        prov:component "agents-responsibility" ;
-        prov:definition "Person agents are people."@en ;
-        prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent"^^xsd:anyURI ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-types"^^xsd:anyURI ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Person((http://www.w3.org/ns/prov#Person)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
-
-    prov:SoftwareAgent a owl:Class ;
-        rdfs:label "SoftwareAgent" ;
-        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:subClassOf prov:Agent ;
-        prov:category "expanded" ;
-        prov:component "agents-responsibility" ;
-        prov:definition "A software agent is running software."@en ;
-        prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent"^^xsd:anyURI ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-types"^^xsd:anyURI ;
-        mermaid:fragment """http://www.w3.org/ns/prov#SoftwareAgent((http://www.w3.org/ns/prov#SoftwareAgent)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
-
     prov:aq a owl:AnnotationProperty ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:subPropertyOf rdfs:seeAlso .
@@ -114,75 +50,6 @@
         rdfs:comment "When the prov-o term does not have a definition drawn from prov-dm, and the prov-o editor provides one."@en ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:subPropertyOf prov:definition .
-
-    prov:generated a owl:ObjectProperty ;
-        rdfs:label "generated" ;
-        rdfs:domain prov:Activity ;
-        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:range prov:Entity ;
-        rdfs:subPropertyOf prov:influenced ;
-        owl:inverseOf prov:wasGeneratedBy ;
-        prov:category "expanded" ;
-        prov:component "entities-activities" ;
-        prov:editorialNote "prov:generated is one of few inverse property defined, to allow Activity-oriented assertions in addition to Entity-oriented assertions."@en ;
-        prov:inverse "wasGeneratedBy" ;
-        prov:sharesDefinitionWith prov:Generation ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#generated --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
-
-    prov:hadGeneration a owl:ObjectProperty ;
-        rdfs:label "hadGeneration" ;
-        rdfs:comment "The _optional_ Generation involved in an Entity's Derivation."@en ;
-        rdfs:domain prov:Derivation ;
-        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:range prov:Generation ;
-        prov:category "qualified" ;
-        prov:component "derivations" ;
-        prov:inverse "generatedAsDerivation" ;
-        prov:sharesDefinitionWith prov:Generation ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Derivation -- http://www.w3.org/ns/prov#hadGeneration --> http://www.w3.org/ns/prov#Generation" ;
-        mermaid:syntax "OBJECTPROPERTY" .
-
-    prov:hadPlan a owl:ObjectProperty ;
-        rdfs:label "hadPlan" ;
-        rdfs:comment "The _optional_ Plan adopted by an Agent in Association with some Activity. Plan specifications are out of the scope of this specification."@en ;
-        rdfs:domain prov:Association ;
-        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:range prov:Plan ;
-        prov:category "qualified" ;
-        prov:component "agents-responsibility" ;
-        prov:inverse "wasPlanOf" ;
-        prov:sharesDefinitionWith prov:Plan ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Association -- http://www.w3.org/ns/prov#hadPlan --> http://www.w3.org/ns/prov#Plan" ;
-        mermaid:syntax "OBJECTPROPERTY" .
-
-    prov:hadUsage a owl:ObjectProperty ;
-        rdfs:label "hadUsage" ;
-        rdfs:comment "The _optional_ Usage involved in an Entity's Derivation."@en ;
-        rdfs:domain prov:Derivation ;
-        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:range prov:Usage ;
-        prov:category "qualified" ;
-        prov:component "derivations" ;
-        prov:inverse "wasUsedInDerivation" ;
-        prov:sharesDefinitionWith prov:Usage ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Derivation -- http://www.w3.org/ns/prov#hadUsage --> http://www.w3.org/ns/prov#Usage" ;
-        mermaid:syntax "OBJECTPROPERTY" .
-
-    prov:invalidated a owl:ObjectProperty ;
-        rdfs:label "invalidated" ;
-        rdfs:domain prov:Activity ;
-        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:range prov:Entity ;
-        rdfs:subPropertyOf prov:influenced ;
-        owl:inverseOf prov:wasInvalidatedBy ;
-        prov:category "expanded" ;
-        prov:component "entities-activities" ;
-        prov:editorialNote "prov:invalidated is one of few inverse property defined, to allow Activity-oriented assertions in addition to Entity-oriented assertions."@en ;
-        prov:inverse "wasInvalidatedBy" ;
-        prov:sharesDefinitionWith prov:Invalidation ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#invalidated --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
 
     prov:inverse a owl:AnnotationProperty ;
         rdfs:comment "PROV-O does not define all property inverses. The directionalities defined in PROV-O should be given preference over those not defined. However, if users wish to name the inverse of a PROV-O property, the local name given by prov:inverse should be used."@en ;
@@ -232,6 +99,619 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:subPropertyOf rdfs:seeAlso .
 
+    <https://mermaid.org/ontomermaid/doc/id/05e058d5-1fbf-4cff-bd48-546e415173bd> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:EntityInfluence,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#EntityInfluence((http://www.w3.org/ns/prov#EntityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((http://www.w3.org/ns/prov#Influence))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/072f9856-1695-4e4a-968d-502cdcde8d30> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:value,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#value --> rdfs:Resource:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/08084943-9957-4ac8-83c9-ad279931cc9d> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:activity,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#ActivityInfluence -- http://www.w3.org/ns/prov#activity --> http://www.w3.org/ns/prov#Activity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/08ba52f9-c46e-4f68-a6c6-81e38a4ed0a9> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:hadPrimarySource,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#hadPrimarySource --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/0a0067b9-59c7-4d02-af30-2969ddff94e6> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:hadMember,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Collection -- http://www.w3.org/ns/prov#hadMember --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/0b8d63aa-1fa8-4e97-b887-f33cd609f1d6> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:actedOnBehalfOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Agent -- http://www.w3.org/ns/prov#actedOnBehalfOf --> http://www.w3.org/ns/prov#Agent" .
+
+    <https://mermaid.org/ontomermaid/doc/id/0bb94fbb-0c9a-441e-ba9f-47719f0abf86> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Start,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Start((http://www.w3.org/ns/prov#Start)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((http://www.w3.org/ns/prov#EntityInfluence))
+""",
+            """http://www.w3.org/ns/prov#Start((http://www.w3.org/ns/prov#Start)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/0ca84364-06c4-43e2-bfa9-b19a2bb0c796> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:atLocation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "nff6402af78724666b9bd925574cfd0c6b4 -- http://www.w3.org/ns/prov#atLocation --> http://www.w3.org/ns/prov#Location" .
+
+    <https://mermaid.org/ontomermaid/doc/id/0da38588-ca7a-45be-99cf-364d32a524d8> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Attribution,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Attribution((http://www.w3.org/ns/prov#Attribution)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((http://www.w3.org/ns/prov#AgentInfluence))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/10eec4c9-c12f-461f-b759-09d0aa957d51> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom _:nff6402af78724666b9bd925574cfd0c6b39,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_unionOf> ;
+        mermaid:fragment """subgraph nff6402af78724666b9bd925574cfd0c6b39[Union C &cup; D]
+nff6402af78724666b9bd925574cfd0c6b39http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity)) -- or --- nff6402af78724666b9bd925574cfd0c6b39http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent)) -- or --- nff6402af78724666b9bd925574cfd0c6b39http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
+end
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/12ade8d1-85d8-4eb8-8aa4-d2ec0c58ecf3> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Entity,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/182d83a3-a8d2-4fef-8faa-0adfb6d6775a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom _:nff6402af78724666b9bd925574cfd0c6b19,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_unionOf> ;
+        mermaid:fragment """subgraph nff6402af78724666b9bd925574cfd0c6b19[Union C &cup; D]
+nff6402af78724666b9bd925574cfd0c6b19http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity)) -- or --- nff6402af78724666b9bd925574cfd0c6b19http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent)) -- or --- nff6402af78724666b9bd925574cfd0c6b19http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
+end
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/191e63bf-d839-4d4a-9355-bfcb06938f58> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:hadPlan,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Association -- http://www.w3.org/ns/prov#hadPlan --> http://www.w3.org/ns/prov#Plan" .
+
+    <https://mermaid.org/ontomermaid/doc/id/199e00ee-39d3-4376-8fcc-4447c1071bc2> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:generatedAtTime,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#generatedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/1cc26e68-1efa-42f7-aec1-789de96b88ef> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:invalidatedAtTime,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#invalidatedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2005c6a5-965c-46aa-8bb4-ac419c672659> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Collection,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Collection((http://www.w3.org/ns/prov#Collection)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/222b7298-f4c1-4473-9ee5-fe1007e3d85b> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:End,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#End((http://www.w3.org/ns/prov#End)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((http://www.w3.org/ns/prov#EntityInfluence))
+""",
+            """http://www.w3.org/ns/prov#End((http://www.w3.org/ns/prov#End)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/23bcf95b-63b2-4e04-9027-463278737950> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:SoftwareAgent,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#SoftwareAgent((http://www.w3.org/ns/prov#SoftwareAgent)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/255b845d-d273-47d8-a5f9-405eb7ed4388> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:hadRole,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- http://www.w3.org/ns/prov#hadRole --> http://www.w3.org/ns/prov#Role",
+            "nff6402af78724666b9bd925574cfd0c6b16 -- http://www.w3.org/ns/prov#hadRole --> http://www.w3.org/ns/prov#Role" .
+
+    <https://mermaid.org/ontomermaid/doc/id/28829445-1ef8-44f5-9c46-cff4a44a0ccd> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:invalidated,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#invalidated --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2932d712-0a0e-4405-9e81-b369b1472490> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:EmptyCollection,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#EmptyCollection((http://www.w3.org/ns/prov#EmptyCollection)) -- subClassOf --> http://www.w3.org/ns/prov#Collection((http://www.w3.org/ns/prov#Collection))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2a630b57-8a4e-486b-9888-2670a0b5f46e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:ActivityInfluence,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#ActivityInfluence((http://www.w3.org/ns/prov#ActivityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((http://www.w3.org/ns/prov#Influence))
+""",
+            """http://www.w3.org/ns/prov#ActivityInfluence((http://www.w3.org/ns/prov#ActivityInfluence)) -- subClassOf --> nff6402af78724666b9bd925574cfd0c6b1((Anonymous class))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/31ced441-7bc3-456f-87e3-7b67da9f420f> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:specializationOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#specializationOf --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/34aee180-25fd-4176-941e-69920693bc87> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:influenced,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "rdfs:Resource -- http://www.w3.org/ns/prov#influenced --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/37fddcba-cb4f-472d-bb1c-83a68e32afa2> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:wasEndedBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#wasEndedBy --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/386bc90e-467c-46ed-8771-f199bbfcad5f> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:wasQuotedFrom,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasQuotedFrom --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/43ad848d-06fb-45ce-ad4d-a5223ae8f7b0> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedRevision,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedRevision --> http://www.w3.org/ns/prov#Revision" .
+
+    <https://mermaid.org/ontomermaid/doc/id/45a23821-9d72-4f3d-883f-a88ac2ec056e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Influence,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Influence((http://www.w3.org/ns/prov#Influence))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/45bbeeda-f545-41db-a777-99002fc1fe6a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedAssociation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#qualifiedAssociation --> http://www.w3.org/ns/prov#Association" .
+
+    <https://mermaid.org/ontomermaid/doc/id/47919741-0c03-496d-a10a-a72209225ac1> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedDelegation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Agent -- http://www.w3.org/ns/prov#qualifiedDelegation --> http://www.w3.org/ns/prov#Delegation" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4a156584-c991-42dd-aadf-0f0b7cec3c3d> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom _:nff6402af78724666b9bd925574cfd0c6b1,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlRestriction_maxCardinality> ;
+        mermaid:fragment """subgraph nff6402af78724666b9bd925574cfd0c6b1 [Restriction ≤ N R]
+nff6402af78724666b9bd925574cfd0c6b1thing((thing)) --> nff6402af78724666b9bd925574cfd0c6b1http://www.w3.org/ns/prov#hadActivity[http://www.w3.org/ns/prov#hadActivity]
+
+nff6402af78724666b9bd925574cfd0c6b1http://www.w3.org/ns/prov#hadActivity[http://www.w3.org/ns/prov#hadActivity]
+ -- max --> 0
+end
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4d3c4b19-3190-4ee4-bfd2-ab8286b16713> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Person,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Person((http://www.w3.org/ns/prov#Person)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/59135944-e5d0-4a26-bc89-de989db8e6bc> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom owl:Thing,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((http://www.w3.org/2002/07/owl#Thing))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5ae862e6-7718-4e56-89d9-858c78e360f1> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:hadUsage,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Derivation -- http://www.w3.org/ns/prov#hadUsage --> http://www.w3.org/ns/prov#Usage" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5aebbd0e-9622-4fa2-9027-7af2ac254bff> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Organization,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Organization((http://www.w3.org/ns/prov#Organization)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5b13c556-3dcd-4195-8100-9bb6fc0ba5fb> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedStart,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#qualifiedStart --> http://www.w3.org/ns/prov#Start" .
+
+    <https://mermaid.org/ontomermaid/doc/id/618ecbd6-385d-4749-9a37-3b7d6f583821> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Agent,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/61e7d5e7-aa11-4c29-bd98-ae5b9b44d999> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:atTime,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent -- http://www.w3.org/ns/prov#atTime --> http://www.w3.org/2001/XMLSchema#dateTime:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/76c00caa-29f4-449b-8919-6fe4410e35bf> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedCommunication,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#qualifiedCommunication --> http://www.w3.org/ns/prov#Communication" .
+
+    <https://mermaid.org/ontomermaid/doc/id/77419fe5-9bb9-431a-aeb7-c9dae4b9856a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:wasInvalidatedBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasInvalidatedBy --> http://www.w3.org/ns/prov#Activity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/7ac4ca25-9aa5-4a21-b825-b809e792e1ad> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:InstantaneousEvent,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/7ff0fa41-3b17-4c6c-ae14-c08992c5863b> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom _:nff6402af78724666b9bd925574cfd0c6b35,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_unionOf> ;
+        mermaid:fragment """subgraph nff6402af78724666b9bd925574cfd0c6b35[Union C &cup; D]
+nff6402af78724666b9bd925574cfd0c6b35http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity)) -- or --- nff6402af78724666b9bd925574cfd0c6b35http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent)) -- or --- nff6402af78724666b9bd925574cfd0c6b35http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
+end
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/85a880ce-da70-4d8e-b32b-31925c499935> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:used,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#used --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8b6dc4ab-eed3-4148-953d-03eaf93cca1e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom _:nff6402af78724666b9bd925574cfd0c6b16,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_unionOf> ;
+        mermaid:fragment """subgraph nff6402af78724666b9bd925574cfd0c6b16[Union C &cup; D]
+nff6402af78724666b9bd925574cfd0c6b16http://www.w3.org/ns/prov#Association((http://www.w3.org/ns/prov#Association)) -- or --- nff6402af78724666b9bd925574cfd0c6b16http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
+end
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8dc36a42-48f0-4411-b13a-4a98af589fe2> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Location,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Location((http://www.w3.org/ns/prov#Location))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8ee187df-1b3a-405c-8241-991756ae9f61> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedEnd,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#qualifiedEnd --> http://www.w3.org/ns/prov#End" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8f540c89-a5ab-4052-b039-6d6a0d726b98> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:PrimarySource,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#PrimarySource((http://www.w3.org/ns/prov#PrimarySource)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((http://www.w3.org/ns/prov#Derivation))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/909a1f34-1034-4414-bb4b-1e959a2d71dd> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Activity,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/94d2b812-1f5c-4bcc-a6b4-f2b401408f63> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:wasInfluencedBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "nff6402af78724666b9bd925574cfd0c6b35 -- http://www.w3.org/ns/prov#wasInfluencedBy --> nff6402af78724666b9bd925574cfd0c6b39" .
+
+    <https://mermaid.org/ontomermaid/doc/id/96dcabaf-a324-40ae-8bab-224da5a474af> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:wasStartedBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#wasStartedBy --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/98c89fb4-62c5-4547-94d4-33220ba0ef2c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:startedAtTime,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#startedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9b844fc5-7921-4898-8336-72ffb1a891ea> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:influencer,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- http://www.w3.org/ns/prov#influencer --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9e3071d5-935d-4688-8755-67d54dfa8240> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Communication,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Communication((http://www.w3.org/ns/prov#Communication)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((http://www.w3.org/ns/prov#ActivityInfluence))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9fd9228e-d4fe-473b-aabe-3b78a9ae9841> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Derivation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Derivation((http://www.w3.org/ns/prov#Derivation)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((http://www.w3.org/ns/prov#EntityInfluence))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a175c8d5-e739-4b59-84eb-830a374ea86b> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:endedAtTime,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#endedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a3ba2225-d2b3-4679-a714-3c2e32befa90> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Delegation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Delegation((http://www.w3.org/ns/prov#Delegation)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((http://www.w3.org/ns/prov#AgentInfluence))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a88fb77a-5df9-456d-9961-7dc16cb94511> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:wasDerivedFrom,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasDerivedFrom --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/aaf699d5-0b8f-46b5-a61a-9fe9c7ab5ff8> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedPrimarySource,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedPrimarySource --> http://www.w3.org/ns/prov#PrimarySource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/abc69604-2982-4db7-96c6-eb34053cad44> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:wasGeneratedBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasGeneratedBy --> http://www.w3.org/ns/prov#Activity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ae65d667-7c08-414d-89f7-ec845aa67001> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:hadGeneration,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Derivation -- http://www.w3.org/ns/prov#hadGeneration --> http://www.w3.org/ns/prov#Generation" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ae9e01d9-8274-4da6-8113-6dd124809b56> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:hadActivity,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- http://www.w3.org/ns/prov#hadActivity --> http://www.w3.org/ns/prov#Activity",
+            "nff6402af78724666b9bd925574cfd0c6b9 -- http://www.w3.org/ns/prov#hadActivity --> http://www.w3.org/ns/prov#Activity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b9096553-d47d-401d-8307-3085f86c2ccf> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedInfluence,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "nff6402af78724666b9bd925574cfd0c6b19 -- http://www.w3.org/ns/prov#qualifiedInfluence --> http://www.w3.org/ns/prov#Influence" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b9567af0-a2e8-4030-bb68-5db1217a0c1a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedDerivation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedDerivation --> http://www.w3.org/ns/prov#Derivation" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b9946835-17d2-4823-8c83-5f29a9286a76> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Association,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Association((http://www.w3.org/ns/prov#Association)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((http://www.w3.org/ns/prov#AgentInfluence))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/bb74ad29-6042-4a05-86b8-f754fb334d5f> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:generated,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#generated --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/bc61a054-fa06-4468-a7be-02d99f2aae82> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Usage,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Usage((http://www.w3.org/ns/prov#Usage)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((http://www.w3.org/ns/prov#EntityInfluence))
+""",
+            """http://www.w3.org/ns/prov#Usage((http://www.w3.org/ns/prov#Usage)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/bda9ce68-0d8c-425b-9552-e0e94d196c0b> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:alternateOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#alternateOf --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c0ea2c3b-28be-4548-9d0d-cc04b7f69c65> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom _:nff6402af78724666b9bd925574cfd0c6b9,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_unionOf> ;
+        mermaid:fragment """subgraph nff6402af78724666b9bd925574cfd0c6b9[Union C &cup; D]
+nff6402af78724666b9bd925574cfd0c6b9http://www.w3.org/ns/prov#Delegation((http://www.w3.org/ns/prov#Delegation)) -- or --- nff6402af78724666b9bd925574cfd0c6b9http://www.w3.org/ns/prov#Derivation((http://www.w3.org/ns/prov#Derivation)) -- or --- nff6402af78724666b9bd925574cfd0c6b9http://www.w3.org/ns/prov#End((http://www.w3.org/ns/prov#End)) -- or --- nff6402af78724666b9bd925574cfd0c6b9http://www.w3.org/ns/prov#Start((http://www.w3.org/ns/prov#Start))
+end
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c114a484-3cf0-46c2-85d3-79ea4266cda7> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedGeneration,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedGeneration --> http://www.w3.org/ns/prov#Generation" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c2b99cb2-1415-49c8-ac93-18949693124e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedInvalidation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedInvalidation --> http://www.w3.org/ns/prov#Invalidation" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c4fe457a-7a86-4c64-984a-f1410871f476> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedQuotation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedQuotation --> http://www.w3.org/ns/prov#Quotation" .
+
+    <https://mermaid.org/ontomermaid/doc/id/cbc0176a-c912-40e5-8e70-ce1654cbfb6c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom _:nff6402af78724666b9bd925574cfd0c6b4,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_unionOf> ;
+        mermaid:fragment """subgraph nff6402af78724666b9bd925574cfd0c6b4[Union C &cup; D]
+nff6402af78724666b9bd925574cfd0c6b4http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity)) -- or --- nff6402af78724666b9bd925574cfd0c6b4http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent)) -- or --- nff6402af78724666b9bd925574cfd0c6b4http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity)) -- or --- nff6402af78724666b9bd925574cfd0c6b4http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
+end
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ce5d9830-319b-41e4-b586-e435fc647404> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Revision,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Revision((http://www.w3.org/ns/prov#Revision)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((http://www.w3.org/ns/prov#Derivation))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/cf5986af-42a2-4c26-a1a2-06c3b240212a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Generation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Generation((http://www.w3.org/ns/prov#Generation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((http://www.w3.org/ns/prov#ActivityInfluence))
+""",
+            """http://www.w3.org/ns/prov#Generation((http://www.w3.org/ns/prov#Generation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d25f5a99-59e9-46f2-bfe9-bfc6770ad1b4> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:wasAssociatedWith,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#wasAssociatedWith --> http://www.w3.org/ns/prov#Agent" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d904289e-aff8-49b5-a148-79505edcb7be> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:AgentInfluence,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#AgentInfluence((http://www.w3.org/ns/prov#AgentInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((http://www.w3.org/ns/prov#Influence))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d9a78ada-969b-47c8-89d5-4923acfcdbba> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:agent,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#AgentInfluence -- http://www.w3.org/ns/prov#agent --> http://www.w3.org/ns/prov#Agent" .
+
+    <https://mermaid.org/ontomermaid/doc/id/dcd9871a-3be0-44a8-9563-a336b93fdf93> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Plan,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Plan((http://www.w3.org/ns/prov#Plan)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e6ba1845-2141-4655-8512-22419980ca15> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedAttribution,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedAttribution --> http://www.w3.org/ns/prov#Attribution" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ecb936c5-9514-4ab5-8e27-5b96b937ac73> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:qualifiedUsage,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#qualifiedUsage --> http://www.w3.org/ns/prov#Usage" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ee7918c0-e9ac-4a2b-b182-4aac473f3819> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:wasAttributedTo,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasAttributedTo --> http://www.w3.org/ns/prov#Agent" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f123bb6d-50dc-4515-91e2-e2e7d163a641> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:wasInformedBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#wasInformedBy --> http://www.w3.org/ns/prov#Activity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f1b9a45d-1c8a-4fbb-99f9-e437d93d7b19> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Bundle,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Bundle((http://www.w3.org/ns/prov#Bundle)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f1e98d1a-6d5a-4b1b-926b-ddbd9a5dd5e4> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:entity,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#EntityInfluence -- http://www.w3.org/ns/prov#entity --> http://www.w3.org/ns/prov#Entity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f42f9644-2448-4f6f-92f7-f1374474a63e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Quotation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Quotation((http://www.w3.org/ns/prov#Quotation)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((http://www.w3.org/ns/prov#Derivation))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/fab50fb5-0c95-4117-adfc-4a0b5a58d7fd> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Invalidation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Invalidation((http://www.w3.org/ns/prov#Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((http://www.w3.org/ns/prov#ActivityInfluence))
+""",
+            """http://www.w3.org/ns/prov#Invalidation((http://www.w3.org/ns/prov#Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/fbafc2e5-309b-4b93-ade9-3be307a03c60> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:Role,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Role((http://www.w3.org/ns/prov#Role))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/fd4ab0e0-b047-43e9-9648-0e2c814d0d2f> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom prov:wasRevisionOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasRevisionOf --> http://www.w3.org/ns/prov#Entity" .
+
+    prov:Bundle a owl:Class ;
+        rdfs:label "Bundle" ;
+        rdfs:comment "Note that there are kinds of bundles (e.g. handwritten letters, audio recordings, etc.) that are not expressed in PROV-O, but can be still be described by PROV-O."@en ;
+        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+        rdfs:subClassOf prov:Entity ;
+        prov:category "expanded" ;
+        prov:definition "A bundle is a named set of provenance descriptions, and is itself an Entity, so allowing provenance of provenance to be expressed."@en ;
+        prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-bundle-entity"^^xsd:anyURI ;
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-bundle-declaration"^^xsd:anyURI .
+
+    prov:EmptyCollection a owl:Class,
+            owl:NamedIndividual ;
+        rdfs:label "EmptyCollection"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+        rdfs:subClassOf prov:Collection ;
+        prov:category "expanded" ;
+        prov:component "collections" ;
+        prov:definition "An empty collection is a collection without members."@en .
+
+    prov:Organization a owl:Class ;
+        rdfs:label "Organization" ;
+        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+        rdfs:subClassOf prov:Agent ;
+        prov:category "expanded" ;
+        prov:component "agents-responsibility" ;
+        prov:definition "An organization is a social or legal institution such as a company, society, etc." ;
+        prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent"^^xsd:anyURI ;
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-types"^^xsd:anyURI .
+
+    prov:Person a owl:Class ;
+        rdfs:label "Person" ;
+        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+        rdfs:subClassOf prov:Agent ;
+        prov:category "expanded" ;
+        prov:component "agents-responsibility" ;
+        prov:definition "Person agents are people."@en ;
+        prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent"^^xsd:anyURI ;
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-types"^^xsd:anyURI .
+
+    prov:SoftwareAgent a owl:Class ;
+        rdfs:label "SoftwareAgent" ;
+        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+        rdfs:subClassOf prov:Agent ;
+        prov:category "expanded" ;
+        prov:component "agents-responsibility" ;
+        prov:definition "A software agent is running software."@en ;
+        prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent"^^xsd:anyURI ;
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-types"^^xsd:anyURI .
+
+    prov:definition a owl:AnnotationProperty ;
+        rdfs:comment "A definition quoted from PROV-DM or PROV-CONSTRAINTS that describes the concept expressed with this OWL term."@en ;
+        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+
+    prov:generated a owl:ObjectProperty ;
+        rdfs:label "generated" ;
+        rdfs:domain prov:Activity ;
+        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+        rdfs:range prov:Entity ;
+        rdfs:subPropertyOf prov:influenced ;
+        owl:inverseOf prov:wasGeneratedBy ;
+        prov:category "expanded" ;
+        prov:component "entities-activities" ;
+        prov:editorialNote "prov:generated is one of few inverse property defined, to allow Activity-oriented assertions in addition to Entity-oriented assertions."@en ;
+        prov:inverse "wasGeneratedBy" ;
+        prov:sharesDefinitionWith prov:Generation .
+
+    prov:hadGeneration a owl:ObjectProperty ;
+        rdfs:label "hadGeneration" ;
+        rdfs:comment "The _optional_ Generation involved in an Entity's Derivation."@en ;
+        rdfs:domain prov:Derivation ;
+        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+        rdfs:range prov:Generation ;
+        prov:category "qualified" ;
+        prov:component "derivations" ;
+        prov:inverse "generatedAsDerivation" ;
+        prov:sharesDefinitionWith prov:Generation .
+
+    prov:hadPlan a owl:ObjectProperty ;
+        rdfs:label "hadPlan" ;
+        rdfs:comment "The _optional_ Plan adopted by an Agent in Association with some Activity. Plan specifications are out of the scope of this specification."@en ;
+        rdfs:domain prov:Association ;
+        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+        rdfs:range prov:Plan ;
+        prov:category "qualified" ;
+        prov:component "agents-responsibility" ;
+        prov:inverse "wasPlanOf" ;
+        prov:sharesDefinitionWith prov:Plan .
+
+    prov:hadUsage a owl:ObjectProperty ;
+        rdfs:label "hadUsage" ;
+        rdfs:comment "The _optional_ Usage involved in an Entity's Derivation."@en ;
+        rdfs:domain prov:Derivation ;
+        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+        rdfs:range prov:Usage ;
+        prov:category "qualified" ;
+        prov:component "derivations" ;
+        prov:inverse "wasUsedInDerivation" ;
+        prov:sharesDefinitionWith prov:Usage .
+
+    prov:invalidated a owl:ObjectProperty ;
+        rdfs:label "invalidated" ;
+        rdfs:domain prov:Activity ;
+        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+        rdfs:range prov:Entity ;
+        rdfs:subPropertyOf prov:influenced ;
+        owl:inverseOf prov:wasInvalidatedBy ;
+        prov:category "expanded" ;
+        prov:component "entities-activities" ;
+        prov:editorialNote "prov:invalidated is one of few inverse property defined, to allow Activity-oriented assertions in addition to Entity-oriented assertions."@en ;
+        prov:inverse "wasInvalidatedBy" ;
+        prov:sharesDefinitionWith prov:Invalidation .
+
     prov:value a owl:DatatypeProperty ;
         rdfs:label "value" ;
         rdfs:domain prov:Entity ;
@@ -241,32 +721,22 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:definition "Provides a value that is a direct representation of an entity."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribute-value"^^xsd:anyURI ;
         prov:editorialNote "The editor's definition comes from http://www.w3.org/TR/rdf-primer/#rdfvalue",
-            "This property serves the same purpose as rdf:value, but has been reintroduced to avoid some of the definitional ambiguity in the RDF specification (specifically, 'may be used in describing structured values')."@en ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#value --> rdfs:Resource:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY" .
+            "This property serves the same purpose as rdf:value, but has been reintroduced to avoid some of the definitional ambiguity in the RDF specification (specifically, 'may be used in describing structured values')."@en .
 
-    owl:Thing a owl:Class ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((http://www.w3.org/2002/07/owl#Thing))" ;
-        mermaid:syntax "CLASS" .
+    owl:Thing a owl:Class .
 
     prov:atLocation a owl:ObjectProperty ;
         rdfs:label "atLocation" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "The Location of any resource."@en ;
-        rdfs:domain _:n00655dc89c7f4597b812adc3eb88cdb8b4 ;
+        rdfs:domain _:nff6402af78724666b9bd925574cfd0c6b4 ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Location ;
         prov:category "expanded" ;
         prov:editorialNote "The naming of prov:atLocation parallels prov:atTime, and is not named prov:hadLocation to avoid conflicting with the convention that prov:had* properties are used on prov:Influence classes."@en,
             "This property is not functional because the many values could be at a variety of granularies (In this building, in this room, in that chair)."@en ;
         prov:inverse "locationOf" ;
-        prov:sharesDefinitionWith prov:Location ;
-        mermaid:fragment "n00655dc89c7f4597b812adc3eb88cdb8b4 -- http://www.w3.org/ns/prov#atLocation --> http://www.w3.org/ns/prov#Location" ;
-        mermaid:syntax "OBJECTPROPERTY" .
-
-    prov:definition a owl:AnnotationProperty ;
-        rdfs:comment "A definition quoted from PROV-DM or PROV-CONSTRAINTS that describes the concept expressed with this OWL term."@en ;
-        rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+        prov:sharesDefinitionWith prov:Location .
 
     prov:endedAtTime a owl:DatatypeProperty ;
         rdfs:label "endedAtTime" ;
@@ -278,9 +748,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "entities-activities" ;
         prov:editorialNote "It is the intent that the property chain holds: (prov:qualifiedEnd o prov:atTime) rdfs:subPropertyOf prov:endedAtTime."@en ;
         prov:qualifiedForm prov:End,
-            prov:atTime ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#endedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY" .
+            prov:atTime .
 
     prov:generatedAtTime a owl:DatatypeProperty ;
         rdfs:label "generatedAtTime" ;
@@ -292,15 +760,13 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "entities-activities" ;
         prov:editorialNote "It is the intent that the property chain holds: (prov:qualifiedGeneration o prov:atTime) rdfs:subPropertyOf prov:generatedAtTime."@en ;
         prov:qualifiedForm prov:Generation,
-            prov:atTime ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#generatedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY" .
+            prov:atTime .
 
     prov:hadActivity a owl:ObjectProperty ;
         rdfs:label "hadActivity" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "The _optional_ Activity of an Influence, which used, generated, invalidated, or was the responsibility of some Entity. This property is _not_ used by ActivityInfluence (use prov:activity instead)."@en ;
-        rdfs:domain _:n00655dc89c7f4597b812adc3eb88cdb8b9,
+        rdfs:domain _:nff6402af78724666b9bd925574cfd0c6b9,
             prov:Influence ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
@@ -308,10 +774,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "derivations" ;
         prov:editorialNote "The multiple rdfs:domain assertions are intended. One is simpler and works for OWL-RL, the union is more specific but is not recognized by OWL-RL."@en ;
         prov:inverse "wasActivityOfInfluence" ;
-        prov:sharesDefinitionWith prov:Activity ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- http://www.w3.org/ns/prov#hadActivity --> http://www.w3.org/ns/prov#Activity",
-            "n00655dc89c7f4597b812adc3eb88cdb8b9 -- http://www.w3.org/ns/prov#hadActivity --> http://www.w3.org/ns/prov#Activity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:sharesDefinitionWith prov:Activity .
 
     prov:hadMember a owl:ObjectProperty ;
         rdfs:label "hadMember" ;
@@ -322,15 +785,13 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:category "expanded" ;
         prov:component "expanded" ;
         prov:inverse "wasMemberOf" ;
-        prov:sharesDefinitionWith prov:Collection ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Collection -- http://www.w3.org/ns/prov#hadMember --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:sharesDefinitionWith prov:Collection .
 
     prov:hadRole a owl:ObjectProperty ;
         rdfs:label "hadRole" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "The _optional_ Role that an Entity assumed in the context of an Activity. For example, :baking prov:used :spoon; prov:qualified [ a prov:Usage; prov:entity :spoon; prov:hadRole roles:mixing_implement ]."@en ;
-        rdfs:domain _:n00655dc89c7f4597b812adc3eb88cdb8b16,
+        rdfs:domain _:nff6402af78724666b9bd925574cfd0c6b16,
             prov:Influence ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Role ;
@@ -338,10 +799,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "agents-responsibility" ;
         prov:editorsDefinition "prov:hadRole references the Role (i.e. the function of an entity with respect to an activity), in the context of an instantaneous usage, generation, association, start, and end."@en ;
         prov:inverse "wasRoleIn" ;
-        prov:sharesDefinitionWith prov:Role ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- http://www.w3.org/ns/prov#hadRole --> http://www.w3.org/ns/prov#Role",
-            "n00655dc89c7f4597b812adc3eb88cdb8b16 -- http://www.w3.org/ns/prov#hadRole --> http://www.w3.org/ns/prov#Role" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:sharesDefinitionWith prov:Role .
 
     prov:invalidatedAtTime a owl:DatatypeProperty ;
         rdfs:label "invalidatedAtTime" ;
@@ -353,9 +811,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "entities-activities" ;
         prov:editorialNote "It is the intent that the property chain holds: (prov:qualifiedInvalidation o prov:atTime) rdfs:subPropertyOf prov:invalidatedAtTime."@en ;
         prov:qualifiedForm prov:Invalidation,
-            prov:atTime ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#invalidatedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY" .
+            prov:atTime .
 
     prov:specializationOf a owl:AnnotationProperty,
             owl:ObjectProperty ;
@@ -371,9 +827,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:definition "An entity that is a specialization of another shares all aspects of the latter, and additionally presents more specific aspects of the same thing as the latter. In particular, the lifetime of the entity being specialized contains that of any specialization. Examples of aspects include a time period, an abstraction, and a context associated with the entity."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-specialization"^^xsd:anyURI ;
         prov:inverse "generalizationOf" ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-specialization"^^xsd:anyURI ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#specializationOf --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-specialization"^^xsd:anyURI .
 
     prov:startedAtTime a owl:DatatypeProperty ;
         rdfs:label "startedAtTime" ;
@@ -385,9 +839,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "entities-activities" ;
         prov:editorialNote "It is the intent that the property chain holds: (prov:qualifiedStart o prov:atTime) rdfs:subPropertyOf prov:startedAtTime."@en ;
         prov:qualifiedForm prov:Start,
-            prov:atTime ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#startedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY" .
+            prov:atTime .
 
     prov:wasInformedBy a owl:ObjectProperty ;
         rdfs:label "wasInformedBy" ;
@@ -396,14 +848,12 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b43 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b43 ;
         prov:category "starting-point" ;
         prov:component "entities-activities" ;
         prov:inverse "informed" ;
         prov:qualifiedForm prov:Communication,
-            prov:qualifiedCommunication ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#wasInformedBy --> http://www.w3.org/ns/prov#Activity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedCommunication .
 
     prov:Location a owl:Class ;
         rdfs:label "Location" ;
@@ -412,9 +862,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:category "expanded" ;
         prov:definition "A location can be an identifiable geographic place (ISO 19112), but it can also be a non-geographic place such as a directory, row, or column. As such, there are numerous ways in which location can be expressed, such as by a coordinate, address, landmark, and so forth."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribute-location"^^xsd:anyURI ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-attribute"^^xsd:anyURI ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Location((http://www.w3.org/ns/prov#Location))" ;
-        mermaid:syntax "CLASS" .
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-attribute"^^xsd:anyURI .
 
     prov:Plan a owl:Class ;
         rdfs:label "Plan" ;
@@ -426,10 +874,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "agents-responsibility" ;
         prov:definition "A plan is an entity that represents a set of actions or steps intended by one or more agents to achieve some goals." ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Association"^^xsd:anyURI ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Association"^^xsd:anyURI ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Plan((http://www.w3.org/ns/prov#Plan)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Association"^^xsd:anyURI .
 
     prov:Role a owl:Class ;
         rdfs:label "Role" ;
@@ -439,9 +884,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "agents-responsibility" ;
         prov:definition "A role is the function of an entity or agent with respect to an activity, in the context of a usage, generation, invalidation, association, start, and end."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribute-role"^^xsd:anyURI ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-attribute"^^xsd:anyURI ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Role((http://www.w3.org/ns/prov#Role))" ;
-        mermaid:syntax "CLASS" .
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-attribute"^^xsd:anyURI .
 
     prov:actedOnBehalfOf a owl:ObjectProperty ;
         rdfs:label "actedOnBehalfOf" ;
@@ -450,14 +893,12 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Agent ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b2 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b2 ;
         prov:category "starting-point" ;
         prov:component "agents-responsibility" ;
         prov:inverse "hadDelegate" ;
         prov:qualifiedForm prov:Delegation,
-            prov:qualifiedDelegation ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Agent -- http://www.w3.org/ns/prov#actedOnBehalfOf --> http://www.w3.org/ns/prov#Agent" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedDelegation .
 
     prov:alternateOf a owl:ObjectProperty ;
         rdfs:label "alternateOf" ;
@@ -471,9 +912,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:definition "Two alternate entities present aspects of the same thing. These aspects may be the same or different, and the alternate entities may or may not overlap in time."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-alternate"^^xsd:anyURI ;
         prov:inverse "alternateOf" ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-alternate"^^xsd:anyURI ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#alternateOf --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-alternate"^^xsd:anyURI .
 
     prov:influenced a owl:ObjectProperty ;
         rdfs:label "influenced" ;
@@ -482,9 +921,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:category "expanded" ;
         prov:component "agents-responsibility" ;
         prov:inverse "wasInfluencedBy" ;
-        prov:sharesDefinitionWith prov:Influence ;
-        mermaid:fragment "rdfs:Resource -- http://www.w3.org/ns/prov#influenced --> rdfs:Resource" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:sharesDefinitionWith prov:Influence .
 
     prov:qualifiedAssociation a owl:ObjectProperty ;
         rdfs:label "qualifiedAssociation" ;
@@ -497,9 +934,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "agents-responsibility" ;
         prov:inverse "qualifiedAssociationOf" ;
         prov:sharesDefinitionWith prov:Association ;
-        prov:unqualifiedForm prov:wasAssociatedWith ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#qualifiedAssociation --> http://www.w3.org/ns/prov#Association" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:wasAssociatedWith .
 
     prov:qualifiedAttribution a owl:ObjectProperty ;
         rdfs:label "qualifiedAttribution" ;
@@ -512,9 +947,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "agents-responsibility" ;
         prov:inverse "qualifiedAttributionOf" ;
         prov:sharesDefinitionWith prov:Attribution ;
-        prov:unqualifiedForm prov:wasAttributedTo ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedAttribution --> http://www.w3.org/ns/prov#Attribution" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:wasAttributedTo .
 
     prov:qualifiedCommunication a owl:ObjectProperty ;
         rdfs:label "qualifiedCommunication" ;
@@ -527,9 +960,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "entities-activities" ;
         prov:inverse "qualifiedCommunicationOf" ;
         prov:qualifiedForm prov:Communication ;
-        prov:sharesDefinitionWith prov:Communication ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#qualifiedCommunication --> http://www.w3.org/ns/prov#Communication" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:sharesDefinitionWith prov:Communication .
 
     prov:qualifiedDelegation a owl:ObjectProperty ;
         rdfs:label "qualifiedDelegation" ;
@@ -542,9 +973,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "agents-responsibility" ;
         prov:inverse "qualifiedDelegationOf" ;
         prov:sharesDefinitionWith prov:Delegation ;
-        prov:unqualifiedForm prov:actedOnBehalfOf ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Agent -- http://www.w3.org/ns/prov#qualifiedDelegation --> http://www.w3.org/ns/prov#Delegation" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:actedOnBehalfOf .
 
     prov:qualifiedDerivation a owl:ObjectProperty ;
         rdfs:label "qualifiedDerivation" ;
@@ -557,9 +986,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "derivations" ;
         prov:inverse "qualifiedDerivationOf" ;
         prov:sharesDefinitionWith prov:Derivation ;
-        prov:unqualifiedForm prov:wasDerivedFrom ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedDerivation --> http://www.w3.org/ns/prov#Derivation" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:wasDerivedFrom .
 
     prov:qualifiedEnd a owl:ObjectProperty ;
         rdfs:label "qualifiedEnd" ;
@@ -572,9 +999,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "entities-activities" ;
         prov:inverse "qualifiedEndOf" ;
         prov:sharesDefinitionWith prov:End ;
-        prov:unqualifiedForm prov:wasEndedBy ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#qualifiedEnd --> http://www.w3.org/ns/prov#End" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:wasEndedBy .
 
     prov:qualifiedGeneration a owl:ObjectProperty ;
         rdfs:label "qualifiedGeneration" ;
@@ -587,9 +1012,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "entities-activities" ;
         prov:inverse "qualifiedGenerationOf" ;
         prov:sharesDefinitionWith prov:Generation ;
-        prov:unqualifiedForm prov:wasGeneratedBy ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedGeneration --> http://www.w3.org/ns/prov#Generation" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:wasGeneratedBy .
 
     prov:qualifiedInvalidation a owl:ObjectProperty ;
         rdfs:label "qualifiedInvalidation" ;
@@ -602,9 +1025,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "entities-activities" ;
         prov:inverse "qualifiedInvalidationOf" ;
         prov:sharesDefinitionWith prov:Invalidation ;
-        prov:unqualifiedForm prov:wasInvalidatedBy ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedInvalidation --> http://www.w3.org/ns/prov#Invalidation" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:wasInvalidatedBy .
 
     prov:qualifiedPrimarySource a owl:ObjectProperty ;
         rdfs:label "qualifiedPrimarySource" ;
@@ -617,9 +1038,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "derivations" ;
         prov:inverse "qualifiedSourceOf" ;
         prov:sharesDefinitionWith prov:PrimarySource ;
-        prov:unqualifiedForm prov:hadPrimarySource ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedPrimarySource --> http://www.w3.org/ns/prov#PrimarySource" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:hadPrimarySource .
 
     prov:qualifiedQuotation a owl:ObjectProperty ;
         rdfs:label "qualifiedQuotation" ;
@@ -632,9 +1051,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "derivations" ;
         prov:inverse "qualifiedQuotationOf" ;
         prov:sharesDefinitionWith prov:Quotation ;
-        prov:unqualifiedForm prov:wasQuotedFrom ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedQuotation --> http://www.w3.org/ns/prov#Quotation" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:wasQuotedFrom .
 
     prov:qualifiedRevision a owl:ObjectProperty ;
         rdfs:label "qualifiedRevision" ;
@@ -647,9 +1064,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "derivations" ;
         prov:inverse "revisedEntity" ;
         prov:sharesDefinitionWith prov:Revision ;
-        prov:unqualifiedForm prov:wasRevisionOf ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#qualifiedRevision --> http://www.w3.org/ns/prov#Revision" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:wasRevisionOf .
 
     prov:qualifiedStart a owl:ObjectProperty ;
         rdfs:label "qualifiedStart" ;
@@ -662,9 +1077,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "entities-activities" ;
         prov:inverse "qualifiedStartOf" ;
         prov:sharesDefinitionWith prov:Start ;
-        prov:unqualifiedForm prov:wasStartedBy ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#qualifiedStart --> http://www.w3.org/ns/prov#Start" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:wasStartedBy .
 
     prov:qualifiedUsage a owl:ObjectProperty ;
         rdfs:label "qualifiedUsage" ;
@@ -677,9 +1090,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:component "entities-activities" ;
         prov:inverse "qualifiedUsingActivity" ;
         prov:sharesDefinitionWith prov:Usage ;
-        prov:unqualifiedForm prov:used ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#qualifiedUsage --> http://www.w3.org/ns/prov#Usage" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:used .
 
     prov:used a owl:ObjectProperty ;
         rdfs:label "used" ;
@@ -688,14 +1099,12 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b23 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b23 ;
         prov:category "starting-point" ;
         prov:component "entities-activities" ;
         prov:inverse "wasUsedBy" ;
         prov:qualifiedForm prov:Usage,
-            prov:qualifiedUsage ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#used --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedUsage .
 
     prov:wasAssociatedWith a owl:ObjectProperty ;
         rdfs:label "wasAssociatedWith" ;
@@ -704,14 +1113,12 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Agent ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b25 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b25 ;
         prov:category "starting-point" ;
         prov:component "agents-responsibility" ;
         prov:inverse "wasAssociateFor" ;
         prov:qualifiedForm prov:Association,
-            prov:qualifiedAssociation ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#wasAssociatedWith --> http://www.w3.org/ns/prov#Agent" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedAssociation .
 
     prov:wasEndedBy a owl:ObjectProperty ;
         rdfs:label "wasEndedBy" ;
@@ -720,14 +1127,12 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b31 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b31 ;
         prov:category "expanded" ;
         prov:component "entities-activities" ;
         prov:inverse "ended" ;
         prov:qualifiedForm prov:End,
-            prov:qualifiedEnd ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#wasEndedBy --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedEnd .
 
     prov:wasStartedBy a owl:ObjectProperty ;
         rdfs:label "wasStartedBy" ;
@@ -736,14 +1141,12 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b51 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b51 ;
         prov:category "expanded" ;
         prov:component "entities-activities" ;
         prov:inverse "started" ;
         prov:qualifiedForm prov:Start,
-            prov:qualifiedStart ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- http://www.w3.org/ns/prov#wasStartedBy --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedStart .
 
     prov:Attribution a owl:Class ;
         rdfs:label "Attribution" ;
@@ -758,10 +1161,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
 When an entity e is attributed to agent ag, entity e was generated by some unspecified activity that in turn was associated to agent ag. Thus, this relation is useful when the activity is not known, or irrelevant."""@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribution"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-attribution"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:wasAttributedTo ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Attribution((http://www.w3.org/ns/prov#Attribution)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((http://www.w3.org/ns/prov#AgentInfluence))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:wasAttributedTo .
 
     prov:Collection a owl:Class ;
         rdfs:label "Collection" ;
@@ -770,10 +1170,7 @@ When an entity e is attributed to agent ag, entity e was generated by some unspe
         prov:category "expanded" ;
         prov:component "collections" ;
         prov:definition "A collection is an entity that provides a structure to some constituents, which are themselves entities. These constituents are said to be member of the collections."@en ;
-        prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-collection"^^xsd:anyURI ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Collection((http://www.w3.org/ns/prov#Collection)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-collection"^^xsd:anyURI .
 
     prov:PrimarySource a owl:Class ;
         rdfs:label "PrimarySource" ;
@@ -789,10 +1186,7 @@ Because of the directness of primary sources, they 'speak for themselves' in way
 A primary source relation is a particular case of derivation of secondary materials from their primary sources. It is recognized that the determination of primary sources can be up to interpretation, and should be done according to conventions accepted within the application's domain."""@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-primary-source"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-original-source"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:hadPrimarySource ;
-        mermaid:fragment """http://www.w3.org/ns/prov#PrimarySource((http://www.w3.org/ns/prov#PrimarySource)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((http://www.w3.org/ns/prov#Derivation))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:hadPrimarySource .
 
     prov:Quotation a owl:Class ;
         rdfs:label "Quotation" ;
@@ -804,10 +1198,7 @@ A primary source relation is a particular case of derivation of secondary materi
         prov:definition "A quotation is the repeat of (some or all of) an entity, such as text or image, by someone who may or may not be its original author. Quotation is a particular case of derivation."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-quotation"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-quotation"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:wasQuotedFrom ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Quotation((http://www.w3.org/ns/prov#Quotation)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((http://www.w3.org/ns/prov#Derivation))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:wasQuotedFrom .
 
     prov:Revision a owl:Class ;
         rdfs:label "Revision" ;
@@ -819,10 +1210,7 @@ A primary source relation is a particular case of derivation of secondary materi
         prov:definition "A revision is a derivation for which the resulting entity is a revised version of some original. The implication here is that the resulting entity contains substantial content from the original. Revision is a particular case of derivation."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-revision"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Revision"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:wasRevisionOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Revision((http://www.w3.org/ns/prov#Revision)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((http://www.w3.org/ns/prov#Derivation))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:wasRevisionOf .
 
     prov:hadPrimarySource a owl:ObjectProperty ;
         rdfs:label "hadPrimarySource" ;
@@ -830,14 +1218,12 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasDerivedFrom ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b14 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b14 ;
         prov:category "expanded" ;
         prov:component "derivations" ;
         prov:inverse "wasPrimarySourceOf" ;
         prov:qualifiedForm prov:PrimarySource,
-            prov:qualifiedPrimarySource ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#hadPrimarySource --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedPrimarySource .
 
     prov:influencer a owl:ObjectProperty ;
         rdfs:label "influencer" ;
@@ -849,9 +1235,7 @@ A primary source relation is a particular case of derivation of secondary materi
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence"^^xsd:anyURI ;
         prov:editorialNote "This property and its subproperties are used in the same way as the rdf:object property, i.e. to reference the object of an unqualified prov:wasInfluencedBy or prov:influenced triple."@en ;
         prov:editorsDefinition "This property is used as part of the qualified influence pattern. Subclasses of prov:Influence use these subproperties to reference the resource (Entity, Agent, or Activity) whose influence is being qualified."@en ;
-        prov:inverse "hadInfluence" ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- http://www.w3.org/ns/prov#influencer --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:inverse "hadInfluence" .
 
     prov:wasAttributedTo a owl:ObjectProperty ;
         rdfs:label "wasAttributedTo" ;
@@ -860,15 +1244,13 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Agent ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b27 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b27 ;
         prov:category "starting-point" ;
         prov:component "agents-responsibility" ;
         prov:definition "Attribution is the ascribing of an entity to an agent."@en ;
         prov:inverse "contributed" ;
         prov:qualifiedForm prov:Attribution,
-            prov:qualifiedAttribution ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasAttributedTo --> http://www.w3.org/ns/prov#Agent" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedAttribution .
 
     prov:wasGeneratedBy a owl:ObjectProperty ;
         rdfs:label "wasGeneratedBy" ;
@@ -876,14 +1258,12 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b33 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b33 ;
         prov:category "starting-point" ;
         prov:component "entities-activities" ;
         prov:inverse "generated" ;
         prov:qualifiedForm prov:Generation,
-            prov:qualifiedGeneration ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasGeneratedBy --> http://www.w3.org/ns/prov#Activity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedGeneration .
 
     prov:wasInvalidatedBy a owl:ObjectProperty ;
         rdfs:label "wasInvalidatedBy" ;
@@ -891,14 +1271,12 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b45 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b45 ;
         prov:category "expanded" ;
         prov:component "entities-activities" ;
         prov:inverse "invalidated" ;
         prov:qualifiedForm prov:Invalidation,
-            prov:qualifiedInvalidation ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasInvalidatedBy --> http://www.w3.org/ns/prov#Activity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedInvalidation .
 
     prov:wasQuotedFrom a owl:ObjectProperty ;
         rdfs:label "wasQuotedFrom" ;
@@ -907,14 +1285,12 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasDerivedFrom ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b47 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b47 ;
         prov:category "expanded" ;
         prov:component "derivations" ;
         prov:inverse "quotedAs" ;
         prov:qualifiedForm prov:Quotation,
-            prov:qualifiedQuotation ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasQuotedFrom --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedQuotation .
 
     prov:wasRevisionOf a owl:AnnotationProperty,
             owl:ObjectProperty ;
@@ -924,14 +1300,12 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasDerivedFrom ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b49 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b49 ;
         prov:category "expanded" ;
         prov:component "derivations" ;
         prov:inverse "hadRevision" ;
         prov:qualifiedForm prov:Revision,
-            prov:qualifiedRevision ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasRevisionOf --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedRevision .
 
     prov:ActivityInfluence a owl:Class ;
         rdfs:label "ActivityInfluence" ;
@@ -939,16 +1313,11 @@ A primary source relation is a particular case of derivation of secondary materi
             "It is not recommended that the type ActivityInfluence be asserted without also asserting one of its more specific subclasses."@en ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:seeAlso prov:activity ;
-        rdfs:subClassOf _:n00655dc89c7f4597b812adc3eb88cdb8b1,
+        rdfs:subClassOf _:nff6402af78724666b9bd925574cfd0c6b1,
             prov:Influence ;
         owl:disjointWith prov:EntityInfluence ;
         prov:category "qualified" ;
-        prov:editorsDefinition "ActivitiyInfluence is the capacity of an activity to have an effect on the character, development, or behavior of another by means of generation, invalidation, communication, or other."@en ;
-        mermaid:fragment """http://www.w3.org/ns/prov#ActivityInfluence((http://www.w3.org/ns/prov#ActivityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((http://www.w3.org/ns/prov#Influence))
-""",
-            """http://www.w3.org/ns/prov#ActivityInfluence((http://www.w3.org/ns/prov#ActivityInfluence)) -- subClassOf --> n00655dc89c7f4597b812adc3eb88cdb8b1((Anonymous class))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:editorsDefinition "ActivitiyInfluence is the capacity of an activity to have an effect on the character, development, or behavior of another by means of generation, invalidation, communication, or other."@en .
 
     prov:AgentInfluence a owl:Class ;
         rdfs:label "AgentInfluence" ;
@@ -958,10 +1327,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:seeAlso prov:agent ;
         rdfs:subClassOf prov:Influence ;
         prov:category "qualified" ;
-        prov:editorsDefinition "AgentInfluence is the capacity of an agent to have an effect on the character, development, or behavior of another by means of attribution, association, delegation, or other."@en ;
-        mermaid:fragment """http://www.w3.org/ns/prov#AgentInfluence((http://www.w3.org/ns/prov#AgentInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((http://www.w3.org/ns/prov#Influence))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:editorsDefinition "AgentInfluence is the capacity of an agent to have an effect on the character, development, or behavior of another by means of attribution, association, delegation, or other."@en .
 
     prov:Communication a owl:Class ;
         rdfs:label "Communication" ;
@@ -974,10 +1340,7 @@ A primary source relation is a particular case of derivation of secondary materi
         prov:definition "Communication is the exchange of an entity by two activities, one activity using the entity generated by the other." ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Communication"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-wasInformedBy"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:wasInformedBy ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Communication((http://www.w3.org/ns/prov#Communication)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((http://www.w3.org/ns/prov#ActivityInfluence))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:wasInformedBy .
 
     prov:Delegation a owl:Class ;
         rdfs:label "Delegation" ;
@@ -991,10 +1354,7 @@ A primary source relation is a particular case of derivation of secondary materi
 For example, a student acted on behalf of his supervisor, who acted on behalf of the department chair, who acted on behalf of the university; all those agents are responsible in some way for the activity that took place but we do not say explicitly who bears responsibility and to what degree."""@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-delegation"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-delegation"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:actedOnBehalfOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Delegation((http://www.w3.org/ns/prov#Delegation)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((http://www.w3.org/ns/prov#AgentInfluence))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:actedOnBehalfOf .
 
     prov:activity a owl:ObjectProperty ;
         rdfs:label "activity" ;
@@ -1005,9 +1365,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:category "qualified" ;
         prov:editorialNote "This property behaves in spirit like rdf:object; it references the object of a prov:wasInfluencedBy triple."@en ;
         prov:editorsDefinition "The prov:activity property references an prov:Activity which influenced a resource. This property applies to an prov:ActivityInfluence, which is given by a subproperty of prov:qualifiedInfluence from the influenced prov:Entity, prov:Activity or prov:Agent." ;
-        prov:inverse "activityOfInfluence" ;
-        mermaid:fragment "http://www.w3.org/ns/prov#ActivityInfluence -- http://www.w3.org/ns/prov#activity --> http://www.w3.org/ns/prov#Activity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:inverse "activityOfInfluence" .
 
     prov:agent a owl:ObjectProperty ;
         rdfs:label "agent" ;
@@ -1018,9 +1376,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:category "qualified" ;
         prov:editorialNote "This property behaves in spirit like rdf:object; it references the object of a prov:wasInfluencedBy triple."@en ;
         prov:editorsDefinition "The prov:agent property references an prov:Agent which influenced a resource. This property applies to an prov:AgentInfluence, which is given by a subproperty of prov:qualifiedInfluence from the influenced prov:Entity, prov:Activity or prov:Agent."@en ;
-        prov:inverse "agentOfInfluence" ;
-        mermaid:fragment "http://www.w3.org/ns/prov#AgentInfluence -- http://www.w3.org/ns/prov#agent --> http://www.w3.org/ns/prov#Agent" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:inverse "agentOfInfluence" .
 
     prov:atTime a owl:DatatypeProperty ;
         rdfs:label "atTime" ;
@@ -1034,9 +1390,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:unqualifiedForm prov:endedAtTime,
             prov:generatedAtTime,
             prov:invalidatedAtTime,
-            prov:startedAtTime ;
-        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent -- http://www.w3.org/ns/prov#atTime --> http://www.w3.org/2001/XMLSchema#dateTime:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY" .
+            prov:startedAtTime .
 
     prov:Association a owl:Class ;
         rdfs:label "Association" ;
@@ -1048,10 +1402,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:definition "An activity association is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity. It further allows for a plan to be specified, which is the plan intended by the agent to achieve some goals in the context of this activity."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Association"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Association"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:wasAssociatedWith ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Association((http://www.w3.org/ns/prov#Association)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((http://www.w3.org/ns/prov#AgentInfluence))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:wasAssociatedWith .
 
     prov:End a owl:Class ;
         rdfs:label "End" ;
@@ -1065,12 +1416,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:definition "End is when an activity is deemed to have been ended by an entity, known as trigger. The activity no longer exists after its end. Any usage, generation, or invalidation involving an activity precedes the activity's end. An end may refer to a trigger entity that terminated the activity, or to an activity, known as ender that generated the trigger."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-End"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-End"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:wasEndedBy ;
-        mermaid:fragment """http://www.w3.org/ns/prov#End((http://www.w3.org/ns/prov#End)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((http://www.w3.org/ns/prov#EntityInfluence))
-""",
-            """http://www.w3.org/ns/prov#End((http://www.w3.org/ns/prov#End)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:wasEndedBy .
 
     prov:Invalidation a owl:Class ;
         rdfs:label "Invalidation" ;
@@ -1084,12 +1430,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:definition "Invalidation is the start of the destruction, cessation, or expiry of an existing entity by an activity. The entity is no longer available for use (or further invalidation) after invalidation. Any generation or usage of an entity precedes its invalidation." ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Invalidation"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Invalidation"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:wasInvalidatedBy ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Invalidation((http://www.w3.org/ns/prov#Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((http://www.w3.org/ns/prov#ActivityInfluence))
-""",
-            """http://www.w3.org/ns/prov#Invalidation((http://www.w3.org/ns/prov#Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:wasInvalidatedBy .
 
     prov:Start a owl:Class ;
         rdfs:label "Start" ;
@@ -1103,12 +1444,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:definition "Start is when an activity is deemed to have been started by an entity, known as trigger. The activity did not exist before its start. Any usage, generation, or invalidation involving an activity follows the activity's start. A start may refer to a trigger entity that set off the activity, or to an activity, known as starter, that generated the trigger."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Start"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Start"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:wasStartedBy ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Start((http://www.w3.org/ns/prov#Start)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((http://www.w3.org/ns/prov#EntityInfluence))
-""",
-            """http://www.w3.org/ns/prov#Start((http://www.w3.org/ns/prov#Start)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:wasStartedBy .
 
     prov:Usage a owl:Class ;
         rdfs:label "Usage" ;
@@ -1122,12 +1458,10 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:definition "Usage is the beginning of utilizing an entity by an activity. Before usage, the activity had not begun to utilize this entity and could not have been affected by the entity."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Usage"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Usage"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:used ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Usage((http://www.w3.org/ns/prov#Usage)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((http://www.w3.org/ns/prov#EntityInfluence))
-""",
-            """http://www.w3.org/ns/prov#Usage((http://www.w3.org/ns/prov#Usage)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:used .
+
+    rdfs:seeAlso a owl:AnnotationProperty ;
+        rdfs:comment ""@en .
 
     prov:EntityInfluence a owl:Class ;
         rdfs:label "EntityInfluence" ;
@@ -1137,13 +1471,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         rdfs:seeAlso prov:entity ;
         rdfs:subClassOf prov:Influence ;
         prov:category "qualified" ;
-        prov:editorsDefinition "EntityInfluence is the capacity of an entity to have an effect on the character, development, or behavior of another by means of usage, start, end, derivation, or other. "@en ;
-        mermaid:fragment """http://www.w3.org/ns/prov#EntityInfluence((http://www.w3.org/ns/prov#EntityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((http://www.w3.org/ns/prov#Influence))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
-
-    rdfs:seeAlso a owl:AnnotationProperty ;
-        rdfs:comment ""@en .
+        prov:editorsDefinition "EntityInfluence is the capacity of an entity to have an effect on the character, development, or behavior of another by means of usage, start, end, derivation, or other. "@en .
 
     prov:Generation a owl:Class ;
         rdfs:label "Generation" ;
@@ -1157,12 +1485,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:definition "Generation is the completion of production of a new entity by an activity. This entity did not exist before generation and becomes available for usage after this generation."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Generation"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Generation"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:wasGeneratedBy ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Generation((http://www.w3.org/ns/prov#Generation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((http://www.w3.org/ns/prov#ActivityInfluence))
-""",
-            """http://www.w3.org/ns/prov#Generation((http://www.w3.org/ns/prov#Generation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:wasGeneratedBy .
 
     prov:entity a owl:ObjectProperty ;
         rdfs:label "entity" ;
@@ -1173,9 +1496,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:category "qualified" ;
         prov:editorialNote "This property behaves in spirit like rdf:object; it references the object of a prov:wasInfluencedBy triple."@en ;
         prov:editorsDefinition "The prov:entity property references an prov:Entity which influenced a resource. This property applies to an prov:EntityInfluence, which is given by a subproperty of prov:qualifiedInfluence from the influenced prov:Entity, prov:Activity or prov:Agent." ;
-        prov:inverse "entityOfInfluence" ;
-        mermaid:fragment "http://www.w3.org/ns/prov#EntityInfluence -- http://www.w3.org/ns/prov#entity --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:inverse "entityOfInfluence" .
 
     prov:Derivation a owl:Class ;
         rdfs:label "Derivation" ;
@@ -1189,10 +1510,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:definition "A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Derivation"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#Derivation-Relation"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:wasDerivedFrom ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Derivation((http://www.w3.org/ns/prov#Derivation)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((http://www.w3.org/ns/prov#EntityInfluence))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        prov:unqualifiedForm prov:wasDerivedFrom .
 
     prov:wasDerivedFrom a owl:ObjectProperty ;
         rdfs:label "wasDerivedFrom" ;
@@ -1201,15 +1519,13 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n00655dc89c7f4597b812adc3eb88cdb8b29 ;
+        owl:propertyChainAxiom _:nff6402af78724666b9bd925574cfd0c6b29 ;
         prov:category "starting-point" ;
         prov:component "derivations" ;
         prov:definition "A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity."@en ;
         prov:inverse "hadDerivation" ;
         prov:qualifiedForm prov:Derivation,
-            prov:qualifiedDerivation ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- http://www.w3.org/ns/prov#wasDerivedFrom --> http://www.w3.org/ns/prov#Entity" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+            prov:qualifiedDerivation .
 
     prov:Influence a owl:Class ;
         rdfs:label "Influence" ;
@@ -1221,9 +1537,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:definition "Influence is the capacity of an entity, activity, or agent to have an effect on the character, development, or behavior of another by means of usage, start, end, generation, invalidation, communication, derivation, attribution, association, or delegation."@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence"^^xsd:anyURI ;
         prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-influence"^^xsd:anyURI ;
-        prov:unqualifiedForm prov:wasInfluencedBy ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Influence((http://www.w3.org/ns/prov#Influence))" ;
-        mermaid:syntax "CLASS" .
+        prov:unqualifiedForm prov:wasInfluencedBy .
 
     prov:InstantaneousEvent a owl:Class ;
         rdfs:label "InstantaneousEvent" ;
@@ -1232,23 +1546,19 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:category "qualified" ;
         prov:component "entities-activities" ;
         prov:constraints "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#dfn-event"^^xsd:anyURI ;
-        prov:definition "The PROV data model is implicitly based on a notion of instantaneous events (or just events), that mark transitions in the world. Events include generation, usage, or invalidation of entities, as well as starting or ending of activities. This notion of event is not first-class in the data model, but it is useful for explaining its other concepts and its semantics."@en ;
-        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))" ;
-        mermaid:syntax "CLASS" .
+        prov:definition "The PROV data model is implicitly based on a notion of instantaneous events (or just events), that mark transitions in the world. Events include generation, usage, or invalidation of entities, as well as starting or ending of activities. This notion of event is not first-class in the data model, but it is useful for explaining its other concepts and its semantics."@en .
 
     prov:qualifiedInfluence a owl:ObjectProperty ;
         rdfs:label "qualifiedInfluence" ;
         rdfs:comment "Because prov:qualifiedInfluence is a broad relation, the more specific relations (qualifiedCommunication, qualifiedDelegation, qualifiedEnd, etc.) should be used when applicable."@en ;
-        rdfs:domain _:n00655dc89c7f4597b812adc3eb88cdb8b19 ;
+        rdfs:domain _:nff6402af78724666b9bd925574cfd0c6b19 ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Influence ;
         prov:category "qualified" ;
         prov:component "derivations" ;
         prov:inverse "qualifiedInfluenceOf" ;
         prov:sharesDefinitionWith prov:Influence ;
-        prov:unqualifiedForm prov:wasInfluencedBy ;
-        mermaid:fragment "n00655dc89c7f4597b812adc3eb88cdb8b19 -- http://www.w3.org/ns/prov#qualifiedInfluence --> http://www.w3.org/ns/prov#Influence" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:unqualifiedForm prov:wasInfluencedBy .
 
     prov:Agent a owl:Class ;
         rdfs:label "Agent" ;
@@ -1258,17 +1568,15 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         prov:component "agents-responsibility" ;
         prov:definition "An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity. "@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent"^^xsd:anyURI ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Agent"^^xsd:anyURI ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent))" ;
-        mermaid:syntax "CLASS" .
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Agent"^^xsd:anyURI .
 
     prov:wasInfluencedBy a owl:ObjectProperty ;
         rdfs:label "wasInfluencedBy" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "Because prov:wasInfluencedBy is a broad relation, its more specific subproperties (e.g. prov:wasInformedBy, prov:actedOnBehalfOf, prov:wasEndedBy, etc.) should be used when applicable."@en ;
-        rdfs:domain _:n00655dc89c7f4597b812adc3eb88cdb8b35 ;
+        rdfs:domain _:nff6402af78724666b9bd925574cfd0c6b35 ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:range _:n00655dc89c7f4597b812adc3eb88cdb8b39 ;
+        rdfs:range _:nff6402af78724666b9bd925574cfd0c6b39 ;
         prov:category "qualified" ;
         prov:component "agents-responsibility" ;
         prov:editorialNote """The sub-properties of prov:wasInfluencedBy can be elaborated in more detail using the Qualification Pattern. For example, the binary relation :baking prov:used :spoon can be qualified by asserting :baking prov:qualifiedUsage [ a prov:Usage; prov:entity :spoon; prov:atLocation :kitchen ] .
@@ -1280,9 +1588,7 @@ prov:wasInfluencedBy should not be used without also using one of its subpropert
         prov:inverse "influenced" ;
         prov:qualifiedForm prov:Influence,
             prov:qualifiedInfluence ;
-        prov:sharesDefinitionWith prov:Influence ;
-        mermaid:fragment "n00655dc89c7f4597b812adc3eb88cdb8b35 -- http://www.w3.org/ns/prov#wasInfluencedBy --> n00655dc89c7f4597b812adc3eb88cdb8b39" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+        prov:sharesDefinitionWith prov:Influence .
 
     prov:Activity a owl:Class ;
         rdfs:label "Activity" ;
@@ -1293,9 +1599,7 @@ prov:wasInfluencedBy should not be used without also using one of its subpropert
         prov:constraints "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig"^^xsd:anyURI ;
         prov:definition "An activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities." ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Activity"^^xsd:anyURI ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Activity"^^xsd:anyURI ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity))" ;
-        mermaid:syntax "CLASS" .
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Activity"^^xsd:anyURI .
 
     prov:Entity a owl:Class ;
         rdfs:label "Entity" ;
@@ -1306,9 +1610,7 @@ prov:wasInfluencedBy should not be used without also using one of its subpropert
         prov:constraints "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig"^^xsd:anyURI ;
         prov:definition "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary. "@en ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-entity"^^xsd:anyURI ;
-        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Entity"^^xsd:anyURI ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))" ;
-        mermaid:syntax "CLASS" .
+        prov:n "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Entity"^^xsd:anyURI .
 
     <http://www.w3.org/ns/prov-o#> a owl:Ontology ;
         rdfs:label "W3C PROVenance Interchange Ontology (PROV-O)"@en ;
@@ -1322,286 +1624,238 @@ If you wish to make comments regarding this document, please send them to public
         prov:specializationOf <http://www.w3.org/ns/prov-o> ;
         prov:wasRevisionOf <http://www.w3.org/ns/prov-o-20130312> .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b54 a owl:Axiom ;
+    _:nff6402af78724666b9bd925574cfd0c6b54 a owl:Axiom ;
         rdfs:comment "A collection is an entity that provides a structure to some constituents, which are themselves entities. These constituents are said to be member of the collections."@en ;
         owl:annotatedProperty rdfs:range ;
         owl:annotatedSource prov:hadMember ;
         owl:annotatedTarget prov:Entity ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-collection" .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b56 a owl:Axiom ;
+    _:nff6402af78724666b9bd925574cfd0c6b56 a owl:Axiom ;
         rdfs:comment "hadPrimarySource property is a particular case of wasDerivedFrom (see http://www.w3.org/TR/prov-dm/#term-original-source) that aims to give credit to the source that originated some information." ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:hadPrimarySource ;
         owl:annotatedTarget prov:wasDerivedFrom .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b58 a owl:Axiom ;
+    _:nff6402af78724666b9bd925574cfd0c6b58 a owl:Axiom ;
         rdfs:comment "Attribution is a particular case of trace (see http://www.w3.org/TR/prov-dm/#concept-trace), in the sense that it links an entity to the agent that ascribed it." ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasAttributedTo ;
         owl:annotatedTarget prov:wasInfluencedBy ;
         prov:definition "IF wasAttributedTo(e2,ag1,aAttr) holds, THEN wasInfluencedBy(e2,ag1) also holds. " .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b60 a owl:Axiom ;
+    _:nff6402af78724666b9bd925574cfd0c6b60 a owl:Axiom ;
         rdfs:comment "Derivation is a particular case of trace (see http://www.w3.org/TR/prov-dm/#term-trace), since it links an entity to another entity that contributed to its existence." ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasDerivedFrom ;
         owl:annotatedTarget prov:wasInfluencedBy .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b62 a owl:Axiom ;
+    _:nff6402af78724666b9bd925574cfd0c6b62 a owl:Axiom ;
         owl:annotatedProperty rdfs:range ;
         owl:annotatedSource prov:wasInfluencedBy ;
-        owl:annotatedTarget _:n00655dc89c7f4597b812adc3eb88cdb8b63 ;
+        owl:annotatedTarget _:nff6402af78724666b9bd925574cfd0c6b63 ;
         prov:definition "influencer: an identifier (o1) for an ancestor entity, activity, or agent that the former depends on;" ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence" .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b68 a owl:Axiom ;
+    _:nff6402af78724666b9bd925574cfd0c6b68 a owl:Axiom ;
         owl:annotatedProperty rdfs:domain ;
         owl:annotatedSource prov:wasInfluencedBy ;
-        owl:annotatedTarget _:n00655dc89c7f4597b812adc3eb88cdb8b69 ;
+        owl:annotatedTarget _:nff6402af78724666b9bd925574cfd0c6b69 ;
         prov:definition "influencee: an identifier (o2) for an entity, activity, or agent; " ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence" .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b74 a owl:Axiom ;
+    _:nff6402af78724666b9bd925574cfd0c6b74 a owl:Axiom ;
         rdfs:comment "Quotation is a particular case of derivation (see http://www.w3.org/TR/prov-dm/#term-quotation) in which an entity is derived from an original entity by copying, or \"quoting\", some or all of it. " ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasQuotedFrom ;
         owl:annotatedTarget prov:wasDerivedFrom .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b76 a owl:Axiom ;
+    _:nff6402af78724666b9bd925574cfd0c6b76 a owl:Axiom ;
         rdfs:comment """Revision is a derivation (see http://www.w3.org/TR/prov-dm/#term-Revision). Moreover, according to 
 http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 2012 'wasRevisionOf is a strict sub-relation of wasDerivedFrom since two entities e2 and e1 may satisfy wasDerivedFrom(e2,e1) without being a variant of each other.'""" ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasRevisionOf ;
         owl:annotatedTarget prov:wasDerivedFrom .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b1 a owl:Restriction ;
+    _:nff6402af78724666b9bd925574cfd0c6b10 rdf:first prov:Delegation ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b11 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b11 rdf:first prov:Derivation ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b12 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b12 rdf:first prov:End ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b13 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b13 rdf:first prov:Start ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b14 rdf:first prov:qualifiedPrimarySource ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b15 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b15 rdf:first prov:entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b17 rdf:first prov:Association ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b18 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b18 rdf:first prov:InstantaneousEvent ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b2 rdf:first prov:qualifiedDelegation ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b3 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b20 rdf:first prov:Activity ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b21 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b21 rdf:first prov:Agent ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b22 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b22 rdf:first prov:Entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b23 rdf:first prov:qualifiedUsage ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b24 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b24 rdf:first prov:entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b25 rdf:first prov:qualifiedAssociation ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b26 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b26 rdf:first prov:agent ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b27 rdf:first prov:qualifiedAttribution ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b28 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b28 rdf:first prov:agent ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b29 rdf:first prov:qualifiedDerivation ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b30 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b3 rdf:first prov:agent ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b30 rdf:first prov:entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b31 rdf:first prov:qualifiedEnd ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b32 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b32 rdf:first prov:entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b33 rdf:first prov:qualifiedGeneration ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b34 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b34 rdf:first prov:activity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b36 rdf:first prov:Activity ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b37 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b37 rdf:first prov:Agent ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b38 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b38 rdf:first prov:Entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b40 rdf:first prov:Activity ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b41 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b41 rdf:first prov:Agent ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b42 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b42 rdf:first prov:Entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b43 rdf:first prov:qualifiedCommunication ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b44 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b44 rdf:first prov:activity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b45 rdf:first prov:qualifiedInvalidation ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b46 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b46 rdf:first prov:activity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b47 rdf:first prov:qualifiedQuotation ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b48 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b48 rdf:first prov:entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b49 rdf:first prov:qualifiedRevision ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b50 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b5 rdf:first prov:Activity ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b6 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b50 rdf:first prov:entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b51 rdf:first prov:qualifiedStart ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b52 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b52 rdf:first prov:entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b6 rdf:first prov:Agent ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b7 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b63 a owl:Class ;
+        owl:unionOf _:nff6402af78724666b9bd925574cfd0c6b64 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b64 rdf:first prov:Activity ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b65 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b65 rdf:first prov:Agent ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b66 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b66 rdf:first prov:Entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b69 a owl:Class ;
+        owl:unionOf _:nff6402af78724666b9bd925574cfd0c6b70 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b7 rdf:first prov:Entity ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b8 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b70 rdf:first prov:Activity ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b71 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b71 rdf:first prov:Agent ;
+        rdf:rest _:nff6402af78724666b9bd925574cfd0c6b72 .
+
+    _:nff6402af78724666b9bd925574cfd0c6b72 rdf:first prov:Entity ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b8 rdf:first prov:InstantaneousEvent ;
+        rdf:rest () .
+
+    _:nff6402af78724666b9bd925574cfd0c6b1 a owl:Restriction ;
         owl:maxCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:onProperty prov:hadActivity ;
-        mermaid:fragment """subgraph n00655dc89c7f4597b812adc3eb88cdb8b1 [Restriction ≤ N R]
-n00655dc89c7f4597b812adc3eb88cdb8b1thing((thing)) --> n00655dc89c7f4597b812adc3eb88cdb8b1http://www.w3.org/ns/prov#hadActivity[http://www.w3.org/ns/prov#hadActivity]
+        owl:onProperty prov:hadActivity .
 
-n00655dc89c7f4597b812adc3eb88cdb8b1http://www.w3.org/ns/prov#hadActivity[http://www.w3.org/ns/prov#hadActivity]
- -- max --> 0
-end
-""" ;
-        mermaid:syntax "MAX" .
+    _:nff6402af78724666b9bd925574cfd0c6b16 a owl:Class ;
+        owl:unionOf _:nff6402af78724666b9bd925574cfd0c6b17 .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b10 rdf:first prov:Delegation ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b11 .
+    _:nff6402af78724666b9bd925574cfd0c6b19 a owl:Class ;
+        owl:unionOf _:nff6402af78724666b9bd925574cfd0c6b20 .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b11 rdf:first prov:Derivation ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b12 .
+    _:nff6402af78724666b9bd925574cfd0c6b35 a owl:Class ;
+        owl:unionOf _:nff6402af78724666b9bd925574cfd0c6b36 .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b12 rdf:first prov:End ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b13 .
+    _:nff6402af78724666b9bd925574cfd0c6b39 a owl:Class ;
+        owl:unionOf _:nff6402af78724666b9bd925574cfd0c6b40 .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b13 rdf:first prov:Start ;
-        rdf:rest () .
+    _:nff6402af78724666b9bd925574cfd0c6b4 a owl:Class ;
+        owl:unionOf _:nff6402af78724666b9bd925574cfd0c6b5 .
 
-    _:n00655dc89c7f4597b812adc3eb88cdb8b14 rdf:first prov:qualifiedPrimarySource ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b15 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b15 rdf:first prov:entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b16 a owl:Class ;
-        owl:unionOf _:n00655dc89c7f4597b812adc3eb88cdb8b17 ;
-        mermaid:fragment """subgraph n00655dc89c7f4597b812adc3eb88cdb8b16[Union C &cup; D]
-n00655dc89c7f4597b812adc3eb88cdb8b16http://www.w3.org/ns/prov#Association((http://www.w3.org/ns/prov#Association)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b16http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
-end
-""" ;
-        mermaid:syntax "OR" .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b17 rdf:first prov:Association ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b18 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b18 rdf:first prov:InstantaneousEvent ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b19 a owl:Class ;
-        owl:unionOf _:n00655dc89c7f4597b812adc3eb88cdb8b20 ;
-        mermaid:fragment """subgraph n00655dc89c7f4597b812adc3eb88cdb8b19[Union C &cup; D]
-n00655dc89c7f4597b812adc3eb88cdb8b19http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b19http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b19http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
-end
-""" ;
-        mermaid:syntax "OR" .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b2 rdf:first prov:qualifiedDelegation ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b3 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b20 rdf:first prov:Activity ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b21 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b21 rdf:first prov:Agent ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b22 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b22 rdf:first prov:Entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b23 rdf:first prov:qualifiedUsage ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b24 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b24 rdf:first prov:entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b25 rdf:first prov:qualifiedAssociation ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b26 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b26 rdf:first prov:agent ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b27 rdf:first prov:qualifiedAttribution ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b28 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b28 rdf:first prov:agent ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b29 rdf:first prov:qualifiedDerivation ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b30 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b3 rdf:first prov:agent ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b30 rdf:first prov:entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b31 rdf:first prov:qualifiedEnd ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b32 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b32 rdf:first prov:entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b33 rdf:first prov:qualifiedGeneration ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b34 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b34 rdf:first prov:activity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b35 a owl:Class ;
-        owl:unionOf _:n00655dc89c7f4597b812adc3eb88cdb8b36 ;
-        mermaid:fragment """subgraph n00655dc89c7f4597b812adc3eb88cdb8b35[Union C &cup; D]
-n00655dc89c7f4597b812adc3eb88cdb8b35http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b35http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b35http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
-end
-""" ;
-        mermaid:syntax "OR" .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b36 rdf:first prov:Activity ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b37 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b37 rdf:first prov:Agent ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b38 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b38 rdf:first prov:Entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b39 a owl:Class ;
-        owl:unionOf _:n00655dc89c7f4597b812adc3eb88cdb8b40 ;
-        mermaid:fragment """subgraph n00655dc89c7f4597b812adc3eb88cdb8b39[Union C &cup; D]
-n00655dc89c7f4597b812adc3eb88cdb8b39http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b39http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b39http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
-end
-""" ;
-        mermaid:syntax "OR" .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b4 a owl:Class ;
-        owl:unionOf _:n00655dc89c7f4597b812adc3eb88cdb8b5 ;
-        mermaid:fragment """subgraph n00655dc89c7f4597b812adc3eb88cdb8b4[Union C &cup; D]
-n00655dc89c7f4597b812adc3eb88cdb8b4http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b4http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b4http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b4http://www.w3.org/ns/prov#InstantaneousEvent((http://www.w3.org/ns/prov#InstantaneousEvent))
-end
-""" ;
-        mermaid:syntax "OR" .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b40 rdf:first prov:Activity ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b41 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b41 rdf:first prov:Agent ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b42 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b42 rdf:first prov:Entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b43 rdf:first prov:qualifiedCommunication ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b44 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b44 rdf:first prov:activity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b45 rdf:first prov:qualifiedInvalidation ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b46 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b46 rdf:first prov:activity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b47 rdf:first prov:qualifiedQuotation ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b48 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b48 rdf:first prov:entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b49 rdf:first prov:qualifiedRevision ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b50 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b5 rdf:first prov:Activity ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b6 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b50 rdf:first prov:entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b51 rdf:first prov:qualifiedStart ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b52 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b52 rdf:first prov:entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b6 rdf:first prov:Agent ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b7 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b63 a owl:Class ;
-        owl:unionOf _:n00655dc89c7f4597b812adc3eb88cdb8b64 ;
-        mermaid:fragment """subgraph n00655dc89c7f4597b812adc3eb88cdb8b63[Union C &cup; D]
-n00655dc89c7f4597b812adc3eb88cdb8b63http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b63http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b63http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
-end
-""" ;
-        mermaid:syntax "OR" .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b64 rdf:first prov:Activity ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b65 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b65 rdf:first prov:Agent ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b66 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b66 rdf:first prov:Entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b69 a owl:Class ;
-        owl:unionOf _:n00655dc89c7f4597b812adc3eb88cdb8b70 ;
-        mermaid:fragment """subgraph n00655dc89c7f4597b812adc3eb88cdb8b69[Union C &cup; D]
-n00655dc89c7f4597b812adc3eb88cdb8b69http://www.w3.org/ns/prov#Activity((http://www.w3.org/ns/prov#Activity)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b69http://www.w3.org/ns/prov#Agent((http://www.w3.org/ns/prov#Agent)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b69http://www.w3.org/ns/prov#Entity((http://www.w3.org/ns/prov#Entity))
-end
-""" ;
-        mermaid:syntax "OR" .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b7 rdf:first prov:Entity ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b8 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b70 rdf:first prov:Activity ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b71 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b71 rdf:first prov:Agent ;
-        rdf:rest _:n00655dc89c7f4597b812adc3eb88cdb8b72 .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b72 rdf:first prov:Entity ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b8 rdf:first prov:InstantaneousEvent ;
-        rdf:rest () .
-
-    _:n00655dc89c7f4597b812adc3eb88cdb8b9 a owl:Class ;
-        owl:unionOf _:n00655dc89c7f4597b812adc3eb88cdb8b10 ;
-        mermaid:fragment """subgraph n00655dc89c7f4597b812adc3eb88cdb8b9[Union C &cup; D]
-n00655dc89c7f4597b812adc3eb88cdb8b9http://www.w3.org/ns/prov#Delegation((http://www.w3.org/ns/prov#Delegation)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b9http://www.w3.org/ns/prov#Derivation((http://www.w3.org/ns/prov#Derivation)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b9http://www.w3.org/ns/prov#End((http://www.w3.org/ns/prov#End)) -- or --- n00655dc89c7f4597b812adc3eb88cdb8b9http://www.w3.org/ns/prov#Start((http://www.w3.org/ns/prov#Start))
-end
-""" ;
-        mermaid:syntax "OR" .
+    _:nff6402af78724666b9bd925574cfd0c6b9 a owl:Class ;
+        owl:unionOf _:nff6402af78724666b9bd925574cfd0c6b10 .
 }
 

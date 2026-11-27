@@ -19,6 +19,7 @@ import os
 import pyshacl
 import rdflib 
 from rdflib import Namespace, Dataset
+from pyshacl import shacl_rules
 
 try:
     # Command prompt execution: current directory is based on location of OntoMermaid.py file
@@ -58,18 +59,13 @@ def writeGraph(graph):
 def iteratePyShacl(mermaid_generator, serializable_graph):
         
         # call PyShacl engine and apply the HTML vocabulary to the serializable HTML document
-        pyshacl.validate(
-        data_graph=serializable_graph,
-        shacl_graph=mermaid_generator,
-        data_graph_format="trig",
-        shacl_graph_format="trig",
-        advanced=True,
-        inplace=True,
-        inference=None,
-        iterate_rules=False, #rather than setting this to true, it is better to do the iteration in the script as PyShacl seems to have some buggy behavior around iteration.
-        debug=False,
-        )
-       
+        
+        output_graph = shacl_rules(data_graph=serializable_graph, shacl_graph=mermaid_generator,  data_graph_format="trig",
+         shacl_graph_format="trig",
+         advanced=True,
+         inplace=True,
+         inference=None)
+              
         statusquery = serializable_graph.query(mermaid_status_query)
         resultquery = serializable_graph.query(mermaid_result_query) 
 
@@ -113,7 +109,7 @@ def iteratePyShacl(mermaid_generator, serializable_graph):
                     html_end = '''
                     </pre>
                     <script type="module">
-                      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+                      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';
                       mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999, maxElements : 99999999 });
                     </script>
                     </div>

@@ -5,6 +5,7 @@
 @prefix mermaid: <https://mermaid.org/ontomermaid/model/def/> .
 @prefix ns0: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema1: <http://schema.org/> .
@@ -17,10 +18,7 @@
         rdfs:label "Agent" ;
         rdfs:comment "An agent (eg. person, group, software or physical artifact)." ;
         owl:equivalentClass dcterms:Agent ;
-        ns0:term_status "stable" ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Agent((http://xmlns.com/foaf/0.1/Agent)) -- equivalentTo --> http://purl.org/dc/terms/Agent((http://purl.org/dc/terms/Agent))
-""" ;
-        mermaid:syntax "EQUIVALENTTO" .
+        ns0:term_status "stable" .
 
     foaf:Document a rdfs:Class,
             owl:Class ;
@@ -30,20 +28,14 @@
         owl:disjointWith foaf:Organization,
             foaf:Project ;
         owl:equivalentClass schema1:CreativeWork ;
-        ns0:term_status "stable" ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Document((http://xmlns.com/foaf/0.1/Document)) -- equivalentTo --> http://schema.org/CreativeWork((http://schema.org/CreativeWork))
-""" ;
-        mermaid:syntax "EQUIVALENTTO" .
+        ns0:term_status "stable" .
 
     foaf:Group a rdfs:Class,
             owl:Class ;
         rdfs:label "Group" ;
         rdfs:comment "A class of Agents." ;
         rdfs:subClassOf foaf:Agent ;
-        ns0:term_status "stable" ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Group((http://xmlns.com/foaf/0.1/Group)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((http://xmlns.com/foaf/0.1/Agent))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        ns0:term_status "stable" .
 
     foaf:Image a rdfs:Class,
             owl:Class ;
@@ -52,22 +44,14 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:subClassOf foaf:Document ;
         owl:equivalentClass schema1:ImageObject ;
-        ns0:term_status "stable" ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Image((http://xmlns.com/foaf/0.1/Image)) -- equivalentTo --> http://schema.org/ImageObject((http://schema.org/ImageObject))
-""",
-            """http://xmlns.com/foaf/0.1/Image((http://xmlns.com/foaf/0.1/Image)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((http://xmlns.com/foaf/0.1/Document))
-""" ;
-        mermaid:syntax "EQUIVALENTTO",
-            "SUBCLASSOF" .
+        ns0:term_status "stable" .
 
     foaf:LabelProperty a rdfs:Class,
             owl:Class ;
         rdfs:label "Label Property" ;
         rdfs:comment "A foaf:LabelProperty is any RDF property with texual values that serve as labels." ;
         rdfs:isDefinedBy foaf: ;
-        ns0:term_status "unstable" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/LabelProperty((http://xmlns.com/foaf/0.1/LabelProperty))" ;
-        mermaid:syntax "CLASS" .
+        ns0:term_status "unstable" .
 
     foaf:OnlineAccount a rdfs:Class,
             owl:Class ;
@@ -75,10 +59,7 @@
         rdfs:comment "An online account." ;
         rdfs:isDefinedBy foaf: ;
         rdfs:subClassOf owl:Thing ;
-        ns0:term_status "testing" ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineAccount((http://xmlns.com/foaf/0.1/OnlineAccount)) -- subClassOf --> http://www.w3.org/2002/07/owl#Thing((http://www.w3.org/2002/07/owl#Thing))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        ns0:term_status "testing" .
 
     foaf:OnlineChatAccount a rdfs:Class,
             owl:Class ;
@@ -86,10 +67,7 @@
         rdfs:comment "An online chat account." ;
         rdfs:isDefinedBy foaf: ;
         rdfs:subClassOf foaf:OnlineAccount ;
-        ns0:term_status "unstable" ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineChatAccount((http://xmlns.com/foaf/0.1/OnlineChatAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((http://xmlns.com/foaf/0.1/OnlineAccount))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        ns0:term_status "unstable" .
 
     foaf:OnlineEcommerceAccount a rdfs:Class,
             owl:Class ;
@@ -97,10 +75,7 @@
         rdfs:comment "An online e-commerce account." ;
         rdfs:isDefinedBy foaf: ;
         rdfs:subClassOf foaf:OnlineAccount ;
-        ns0:term_status "unstable" ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineEcommerceAccount((http://xmlns.com/foaf/0.1/OnlineEcommerceAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((http://xmlns.com/foaf/0.1/OnlineAccount))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        ns0:term_status "unstable" .
 
     foaf:OnlineGamingAccount a rdfs:Class,
             owl:Class ;
@@ -108,10 +83,7 @@
         rdfs:comment "An online gaming account." ;
         rdfs:isDefinedBy foaf: ;
         rdfs:subClassOf foaf:OnlineAccount ;
-        ns0:term_status "unstable" ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineGamingAccount((http://xmlns.com/foaf/0.1/OnlineGamingAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((http://xmlns.com/foaf/0.1/OnlineAccount))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        ns0:term_status "unstable" .
 
     foaf:Organization a rdfs:Class,
             owl:Class ;
@@ -121,10 +93,7 @@
         rdfs:subClassOf foaf:Agent ;
         owl:disjointWith foaf:Document,
             foaf:Person ;
-        ns0:term_status "stable" ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Organization((http://xmlns.com/foaf/0.1/Organization)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((http://xmlns.com/foaf/0.1/Agent))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        ns0:term_status "stable" .
 
     foaf:Person a rdfs:Class,
             owl:Class ;
@@ -137,27 +106,14 @@
             foaf:Project ;
         owl:equivalentClass schema1:Person,
             <http://www.w3.org/2000/10/swap/pim/contact#Person> ;
-        ns0:term_status "stable" ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Person((http://xmlns.com/foaf/0.1/Person)) -- equivalentTo --> http://schema.org/Person((http://schema.org/Person))
-""",
-            """http://xmlns.com/foaf/0.1/Person((http://xmlns.com/foaf/0.1/Person)) -- equivalentTo --> http://www.w3.org/2000/10/swap/pim/contact#Person((http://www.w3.org/2000/10/swap/pim/contact#Person))
-""",
-            """http://xmlns.com/foaf/0.1/Person((http://xmlns.com/foaf/0.1/Person)) -- subClassOf --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
-""",
-            """http://xmlns.com/foaf/0.1/Person((http://xmlns.com/foaf/0.1/Person)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((http://xmlns.com/foaf/0.1/Agent))
-""" ;
-        mermaid:syntax "EQUIVALENTTO",
-            "SUBCLASSOF" .
+        ns0:term_status "stable" .
 
     foaf:PersonalProfileDocument a rdfs:Class,
             owl:Class ;
         rdfs:label "PersonalProfileDocument" ;
         rdfs:comment "A personal profile RDF document." ;
         rdfs:subClassOf foaf:Document ;
-        ns0:term_status "testing" ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/PersonalProfileDocument((http://xmlns.com/foaf/0.1/PersonalProfileDocument)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((http://xmlns.com/foaf/0.1/Document))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+        ns0:term_status "testing" .
 
     foaf:Project a rdfs:Class,
             owl:Class ;
@@ -166,9 +122,7 @@
         rdfs:isDefinedBy foaf: ;
         owl:disjointWith foaf:Document,
             foaf:Person ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Project((http://xmlns.com/foaf/0.1/Project))" ;
-        mermaid:syntax "CLASS" .
+        ns0:term_status "testing" .
 
     dc1:date a owl:AnnotationProperty .
 
@@ -178,6 +132,424 @@
 
     ns0:term_status a owl:AnnotationProperty .
 
+    wot:assurance a owl:AnnotationProperty .
+
+    wot:src_assurance a owl:AnnotationProperty .
+
+    <https://mermaid.org/ontomermaid/doc/id/00017355-f306-4862-89fa-7a4320d49c0c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:sha1,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Document -- http://xmlns.com/foaf/0.1/sha1 --> rdfs:Resource:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/002ffdee-9355-4f89-bd04-88bf179c3b39> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:topic,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Document -- http://xmlns.com/foaf/0.1/topic --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/00a14fc6-54aa-4fae-be65-e984c7d69e3b> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:mbox,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/mbox --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/08a60ede-94db-487a-930f-2f554a1cc3cc> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:holdsAccount,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/holdsAccount --> http://xmlns.com/foaf/0.1/OnlineAccount" .
+
+    <https://mermaid.org/ontomermaid/doc/id/0c5b0d10-64fc-4921-b1b6-727d8e53f8ba> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:fundedBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/fundedBy --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/110d29f7-eae5-47e1-94c7-54c9f6700c51> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:knows,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/knows --> http://xmlns.com/foaf/0.1/Person" .
+
+    <https://mermaid.org/ontomermaid/doc/id/1747dc0e-74cf-4967-93ff-acd6328f02fb> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:account,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/account --> http://xmlns.com/foaf/0.1/OnlineAccount" .
+
+    <https://mermaid.org/ontomermaid/doc/id/1a95ff19-0507-4a7b-bef3-3edf9ec8ed87> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:aimChatID,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/aimChatID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/22739a64-f567-4724-8e02-9aa2b6666041> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:accountServiceHomepage,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/OnlineAccount -- http://xmlns.com/foaf/0.1/accountServiceHomepage --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/295a033d-d5ee-485a-ad1a-cabc72145a76> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:member,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Group -- http://xmlns.com/foaf/0.1/member --> http://xmlns.com/foaf/0.1/Agent" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2a53b4e6-694e-4c21-a20b-f2fe98c70725> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:LabelProperty,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/LabelProperty((http://xmlns.com/foaf/0.1/LabelProperty))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2a658d13-09aa-4810-9e53-7765c7a2ca7c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:depiction,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/depiction --> http://xmlns.com/foaf/0.1/Image" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2b27d85d-0351-4923-897b-d60d4d21b384> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:workInfoHomepage,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/workInfoHomepage --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2b7e3cdf-ba4b-4644-b084-ad7b4d9a07fa> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:focus,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept -- http://xmlns.com/foaf/0.1/focus --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2ff0db7a-957a-496c-9683-2519f0b6e504> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:familyName,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/familyName --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/311da262-49bb-4f39-b35b-53bcc7b4007c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:tipjar,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/tipjar --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/31828737-01a6-4f28-8487-6065759d013c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:page,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/page --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/31a0b27c-f5cf-4ac9-abe2-5d8ab7014e98> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:givenName,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/givenName --> rdfs:Resource:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/359fa886-0ad8-4799-847d-5ddacea7899d> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:interest,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/interest --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/3cc12d8c-ec42-4e6f-99ca-9d328f0351bd> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:age,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/age --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/41eebcea-8a99-4183-af00-3653af56e032> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:family_name,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/family_name --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/421c8806-0f9f-4d99-be9f-bcf43b741792> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:plan,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/plan --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/43e81e95-f539-42bf-a790-bbbbf47537b3> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:currentProject,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/currentProject --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/443b72e0-e1ec-425d-8cfe-347d39b5267c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:img,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/img --> http://xmlns.com/foaf/0.1/Image" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4451f4bd-f7f4-48ad-8f0b-eee2ca43b652> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:publications,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/publications --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4589ae85-b102-4db6-8328-012fb2b5d687> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:Image,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_equivalentClass> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Image((http://xmlns.com/foaf/0.1/Image)) -- equivalentTo --> http://schema.org/ImageObject((http://schema.org/ImageObject))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4a5d307c-7232-4afd-9968-aa1b1013a5f0> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:phone,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/phone --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4c447653-3cb8-459c-95e2-b954cf4b94d0> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:mbox_sha1sum,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/mbox_sha1sum --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4caa8ceb-e458-4261-baee-7cf67b72f464> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:Person,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_equivalentClass> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Person((http://xmlns.com/foaf/0.1/Person)) -- equivalentTo --> http://schema.org/Person((http://schema.org/Person))
+""",
+            """http://xmlns.com/foaf/0.1/Person((http://xmlns.com/foaf/0.1/Person)) -- equivalentTo --> http://www.w3.org/2000/10/swap/pim/contact#Person((http://www.w3.org/2000/10/swap/pim/contact#Person))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4d0c58da-cafb-4466-8516-2bc85f989c5e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:gender,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/gender --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5097da62-865c-4b4b-968f-580fa5870d05> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:OnlineEcommerceAccount,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineEcommerceAccount((http://xmlns.com/foaf/0.1/OnlineEcommerceAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((http://xmlns.com/foaf/0.1/OnlineAccount))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/52f82871-d9ab-4f55-bd87-70b42d17ce6a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:primaryTopic,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Document -- http://xmlns.com/foaf/0.1/primaryTopic --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/538ef473-f22b-4ca9-8818-e775433933e1> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:OnlineGamingAccount,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineGamingAccount((http://xmlns.com/foaf/0.1/OnlineGamingAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((http://xmlns.com/foaf/0.1/OnlineAccount))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/54b6e8a2-2e93-493c-9dc9-179ca318bd33> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom rdfs:Class,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://www.w3.org/2000/01/rdf-schema#Class((http://www.w3.org/2000/01/rdf-schema#Class))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5804c603-9989-4e6d-9e0f-5f8ccef8ecfb> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:thumbnail,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Image -- http://xmlns.com/foaf/0.1/thumbnail --> http://xmlns.com/foaf/0.1/Image" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5a1e529d-fedc-4b40-969f-49da95a0c5f8> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:Image,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Image((http://xmlns.com/foaf/0.1/Image)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((http://xmlns.com/foaf/0.1/Document))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5f30eb3b-cc04-41f1-9d19-8e5ebe00e20a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:Organization,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Organization((http://xmlns.com/foaf/0.1/Organization)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((http://xmlns.com/foaf/0.1/Agent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/6b432265-7730-4b3a-9e6f-1b43e2b006e9> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:pastProject,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/pastProject --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/74820d0b-7326-4073-997f-e469392fc118> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:OnlineChatAccount,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineChatAccount((http://xmlns.com/foaf/0.1/OnlineChatAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((http://xmlns.com/foaf/0.1/OnlineAccount))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/756b7882-032c-40b8-b9ff-17cd64b51de1> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:icqChatID,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/icqChatID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/77c8962f-4335-43a0-b988-3f984f54ca47> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:Document,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_equivalentClass> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Document((http://xmlns.com/foaf/0.1/Document)) -- equivalentTo --> http://schema.org/CreativeWork((http://schema.org/CreativeWork))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/78ee0cbd-1568-4bf9-9046-92ed24b15767> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:depicts,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Image -- http://xmlns.com/foaf/0.1/depicts --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/7a473173-8c64-4ffc-81a3-a665e19a136e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:PersonalProfileDocument,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/PersonalProfileDocument((http://xmlns.com/foaf/0.1/PersonalProfileDocument)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((http://xmlns.com/foaf/0.1/Document))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/7daffd01-71ba-487b-98ad-99797c1a1951> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:workplaceHomepage,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/workplaceHomepage --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/801a2298-878a-475c-b1e7-a89ae60de466> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:Project,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Project((http://xmlns.com/foaf/0.1/Project))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/844246dc-c69e-40af-a6a3-ba884b96217f> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:dnaChecksum,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/dnaChecksum --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/84d757f7-c993-4957-8a22-8bfb5116ea0b> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:jabberID,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/jabberID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8520098d-e930-480e-83de-821509c1609c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:isPrimaryTopicOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/isPrimaryTopicOf --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/878f8793-9c63-4772-989a-22700c609182> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:theme,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/theme --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/88d0b414-67ed-425b-b1d3-0582ec42bd7b> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:Person,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Person((http://xmlns.com/foaf/0.1/Person)) -- subClassOf --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
+""",
+            """http://xmlns.com/foaf/0.1/Person((http://xmlns.com/foaf/0.1/Person)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((http://xmlns.com/foaf/0.1/Agent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8aafc818-23a1-4cfd-a2f0-8a4239aa49b8> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:maker,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/maker --> http://xmlns.com/foaf/0.1/Agent" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8d26d174-bd23-4aab-8f21-9fdb759ed525> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:yahooChatID,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/yahooChatID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8f80fd11-45fc-4c4e-8d10-00ca11e46785> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:title,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/title --> rdfs:Resource:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/975cc25c-7b34-44e3-8b94-5a8304ea44fd> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:homepage,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/homepage --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/97f27d7c-443a-41c1-9b15-42b69dabcf34> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:weblog,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/weblog --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9a40176f-050d-4fd5-8154-3aecfbd4d0fe> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:surname,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/surname --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a65cc8ae-f2af-4f86-a53e-c8de5a8ef174> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom geo1:SpatialThing,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a958d5a4-ca93-4d12-a490-adeb8768ec21> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:geekcode,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/geekcode --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ab652889-fece-4c68-ab72-934160504a61> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:status,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/status --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/acc9e734-938f-4fac-880d-f303ff756cfd> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:givenname,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/givenname --> rdfs:Resource:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b14aad17-30b7-4250-8e5c-8b1528caf43d> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:membershipClass,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/membershipClass --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b6971cd9-6579-4f1a-bb52-686656e5dbe1> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:logo,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/logo --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b6f811ea-1341-45b5-b449-fe7ab2b702a0> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:firstName,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/firstName --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b95c46c3-66f4-4a6e-8dea-f3437617e4d4> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:Group,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Group((http://xmlns.com/foaf/0.1/Group)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((http://xmlns.com/foaf/0.1/Agent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/bbbaccab-e264-4fab-98f6-5564612a4369> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:nick,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/nick --> rdfs:Resource:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/bc4adefc-d706-47ad-a468-17ece23ea2ba> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:Agent,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_equivalentClass> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Agent((http://xmlns.com/foaf/0.1/Agent)) -- equivalentTo --> http://purl.org/dc/terms/Agent((http://purl.org/dc/terms/Agent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/bca5b72c-9936-4ffa-b70c-ea3cbe46b959> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:based_near,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing -- http://xmlns.com/foaf/0.1/based_near --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/bcbe41a5-6baa-4e13-8845-7c9c5fe84f02> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:topic_interest,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/topic_interest --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/bea6b4e2-00a8-4df8-b931-3c60ef47714d> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:name,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/name --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c39e036f-c9a6-4c84-b016-09645b7b1ee8> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:myersBriggs,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/myersBriggs --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c5aa6cb6-4862-4784-89cb-14e9b8d83820> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:skypeID,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/skypeID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c5bedf09-6861-43a5-8850-3fd0968844a5> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:lastName,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/lastName --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c9c7f203-af15-4af2-bee6-6f6c33d84e7c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:OnlineAccount,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineAccount((http://xmlns.com/foaf/0.1/OnlineAccount)) -- subClassOf --> http://www.w3.org/2002/07/owl#Thing((http://www.w3.org/2002/07/owl#Thing))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/cd954f62-d045-4957-8dd6-174d70e80c9e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:openid,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/openid --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d3975db3-11d6-487a-8834-d1ba61d0bf5e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:msnChatID,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/msnChatID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d997f04e-7363-4a19-8e9f-777c9b09da14> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:birthday,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/birthday --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/dfab976d-6b9e-4570-8d4e-9276615f2329> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:made,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/made --> http://www.w3.org/2002/07/owl#Thing" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f30bb675-1a0f-47ce-8f51-e708f75c485c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:schoolHomepage,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_objectProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/schoolHomepage --> http://xmlns.com/foaf/0.1/Document" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f37a0e6f-7742-404b-a6f0-0230b0bb6301> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom foaf:accountName,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_datatypeProperty> ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/OnlineAccount -- http://xmlns.com/foaf/0.1/accountName --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" .
+
+    skos:Concept rdfs:label "Concept" .
+
     foaf:account a rdf:Property,
             owl:ObjectProperty ;
         rdfs:label "account" ;
@@ -185,10 +557,7 @@
         rdfs:domain foaf:Agent ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:OnlineAccount ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/account --> http://xmlns.com/foaf/0.1/OnlineAccount" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:accountName a rdf:Property,
             owl:DatatypeProperty ;
@@ -197,11 +566,7 @@
         rdfs:domain foaf:OnlineAccount ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/OnlineAccount -- http://xmlns.com/foaf/0.1/accountName --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/OnlineAccount -- http://xmlns.com/foaf/0.1/accountName --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:accountServiceHomepage a rdf:Property,
             owl:ObjectProperty ;
@@ -210,10 +575,7 @@
         rdfs:domain foaf:OnlineAccount ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Document ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/OnlineAccount -- http://xmlns.com/foaf/0.1/accountServiceHomepage --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:age a rdf:Property,
             owl:DatatypeProperty,
@@ -223,11 +585,7 @@
         rdfs:domain foaf:Agent ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "unstable" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/age --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/age --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "unstable" .
 
     foaf:aimChatID a rdf:Property,
             owl:DatatypeProperty,
@@ -238,11 +596,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
         rdfs:subPropertyOf foaf:nick ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/aimChatID --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/aimChatID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:based_near a rdf:Property,
             owl:ObjectProperty ;
@@ -251,10 +605,7 @@
         rdfs:domain geo1:SpatialThing ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range geo1:SpatialThing ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing -- http://xmlns.com/foaf/0.1/based_near --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:birthday a rdf:Property,
             owl:DatatypeProperty,
@@ -264,11 +615,7 @@
         rdfs:domain foaf:Agent ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "unstable" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/birthday --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/birthday --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "unstable" .
 
     foaf:currentProject a rdf:Property,
             owl:ObjectProperty ;
@@ -277,10 +624,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/currentProject --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:dnaChecksum a rdf:Property,
             owl:DatatypeProperty ;
@@ -288,11 +632,7 @@
         rdfs:comment "A checksum for the DNA of some thing. Joke." ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "archaic" ;
-        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/dnaChecksum --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "rdfs:Resource -- http://xmlns.com/foaf/0.1/dnaChecksum --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "archaic" .
 
     foaf:familyName a rdf:Property,
             owl:DatatypeProperty ;
@@ -301,11 +641,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/familyName --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/familyName --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:family_name a rdf:Property,
             owl:DatatypeProperty ;
@@ -314,11 +650,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "archaic" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/family_name --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/family_name --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "archaic" .
 
     foaf:firstName a rdf:Property,
             owl:DatatypeProperty ;
@@ -327,11 +659,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/firstName --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/firstName --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:focus a rdf:Property,
             owl:ObjectProperty ;
@@ -340,10 +668,7 @@
         rdfs:domain skos:Concept ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept -- http://xmlns.com/foaf/0.1/focus --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:fundedBy a rdf:Property,
             owl:ObjectProperty ;
@@ -352,10 +677,7 @@
         rdfs:domain owl:Thing ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
-        ns0:term_status "archaic" ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/fundedBy --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "archaic" .
 
     foaf:geekcode a rdf:Property,
             owl:DatatypeProperty ;
@@ -364,11 +686,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "archaic" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/geekcode --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/geekcode --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "archaic" .
 
     foaf:gender a rdf:Property,
             owl:DatatypeProperty,
@@ -378,33 +696,21 @@
         rdfs:domain foaf:Agent ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/gender --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/gender --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:givenName a rdf:Property,
             owl:DatatypeProperty ;
         rdfs:label "Given name" ;
         rdfs:comment "The given name of some person." ;
         rdfs:isDefinedBy foaf: ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/givenName --> rdfs:Resource",
-            "rdfs:Resource -- http://xmlns.com/foaf/0.1/givenName --> rdfs:Resource:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:givenname a rdf:Property,
             owl:DatatypeProperty ;
         rdfs:label "Given name" ;
         rdfs:comment "The given name of some person." ;
         rdfs:isDefinedBy foaf: ;
-        ns0:term_status "archaic" ;
-        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/givenname --> rdfs:Resource",
-            "rdfs:Resource -- http://xmlns.com/foaf/0.1/givenname --> rdfs:Resource:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "archaic" .
 
     foaf:holdsAccount a rdf:Property,
             owl:ObjectProperty ;
@@ -413,10 +719,7 @@
         rdfs:domain foaf:Agent ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:OnlineAccount ;
-        ns0:term_status "archaic" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/holdsAccount --> http://xmlns.com/foaf/0.1/OnlineAccount" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "archaic" .
 
     foaf:homepage a rdf:Property,
             owl:InverseFunctionalProperty,
@@ -428,10 +731,7 @@
         rdfs:range foaf:Document ;
         rdfs:subPropertyOf foaf:isPrimaryTopicOf,
             foaf:page ;
-        ns0:term_status "stable" ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/homepage --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "stable" .
 
     foaf:icqChatID a rdf:Property,
             owl:DatatypeProperty,
@@ -442,11 +742,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
         rdfs:subPropertyOf foaf:nick ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/icqChatID --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/icqChatID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:img a rdf:Property,
             owl:ObjectProperty ;
@@ -456,10 +752,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Image ;
         rdfs:subPropertyOf foaf:depiction ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/img --> http://xmlns.com/foaf/0.1/Image" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:interest a rdf:Property,
             owl:ObjectProperty ;
@@ -468,10 +761,7 @@
         rdfs:domain foaf:Agent ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Document ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/interest --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:jabberID a rdf:Property,
             owl:DatatypeProperty,
@@ -481,11 +771,7 @@
         rdfs:domain foaf:Agent ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/jabberID --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/jabberID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:knows a rdf:Property,
             owl:ObjectProperty ;
@@ -494,10 +780,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Person ;
-        ns0:term_status "stable" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/knows --> http://xmlns.com/foaf/0.1/Person" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "stable" .
 
     foaf:lastName a rdf:Property,
             owl:DatatypeProperty ;
@@ -506,11 +789,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/lastName --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/lastName --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:logo a rdf:Property,
             owl:InverseFunctionalProperty,
@@ -520,10 +799,7 @@
         rdfs:domain owl:Thing ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/logo --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:mbox a rdf:Property,
             owl:InverseFunctionalProperty,
@@ -533,10 +809,7 @@
         rdfs:domain foaf:Agent ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
-        ns0:term_status "stable" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/mbox --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "stable" .
 
     foaf:mbox_sha1sum a rdf:Property,
             owl:DatatypeProperty,
@@ -546,11 +819,7 @@
         rdfs:domain foaf:Agent ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/mbox_sha1sum --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/mbox_sha1sum --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:member a rdf:Property,
             owl:ObjectProperty ;
@@ -559,19 +828,14 @@
         rdfs:domain foaf:Group ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Agent ;
-        ns0:term_status "stable" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Group -- http://xmlns.com/foaf/0.1/member --> http://xmlns.com/foaf/0.1/Agent" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "stable" .
 
     foaf:membershipClass a rdf:Property,
             owl:AnnotationProperty ;
         rdfs:label "membershipClass" ;
         rdfs:comment "Indicates the class of individuals that are a member of a Group" ;
         rdfs:isDefinedBy foaf: ;
-        ns0:term_status "unstable" ;
-        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/membershipClass --> rdfs:Resource" ;
-        mermaid:syntax "RDF_PROPERTY" .
+        ns0:term_status "unstable" .
 
     foaf:msnChatID a rdf:Property,
             owl:DatatypeProperty,
@@ -582,11 +846,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
         rdfs:subPropertyOf foaf:nick ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/msnChatID --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/msnChatID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:myersBriggs a rdf:Property,
             owl:DatatypeProperty ;
@@ -595,11 +855,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/myersBriggs --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/myersBriggs --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:name a rdf:Property,
             owl:DatatypeProperty ;
@@ -609,11 +865,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
         rdfs:subPropertyOf rdfs:label ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/name --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/name --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:openid a rdf:Property,
             owl:InverseFunctionalProperty,
@@ -624,10 +876,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Document ;
         rdfs:subPropertyOf foaf:isPrimaryTopicOf ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/openid --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:pastProject a rdf:Property,
             owl:ObjectProperty ;
@@ -636,20 +885,14 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/pastProject --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:phone a rdf:Property,
             owl:ObjectProperty ;
         rdfs:label "phone" ;
         rdfs:comment "A phone,  specified using fully qualified tel: URI scheme (refs: http://www.w3.org/Addressing/schemes.html#tel)." ;
         rdfs:isDefinedBy foaf: ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/phone --> rdfs:Resource" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:plan a rdf:Property,
             owl:DatatypeProperty ;
@@ -658,11 +901,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/plan --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/plan --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:publications a rdf:Property,
             owl:ObjectProperty ;
@@ -671,10 +910,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Document ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/publications --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:schoolHomepage a rdf:Property,
             owl:ObjectProperty ;
@@ -683,10 +919,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Document ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/schoolHomepage --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:sha1 a rdf:Property,
             owl:DatatypeProperty ;
@@ -694,11 +927,7 @@
         rdfs:comment "A sha1sum hash, in hex." ;
         rdfs:domain foaf:Document ;
         rdfs:isDefinedBy foaf: ;
-        ns0:term_status "unstable" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Document -- http://xmlns.com/foaf/0.1/sha1 --> rdfs:Resource",
-            "http://xmlns.com/foaf/0.1/Document -- http://xmlns.com/foaf/0.1/sha1 --> rdfs:Resource:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "unstable" .
 
     foaf:skypeID a rdf:Property,
             owl:DatatypeProperty ;
@@ -708,11 +937,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
         rdfs:subPropertyOf foaf:nick ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/skypeID --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/skypeID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:status a rdf:Property,
             owl:DatatypeProperty ;
@@ -721,11 +946,7 @@
         rdfs:domain foaf:Agent ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "unstable" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/status --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/status --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "unstable" .
 
     foaf:surname a rdf:Property,
             owl:DatatypeProperty ;
@@ -734,11 +955,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
-        ns0:term_status "archaic" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/surname --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/surname --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "archaic" .
 
     foaf:theme a rdf:Property,
             owl:ObjectProperty ;
@@ -747,10 +964,7 @@
         rdfs:domain owl:Thing ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
-        ns0:term_status "archaic" ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/theme --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "archaic" .
 
     foaf:thumbnail a rdf:Property,
             owl:ObjectProperty ;
@@ -759,10 +973,7 @@
         rdfs:domain foaf:Image ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Image ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Image -- http://xmlns.com/foaf/0.1/thumbnail --> http://xmlns.com/foaf/0.1/Image" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:tipjar a rdf:Property,
             owl:ObjectProperty ;
@@ -772,21 +983,14 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Document ;
         rdfs:subPropertyOf foaf:page ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/tipjar --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:title a rdf:Property,
             owl:DatatypeProperty ;
         rdfs:label "title" ;
         rdfs:comment "Title (Mr, Mrs, Ms, Dr. etc)" ;
         rdfs:isDefinedBy foaf: ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/title --> rdfs:Resource",
-            "rdfs:Resource -- http://xmlns.com/foaf/0.1/title --> rdfs:Resource:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:topic_interest a rdf:Property,
             owl:ObjectProperty ;
@@ -795,10 +999,7 @@
         rdfs:domain foaf:Agent ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/topic_interest --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:weblog a rdf:Property,
             owl:InverseFunctionalProperty,
@@ -809,10 +1010,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Document ;
         rdfs:subPropertyOf foaf:page ;
-        ns0:term_status "stable" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/weblog --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "stable" .
 
     foaf:workInfoHomepage a rdf:Property,
             owl:ObjectProperty ;
@@ -821,10 +1019,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Document ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/workInfoHomepage --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:workplaceHomepage a rdf:Property,
             owl:ObjectProperty ;
@@ -833,10 +1028,7 @@
         rdfs:domain foaf:Person ;
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Document ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- http://xmlns.com/foaf/0.1/workplaceHomepage --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:yahooChatID a rdf:Property,
             owl:DatatypeProperty,
@@ -847,17 +1039,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range rdfs:Literal ;
         rdfs:subPropertyOf foaf:nick ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/yahooChatID --> http://www.w3.org/2000/01/rdf-schema#Literal",
-            "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/yahooChatID --> http://www.w3.org/2000/01/rdf-schema#Literal:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
-
-    wot:assurance a owl:AnnotationProperty .
-
-    wot:src_assurance a owl:AnnotationProperty .
-
-    skos:Concept rdfs:label "Concept" .
+        ns0:term_status "testing" .
 
     foaf:depicts a rdf:Property,
             owl:ObjectProperty ;
@@ -867,10 +1049,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
         owl:inverseOf foaf:depiction ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Image -- http://xmlns.com/foaf/0.1/depicts --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:made a rdf:Property,
             owl:ObjectProperty ;
@@ -880,10 +1059,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
         owl:inverseOf foaf:maker ;
-        ns0:term_status "stable" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- http://xmlns.com/foaf/0.1/made --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "stable" .
 
     foaf:maker a rdf:Property,
             owl:ObjectProperty ;
@@ -894,10 +1070,7 @@
         rdfs:range foaf:Agent ;
         owl:equivalentProperty dcterms:creator ;
         owl:inverseOf foaf:made ;
-        ns0:term_status "stable" ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/maker --> http://xmlns.com/foaf/0.1/Agent" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "stable" .
 
     foaf:primaryTopic a rdf:Property,
             owl:FunctionalProperty,
@@ -908,10 +1081,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
         owl:inverseOf foaf:isPrimaryTopicOf ;
-        ns0:term_status "stable" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Document -- http://xmlns.com/foaf/0.1/primaryTopic --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "stable" .
 
     foaf:topic a rdf:Property,
             owl:ObjectProperty ;
@@ -921,10 +1091,7 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range owl:Thing ;
         owl:inverseOf foaf:page ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Document -- http://xmlns.com/foaf/0.1/topic --> http://www.w3.org/2002/07/owl#Thing" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:depiction a rdf:Property,
             owl:ObjectProperty ;
@@ -934,15 +1101,10 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Image ;
         owl:inverseOf foaf:depicts ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/depiction --> http://xmlns.com/foaf/0.1/Image" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     geo1:SpatialThing a owl:Class ;
-        rdfs:label "Spatial Thing" ;
-        mermaid:fragment "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))" ;
-        mermaid:syntax "CLASS" .
+        rdfs:label "Spatial Thing" .
 
     foaf:isPrimaryTopicOf a rdf:Property,
             owl:InverseFunctionalProperty ;
@@ -953,20 +1115,14 @@
         rdfs:range foaf:Document ;
         rdfs:subPropertyOf foaf:page ;
         owl:inverseOf foaf:primaryTopic ;
-        ns0:term_status "stable" ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/isPrimaryTopicOf --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "RDF_PROPERTY" .
+        ns0:term_status "stable" .
 
     foaf:nick a rdf:Property,
             owl:DatatypeProperty ;
         rdfs:label "nickname" ;
         rdfs:comment "A short informal nickname characterising an agent (includes login identifiers, IRC and other chat nicknames)." ;
         rdfs:isDefinedBy foaf: ;
-        ns0:term_status "testing" ;
-        mermaid:fragment "rdfs:Resource -- http://xmlns.com/foaf/0.1/nick --> rdfs:Resource",
-            "rdfs:Resource -- http://xmlns.com/foaf/0.1/nick --> rdfs:Resource:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "testing" .
 
     foaf:page a rdf:Property,
             owl:ObjectProperty ;
@@ -976,14 +1132,9 @@
         rdfs:isDefinedBy foaf: ;
         rdfs:range foaf:Document ;
         owl:inverseOf foaf:topic ;
-        ns0:term_status "stable" ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- http://xmlns.com/foaf/0.1/page --> http://xmlns.com/foaf/0.1/Document" ;
-        mermaid:syntax "OBJECTPROPERTY",
-            "RDF_PROPERTY" .
+        ns0:term_status "stable" .
 
-    rdfs:Class a owl:Class ;
-        mermaid:fragment "http://www.w3.org/2000/01/rdf-schema#Class((http://www.w3.org/2000/01/rdf-schema#Class))" ;
-        mermaid:syntax "CLASS" .
+    rdfs:Class a owl:Class .
 
     owl:Thing rdfs:label "Thing" .
 
