@@ -1,56 +1,225 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcam: <http://purl.org/dc/dcam/> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix doc: <https://example.org/doc/> .
-@prefix historian: <https://www.transpairentenergy.ait.ac.at/historian#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix mermaid: <https://mermaid.org/ontomermaid/model/def/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix schema: <https://schema.org/> .
-@prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-_:n7af65dd1f5c44fa49f2a55fbaafcd5b7b1 {
-    historian:historian a owl:Ontology ;
-        rdfs:label "Historian Metadata"@en ;
-        vann:preferredNamespacePrefix "historian"@en ;
-        vann:preferredNamespaceUri historian: ;
-        rdfs:comment "The historian concepts in the transpAIrent.energy project"@en ;
-        rdfs:isDefinedBy <https://www.transpairentenergy.ait.ac.at/historian> ;
-        rdfs:subClassOf owl:Thing ;
-        schema:dateModified "2025-11-17T14:20:55.618998+01:00"^^xsd:dateTime .
-
-    historian:name a owl:DatatypeProperty ;
-        rdfs:domain historian:job ;
-        rdfs:range xsd:string .
-
-    historian:source_id a owl:ObjectProperty ;
-        rdfs:comment "ID of the associated source"@en ;
-        rdfs:domain historian:job ;
-        rdfs:range historian:source .
-
-    historian:upstream_id a owl:DatatypeProperty ;
-        rdfs:comment "Upstream ID of the source"@en ;
-        rdfs:domain historian:source ;
-        rdfs:range xsd:string .
-
-    historian:upstream_name a owl:DatatypeProperty ;
-        rdfs:comment "Upstream name of the source"@en ;
-        rdfs:domain historian:source ;
-        rdfs:range xsd:string .
-
-    historian:job a owl:Class ;
-        rdfs:label "Job"@en ;
-        rdfs:comment "Time-scheduled data fetch operation"@en ;
-        rdfs:subClassOf owl:Thing .
-
-    historian:source a owl:Class ;
-        rdfs:label "Source"@en ;
-        rdfs:comment "API data source that is fetched by jobs"@en ;
-        rdfs:subClassOf owl:Thing .
-}
-
 {
+    dcterms:Agent a dcterms:AgentClass,
+            rdfs:Class ;
+        rdfs:label "Agent"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A resource that acts or has the power to act."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:AgentClass a rdfs:Class ;
+        rdfs:label "Agent Class"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A group of agents."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subClassOf rdfs:Class .
+
+    dcterms:BibliographicResource a rdfs:Class ;
+        rdfs:label "Bibliographic Resource"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A book, article, or other documentary resource."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:FileFormat a rdfs:Class ;
+        rdfs:label "File Format"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A digital resource format."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subClassOf dcterms:MediaType .
+
+    dcterms:Frequency a rdfs:Class ;
+        rdfs:label "Frequency"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A rate at which something recurs."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:Jurisdiction a rdfs:Class ;
+        rdfs:label "Jurisdiction"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "The extent or range of judicial, law enforcement, or other authority."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subClassOf dcterms:LocationPeriodOrJurisdiction .
+
+    dcterms:LicenseDocument a rdfs:Class ;
+        rdfs:label "License Document"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A legal document giving official permission to do something with a resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subClassOf dcterms:RightsStatement .
+
+    dcterms:LinguisticSystem a rdfs:Class ;
+        rdfs:label "Linguistic System"@en ;
+        dcterms:description "Written, spoken, sign, and computer languages are linguistic systems."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A system of signs, symbols, sounds, gestures, or rules used in communication."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:Location a rdfs:Class ;
+        rdfs:label "Location"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A spatial region or named place."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subClassOf dcterms:LocationPeriodOrJurisdiction .
+
+    dcterms:LocationPeriodOrJurisdiction a rdfs:Class ;
+        rdfs:label "Location, Period, or Jurisdiction"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A location, period of time, or jurisdiction."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:MediaType a rdfs:Class ;
+        rdfs:label "Media Type"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A file format or physical medium."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subClassOf dcterms:MediaTypeOrExtent .
+
+    dcterms:MediaTypeOrExtent a rdfs:Class ;
+        rdfs:label "Media Type or Extent"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A media type or extent."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:MethodOfAccrual a rdfs:Class ;
+        rdfs:label "Method of Accrual"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A method by which resources are added to a collection."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:MethodOfInstruction a rdfs:Class ;
+        rdfs:label "Method of Instruction"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A process that is used to engender knowledge, attitudes, and skills."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:PeriodOfTime a rdfs:Class ;
+        rdfs:label "Period of Time"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "An interval of time that is named or defined by its start and end dates."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subClassOf dcterms:LocationPeriodOrJurisdiction .
+
+    dcterms:PhysicalMedium a rdfs:Class ;
+        rdfs:label "Physical Medium"@en ;
+        dcterms:description "Examples include paper, canvas, or DVD."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A physical material or carrier."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subClassOf dcterms:MediaType .
+
+    dcterms:PhysicalResource a rdfs:Class ;
+        rdfs:label "Physical Resource"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A material thing."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:Policy a rdfs:Class ;
+        rdfs:label "Policy"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A plan or course of action by an authority, intended to influence and determine decisions, actions, and other matters."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:ProvenanceStatement a rdfs:Class ;
+        rdfs:label "Provenance Statement"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "Any changes in ownership and custody of a resource since its creation that are significant for its authenticity, integrity, and interpretation."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:RightsStatement a rdfs:Class ;
+        rdfs:label "Rights Statement"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A statement about the intellectual property rights (IPR) held in or over a resource, a legal document giving official permission to do something with a resource, or a statement about access rights."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:SizeOrDuration a rdfs:Class ;
+        rdfs:label "Size or Duration"@en ;
+        dcterms:description "Examples include a number of pages, a specification of length, width, and breadth, or a period in hours, minutes, and seconds."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A dimension or extent, or a time taken to play or execute."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subClassOf dcterms:MediaTypeOrExtent .
+
+    dcterms:Standard a rdfs:Class ;
+        rdfs:label "Standard"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A reference point against which other things can be evaluated or compared."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:DCMIType a dcam:VocabularyEncodingScheme ;
+        rdfs:label "DCMI Type Vocabulary"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of classes specified by the DCMI Type Vocabulary, used to categorize the nature or genre of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso dcmitype: .
+
+    dcterms:DDC a dcam:VocabularyEncodingScheme ;
+        rdfs:label "DDC"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of conceptual resources specified by the Dewey Decimal Classification."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.oclc.org/dewey/> .
+
+    dcterms:IMT a dcam:VocabularyEncodingScheme ;
+        rdfs:label "IMT"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of media types specified by the Internet Assigned Numbers Authority."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.iana.org/assignments/media-types/> .
+
+    dcterms:LCC a dcam:VocabularyEncodingScheme ;
+        rdfs:label "LCC"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of conceptual resources specified by the Library of Congress Classification."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://lcweb.loc.gov/catdir/cpso/lcco/lcco.html> .
+
+    dcterms:LCSH a dcam:VocabularyEncodingScheme ;
+        rdfs:label "LCSH"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of labeled concepts specified by the Library of Congress Subject Headings."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:MESH a dcam:VocabularyEncodingScheme ;
+        rdfs:label "MeSH"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of labeled concepts specified by the Medical Subject Headings."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.nlm.nih.gov/mesh/meshhome.html> .
+
+    dcterms:NLM a dcam:VocabularyEncodingScheme ;
+        rdfs:label "NLM"@en ;
+        dcterms:issued "2005-06-13"^^xsd:date ;
+        rdfs:comment "The set of conceptual resources specified by the National Library of Medicine Classification."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://wwwcf.nlm.nih.gov/class/> .
+
+    dcterms:TGN a dcam:VocabularyEncodingScheme ;
+        rdfs:label "TGN"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of places specified by the Getty Thesaurus of Geographic Names."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.getty.edu/research/tools/vocabulary/tgn/index.html> .
+
+    dcterms:UDC a dcam:VocabularyEncodingScheme ;
+        rdfs:label "UDC"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of conceptual resources specified by the Universal Decimal Classification."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.udcc.org/> .
+
     doc: a mermaid:Generation ;
-        dcterms:subject historian:historian ;
         mermaid:include "classes",
             "concepts",
             "conceptschemes",
@@ -63,28 +232,1050 @@ _:n7af65dd1f5c44fa49f2a55fbaafcd5b7b1 {
             "rdfproperties",
             "subproperties" .
 
-    historian:name mermaid:fragment "https://www.transpairentenergy.ait.ac.at/historian#job -- historian:name --> http://www.w3.org/2001/XMLSchema#string:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY" .
+    <https://mermaid.org/ontomermaid/doc/id/022fbbc7-effe-484b-947d-ff77d9f54053> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:accessRights,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/accessRights --> rdfs:Resource" .
 
-    historian:source_id mermaid:fragment "https://www.transpairentenergy.ait.ac.at/historian#job -- historian:source_id --> https://www.transpairentenergy.ait.ac.at/historian#source" ;
-        mermaid:syntax "OBJECTPROPERTY" .
+    <https://mermaid.org/ontomermaid/doc/id/03877855-fb88-432d-921d-08e11f79d139> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:abstract,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/abstract --> rdfs:Resource" .
 
-    historian:upstream_id mermaid:fragment "https://www.transpairentenergy.ait.ac.at/historian#source -- historian:upstream_id --> http://www.w3.org/2001/XMLSchema#string:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY" .
+    <https://mermaid.org/ontomermaid/doc/id/051a693d-ebb7-42a1-a188-ef66b3d3c6cc> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:LicenseDocument,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/LicenseDocument((http://purl.org/dc/terms/LicenseDocument)) -- subClassOf --> http://purl.org/dc/terms/RightsStatement((http://purl.org/dc/terms/RightsStatement))
+""" .
 
-    historian:upstream_name mermaid:fragment "https://www.transpairentenergy.ait.ac.at/historian#source -- historian:upstream_name --> http://www.w3.org/2001/XMLSchema#string:::Datatype" ;
-        mermaid:syntax "DATATYPEPROPERTY" .
+    <https://mermaid.org/ontomermaid/doc/id/05d8dd62-2f26-49d6-bd6f-65a01ff6805c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:format,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/format --> rdfs:Resource" .
 
-    historian:historian mermaid:fragment """https://www.transpairentenergy.ait.ac.at/historian#historian((historian:historian)) -- subClassOf --> http://www.w3.org/2002/07/owl#Thing((http://www.w3.org/2002/07/owl#Thing))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+    <https://mermaid.org/ontomermaid/doc/id/05ee6acd-3ccf-4744-8c6a-69bcb4d4b8e8> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:replaces,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/replaces --> rdfs:Resource" .
 
-    historian:job mermaid:fragment """https://www.transpairentenergy.ait.ac.at/historian#job((historian:job)) -- subClassOf --> http://www.w3.org/2002/07/owl#Thing((http://www.w3.org/2002/07/owl#Thing))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+    <https://mermaid.org/ontomermaid/doc/id/06cdad94-401f-4763-bcb3-9850a5f09ac8> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:RFC5646,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC5646[http://purl.org/dc/terms/RFC5646]:::Datatype" .
 
-    historian:source mermaid:fragment """https://www.transpairentenergy.ait.ac.at/historian#source((historian:source)) -- subClassOf --> http://www.w3.org/2002/07/owl#Thing((http://www.w3.org/2002/07/owl#Thing))
-""" ;
-        mermaid:syntax "SUBCLASSOF" .
+    <https://mermaid.org/ontomermaid/doc/id/07829591-d931-4852-a65f-553afa4533d6> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:dateAccepted,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/dateAccepted --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/0885a829-0af1-49f9-bd77-6d1a4974d5de> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:creator,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/creator --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/124434c6-bc60-4d40-b99a-0992001b7dc7> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:coverage,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/coverage --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/12c7b691-a7f0-4763-8507-13329e1a7bff> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:Period,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/Period[http://purl.org/dc/terms/Period]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/14850704-eeac-4993-8991-c9262b8efc0d> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:MethodOfAccrual,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/MethodOfAccrual((http://purl.org/dc/terms/MethodOfAccrual))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/1bb6ab20-d0e3-4080-a84c-410afa96495e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:ISO639-2,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/ISO639-2[http://purl.org/dc/terms/ISO639-2]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/1c279116-518a-4342-b706-2db974d9cf5c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:FileFormat,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/FileFormat((http://purl.org/dc/terms/FileFormat)) -- subClassOf --> http://purl.org/dc/terms/MediaType((http://purl.org/dc/terms/MediaType))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/1dd7f925-8652-4e59-a5c4-7ea466a31496> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:PhysicalMedium,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/PhysicalMedium((http://purl.org/dc/terms/PhysicalMedium)) -- subClassOf --> http://purl.org/dc/terms/MediaType((http://purl.org/dc/terms/MediaType))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/27c9096d-62b5-49d0-9cdb-a15d936681a4> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:spatial,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/spatial --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2a9582c9-bafc-43df-9f6e-1878ad548e8d> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:LocationPeriodOrJurisdiction,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/LocationPeriodOrJurisdiction((http://purl.org/dc/terms/LocationPeriodOrJurisdiction))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2afdacbc-6094-4e21-a48b-33e3ac3bf2d9> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:LinguisticSystem,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/LinguisticSystem((http://purl.org/dc/terms/LinguisticSystem))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2e494bd0-33ad-4a04-a7ce-5a746ecc60cf> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:temporal,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/temporal --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/36183c78-2020-4637-a0c5-6a1568d9ee70> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:dateSubmitted,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/dateSubmitted --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/37997261-89e4-4520-acf0-ed094b7e04b6> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:extent,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/extent --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/39b052cc-e195-42c4-91fa-8dbab0e7282c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:requires,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/requires --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/39d69954-c1a9-435b-a81a-6473d4b020ee> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:rights,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/rights --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/3cba15d3-abaf-4f7d-8c9b-2d133dca33ac> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:educationLevel,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/educationLevel --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/3ec80d19-2c73-4a7b-831c-6a148d2c9257> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:RFC4646,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC4646[http://purl.org/dc/terms/RFC4646]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/43bef878-69be-4319-a31c-a2b75543a3b2> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:Box,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/Box[http://purl.org/dc/terms/Box]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4cfeaa32-a78b-4e22-a4d6-3d47cfa74dd1> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:dateCopyrighted,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/dateCopyrighted --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4d19650a-4e6c-4cb8-b967-ffb6c1a2bc61> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:medium,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/medium --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/52dff3df-202c-4c7a-b4fd-7b583f6ee932> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:hasVersion,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/hasVersion --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5344fbfd-84b8-413f-9428-8b5e72bb1485> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:URI,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/URI[http://purl.org/dc/terms/URI]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/583de9eb-71b0-4cab-bf8f-e2dfa79da2dd> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:audience,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/audience --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5b16db16-3e10-42e8-9c7e-552bc34ab912> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:ISO3166,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/ISO3166[http://purl.org/dc/terms/ISO3166]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/627f756c-c1da-4a06-863f-7ff0a66d46c8> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:bibliographicCitation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/bibliographicCitation --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/6be61deb-b0dd-4a07-9295-c2ee8d5d3226> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:source,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/source --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/6e2e3318-a09a-4e5a-9d55-5aa8e632c46b> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:valid,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/valid --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/75df8507-98ca-4240-a872-37c0071368a2> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:identifier,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/identifier --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/810591d4-0f56-4aa7-a644-f584acde6723> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:accrualPolicy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://purl.org/dc/dcmitype/Collection -- http://purl.org/dc/terms/accrualPolicy --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/82365018-9073-488d-882c-e6c4c269d9da> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:accrualMethod,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://purl.org/dc/dcmitype/Collection -- http://purl.org/dc/terms/accrualMethod --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/84338de1-58fa-47d0-8d97-0cf10759dd11> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:Policy,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/Policy((http://purl.org/dc/terms/Policy))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8672435a-bf21-459f-94e0-3dd7a1804921> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:RightsStatement,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/RightsStatement((http://purl.org/dc/terms/RightsStatement))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8b0d15a4-653f-48dc-8a2c-903b625ae639> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:ProvenanceStatement,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/ProvenanceStatement((http://purl.org/dc/terms/ProvenanceStatement))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8d37be64-f249-4023-a38b-991d2dcba89d> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:AgentClass,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/AgentClass((http://purl.org/dc/terms/AgentClass)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((http://www.w3.org/2000/01/rdf-schema#Class))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8f99a5e2-1dc5-4067-8c23-c413b4b7f136> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:hasPart,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/hasPart --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/932053aa-0690-40d5-859e-f7180e99c82c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:issued,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/issued --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9530a794-4dac-4e75-bef3-a5f68345a077> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:ISO639-3,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/ISO639-3[http://purl.org/dc/terms/ISO639-3]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/95777a82-b5c3-4bbe-a3e2-4f8885e30f7a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:RFC3066,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC3066[http://purl.org/dc/terms/RFC3066]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/95b36d8d-ba81-4212-ac71-676feddd50c9> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:license,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/license --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/96f87122-2b3a-4229-a8bc-2384deee110e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:isReferencedBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isReferencedBy --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/981cb485-ea25-4f2d-9eca-40b7da20d22a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:isPartOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isPartOf --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9980ad86-d040-42ef-a103-0d2caf1bad6e> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:Point,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/Point[http://purl.org/dc/terms/Point]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9b816a36-209e-402a-975c-e87b95c566f7> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:Jurisdiction,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/Jurisdiction((http://purl.org/dc/terms/Jurisdiction)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((http://purl.org/dc/terms/LocationPeriodOrJurisdiction))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9f1c73df-20f5-438f-8dab-2cc234f4d77a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:accrualPeriodicity,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://purl.org/dc/dcmitype/Collection -- http://purl.org/dc/terms/accrualPeriodicity --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a21b7f9b-7fe1-474a-a124-390e664c1ec1> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:isFormatOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isFormatOf --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a66da2fa-ad68-4265-b63e-f2bd9b5ad57c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:MediaType,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/MediaType((http://purl.org/dc/terms/MediaType)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((http://purl.org/dc/terms/MediaTypeOrExtent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a6d5d2aa-b75f-4d3f-8f36-5670a1d7992f> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:tableOfContents,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/tableOfContents --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/af022056-d153-4859-a8db-4b8cc34579ae> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:title,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/title --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/afafba93-87d5-4286-9dfd-53086c80300c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:W3CDTF,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/W3CDTF[http://purl.org/dc/terms/W3CDTF]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b1312efb-3a53-45b8-8c4e-ab061a000839> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:PeriodOfTime,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/PeriodOfTime((http://purl.org/dc/terms/PeriodOfTime)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((http://purl.org/dc/terms/LocationPeriodOrJurisdiction))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b525f4d7-0dfe-42e0-bc33-3fb5761a8833> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:MethodOfInstruction,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/MethodOfInstruction((http://purl.org/dc/terms/MethodOfInstruction))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b657b735-5d42-451b-89ac-e06844ac09de> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:contributor,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/contributor --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b7d0abcd-138a-46e3-9f95-879de9494883> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:rightsHolder,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/rightsHolder --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ba757fd3-8734-418d-b760-86d2d14e6ae7> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:available,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/available --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/bbb5190a-fdfc-4c64-972f-f0b068757cf9> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:BibliographicResource,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/BibliographicResource((http://purl.org/dc/terms/BibliographicResource))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c14382c2-7484-4828-add4-291e34f715a4> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:hasFormat,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/hasFormat --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c1dd6b38-3c52-45a1-b44f-76e6960dd769> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:provenance,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/provenance --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c343a576-1139-4332-8fba-bd9ae200676b> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:isReplacedBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isReplacedBy --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c348df07-3fb4-4a51-98af-f16f10e78c22> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:date,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/date --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c3d7cda2-6867-46a1-b371-ddd3b8a6f193> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:SizeOrDuration,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/SizeOrDuration((http://purl.org/dc/terms/SizeOrDuration)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((http://purl.org/dc/terms/MediaTypeOrExtent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c6d7abfa-e557-4388-82ed-a0cfdba4fb8d> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:modified,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/modified --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c6f4a675-6ef2-450a-9361-ac7c629dc919> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:mediator,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/mediator --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c771c0a7-fec0-4a38-8097-0ec5a3f8a5c9> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:isRequiredBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isRequiredBy --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c99dad47-4556-4b74-b43e-dce1c8eeb4d0> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:PhysicalResource,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/PhysicalResource((http://purl.org/dc/terms/PhysicalResource))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/cdbe26d0-d7ce-4d57-a9f1-a0d8b87693ac> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:isVersionOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isVersionOf --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d29ba364-7d37-4f9a-bbe0-3dfd0da4c74b> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:references,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/references --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d3abf846-ac5d-4712-9323-ff0bd0710590> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:MediaTypeOrExtent,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/MediaTypeOrExtent((http://purl.org/dc/terms/MediaTypeOrExtent))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d3bb7435-c1b3-4ee3-8b41-47d1bcab016f> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:relation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/relation --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d8a3f5e6-8b12-4667-9c3f-39cb661796d4> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:subject,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/subject --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/dc74137e-215e-4f94-84f9-c5bf9688b309> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:Standard,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/Standard((http://purl.org/dc/terms/Standard))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/dcbf75f3-12cc-4114-b4ee-dad4c96a8d41> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:alternative,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/alternative --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ddb9a273-494d-45e4-823c-92330709e20a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:language,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/language --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e25a6a2c-6673-4f45-ac40-2b0380109e36> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:conformsTo,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/conformsTo --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e497e89a-a2ae-4011-af43-bfb5eb083fa4> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:instructionalMethod,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/instructionalMethod --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ebfaa1c1-dde3-44d9-8505-44aecae557a7> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:type,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/type --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ecdd5dca-c92a-4955-b48e-090bea0dac4c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:Agent,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/Agent((http://purl.org/dc/terms/Agent))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f32689de-5cc6-4804-80b7-ad06e0cec866> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:Frequency,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/Frequency((http://purl.org/dc/terms/Frequency))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f6d71290-3bfb-42fe-8279-9b70d1d2fcb6> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:publisher,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/publisher --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/fab7e3ba-f1b6-4fd1-9047-942cbcd7965a> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:Location,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/Location((http://purl.org/dc/terms/Location)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((http://purl.org/dc/terms/LocationPeriodOrJurisdiction))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/fba8fc47-031b-4e33-934c-d1414e10621c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:created,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/created --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/fcb2644d-bd9c-491f-ac44-45e74ddd2849> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:RFC1766,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC1766[http://purl.org/dc/terms/RFC1766]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ff263f05-4e33-47ea-a86c-b7538800f10c> a <https://www.w3.org/html/model/def/Text> ;
+        prov:wasDerivedFrom dcterms:description,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/description --> rdfs:Resource" .
+
+    dcterms:Box a rdfs:Datatype ;
+        rdfs:label "DCMI Box"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of regions in space defined by their geographic coordinates according to the DCMI Box Encoding Scheme."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <https://www.dublincore.org/specifications/dublin-core/dcmi-box/> .
+
+    dcterms:ISO3166 a rdfs:Datatype ;
+        rdfs:label "ISO 3166"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of codes listed in ISO 3166-1 for the representation of names of countries."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <https://www.iso.org/obp/ui/#search> .
+
+    dcterms:ISO639-2 a rdfs:Datatype ;
+        rdfs:label "ISO 639-2"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The three-letter alphabetic codes listed in ISO639-2 for the representation of names of languages."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://lcweb.loc.gov/standards/iso639-2/langhome.html> .
+
+    dcterms:ISO639-3 a rdfs:Datatype ;
+        rdfs:label "ISO 639-3"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "The set of three-letter codes listed in ISO 639-3 for the representation of names of languages."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.sil.org/iso639-3/> .
+
+    dcterms:Point a rdfs:Datatype ;
+        rdfs:label "DCMI Point"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of points in space defined by their geographic coordinates according to the DCMI Point Encoding Scheme."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <https://www.dublincore.org/specifications/dublin-core/dcmi-point/> .
+
+    dcterms:RFC1766 a rdfs:Datatype ;
+        rdfs:label "RFC 1766"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of tags, constructed according to RFC 1766, for the identification of languages."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.ietf.org/rfc/rfc1766.txt> .
+
+    dcterms:RFC3066 a rdfs:Datatype ;
+        rdfs:label "RFC 3066"@en ;
+        dcterms:description "RFC 3066 has been obsoleted by RFC 4646."@en ;
+        dcterms:issued "2002-07-13"^^xsd:date ;
+        rdfs:comment "The set of tags constructed according to RFC 3066 for the identification of languages."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.ietf.org/rfc/rfc3066.txt> .
+
+    dcterms:RFC4646 a rdfs:Datatype ;
+        rdfs:label "RFC 4646"@en ;
+        dcterms:description "RFC 4646 obsoletes RFC 3066."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "The set of tags constructed according to RFC 4646 for the identification of languages."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.ietf.org/rfc/rfc4646.txt> .
+
+    dcterms:RFC5646 a rdfs:Datatype ;
+        rdfs:label "RFC 5646"@en ;
+        dcterms:description "RFC 5646 obsoletes RFC 4646."@en ;
+        dcterms:issued "2010-10-11"^^xsd:date ;
+        rdfs:comment "The set of tags constructed according to RFC 5646 for the identification of languages."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.ietf.org/rfc/rfc5646.txt> .
+
+    dcterms:URI a rdfs:Datatype ;
+        rdfs:label "URI"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of identifiers constructed according to the generic syntax for Uniform Resource Identifiers as specified by the Internet Engineering Task Force."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.ietf.org/rfc/rfc3986.txt> .
+
+    dcterms:W3CDTF a rdfs:Datatype ;
+        rdfs:label "W3C-DTF"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of dates and times constructed according to the W3C Date and Time Formats Specification."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <http://www.w3.org/TR/NOTE-datetime> .
+
+    dcterms:abstract a rdf:Property ;
+        rdfs:label "Abstract"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A summary of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:description,
+            dcterms:description .
+
+    dcterms:accessRights a rdf:Property ;
+        rdfs:label "Access Rights"@en ;
+        dcam:rangeIncludes dcterms:RightsStatement ;
+        dcterms:description "Access Rights may include information regarding access or restrictions based on privacy, security, or other policies."@en ;
+        dcterms:issued "2003-02-15"^^xsd:date ;
+        rdfs:comment "Information about who access the resource or an indication of its security status."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:rights,
+            dcterms:rights .
+
+    dcterms:accrualMethod a rdf:Property ;
+        rdfs:label "Accrual Method"@en ;
+        dcam:rangeIncludes dcterms:MethodOfAccrual ;
+        dcterms:description "Recommended practice is to use a value from the Collection Description Accrual Method Vocabulary [[DCMI-ACCRUALMETHOD](https://dublincore.org/groups/collections/accrual-method/)]."@en ;
+        dcterms:issued "2005-06-13"^^xsd:date ;
+        rdfs:comment "The method by which items are added to a collection."@en ;
+        rdfs:domain dcmitype:Collection ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:accrualPeriodicity a rdf:Property ;
+        rdfs:label "Accrual Periodicity"@en ;
+        dcam:rangeIncludes dcterms:Frequency ;
+        dcterms:description "Recommended practice is to use a value from the Collection Description Frequency Vocabulary [[DCMI-COLLFREQ](https://dublincore.org/groups/collections/frequency/)]."@en ;
+        dcterms:issued "2005-06-13"^^xsd:date ;
+        rdfs:comment "The frequency with which items are added to a collection."@en ;
+        rdfs:domain dcmitype:Collection ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:accrualPolicy a rdf:Property ;
+        rdfs:label "Accrual Policy"@en ;
+        dcam:rangeIncludes dcterms:Policy ;
+        dcterms:description "Recommended practice is to use a value from the Collection Description Accrual Policy Vocabulary [[DCMI-ACCRUALPOLICY](https://dublincore.org/groups/collections/accrual-policy/)]."@en ;
+        dcterms:issued "2005-06-13"^^xsd:date ;
+        rdfs:comment "The policy governing the addition of items to a collection."@en ;
+        rdfs:domain dcmitype:Collection ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:alternative a rdf:Property ;
+        rdfs:label "Alternative Title"@en ;
+        dcterms:description "The distinction between titles and alternative titles is application-specific."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "An alternative name for the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:title,
+            dcterms:title .
+
+    dcterms:available a rdf:Property ;
+        rdfs:label "Date Available"@en ;
+        dcterms:description "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "Date that the resource became or will become available."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:date,
+            dcterms:date .
+
+    dcterms:bibliographicCitation a rdf:Property ;
+        rdfs:label "Bibliographic Citation"@en ;
+        dcterms:description "Recommended practice is to include sufficient bibliographic detail to identify the resource as unambiguously as possible."@en ;
+        dcterms:issued "2003-02-15"^^xsd:date ;
+        rdfs:comment "A bibliographic reference for the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:identifier,
+            dcterms:identifier .
+
+    dcterms:conformsTo a rdf:Property ;
+        rdfs:label "Conforms To"@en ;
+        dcam:rangeIncludes dcterms:Standard ;
+        dcterms:issued "2001-05-21"^^xsd:date ;
+        rdfs:comment "An established standard to which the described resource conforms."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:created a rdf:Property ;
+        rdfs:label "Date Created"@en ;
+        dcterms:description "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "Date of creation of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:date,
+            dcterms:date .
+
+    dcterms:creator a rdf:Property ;
+        rdfs:label "Creator"@en ;
+        dcam:rangeIncludes dcterms:Agent ;
+        dcterms:description "Recommended practice is to identify the creator with a URI.  If this is not possible or feasible, a literal value that identifies the creator may be provided."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "An entity responsible for making the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:creator,
+            dcterms:contributor ;
+        owl:equivalentProperty foaf:maker .
+
+    dcterms:dateAccepted a rdf:Property ;
+        rdfs:label "Date Accepted"@en ;
+        dcterms:description "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.  Examples of resources to which a date of acceptance may be relevant are a thesis (accepted by a university department) or an article (accepted by a journal)."@en ;
+        dcterms:issued "2002-07-13"^^xsd:date ;
+        rdfs:comment "Date of acceptance of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:date,
+            dcterms:date .
+
+    dcterms:dateCopyrighted a rdf:Property ;
+        rdfs:label "Date Copyrighted"@en ;
+        dcterms:description "Typically a year.  Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en ;
+        dcterms:issued "2002-07-13"^^xsd:date ;
+        rdfs:comment "Date of copyright of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:date,
+            dcterms:date .
+
+    dcterms:dateSubmitted a rdf:Property ;
+        rdfs:label "Date Submitted"@en ;
+        dcterms:description "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.  Examples of resources to which a 'Date Submitted' may be relevant include a thesis (submitted to a university department) or an article (submitted to a journal)."@en ;
+        dcterms:issued "2002-07-13"^^xsd:date ;
+        rdfs:comment "Date of submission of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:date,
+            dcterms:date .
+
+    dcterms:educationLevel a rdf:Property ;
+        rdfs:label "Audience Education Level"@en ;
+        dcam:rangeIncludes dcterms:AgentClass ;
+        dcterms:issued "2002-07-13"^^xsd:date ;
+        rdfs:comment "A class of agents, defined in terms of progression through an educational or training context, for which the described resource is intended."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dcterms:audience .
+
+    dcterms:extent a rdf:Property ;
+        rdfs:label "Extent"@en ;
+        dcam:rangeIncludes dcterms:SizeOrDuration ;
+        dcterms:description "Recommended practice is to specify the file size in megabytes and duration in ISO 8601 format."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The size or duration of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:format,
+            dcterms:format .
+
+    dcterms:hasFormat a rdf:Property ;
+        rdfs:label "Has Format"@en ;
+        dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Is Format Of."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A related resource that is substantially the same as the pre-existing described resource, but in another format."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:hasPart a rdf:Property ;
+        rdfs:label "Has Part"@en ;
+        dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Is Part Of."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A related resource that is included either physically or logically in the described resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:hasVersion a rdf:Property ;
+        rdfs:label "Has Version"@en ;
+        dcterms:description "Changes in version imply substantive changes in content rather than differences in format. This property is intended to be used with non-literal values. This property is an inverse property of Is Version Of."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A related resource that is a version, edition, or adaptation of the described resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:instructionalMethod a rdf:Property ;
+        rdfs:label "Instructional Method"@en ;
+        dcam:rangeIncludes dcterms:MethodOfInstruction ;
+        dcterms:description "Instructional Method typically includes ways of presenting instructional materials or conducting instructional activities, patterns of learner-to-learner and learner-to-instructor interactions, and mechanisms by which group and individual levels of learning are measured.  Instructional methods include all aspects of the instruction and learning processes from planning and implementation through evaluation and feedback."@en ;
+        dcterms:issued "2005-06-13"^^xsd:date ;
+        rdfs:comment "A process, used to engender knowledge, attitudes and skills, that the described resource is designed to support."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:isFormatOf a rdf:Property ;
+        rdfs:label "Is Format Of"@en ;
+        dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Has Format."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A pre-existing related resource that is substantially the same as the described resource, but in another format."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:isPartOf a rdf:Property ;
+        rdfs:label "Is Part Of"@en ;
+        dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Has Part."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A related resource in which the described resource is physically or logically included."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:isReferencedBy a rdf:Property ;
+        rdfs:label "Is Referenced By"@en ;
+        dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of References."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A related resource that references, cites, or otherwise points to the described resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:isReplacedBy a rdf:Property ;
+        rdfs:label "Is Replaced By"@en ;
+        dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Replaces."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A related resource that supplants, displaces, or supersedes the described resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:isRequiredBy a rdf:Property ;
+        rdfs:label "Is Required By"@en ;
+        dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Requires."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A related resource that requires the described resource to support its function, delivery, or coherence."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:isVersionOf a rdf:Property ;
+        rdfs:label "Is Version Of"@en ;
+        dcterms:description "Changes in version imply substantive changes in content rather than differences in format. This property is intended to be used with non-literal values. This property is an inverse property of Has Version."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A related resource of which the described resource is a version, edition, or adaptation."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:issued a rdf:Property ;
+        rdfs:label "Date Issued"@en ;
+        dcterms:description "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "Date of formal issuance of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:date,
+            dcterms:date .
+
+    dcterms:language a rdf:Property ;
+        rdfs:label "Language"@en ;
+        dcam:rangeIncludes dcterms:LinguisticSystem ;
+        dcterms:description "Recommended practice is to use either a non-literal value representing a language from a controlled vocabulary such as ISO 639-2 or ISO 639-3, or a literal value consisting of an IETF Best Current Practice 47 [[IETF-BCP47](https://tools.ietf.org/html/bcp47)] language tag."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A language of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:language .
+
+    dcterms:license a rdf:Property ;
+        rdfs:label "License"@en ;
+        dcam:rangeIncludes dcterms:LicenseDocument ;
+        dcterms:description "Recommended practice is to identify the license document with a URI. If this is not possible or feasible, a literal value that identifies the license may be provided."@en ;
+        dcterms:issued "2004-06-14"^^xsd:date ;
+        rdfs:comment "A legal document giving official permission to do something with the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:rights,
+            dcterms:rights .
+
+    dcterms:mediator a rdf:Property ;
+        rdfs:label "Mediator"@en ;
+        dcam:rangeIncludes dcterms:AgentClass ;
+        dcterms:description "In an educational context, a mediator might be a parent, teacher, teaching assistant, or care-giver."@en ;
+        dcterms:issued "2001-05-21"^^xsd:date ;
+        rdfs:comment "An entity that mediates access to the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dcterms:audience .
+
+    dcterms:medium a rdf:Property ;
+        rdfs:label "Medium"@en ;
+        dcam:domainIncludes dcterms:PhysicalResource ;
+        dcam:rangeIncludes dcterms:PhysicalMedium ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The material or physical carrier of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:format,
+            dcterms:format .
+
+    dcterms:modified a rdf:Property ;
+        rdfs:label "Date Modified"@en ;
+        dcterms:description "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "Date on which the resource was changed."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:date,
+            dcterms:date .
+
+    dcterms:provenance a rdf:Property ;
+        rdfs:label "Provenance"@en ;
+        dcam:rangeIncludes dcterms:ProvenanceStatement ;
+        dcterms:description "The statement may include a description of any changes successive custodians made to the resource."@en ;
+        dcterms:issued "2004-09-20"^^xsd:date ;
+        rdfs:comment "A statement of any changes in ownership and custody of the resource since its creation that are significant for its authenticity, integrity, and interpretation."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:publisher a rdf:Property ;
+        rdfs:label "Publisher"@en ;
+        dcam:rangeIncludes dcterms:Agent ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "An entity responsible for making the resource available."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:publisher .
+
+    dcterms:references a rdf:Property ;
+        rdfs:label "References"@en ;
+        dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Is Referenced By."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A related resource that is referenced, cited, or otherwise pointed to by the described resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:replaces a rdf:Property ;
+        rdfs:label "Replaces"@en ;
+        dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Is Replaced By."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A related resource that is supplanted, displaced, or superseded by the described resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:requires a rdf:Property ;
+        rdfs:label "Requires"@en ;
+        dcterms:description "This property is intended to be used with non-literal values. This property is an inverse property of Is Required By."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A related resource that is required by the described resource to support its function, delivery, or coherence."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation,
+            dcterms:relation .
+
+    dcterms:rightsHolder a rdf:Property ;
+        rdfs:label "Rights Holder"@en ;
+        dcam:rangeIncludes dcterms:Agent ;
+        dcterms:description "Recommended practice is to refer to the rights holder with a URI. If this is not possible or feasible, a literal value that identifies the rights holder may be provided."@en ;
+        dcterms:issued "2004-06-14"^^xsd:date ;
+        rdfs:comment "A person or organization owning or managing rights over the resource."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:source a rdf:Property ;
+        rdfs:label "Source"@en ;
+        dcterms:description "This property is intended to be used with non-literal values. The described resource may be derived from the related resource in whole or in part. Best practice is to identify the related resource by means of a URI or a string conforming to a formal identification system."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A related resource from which the described resource is derived."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:source,
+            dcterms:relation .
+
+    dcterms:spatial a rdf:Property ;
+        rdfs:label "Spatial Coverage"@en ;
+        dcam:rangeIncludes dcterms:Location ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "Spatial characteristics of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:coverage,
+            dcterms:coverage .
+
+    dcterms:subject a rdf:Property ;
+        rdfs:label "Subject"@en ;
+        dcterms:description "Recommended practice is to refer to the subject with a URI. If this is not possible or feasible, a literal value that identifies the subject may be provided. Both should preferably refer to a subject in a controlled vocabulary."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A topic of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:subject .
+
+    dcterms:tableOfContents a rdf:Property ;
+        rdfs:label "Table Of Contents"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "A list of subunits of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:description,
+            dcterms:description .
+
+    dcterms:temporal a rdf:Property ;
+        rdfs:label "Temporal Coverage"@en ;
+        dcam:rangeIncludes dcterms:PeriodOfTime ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "Temporal characteristics of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:coverage,
+            dcterms:coverage .
+
+    dcterms:type a rdf:Property ;
+        rdfs:label "Type"@en ;
+        dcterms:description "Recommended practice is to use a controlled vocabulary such as the DCMI Type Vocabulary [[DCMI-TYPE](http://dublincore.org/documents/dcmi-type-vocabulary/)]. To describe the file format, physical medium, or dimensions of the resource, use the property Format."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "The nature or genre of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:type .
+
+    dcterms:valid a rdf:Property ;
+        rdfs:label "Date Valid"@en ;
+        dcterms:description "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "Date (often a range) of validity of a resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:date,
+            dcterms:date .
+
+    dcterms:Period a rdfs:Datatype ;
+        rdfs:label "DCMI Period"@en ;
+        dcterms:issued "2000-07-11"^^xsd:date ;
+        rdfs:comment "The set of time intervals defined by their limits according to the DCMI Period Encoding Scheme."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:seeAlso <https://www.dublincore.org/specifications/dublin-core/dcmi-period/> .
+
+    dcterms:contributor a rdf:Property ;
+        rdfs:label "Contributor"@en ;
+        dcam:rangeIncludes dcterms:Agent ;
+        dcterms:description "The guidelines for using names of persons or organizations as creators apply to contributors."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "An entity responsible for making contributions to the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:contributor .
+
+    dcterms:identifier a rdf:Property ;
+        rdfs:label "Identifier"@en ;
+        dcterms:description "Recommended practice is to identify the resource by means of a string conforming to an identification system. Examples include International Standard Book Number (ISBN), Digital Object Identifier (DOI), and Uniform Resource Name (URN).  Persistent identifiers should be provided as HTTP URIs."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "An unambiguous reference to the resource within a given context."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:identifier .
+
+    dcterms:title a rdf:Property ;
+        rdfs:label "Title"@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A name given to the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:title .
+
+    dcterms:audience a rdf:Property ;
+        rdfs:label "Audience"@en ;
+        dcam:rangeIncludes dcterms:AgentClass ;
+        dcterms:description "Recommended practice is to use this property with non-literal values from a vocabulary of audience types."@en ;
+        dcterms:issued "2001-05-21"^^xsd:date ;
+        rdfs:comment "A class of agents for whom the resource is intended or useful."@en ;
+        rdfs:isDefinedBy dcterms: .
+
+    dcterms:coverage a rdf:Property ;
+        rdfs:label "Coverage"@en ;
+        dcam:rangeIncludes dcterms:Jurisdiction,
+            dcterms:Location,
+            dcterms:Period ;
+        dcterms:description "Spatial topic and spatial applicability may be a named place or a location specified by its geographic coordinates. Temporal topic may be a named period, date, or date range. A jurisdiction may be a named administrative entity or a geographic place to which the resource applies. Recommended practice is to use a controlled vocabulary such as the Getty Thesaurus of Geographic Names [[TGN](https://www.getty.edu/research/tools/vocabulary/tgn/index.html)]. Where appropriate, named places or time periods may be used in preference to numeric identifiers such as sets of coordinates or date ranges.  Because coverage is so broadly defined, it is preferable to use the more specific subproperties Temporal Coverage and Spatial Coverage."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "The spatial or temporal topic of the resource, spatial applicability of the resource, or jurisdiction under which the resource is relevant."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:coverage .
+
+    dcterms:description a rdf:Property ;
+        rdfs:label "Description"@en ;
+        dcterms:description "Description may include but is not limited to: an abstract, a table of contents, a graphical representation, or a free-text account of the resource."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "An account of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:description .
+
+    dcterms:format a rdf:Property ;
+        rdfs:label "Format"@en ;
+        dcam:rangeIncludes dcterms:Extent,
+            dcterms:MediaType ;
+        dcterms:description "Recommended practice is to use a controlled vocabulary where available. For example, for file formats one could use the list of Internet Media Types [[MIME](https://www.iana.org/assignments/media-types/media-types.xhtml)].  Examples of dimensions include size and duration."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "The file format, physical medium, or dimensions of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:format .
+
+    dcterms:rights a rdf:Property ;
+        rdfs:label "Rights"@en ;
+        dcam:rangeIncludes dcterms:RightsStatement ;
+        dcterms:description "Typically, rights information includes a statement about various property rights associated with the resource, including intellectual property rights.  Recommended practice is to refer to a rights statement with a URI.  If this is not possible or feasible, a literal value (name, label, or short text) may be provided."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "Information about rights held in and over the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:rights .
+
+    dcterms:date a rdf:Property ;
+        rdfs:label "Date"@en ;
+        dcterms:description "Date may be used to express temporal information at any level of granularity.  Recommended practice is to express the date, date/time, or period of time according to ISO 8601-1 [[ISO 8601-1](https://www.iso.org/iso-8601-date-and-time-format.html)] or a published profile of the ISO standard, such as the W3C Note on Date and Time Formats [[W3CDTF](https://www.w3.org/TR/NOTE-datetime)] or the Extended Date/Time Format Specification [[EDTF](http://www.loc.gov/standards/datetime/)].  If the full date is unknown, month and year (YYYY-MM) or just year (YYYY) may be used. Date ranges may be specified using ISO 8601 period of time specification in which start and end dates are separated by a '/' (slash) character.  Either the start or end date may be missing."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A point or period of time associated with an event in the lifecycle of the resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:range rdfs:Literal ;
+        rdfs:subPropertyOf dc:date .
+
+    dcterms:relation a rdf:Property ;
+        rdfs:label "Relation"@en ;
+        dcterms:description "Recommended practice is to identify the related resource by means of a URI.  If this is not possible or feasible, a string conforming to a formal identification system may be provided."@en ;
+        dcterms:issued "2008-01-14"^^xsd:date ;
+        rdfs:comment "A related resource."@en ;
+        rdfs:isDefinedBy dcterms: ;
+        rdfs:subPropertyOf dc:relation .
+
+    dcterms: dcterms:modified "2012-06-14"^^xsd:date ;
+        dcterms:publisher <http://purl.org/dc/aboutdcmi#DCMI> ;
+        dcterms:title "DCMI Metadata Terms - other"@en .
 }
 
