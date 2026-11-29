@@ -140,9 +140,9 @@ for filename in os.listdir(directory_path+"/tools/input"):
                 
         # Get some ontology to be transformed from OWL to Manchester Syntax. The ontology needs to be placed in the input directory.
         ontology_graph = readStringFromFile(file_path)   
-        
+
         # Join the manchester syntax and the ontology to be transformed into one big string.
-        serializable_graph_string = ontology_graph
+        serializable_graph_string = ontology_graph +'\n\n'
         
         # Create a graph of the string consisting of the manchester syntax and the ontology to be transformed 
         serializable_graph = Dataset(default_union=True)
