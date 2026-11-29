@@ -1652,7 +1652,7 @@ construct {
     filter not exists {
      ?domainExternalClass ?predicate []
     }
-   bind(function:getPrefixedIRI(?domainExternalClass) as ?domainClass)
+   bind(if(isBlank(?domainExternalClass), ?domainExternalClass, function:getPrefixedIRI(?domainExternalClass)) as ?domainClass)
    }
    
   OPTIONAL
@@ -1669,7 +1669,7 @@ construct {
     filter not exists {
      ?rangeExternalClass ?predicate []
     }
-   bind(function:getPrefixedIRI(?rangeExternalClass) as ?rangeClass)
+   bind(if(isBlank(?rangeExternalClass), ?rangeExternalClass, function:getPrefixedIRI(?rangeExternalClass)) as ?rangeClass)
    }
    
   OPTIONAL
@@ -1743,7 +1743,7 @@ construct {
     filter not exists {
      ?domainExternalClass ?predicate []
     }
-   bind(function:getPrefixedIRI(?domainExternalClass) as ?domainClass)
+   bind(if(isBlank(?domainExternalClass), ?domainExternalClass, function:getPrefixedIRI(?domainExternalClass)) as ?domainClass)
    }
    
   OPTIONAL
@@ -1761,7 +1761,7 @@ construct {
     filter not exists {
      ?rangeExternalDatatype ?predicate []
     }
-   bind(function:getPrefixedIRI(?rangeExternalDatatype) as ?rangeDatatype)
+   bind(if(isBlank(?rangeExternalDatatype), ?rangeExternalDatatype, function:getPrefixedIRI(?rangeExternalDatatype)) as ?rangeDatatype)
    }
    
   OPTIONAL
@@ -1830,7 +1830,7 @@ construct {
     filter not exists {
      ?domainExternalClass ?predicate []
     }
-   bind(function:getPrefixedIRI(?domainExternalClass) as ?domainClass)
+  bind(if(isBlank(?domainExternalClass), ?domainExternalClass, function:getPrefixedIRI(?domainExternalClass)) as ?domainClass)
    }
    
   OPTIONAL
@@ -1847,7 +1847,7 @@ construct {
     filter not exists {
      ?rangeExternalClass ?predicate []
     }
-   bind(function:getPrefixedIRI(?rangeExternalClass) as ?rangeClass)
+   bind(if(isBlank(?rangeExternalClass), ?rangeExternalClass, function:getPrefixedIRI(?rangeExternalClass)) as ?rangeClass)
    }
    
   OPTIONAL

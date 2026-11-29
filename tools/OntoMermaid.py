@@ -142,7 +142,7 @@ for filename in os.listdir(directory_path+"/tools/input"):
         ontology_graph = readStringFromFile(file_path)   
 
         # Join the manchester syntax and the ontology to be transformed into one big string.
-        serializable_graph_string = ontology_graph +'\n\n'
+        serializable_graph_string = ontology_graph +'\n\n' + mermaid_vocabulary
         
         # Create a graph of the string consisting of the manchester syntax and the ontology to be transformed 
         serializable_graph = Dataset(default_union=True)

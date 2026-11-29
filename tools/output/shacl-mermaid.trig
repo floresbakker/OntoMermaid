@@ -1,3 +1,4 @@
+@prefix doc: <https://example.org/mermaid/id/> .
 @prefix mermaid: <https://mermaid.org/ontomermaid/model/def/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -479,90 +480,78 @@
         rdfs:comment "A node expression that represents the current focus node."@en ;
         rdfs:isDefinedBy sh: .
 
-    <https://mermaid.org/ontomermaid/doc/id/0146f19d-c8e2-4eee-9449-2e3681c7e469> a <https://www.w3.org/html/model/def/Text> ;
+    doc: a mermaid:Generation ;
+        mermaid:documentLanguage "en" ;
+        mermaid:documentNamespace "https://example.org/mermaid/id/" .
+
+    <https://mermaid.org/ontomermaid/doc/id/00b0fc41-8a23-45fd-abba-119e2bd6af94> a mermaid:Code ;
+        prov:wasDerivedFrom sh:subject,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:subject --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/0432dc84-1e33-42b0-bd92-5ceda885575d> a mermaid:Code ;
         prov:wasDerivedFrom sh:SPARQLSelectExecutable,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
         mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/02bdcac2-0039-4f1f-af9d-3489fdc3b43e> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:and,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:and --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
-
-    <https://mermaid.org/ontomermaid/doc/id/045d472b-83c2-41ee-a357-baacff0a2876> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:annotationValue,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationValue --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/04e948e5-1641-4aa0-8bd5-fc39b5ec9fc3> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:focusNode,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:focusNode --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/05602b41-fd53-49e7-8be6-82fc31b05eee> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:intersection,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:intersection --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/07bfd947-efec-47c5-b658-921be2ee1694> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:propertyValidator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:propertyValidator --> http://www.w3.org/ns/shacl#Validator" .
-
-    <https://mermaid.org/ontomermaid/doc/id/07d39e4d-9caf-4a0f-a3e1-a715e12e81f6> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:JSValidator,
+    <https://mermaid.org/ontomermaid/doc/id/05166902-292f-483f-8832-93ebb1bce871> a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLExecutable,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""",
-            """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/083fad42-76d0-4b9b-9065-136fa9b7e9be> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:result,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:result --> http://www.w3.org/ns/shacl#ValidationResult" .
+    <https://mermaid.org/ontomermaid/doc/id/08b811f4-42b7-47b4-a2f1-7db0e989c4ac> a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSConstraint,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSConstraint((sh:JSConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""" .
 
-    <https://mermaid.org/ontomermaid/doc/id/0a3f288d-3b6c-4eef-87f2-3dd6621a6ae9> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:minInclusive,
+    <https://mermaid.org/ontomermaid/doc/id/0ab11c2a-b127-4dd3-a157-65b850cfd4b9> a mermaid:Code ;
+        prov:wasDerivedFrom sh:validator,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:minInclusive --> rdfs:Resource" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:validator --> http://www.w3.org/ns/shacl#Validator" .
 
-    <https://mermaid.org/ontomermaid/doc/id/101be60c-a513-4df5-bb64-3dda1b1ef935> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:union,
+    <https://mermaid.org/ontomermaid/doc/id/10378e06-845c-45e3-b2ff-a24910de57b6> a mermaid:Code ;
+        prov:wasDerivedFrom sh:ignoredProperties,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:union --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- sh:ignoredProperties --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
 
-    <https://mermaid.org/ontomermaid/doc/id/10270210-6da3-42a8-8393-117667972c2f> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/134c32d3-5a91-4ab6-93f8-eba711ae3a7c> a mermaid:Code ;
+        prov:wasDerivedFrom sh:TargetType,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((http://www.w3.org/2000/01/rdf-schema#Class))
+""",
+            """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/136156a4-88f1-4592-8c37-72c44f07b789> a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedValueShape,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShape --> http://www.w3.org/ns/shacl#Shape" .
+
+    <https://mermaid.org/ontomermaid/doc/id/13d7605c-b56b-4a64-9166-ceacc3f647c4> a mermaid:Code ;
+        prov:wasDerivedFrom sh:update,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLUpdateExecutable -- sh:update --> http://www.w3.org/2001/XMLSchema#string" .
+
+    <https://mermaid.org/ontomermaid/doc/id/15eb1c04-876e-464a-92af-265f09ae60c8> a mermaid:Code ;
+        prov:wasDerivedFrom sh:message,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:message --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/1ad57029-93bd-460d-9c9a-8b33f04c8fae> a mermaid:Code ;
+        prov:wasDerivedFrom sh:prefix,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:prefix --> http://www.w3.org/2001/XMLSchema#string" .
+
+    <https://mermaid.org/ontomermaid/doc/id/1b403803-8758-4386-873e-3a09e71b315e> a mermaid:Code ;
         prov:wasDerivedFrom sh:ValidationReport,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
         mermaid:fragment """http://www.w3.org/ns/shacl#ValidationReport((sh:ValidationReport)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/11d5c194-759a-4737-9133-db97fcc4a710> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:JSTarget,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""",
-            """http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/12fe784d-39bb-4079-a654-a0621f9ea9df> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:qualifiedValueShapesDisjoint,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShapesDisjoint --> http://www.w3.org/2001/XMLSchema#boolean" .
-
-    <https://mermaid.org/ontomermaid/doc/id/1716caf0-b3fe-4aaf-81b5-d4b96f92255f> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:description,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:description --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/17f58f99-c3c4-4194-890b-0764ce9553f7> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:xone,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:xone --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
-
-    <https://mermaid.org/ontomermaid/doc/id/1bb1c359-a1e7-4de7-ba30-55fd87f59c07> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/2055130a-8467-4d70-b2d7-9aae92afe7c9> a mermaid:Code ;
         prov:wasDerivedFrom sh:SPARQLTarget,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
         mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
@@ -572,39 +561,96 @@
             """http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/1d3c6c55-6f55-4dd5-959e-a218009cd0c7> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:zeroOrOnePath,
+    <https://mermaid.org/ontomermaid/doc/id/23388e3d-40ef-4878-8845-ee169a22b146> a mermaid:Code ;
+        prov:wasDerivedFrom sh:target,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:zeroOrOnePath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:target --> http://www.w3.org/ns/shacl#Target" .
 
-    <https://mermaid.org/ontomermaid/doc/id/1e8f0954-dcec-4b2e-abdc-520d5683a1ad> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:in,
+    <https://mermaid.org/ontomermaid/doc/id/234c4815-b677-42cb-897e-e2ac056fddbf> a mermaid:Code ;
+        prov:wasDerivedFrom sh:disjoint,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:in --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
+        mermaid:fragment "rdfs:Resource -- sh:disjoint --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
 
-    <https://mermaid.org/ontomermaid/doc/id/218d21ca-4874-4bb3-9b63-24d404c47de7> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:annotationVarName,
+    <https://mermaid.org/ontomermaid/doc/id/23b9708a-1383-4865-96c1-1ce475d2e214> a mermaid:Code ;
+        prov:wasDerivedFrom sh:name,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationVarName --> http://www.w3.org/2001/XMLSchema#string" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:name --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/25707349-c94d-4ec8-9536-0273d6b934b1> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:ResultAnnotation,
+    <https://mermaid.org/ontomermaid/doc/id/26b7b752-1d71-44be-99ff-25f7aadac8e4> a mermaid:Code ;
+        prov:wasDerivedFrom sh:shapesGraph,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:shapesGraph --> http://www.w3.org/2002/07/owl#Ontology" .
+
+    <https://mermaid.org/ontomermaid/doc/id/274c82c6-4031-4a12-8739-85f3a7602968> a mermaid:Code ;
+        prov:wasDerivedFrom sh:union,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:union --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2a25a74d-f7a2-46f8-b083-b1f5e08b607c> a mermaid:Code ;
+        prov:wasDerivedFrom sh:TripleRule,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+        mermaid:fragment """http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/2617042a-7621-4133-a585-8a59ee82c666> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:Severity,
+    <https://mermaid.org/ontomermaid/doc/id/2eca76a2-9846-4ca2-8443-5b88157a7592> a mermaid:Code ;
+        prov:wasDerivedFrom sh:closed,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:closed --> http://www.w3.org/2001/XMLSchema#boolean" .
+
+    <https://mermaid.org/ontomermaid/doc/id/33807c29-a974-4a75-b49c-fa6e978d48fc> a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSLibrary,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Severity((sh:Severity)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/29198511-c028-4f20-8a4e-887ee1b2ba03> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/35b60b1f-3069-4fd6-ba01-5c415cdc0da3> a mermaid:Code ;
+        prov:wasDerivedFrom sh:ConstraintComponent,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/361b91e8-97ac-4812-bd60-d9faa4b5a37b> a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLConstructExecutable,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/3656e31c-4eb3-4c7a-a3da-4dc5af0a8683> a mermaid:Code ;
+        prov:wasDerivedFrom sh:select,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectExecutable -- sh:select --> http://www.w3.org/2001/XMLSchema#string" .
+
+    <https://mermaid.org/ontomermaid/doc/id/3aade6bd-96a8-4038-925d-d95da57ccc8a> a mermaid:Code ;
+        prov:wasDerivedFrom sh:labelTemplate,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Parameterizable -- sh:labelTemplate --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/3c34e337-11c8-49bb-907d-909e980f22e0> a mermaid:Code ;
+        prov:wasDerivedFrom sh:xone,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:xone --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
+
+    <https://mermaid.org/ontomermaid/doc/id/403442dc-abb4-4a3c-b036-dabfec947b71> a mermaid:Code ;
+        prov:wasDerivedFrom sh:or,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:or --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4052bd01-366d-4ed3-8b53-c8414282584e> a mermaid:Code ;
+        prov:wasDerivedFrom sh:shapesGraphWellFormed,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:shapesGraphWellFormed --> http://www.w3.org/2001/XMLSchema#boolean" .
+
+    <https://mermaid.org/ontomermaid/doc/id/40538706-ad54-4d0c-93d4-3608e1ee5055> a mermaid:Code ;
         prov:wasDerivedFrom sh:inversePath,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
         mermaid:fragment "rdfs:Resource -- sh:inversePath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/2aae1638-bd2b-4e16-9178-471744490281> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/424aa2f4-9e8c-4bb1-8fb4-af9e656e3c90> a mermaid:Code ;
+        prov:wasDerivedFrom sh:defaultValue,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:defaultValue --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/42ccee78-14f7-4cd5-9849-66af5aef8e97> a mermaid:Code ;
         prov:wasDerivedFrom sh:SPARQLTargetType,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
         mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
@@ -614,365 +660,12 @@
             """http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/2bfe37d9-4140-40d0-9197-ddf59fd02237> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:sourceShape,
+    <https://mermaid.org/ontomermaid/doc/id/430e61ca-e27c-402d-aaed-a0b225adc058> a mermaid:Code ;
+        prov:wasDerivedFrom sh:parameter,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceShape --> http://www.w3.org/ns/shacl#Shape" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#Parameterizable -- sh:parameter --> http://www.w3.org/ns/shacl#Parameter" .
 
-    <https://mermaid.org/ontomermaid/doc/id/2c738de6-6f79-49d1-8ca9-b926771ed371> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:SPARQLSelectValidator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
-""",
-            """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/313c7f90-1a87-479f-bb97-41c5c2c33f56> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:Parameterizable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/3401544e-4e35-4a6f-a44e-e47393232146> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:sourceConstraintComponent,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraintComponent --> http://www.w3.org/ns/shacl#ConstraintComponent" .
-
-    <https://mermaid.org/ontomermaid/doc/id/36016289-0dc3-4fb7-9861-4d1618e11eec> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:subject,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:subject --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/36aa1282-5e66-43a6-9ccc-cf2c9a70a0bc> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:minExclusive,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:minExclusive --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/38994f06-267c-47b3-b874-922b091c4637> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:JSExecutable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/393e576f-30e1-4ef9-b611-be034eb05161> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:value,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:value --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/3ad6242e-82f3-428d-9c02-c6dc99b3b85a> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:equals,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:equals --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
-
-    <https://mermaid.org/ontomermaid/doc/id/3b767e63-e246-4436-b685-b0b3636dcb01> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:suggestedShapesGraph,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:suggestedShapesGraph --> http://www.w3.org/2002/07/owl#Ontology" .
-
-    <https://mermaid.org/ontomermaid/doc/id/3edfde87-610f-4bab-beae-5faf75d892a4> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:closed,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:closed --> http://www.w3.org/2001/XMLSchema#boolean" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4328e086-852d-4074-bb40-60a1f67e39c9> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:JSLibrary,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/43ce775e-59f9-494e-b93f-037ec5318c78> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:message,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:message --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/45606239-945b-40e2-8ff5-23b2b1c97fe5> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:order,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:order --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4577007d-d6ab-4f37-a15e-408f997eae24> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:targetSubjectsOf,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetSubjectsOf --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4651f354-b82d-45c4-a6a3-1684326bf71a> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:expression,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:expression --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/46afa862-c40f-4aa7-b72e-274f176b2630> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:minCount,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:minCount --> http://www.w3.org/2001/XMLSchema#integer" .
-
-    <https://mermaid.org/ontomermaid/doc/id/48555743-004e-4276-a052-ef281eb63543> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:defaultValue,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:defaultValue --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4908d434-c199-4b3b-9ce9-4c35192a3c4f> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:maxCount,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:maxCount --> http://www.w3.org/2001/XMLSchema#integer" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4e5bc40a-80c3-48d7-a7af-c0ea6fca6f3e> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:entailment,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:entailment --> http://www.w3.org/2000/01/rdf-schema#Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/50ceaefb-9b72-4429-b11d-c0055beffdc7> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:maxLength,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:maxLength --> http://www.w3.org/2001/XMLSchema#integer" .
-
-    <https://mermaid.org/ontomermaid/doc/id/5151afbd-0d74-461e-93a5-a5b187174293> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:shapesGraph,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:shapesGraph --> http://www.w3.org/2002/07/owl#Ontology" .
-
-    <https://mermaid.org/ontomermaid/doc/id/51623592-9b88-4d53-b5b1-15a8efa3af2a> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:resultSeverity,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultSeverity --> http://www.w3.org/ns/shacl#Severity" .
-
-    <https://mermaid.org/ontomermaid/doc/id/561b5b8d-0ffa-4faa-86a0-fa920c3de82e> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:SPARQLRule,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
-""",
-            """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/5a372c85-3f5c-4272-93e5-dc54297eb676> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:Target,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Target((sh:Target)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/5af8f13c-46c2-41db-a991-605a3fe4ca0c> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:resultAnnotation,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectValidator -- sh:resultAnnotation --> http://www.w3.org/ns/shacl#ResultAnnotation" .
-
-    <https://mermaid.org/ontomermaid/doc/id/5bdccd2b-5565-41b5-8ef3-c611f48fc367> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:nodeValidator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:nodeValidator --> http://www.w3.org/ns/shacl#Validator" .
-
-    <https://mermaid.org/ontomermaid/doc/id/5e7fed82-84bc-40ae-8dac-553313d0362f> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:JSRule,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""",
-            """http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/5fec1a1e-2ef7-4500-ad93-6f2ac2439baa> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:pattern,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:pattern --> http://www.w3.org/2001/XMLSchema#string" .
-
-    <https://mermaid.org/ontomermaid/doc/id/60238a33-46d3-4990-8da3-046f1a1cee45> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:SPARQLAskValidator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
-""",
-            """http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/635bd9b3-1ee7-47e8-8193-e58312c06448> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:jsFunctionName,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#JSExecutable -- sh:jsFunctionName --> http://www.w3.org/2001/XMLSchema#string" .
-
-    <https://mermaid.org/ontomermaid/doc/id/64ec8ca4-0483-4137-9f81-f4b9f0212861> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:SPARQLConstraint,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLConstraint((sh:SPARQLConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/67a61a28-c167-4ad7-9a5f-ed04220dde1c> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:jsLibraryURL,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#JSLibrary -- sh:jsLibraryURL --> http://www.w3.org/2001/XMLSchema#anyURI" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6a1f8520-704f-402f-9d45-9c2a1e39421d> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:Parameter,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Parameter((sh:Parameter)) -- subClassOf --> http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6b964b01-06c0-4550-b961-b3f8b1bdd534> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:predicate,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:predicate --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6db7e3e7-750a-4ee5-8144-20c7ae8ced94> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:group,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:group --> http://www.w3.org/ns/shacl#PropertyGroup" .
-
-    <https://mermaid.org/ontomermaid/doc/id/7266460f-d4e8-41bd-8f81-24d24c256780> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:JSTargetType,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""",
-            """http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/766f6d7c-8c7f-4b99-9d95-4334ad083f54> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:datatype,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:datatype --> http://www.w3.org/2000/01/rdf-schema#Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/776695af-e94c-46b9-8570-ae140c1d2a5f> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:qualifiedValueShape,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShape --> http://www.w3.org/ns/shacl#Shape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/796f5299-096b-4f56-8338-19190939bd72> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:maxInclusive,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:maxInclusive --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/7a46e0b8-fda0-43d1-9177-9767866469f7> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:not,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:not --> http://www.w3.org/ns/shacl#Shape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/7d8e0018-ad53-451a-abda-fb377dceceb2> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:lessThanOrEquals,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:lessThanOrEquals --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
-
-    <https://mermaid.org/ontomermaid/doc/id/7dae8a02-9131-4d85-ac1b-8d3d32a0ea29> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:alternativePath,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:alternativePath --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
-
-    <https://mermaid.org/ontomermaid/doc/id/7e07d28b-1011-4e85-b591-e30d15c84a03> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:declare,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:declare --> http://www.w3.org/ns/shacl#PrefixDeclaration" .
-
-    <https://mermaid.org/ontomermaid/doc/id/7e0c56bd-7e20-4f0c-8870-eda6db261996> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:nodeKind,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:nodeKind --> http://www.w3.org/ns/shacl#NodeKind" .
-
-    <https://mermaid.org/ontomermaid/doc/id/7ed87f31-6eb3-4d0b-a8bb-a3cb7c3a9869> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:JSFunction,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
-""",
-            """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/82c0a932-a3ef-48ea-8270-90c26c03712b> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:qualifiedMaxCount,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedMaxCount --> http://www.w3.org/2001/XMLSchema#integer" .
-
-    <https://mermaid.org/ontomermaid/doc/id/83e526bc-9338-423a-9aea-6d3f84605f27> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:languageIn,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:languageIn --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
-
-    <https://mermaid.org/ontomermaid/doc/id/844354ac-c799-40eb-8502-90332b16fa28> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:NodeKind,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/86c4ade4-afb9-42c1-aa07-a1b4f64dba9f> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:node,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:node --> http://www.w3.org/ns/shacl#NodeShape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/8792ff84-fb23-4b24-8cab-53ee07481352> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:JSConstraint,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSConstraint((sh:JSConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/8abb2288-5a7c-41e2-bca7-71c420500da7> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:filterShape,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:filterShape --> http://www.w3.org/ns/shacl#Shape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/8ae882f3-aa95-4489-9a48-dc133c6e8131> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:disjoint,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:disjoint --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
-
-    <https://mermaid.org/ontomermaid/doc/id/8ba1572a-ea92-4297-b18c-892d347c2987> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:target,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:target --> http://www.w3.org/ns/shacl#Target" .
-
-    <https://mermaid.org/ontomermaid/doc/id/8c018de7-4516-4aa6-80a7-69eb58babf72> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:targetObjectsOf,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetObjectsOf --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
-
-    <https://mermaid.org/ontomermaid/doc/id/94746246-cd25-4356-a48a-c6fb6971e3ad> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:sparql,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:sparql --> http://www.w3.org/ns/shacl#SPARQLConstraint" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9696262a-1ac2-4452-abf8-42dfc4651900> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:validator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:validator --> http://www.w3.org/ns/shacl#Validator" .
-
-    <https://mermaid.org/ontomermaid/doc/id/974db7df-8b36-4bcb-95a5-f448e8d9a4a8> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:targetNode,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetNode --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9adc8d25-7295-4ffe-abbe-f93e22c69e6a> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:oneOrMorePath,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:oneOrMorePath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9af67cd1-8cc5-4b01-b52e-ff7635d786ec> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:Rule,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Rule((sh:Rule)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9d430242-5e2f-4dd1-84c1-487c6208aea7> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:condition,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Rule -- sh:condition --> http://www.w3.org/ns/shacl#Shape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/a8605320-012c-42d6-9c78-cc3d132d7174> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:prefixes,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLExecutable -- sh:prefixes --> http://www.w3.org/2002/07/owl#Ontology" .
-
-    <https://mermaid.org/ontomermaid/doc/id/a8bd6a13-9695-4a26-bf47-ac78625425a9> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:update,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLUpdateExecutable -- sh:update --> http://www.w3.org/2001/XMLSchema#string" .
-
-    <https://mermaid.org/ontomermaid/doc/id/aa7c1601-a7ff-4c6c-9503-ac4a2f8dc96c> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:qualifiedMinCount,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedMinCount --> http://www.w3.org/2001/XMLSchema#integer" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ade254ea-c028-49f4-894b-e123a0d706bc> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:minLength,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:minLength --> http://www.w3.org/2001/XMLSchema#integer" .
-
-    <https://mermaid.org/ontomermaid/doc/id/b1f46702-be42-4a75-92da-40ded8b057c4> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:ConstraintComponent,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/b293f9b7-2511-4bb0-8184-d7295ceaf576> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/44d5bf6e-af6d-4544-a99b-6b17460b0dca> a mermaid:Code ;
         prov:wasDerivedFrom sh:SPARQLFunction,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
         mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
@@ -982,277 +675,589 @@
             """http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/b32d6f67-c87d-4c48-966b-f46d1c463688> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:rule,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:rule --> http://www.w3.org/ns/shacl#Rule" .
-
-    <https://mermaid.org/ontomermaid/doc/id/b64f7996-7c5f-4ab8-9a98-256667e1727f> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:class,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:class --> http://www.w3.org/2000/01/rdf-schema#Class" .
-
-    <https://mermaid.org/ontomermaid/doc/id/b796bb46-a124-402d-a9e3-0653ec804dae> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:labelTemplate,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Parameterizable -- sh:labelTemplate --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/b8a3d028-679c-443e-9b32-3987e708a335> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:jsLibrary,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:jsLibrary --> http://www.w3.org/ns/shacl#JSLibrary" .
-
-    <https://mermaid.org/ontomermaid/doc/id/b90fc0e2-a0e6-41f7-a3f1-62d3e24517ea> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:PrefixDeclaration,
+    <https://mermaid.org/ontomermaid/doc/id/46fc1265-a41e-44be-86bc-a8abee93a8a1> a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSValidator,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/bb728adc-c20e-4fa5-a20a-0f133a187ca0> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:or,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:or --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
-
-    <https://mermaid.org/ontomermaid/doc/id/bb89fc6b-ce71-4bbc-8928-d0be89a93e74> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:zeroOrMorePath,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:zeroOrMorePath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/bb966b30-030a-4b11-bb5c-b87ad0c9ef75> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:SPARQLUpdateExecutable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLUpdateExecutable((sh:SPARQLUpdateExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/bc12fec6-c1e0-43d5-809d-f8f880e2bbdb> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:ignoredProperties,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:ignoredProperties --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
-
-    <https://mermaid.org/ontomermaid/doc/id/bc991a68-43b2-4046-9336-ae9e5309bb4c> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:NodeShape,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#NodeShape((sh:NodeShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/bee466e9-532d-4f85-80cc-5d410c2777bd> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:severity,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:severity --> http://www.w3.org/ns/shacl#Severity" .
-
-    <https://mermaid.org/ontomermaid/doc/id/bef0540c-950e-41d8-9fce-badd514cd4b3> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:path,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:path --> http://www.w3.org/2000/01/rdf-schema#Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/bf8b907b-9561-4e88-8107-3daea30eda4a> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:SPARQLExecutable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/c07ab23c-aacb-4217-89de-61b53489c45a> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:TargetType,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((http://www.w3.org/2000/01/rdf-schema#Class))
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
 """,
-            """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+            """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/c2fe4901-0e33-4b92-98e9-cad9e6648950> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:annotationProperty,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationProperty --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
+    <https://mermaid.org/ontomermaid/doc/id/48c7976a-7491-4d44-8418-7ec1a2ba0aa3> a mermaid:Code ;
+        prov:wasDerivedFrom sh:Target,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Target((sh:Target)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+""" .
 
-    <https://mermaid.org/ontomermaid/doc/id/c381fc0f-e8aa-480d-a661-d20b2e994cb0> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/4a451f24-3639-4c85-a286-67e002e20597> a mermaid:Code ;
+        prov:wasDerivedFrom sh:lessThanOrEquals,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:lessThanOrEquals --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4d2178ef-c378-4a83-bf91-d9192936d428> a mermaid:Code ;
+        prov:wasDerivedFrom sh:js,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:js --> http://www.w3.org/ns/shacl#JSConstraint" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4d5ee66b-04af-4984-b4dc-a82b5c35f3a0> a mermaid:Code ;
         prov:wasDerivedFrom sh:Validator,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
         mermaid:fragment """http://www.w3.org/ns/shacl#Validator((sh:Validator)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/c502f693-a7d7-486b-996a-57368ef0b724> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:optional,
+    <https://mermaid.org/ontomermaid/doc/id/4f0b7315-10f7-40dc-aeb2-872693dff481> a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetSubjectsOf,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Parameter -- sh:optional --> http://www.w3.org/2001/XMLSchema#boolean" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetSubjectsOf --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
 
-    <https://mermaid.org/ontomermaid/doc/id/c566234d-4f8d-43fa-891b-cdfafd8f803b> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:js,
+    <https://mermaid.org/ontomermaid/doc/id/4fecb5a9-6206-4c60-8a8f-4331f49fc550> a mermaid:Code ;
+        prov:wasDerivedFrom sh:nodeKind,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:js --> http://www.w3.org/ns/shacl#JSConstraint" .
+        mermaid:fragment "rdfs:Resource -- sh:nodeKind --> http://www.w3.org/ns/shacl#NodeKind" .
 
-    <https://mermaid.org/ontomermaid/doc/id/c92890a2-ad35-4573-8326-e0caa91252b0> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:object,
+    <https://mermaid.org/ontomermaid/doc/id/51382880-cf71-47b8-910e-a18f75bc9011> a mermaid:Code ;
+        prov:wasDerivedFrom sh:sourceConstraint,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:object --> rdfs:Resource" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraint --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/caaa8b17-9eb3-4e3a-a86d-ff06853aa601> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:returnType,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Function -- sh:returnType --> http://www.w3.org/2000/01/rdf-schema#Class" .
-
-    <https://mermaid.org/ontomermaid/doc/id/cabf0a2e-dafe-4ebd-9f9e-7e0b15a62190> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:name,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:name --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/cd599e5a-7af4-4042-b56c-83078c3420ed> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:property,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:property --> http://www.w3.org/ns/shacl#PropertyShape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ce79dec3-419e-4dd2-b449-04ce373429fc> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:AbstractResult,
+    <https://mermaid.org/ontomermaid/doc/id/524bee65-dcd5-45f3-85ef-5419beea359c> a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSRule,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""",
+            """http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/cfe2db3c-c2a9-4bda-b845-ead87b854a74> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:parameter,
+    <https://mermaid.org/ontomermaid/doc/id/5506d2e4-5299-4430-8f12-462196ab1213> a mermaid:Code ;
+        prov:wasDerivedFrom sh:path,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Parameterizable -- sh:parameter --> http://www.w3.org/ns/shacl#Parameter" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:path --> http://www.w3.org/2000/01/rdf-schema#Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/d43f9d8e-906b-43ea-82be-abd5d0fe88c1> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:PropertyShape,
+    <https://mermaid.org/ontomermaid/doc/id/55a9c71d-f48d-496a-bbec-8d1a3a3fe395> a mermaid:Code ;
+        prov:wasDerivedFrom sh:Rule,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
+        mermaid:fragment """http://www.w3.org/ns/shacl#Rule((sh:Rule)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/d4887b8d-2464-4c21-9143-6f744948b1a7> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:maxExclusive,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:maxExclusive --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d5afbc7e-0659-4ca4-a63e-d8f32df20859> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:nodes,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:nodes --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d96e9252-8434-4211-b585-e03e5ada4548> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:targetClass,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetClass --> http://www.w3.org/2000/01/rdf-schema#Class" .
-
-    <https://mermaid.org/ontomermaid/doc/id/dab98ec3-0847-4fcf-8e7a-df556fe3d9b9> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:flags,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:flags --> http://www.w3.org/2001/XMLSchema#string" .
-
-    <https://mermaid.org/ontomermaid/doc/id/dbb99884-31a5-4798-ac63-d27a92df948a> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:construct,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLConstructExecutable -- sh:construct --> http://www.w3.org/2001/XMLSchema#string" .
-
-    <https://mermaid.org/ontomermaid/doc/id/dbd6a3d4-ceaf-4651-9b10-e0f2b10e5c88> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:conforms,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:conforms --> http://www.w3.org/2001/XMLSchema#boolean" .
-
-    <https://mermaid.org/ontomermaid/doc/id/dbee0c2b-175d-4600-8c32-3826bdae3158> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/55b50941-1cfa-4216-b170-28d8e97e046f> a mermaid:Code ;
         prov:wasDerivedFrom sh:namespace,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
         mermaid:fragment "http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:namespace --> http://www.w3.org/2001/XMLSchema#anyURI" .
 
-    <https://mermaid.org/ontomermaid/doc/id/dc2be137-a014-49db-90c6-7d1bce35ff4b> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:TripleRule,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/dc4d2efb-c886-4251-b7f1-f3d30ba3f67e> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:SPARQLAskExecutable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/dc6f2a9f-d447-4ed5-b80b-94f1a4fa9121> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:prefix,
+    <https://mermaid.org/ontomermaid/doc/id/57d2063c-9837-4484-bb2c-fa51179bc1c4> a mermaid:Code ;
+        prov:wasDerivedFrom sh:value,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:prefix --> http://www.w3.org/2001/XMLSchema#string" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:value --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/dd1b3b6a-71f5-4a75-a0f6-4548483436d8> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:SPARQLConstructExecutable,
+    <https://mermaid.org/ontomermaid/doc/id/59d6b7e5-964e-4db8-a2dd-4ebdcfe71e44> a mermaid:Code ;
+        prov:wasDerivedFrom sh:nodes,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:nodes --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5cc6bdc8-5976-416f-8b69-98e6b713e64f> a mermaid:Code ;
+        prov:wasDerivedFrom sh:severity,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:severity --> http://www.w3.org/ns/shacl#Severity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5de2879a-ef21-4a62-bb8a-3ca251db5906> a mermaid:Code ;
+        prov:wasDerivedFrom sh:resultPath,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultPath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5f48de7b-3db6-44ab-9d48-8c57c888d881> a mermaid:Code ;
+        prov:wasDerivedFrom sh:class,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:class --> http://www.w3.org/2000/01/rdf-schema#Class" .
+
+    <https://mermaid.org/ontomermaid/doc/id/6133e00a-20c5-4f13-ae19-aa3f7a6c367a> a mermaid:Code ;
+        prov:wasDerivedFrom sh:languageIn,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:languageIn --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
+
+    <https://mermaid.org/ontomermaid/doc/id/6509b9a4-6ddf-43c1-b944-1729e0503b66> a mermaid:Code ;
+        prov:wasDerivedFrom sh:declare,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:declare --> http://www.w3.org/ns/shacl#PrefixDeclaration" .
+
+    <https://mermaid.org/ontomermaid/doc/id/6545302e-6b69-4b09-b6ac-9342a334b1f9> a mermaid:Code ;
+        prov:wasDerivedFrom sh:result,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:result --> http://www.w3.org/ns/shacl#ValidationResult" .
+
+    <https://mermaid.org/ontomermaid/doc/id/68ff3f7e-97be-4284-b6ff-39f7186b382e> a mermaid:Code ;
+        prov:wasDerivedFrom sh:ask,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLAskExecutable -- sh:ask --> http://www.w3.org/2001/XMLSchema#string" .
+
+    <https://mermaid.org/ontomermaid/doc/id/6a0f9213-11c1-472e-a5f3-a73bffcb8cd7> a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLRule,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
+""",
+            """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/e1b041f2-4a3f-42d0-b5ef-b1f4d57a6d9c> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:uniqueLang,
+    <https://mermaid.org/ontomermaid/doc/id/6b601ab0-ed39-47dc-810a-c90fa642ba44> a mermaid:Code ;
+        prov:wasDerivedFrom sh:minCount,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:uniqueLang --> http://www.w3.org/2001/XMLSchema#boolean" .
+        mermaid:fragment "rdfs:Resource -- sh:minCount --> http://www.w3.org/2001/XMLSchema#integer" .
 
-    <https://mermaid.org/ontomermaid/doc/id/e41e03ff-f6d8-4440-91cc-c7e30b5c7862> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/6e4392bd-49dd-45c4-9a4d-a9b5cf51ea50> a mermaid:Code ;
+        prov:wasDerivedFrom sh:datatype,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:datatype --> http://www.w3.org/2000/01/rdf-schema#Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/6f73cfc3-3734-463a-b3ad-267026c826bd> a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSTarget,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""",
+            """http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/72512c2f-72ef-48dc-a526-4d5c66cfc617> a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLSelectValidator,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+""",
+            """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/76620bae-270f-48ea-b76d-bfc658d6167b> a mermaid:Code ;
         prov:wasDerivedFrom sh:lessThan,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
         mermaid:fragment "rdfs:Resource -- sh:lessThan --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
 
-    <https://mermaid.org/ontomermaid/doc/id/e6b010ab-d791-4a3c-9e54-031370abc6e6> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:shapesGraphWellFormed,
+    <https://mermaid.org/ontomermaid/doc/id/76a4dfd4-42bb-4dc6-9154-a82e66f22f52> a mermaid:Code ;
+        prov:wasDerivedFrom sh:sourceShape,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:shapesGraphWellFormed --> http://www.w3.org/2001/XMLSchema#boolean" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceShape --> http://www.w3.org/ns/shacl#Shape" .
 
-    <https://mermaid.org/ontomermaid/doc/id/eb749a84-d531-4dfe-b10b-969ad4b77983> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:detail,
+    <https://mermaid.org/ontomermaid/doc/id/795e2554-cba9-42f7-8a9c-87c3175187e6> a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetNode,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:detail --> http://www.w3.org/ns/shacl#AbstractResult" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetNode --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/ec45ead4-918d-4b25-bbc5-5028586c7cc1> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:PropertyGroup,
+    <https://mermaid.org/ontomermaid/doc/id/7c0f7cec-fad9-4079-b96a-0b6af88ad62a> a mermaid:Code ;
+        prov:wasDerivedFrom sh:optional,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Parameter -- sh:optional --> http://www.w3.org/2001/XMLSchema#boolean" .
+
+    <https://mermaid.org/ontomermaid/doc/id/7ef281b1-6bb6-425f-acb1-53fe1a2e05b0> a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedValueShapesDisjoint,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShapesDisjoint --> http://www.w3.org/2001/XMLSchema#boolean" .
+
+    <https://mermaid.org/ontomermaid/doc/id/81d33047-a0ad-4c01-b25a-3504ac62233e> a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxInclusive,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:maxInclusive --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/83569c75-b333-45df-80c8-115c8cd4d299> a mermaid:Code ;
+        prov:wasDerivedFrom sh:construct,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLConstructExecutable -- sh:construct --> http://www.w3.org/2001/XMLSchema#string" .
+
+    <https://mermaid.org/ontomermaid/doc/id/837f5ad1-5ecb-46b3-9f7f-c6c0a65d923b> a mermaid:Code ;
+        prov:wasDerivedFrom sh:alternativePath,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:alternativePath --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
+
+    <https://mermaid.org/ontomermaid/doc/id/838b7c88-dd4c-4084-8a15-56e29bd9e06f> a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSExecutable,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyGroup((sh:PropertyGroup)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/ee539b61-f3b0-4923-8be3-62c8601ba5a8> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/87a7bb33-ddc1-471e-b097-97c034f299ee> a mermaid:Code ;
         prov:wasDerivedFrom sh:resultMessage,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
         mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultMessage --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/f0828e44-0b29-48f5-9947-64b4a36568ee> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:Function,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Function((sh:Function)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f2f5dec4-0cd2-4663-a6bd-54fa92654ad9> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/89e958fb-cee7-4a2e-9b63-4926d0668ba7> a mermaid:Code ;
         prov:wasDerivedFrom sh:Shape,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
         mermaid:fragment """http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/f5c3facb-59a7-4510-a251-d7115e8361a3> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:sourceConstraint,
+    <https://mermaid.org/ontomermaid/doc/id/8a787cd9-531d-40bc-ac8b-208fb5fedb40> a mermaid:Code ;
+        prov:wasDerivedFrom sh:zeroOrMorePath,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraint --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- sh:zeroOrMorePath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/f6079257-a86e-47ec-8fdb-cf662f2ec380> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:hasValue,
+    <https://mermaid.org/ontomermaid/doc/id/903212ab-0b4c-46bc-8f7a-f60b58b231fc> a mermaid:Code ;
+        prov:wasDerivedFrom sh:filterShape,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:hasValue --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- sh:filterShape --> http://www.w3.org/ns/shacl#Shape" .
 
-    <https://mermaid.org/ontomermaid/doc/id/f8c98ce9-93e2-4c7a-89fe-f26700271120> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:select,
+    <https://mermaid.org/ontomermaid/doc/id/90476487-f0af-4ae0-98dc-718c5b72d37d> a mermaid:Code ;
+        prov:wasDerivedFrom sh:suggestedShapesGraph,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectExecutable -- sh:select --> http://www.w3.org/2001/XMLSchema#string" .
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:suggestedShapesGraph --> http://www.w3.org/2002/07/owl#Ontology" .
 
-    <https://mermaid.org/ontomermaid/doc/id/f8eff867-b511-4d0d-ae93-3c2e7899591e> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:ask,
+    <https://mermaid.org/ontomermaid/doc/id/9099c416-9b32-4f43-ab55-fb0d0bc9c95f> a mermaid:Code ;
+        prov:wasDerivedFrom sh:jsLibrary,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLAskExecutable -- sh:ask --> http://www.w3.org/2001/XMLSchema#string" .
+        mermaid:fragment "rdfs:Resource -- sh:jsLibrary --> http://www.w3.org/ns/shacl#JSLibrary" .
 
-    <https://mermaid.org/ontomermaid/doc/id/fa778a2e-8162-47b3-918f-f05f1a30e7be> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:resultPath,
+    <https://mermaid.org/ontomermaid/doc/id/91e14d7b-e5dd-4db6-9424-b6952206ab8f> a mermaid:Code ;
+        prov:wasDerivedFrom sh:returnType,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultPath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#Function -- sh:returnType --> http://www.w3.org/2000/01/rdf-schema#Class" .
 
-    <https://mermaid.org/ontomermaid/doc/id/fc17a7c1-62b3-4421-8b63-1ef02a843152> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom sh:deactivated,
+    <https://mermaid.org/ontomermaid/doc/id/94c7e510-4bde-41d9-9558-0ea3dcfb42da> a mermaid:Code ;
+        prov:wasDerivedFrom sh:property,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:deactivated --> http://www.w3.org/2001/XMLSchema#boolean" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:property --> http://www.w3.org/ns/shacl#PropertyShape" .
 
-    <https://mermaid.org/ontomermaid/doc/id/ffb4330a-0509-46c8-89b4-f4626933bb98> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/950e872a-3841-4b98-8073-2d240eb5ca49> a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxCount,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:maxCount --> http://www.w3.org/2001/XMLSchema#integer" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9583519a-0af4-4006-86d3-95644cc523a3> a mermaid:Code ;
+        prov:wasDerivedFrom sh:ResultAnnotation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/96cabd81-ae5d-4be6-ade0-0ea800710f5f> a mermaid:Code ;
+        prov:wasDerivedFrom sh:Function,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Function((sh:Function)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9728f0e9-af50-4842-8647-b898c8ee7a5d> a mermaid:Code ;
+        prov:wasDerivedFrom sh:not,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:not --> http://www.w3.org/ns/shacl#Shape" .
+
+    <https://mermaid.org/ontomermaid/doc/id/982ba238-a674-4611-b9c9-c07797b239fd> a mermaid:Code ;
+        prov:wasDerivedFrom sh:NodeKind,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/982f30c4-d503-4d24-8272-cc6752168c8b> a mermaid:Code ;
+        prov:wasDerivedFrom sh:condition,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Rule -- sh:condition --> http://www.w3.org/ns/shacl#Shape" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9a091da7-34f7-4f14-8077-ca51de839e3e> a mermaid:Code ;
+        prov:wasDerivedFrom sh:sparql,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:sparql --> http://www.w3.org/ns/shacl#SPARQLConstraint" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9ac4824c-e022-414c-a8e0-9fd2905ac743> a mermaid:Code ;
+        prov:wasDerivedFrom sh:description,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:description --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9f8643ce-b2d1-40ed-9d35-06e12bbe0335> a mermaid:Code ;
+        prov:wasDerivedFrom sh:Parameterizable,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a77634a0-6acf-4f02-95a7-0103d49a31b3> a mermaid:Code ;
         prov:wasDerivedFrom sh:ValidationResult,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
         mermaid:fragment """http://www.w3.org/ns/shacl#ValidationResult((sh:ValidationResult)) -- subClassOf --> http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult))
 """ .
+
+    <https://mermaid.org/ontomermaid/doc/id/a854bb87-a2bb-4897-b6d6-f760dbb720b9> a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxExclusive,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:maxExclusive --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a9ecb1a9-38fe-4fbf-ab05-65982e114b6f> a mermaid:Code ;
+        prov:wasDerivedFrom sh:deactivated,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:deactivated --> http://www.w3.org/2001/XMLSchema#boolean" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ad20d6bb-0236-4969-9aef-948fc12b21cf> a mermaid:Code ;
+        prov:wasDerivedFrom sh:PropertyGroup,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyGroup((sh:PropertyGroup)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/add95add-5c9f-4e02-bff9-fed5c73816a5> a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetClass,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetClass --> http://www.w3.org/2000/01/rdf-schema#Class" .
+
+    <https://mermaid.org/ontomermaid/doc/id/adfc72a7-6804-434c-b5da-6eab1ce57dc0> a mermaid:Code ;
+        prov:wasDerivedFrom sh:Severity,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Severity((sh:Severity)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ae4ae1ab-b069-4b94-b7d0-e418f9b934a6> a mermaid:Code ;
+        prov:wasDerivedFrom sh:resultAnnotation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectValidator -- sh:resultAnnotation --> http://www.w3.org/ns/shacl#ResultAnnotation" .
+
+    <https://mermaid.org/ontomermaid/doc/id/aee767d0-50a2-4ce4-a563-af36739e60ce> a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLUpdateExecutable,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLUpdateExecutable((sh:SPARQLUpdateExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b05067fd-e52d-43f7-a39f-bac6b9aaa696> a mermaid:Code ;
+        prov:wasDerivedFrom sh:nodeValidator,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:nodeValidator --> http://www.w3.org/ns/shacl#Validator" .
+
+    <https://mermaid.org/ontomermaid/doc/id/bba04023-c68d-495c-9c44-cfe3472b289f> a mermaid:Code ;
+        prov:wasDerivedFrom sh:detail,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:detail --> http://www.w3.org/ns/shacl#AbstractResult" .
+
+    <https://mermaid.org/ontomermaid/doc/id/bf5b5601-3619-4979-8c1f-3ddc5a48b566> a mermaid:Code ;
+        prov:wasDerivedFrom sh:predicate,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:predicate --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c059796b-c8fb-4f14-9557-9f5ae1fab13b> a mermaid:Code ;
+        prov:wasDerivedFrom sh:propertyValidator,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:propertyValidator --> http://www.w3.org/ns/shacl#Validator" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c23cd94c-4843-4da2-a78c-351bd23a43ef> a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetObjectsOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetObjectsOf --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c74c33ef-a64a-4c0a-88a2-4eea40fd3416> a mermaid:Code ;
+        prov:wasDerivedFrom sh:equals,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:equals --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c8201b59-f2a6-4d63-b115-41911f3d812a> a mermaid:Code ;
+        prov:wasDerivedFrom sh:resultSeverity,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultSeverity --> http://www.w3.org/ns/shacl#Severity" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ca30954b-b695-4f71-bc5e-902b862cc212> a mermaid:Code ;
+        prov:wasDerivedFrom sh:Parameter,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Parameter((sh:Parameter)) -- subClassOf --> http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ca640de9-e6c1-4345-8ac6-9532a38fde72> a mermaid:Code ;
+        prov:wasDerivedFrom sh:annotationValue,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationValue --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/cad8d7c3-88dd-4b74-8fbf-2ea17c5af68f> a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSFunction,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
+""",
+            """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/cbb6bdf9-02e5-460c-9980-adc28921c861> a mermaid:Code ;
+        prov:wasDerivedFrom sh:jsFunctionName,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#JSExecutable -- sh:jsFunctionName --> http://www.w3.org/2001/XMLSchema#string" .
+
+    <https://mermaid.org/ontomermaid/doc/id/cbba1864-ca59-4317-a4b3-a472150de15d> a mermaid:Code ;
+        prov:wasDerivedFrom sh:minExclusive,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:minExclusive --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ccf65ddc-ad47-431f-8130-6849cd3f2d43> a mermaid:Code ;
+        prov:wasDerivedFrom sh:rule,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:rule --> http://www.w3.org/ns/shacl#Rule" .
+
+    <https://mermaid.org/ontomermaid/doc/id/cd06d33d-9d1d-48b5-8a1a-3478f527614a> a mermaid:Code ;
+        prov:wasDerivedFrom sh:object,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:object --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/cd82423d-9e12-46eb-8e28-5812cd74e7e4> a mermaid:Code ;
+        prov:wasDerivedFrom sh:conforms,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:conforms --> http://www.w3.org/2001/XMLSchema#boolean" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d0c9d899-c62b-49a5-84cf-2f24a23bba84> a mermaid:Code ;
+        prov:wasDerivedFrom sh:prefixes,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLExecutable -- sh:prefixes --> http://www.w3.org/2002/07/owl#Ontology" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d3e5dd39-c861-4252-af45-8c0c0c4d3d06> a mermaid:Code ;
+        prov:wasDerivedFrom sh:and,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:and --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d55247d1-fb6d-4d25-b244-70200bebc932> a mermaid:Code ;
+        prov:wasDerivedFrom sh:in,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:in --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d55e3a9b-eb8e-429d-86cc-82f4a1e4aa81> a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLAskExecutable,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d659b11c-d82b-4c6d-8eee-e306cf1f52f4> a mermaid:Code ;
+        prov:wasDerivedFrom sh:sourceConstraintComponent,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraintComponent --> http://www.w3.org/ns/shacl#ConstraintComponent" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d89b4929-df5d-44a1-b1ac-14959403b5bb> a mermaid:Code ;
+        prov:wasDerivedFrom sh:PropertyShape,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/dc68f981-d1eb-4ea7-a3cc-72689a870b2d> a mermaid:Code ;
+        prov:wasDerivedFrom sh:NodeShape,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#NodeShape((sh:NodeShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/dd61725e-6790-4c64-aedc-d55611044a0c> a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLAskValidator,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
+""",
+            """http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/dd652991-fe8d-4281-89b8-2d41d6aa4d87> a mermaid:Code ;
+        prov:wasDerivedFrom sh:hasValue,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:hasValue --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ddc97a3e-456d-42fb-a219-4365b1e99883> a mermaid:Code ;
+        prov:wasDerivedFrom sh:oneOrMorePath,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:oneOrMorePath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/df30c604-1678-4a26-90e2-c63440b6f7c2> a mermaid:Code ;
+        prov:wasDerivedFrom sh:jsLibraryURL,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#JSLibrary -- sh:jsLibraryURL --> http://www.w3.org/2001/XMLSchema#anyURI" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e493181b-bb43-45bc-b8bb-3c960fd1ed6d> a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedMaxCount,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedMaxCount --> http://www.w3.org/2001/XMLSchema#integer" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e4e0d45f-de83-4b37-a2d0-b9fa9dbdeaeb> a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxLength,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:maxLength --> http://www.w3.org/2001/XMLSchema#integer" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e50ad6b2-1c57-451c-9e39-b8a563c35209> a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSTargetType,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""",
+            """http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e725aea6-2fd2-4951-967f-65e4c3425cee> a mermaid:Code ;
+        prov:wasDerivedFrom sh:order,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:order --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e73ba5f3-8706-41de-a6d2-2818192d5205> a mermaid:Code ;
+        prov:wasDerivedFrom sh:entailment,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:entailment --> http://www.w3.org/2000/01/rdf-schema#Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e7dd01b6-f301-44a6-b1b9-b5f75ece65c5> a mermaid:Code ;
+        prov:wasDerivedFrom sh:AbstractResult,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/eb929b74-377a-4cd3-8494-61b6ab28492a> a mermaid:Code ;
+        prov:wasDerivedFrom sh:pattern,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:pattern --> http://www.w3.org/2001/XMLSchema#string" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ec0f5f3e-845b-4db2-8f8c-f116cbaaec65> a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLConstraint,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLConstraint((sh:SPARQLConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ec59d6da-3101-49e2-8000-1c78362ecaf6> a mermaid:Code ;
+        prov:wasDerivedFrom sh:zeroOrOnePath,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:zeroOrOnePath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ef59fd4a-a7d5-4e22-a715-19b6ad8d5be0> a mermaid:Code ;
+        prov:wasDerivedFrom sh:focusNode,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:focusNode --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f037fa7e-56d8-485e-83df-8abb88582a69> a mermaid:Code ;
+        prov:wasDerivedFrom sh:annotationVarName,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationVarName --> http://www.w3.org/2001/XMLSchema#string" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f28aec9b-93c5-41f5-997e-c7a76a165137> a mermaid:Code ;
+        prov:wasDerivedFrom sh:PrefixDeclaration,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f389a6fa-0820-4166-98a3-1e9b8a375b19> a mermaid:Code ;
+        prov:wasDerivedFrom sh:group,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:group --> http://www.w3.org/ns/shacl#PropertyGroup" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f5310e16-b9b1-48e6-bdb5-fb14c0104b67> a mermaid:Code ;
+        prov:wasDerivedFrom sh:expression,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:expression --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f549cb0a-d460-4d52-9725-e7662f36f806> a mermaid:Code ;
+        prov:wasDerivedFrom sh:minLength,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:minLength --> http://www.w3.org/2001/XMLSchema#integer" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f7808aea-bc22-4ff1-a134-867a993d8289> a mermaid:Code ;
+        prov:wasDerivedFrom sh:node,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:node --> http://www.w3.org/ns/shacl#NodeShape" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f9586752-0953-4287-aa4e-bdbeeafd2028> a mermaid:Code ;
+        prov:wasDerivedFrom sh:annotationProperty,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationProperty --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f9b7104d-bdfc-4d16-ae41-1d93cc7dedb7> a mermaid:Code ;
+        prov:wasDerivedFrom sh:uniqueLang,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:uniqueLang --> http://www.w3.org/2001/XMLSchema#boolean" .
+
+    <https://mermaid.org/ontomermaid/doc/id/fadc96cc-f5d8-4779-8bd8-f9dae9e8364f> a mermaid:Code ;
+        prov:wasDerivedFrom sh:minInclusive,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:minInclusive --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/faf68891-4c56-49b0-a77d-fd34de372f13> a mermaid:Code ;
+        prov:wasDerivedFrom sh:flags,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:flags --> http://www.w3.org/2001/XMLSchema#string" .
+
+    <https://mermaid.org/ontomermaid/doc/id/fe0aa648-3e0b-4445-8476-d49bcc018a6c> a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedMinCount,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedMinCount --> http://www.w3.org/2001/XMLSchema#integer" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ff5a1f97-7d18-4aee-bb9d-93b1b3d2a0c3> a mermaid:Code ;
+        prov:wasDerivedFrom sh:intersection,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- sh:intersection --> rdfs:Resource" .
 
     sh:AndConstraintComponent-and a sh:Parameter ;
         rdfs:isDefinedBy sh: ;
@@ -1395,7 +1400,7 @@
 
     sh:NodeKindConstraintComponent-nodeKind a sh:Parameter ;
         rdfs:isDefinedBy sh: ;
-        sh:in _:n1ef4144a89e942f9aba5b25119b38733b2 ;
+        sh:in _:nbec70d68af4249909277a286db7389b2b2 ;
         sh:maxCount 1 ;
         sh:path sh:nodeKind .
 
@@ -2115,28 +2120,28 @@
     sh: a owl:Ontology ;
         rdfs:label "W3C Shapes Constraint Language (SHACL) Vocabulary"@en ;
         rdfs:comment "This vocabulary defines terms used in SHACL, the W3C Shapes Constraint Language."@en ;
-        sh:declare _:n1ef4144a89e942f9aba5b25119b38733b1 ;
+        sh:declare _:nbec70d68af4249909277a286db7389b2b1 ;
         sh:suggestedShapesGraph <http://www.w3.org/ns/shacl-shacl#> .
 
-    _:n1ef4144a89e942f9aba5b25119b38733b1 sh:namespace "http://www.w3.org/ns/shacl#" ;
+    _:nbec70d68af4249909277a286db7389b2b1 sh:namespace "http://www.w3.org/ns/shacl#" ;
         sh:prefix "sh" .
 
-    _:n1ef4144a89e942f9aba5b25119b38733b2 rdf:first sh:BlankNode ;
-        rdf:rest _:n1ef4144a89e942f9aba5b25119b38733b3 .
+    _:nbec70d68af4249909277a286db7389b2b2 rdf:first sh:BlankNode ;
+        rdf:rest _:nbec70d68af4249909277a286db7389b2b3 .
 
-    _:n1ef4144a89e942f9aba5b25119b38733b3 rdf:first sh:IRI ;
-        rdf:rest _:n1ef4144a89e942f9aba5b25119b38733b4 .
+    _:nbec70d68af4249909277a286db7389b2b3 rdf:first sh:IRI ;
+        rdf:rest _:nbec70d68af4249909277a286db7389b2b4 .
 
-    _:n1ef4144a89e942f9aba5b25119b38733b4 rdf:first sh:Literal ;
-        rdf:rest _:n1ef4144a89e942f9aba5b25119b38733b5 .
+    _:nbec70d68af4249909277a286db7389b2b4 rdf:first sh:Literal ;
+        rdf:rest _:nbec70d68af4249909277a286db7389b2b5 .
 
-    _:n1ef4144a89e942f9aba5b25119b38733b5 rdf:first sh:BlankNodeOrIRI ;
-        rdf:rest _:n1ef4144a89e942f9aba5b25119b38733b6 .
+    _:nbec70d68af4249909277a286db7389b2b5 rdf:first sh:BlankNodeOrIRI ;
+        rdf:rest _:nbec70d68af4249909277a286db7389b2b6 .
 
-    _:n1ef4144a89e942f9aba5b25119b38733b6 rdf:first sh:BlankNodeOrLiteral ;
-        rdf:rest _:n1ef4144a89e942f9aba5b25119b38733b7 .
+    _:nbec70d68af4249909277a286db7389b2b6 rdf:first sh:BlankNodeOrLiteral ;
+        rdf:rest _:nbec70d68af4249909277a286db7389b2b7 .
 
-    _:n1ef4144a89e942f9aba5b25119b38733b7 rdf:first sh:IRIOrLiteral ;
+    _:nbec70d68af4249909277a286db7389b2b7 rdf:first sh:IRIOrLiteral ;
         rdf:rest () .
 }
 
