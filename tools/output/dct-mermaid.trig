@@ -2,6 +2,7 @@
 @prefix dcam: <http://purl.org/dc/dcam/> .
 @prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix doc: <https://example.org/mermaid/id/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix mermaid: <https://mermaid.org/ontomermaid/model/def/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -218,459 +219,463 @@
         rdfs:isDefinedBy dcterms: ;
         rdfs:seeAlso <http://www.udcc.org/> .
 
-    <https://mermaid.org/ontomermaid/doc/id/06b2fb2f-03ed-40c5-9858-262f3220b515> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:dateCopyrighted,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/dateCopyrighted --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+    doc: a mermaid:Generation ;
+        mermaid:documentLanguage "en" ;
+        mermaid:documentNamespace "https://example.org/mermaid/id/" .
 
-    <https://mermaid.org/ontomermaid/doc/id/07fc4a58-6556-4d25-b791-97347aa33c24> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:hasPart,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/hasPart --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/0823e45e-6fdf-48c8-83d6-7e4c7c94ab2b> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:available,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/available --> http://www.w3.org/2000/01/rdf-schema#Literal" .
-
-    <https://mermaid.org/ontomermaid/doc/id/09980daf-b7da-45b8-a8f1-b0a00dd6fc74> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:Jurisdiction,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://purl.org/dc/terms/Jurisdiction((http://purl.org/dc/terms/Jurisdiction)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((http://purl.org/dc/terms/LocationPeriodOrJurisdiction))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/10c4fa42-0e3d-4789-a0fd-ec882a446755> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:ISO639-2,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/ISO639-2[http://purl.org/dc/terms/ISO639-2]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/15848d13-133c-4a17-a3d5-f28d1bbdffb2> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:relation,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/relation --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/1b767c1d-1be3-43c1-b432-232cff401535> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:BibliographicResource,
-            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/BibliographicResource((http://purl.org/dc/terms/BibliographicResource))" .
-
-    <https://mermaid.org/ontomermaid/doc/id/1cee0295-d7d4-447f-a9f9-fa79ca084a83> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:requires,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/requires --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/1d11399c-3572-4106-a8b2-dc3d71dedc3c> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:format,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/format --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/1d5ccf91-14ee-421a-8804-e67adf305b54> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:creator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/creator --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/1f07179e-3b33-4f8d-935e-0a27c053c9ca> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:PhysicalResource,
-            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/PhysicalResource((http://purl.org/dc/terms/PhysicalResource))" .
-
-    <https://mermaid.org/ontomermaid/doc/id/26f8b6c1-446f-4be1-8a15-bba73f4b023d> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:title,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/title --> http://www.w3.org/2000/01/rdf-schema#Literal" .
-
-    <https://mermaid.org/ontomermaid/doc/id/28843454-664d-40d5-be43-ffa72b421bc7> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/0512bbf9-c941-4483-992d-67bc22a57985> a mermaid:Code ;
         prov:wasDerivedFrom dcterms:PeriodOfTime,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
         mermaid:fragment """http://purl.org/dc/terms/PeriodOfTime((http://purl.org/dc/terms/PeriodOfTime)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((http://purl.org/dc/terms/LocationPeriodOrJurisdiction))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/297cdedb-b88c-45ab-b6c8-09d726200a43> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:spatial,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/spatial --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/2f4eb00f-a6fc-4a32-a226-e99475f47d57> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:isReferencedBy,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isReferencedBy --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/2fcc983b-d905-48ab-a774-e6b8b70c1bca> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:MethodOfInstruction,
-            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/MethodOfInstruction((http://purl.org/dc/terms/MethodOfInstruction))" .
-
-    <https://mermaid.org/ontomermaid/doc/id/30a414a6-b40b-4c47-a0f1-b89dda3e4476> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:MediaTypeOrExtent,
-            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/MediaTypeOrExtent((http://purl.org/dc/terms/MediaTypeOrExtent))" .
-
-    <https://mermaid.org/ontomermaid/doc/id/37a3d36f-8303-4554-9bee-4ff7bb04971b> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:educationLevel,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/educationLevel --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/3d7ae843-e805-47db-80ea-a01d4d915824> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:rights,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/rights --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/3db724f7-43dd-469e-8085-0cf2bae70dc0> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:ISO3166,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/ISO3166[http://purl.org/dc/terms/ISO3166]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/40809754-9600-41a6-ad6a-21024a140b9b> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:RFC4646,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/RFC4646[http://purl.org/dc/terms/RFC4646]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/40c612aa-b79f-4316-9a4d-b8b42423f33b> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:language,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/language --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/48b3c128-f6f7-44f6-9419-ec976994cc5b> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:date,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/date --> http://www.w3.org/2000/01/rdf-schema#Literal" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4b1ec348-4168-422d-8f75-3930797c8109> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:URI,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/URI[http://purl.org/dc/terms/URI]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4da140eb-5047-4236-86ef-c68e9f48f895> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:isPartOf,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isPartOf --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/565549e9-62a4-416c-8228-fb3b09229935> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:issued,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/issued --> http://www.w3.org/2000/01/rdf-schema#Literal" .
-
-    <https://mermaid.org/ontomermaid/doc/id/5fddba09-8ba7-452b-8e6b-f15aa2d758d9> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:isFormatOf,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isFormatOf --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/64eaa53d-1fc4-4a06-9512-8d2bcdfa99c8> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:isVersionOf,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isVersionOf --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/687dcaa0-0d18-47c1-b086-8443f1543780> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:created,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/created --> http://www.w3.org/2000/01/rdf-schema#Literal" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6b97c338-e960-4d33-a8de-ab11535adc87> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:RightsStatement,
-            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/RightsStatement((http://purl.org/dc/terms/RightsStatement))" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6d26fc49-419f-4cc6-aab8-be9ab6fb894e> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:audience,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/audience --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6e41d645-8161-45d0-99cf-da1aceab0f75> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:bibliographicCitation,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/bibliographicCitation --> http://www.w3.org/2000/01/rdf-schema#Literal" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6e671160-10e7-4eb9-893a-71ebf72856d2> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:RFC3066,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/RFC3066[http://purl.org/dc/terms/RFC3066]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/720cc2f8-0687-4828-a68c-65fcebc3b7d3> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:RFC1766,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/RFC1766[http://purl.org/dc/terms/RFC1766]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/76387fcd-5fb4-4090-8690-aa71a1e73011> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:hasFormat,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/hasFormat --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/78727b79-0806-4ca4-9ff5-5ae08fe9049f> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:type,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/type --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/7bbd926b-0422-4f56-9701-1d4b14a056eb> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:hasVersion,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/hasVersion --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/7be76e59-f7fb-4529-a99f-8e079cf88a78> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:SizeOrDuration,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://purl.org/dc/terms/SizeOrDuration((http://purl.org/dc/terms/SizeOrDuration)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((http://purl.org/dc/terms/MediaTypeOrExtent))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/847eb635-e6ab-4218-b1b5-d1331e108f9b> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:PhysicalMedium,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://purl.org/dc/terms/PhysicalMedium((http://purl.org/dc/terms/PhysicalMedium)) -- subClassOf --> http://purl.org/dc/terms/MediaType((http://purl.org/dc/terms/MediaType))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/893ead47-d4c0-4463-945e-15292b14cad0> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:replaces,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/replaces --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/8a8baf69-fbd7-4d0f-9105-f90734407af9> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:Policy,
-            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/Policy((http://purl.org/dc/terms/Policy))" .
-
-    <https://mermaid.org/ontomermaid/doc/id/8bb0d4a7-21ad-41d5-ba08-519a479d5e0d> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:isReplacedBy,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isReplacedBy --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/8bc962d9-3dc8-4c92-a741-e95752edf7ae> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:Point,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/Point[http://purl.org/dc/terms/Point]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/91515cc2-d17e-4582-8f96-483ade8b7f30> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:accrualMethod,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://purl.org/dc/dcmitype/Collection -- http://purl.org/dc/terms/accrualMethod --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/92671baa-589c-48bc-ba89-366b931990e2> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:isRequiredBy,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isRequiredBy --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/92c82068-de34-48b2-8ea3-1582d1734c2c> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:abstract,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/abstract --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9339129b-62af-48d1-8557-9a0ff00e4890> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:coverage,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/coverage --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/992f58bf-2b4e-4bd1-80a3-0493e1fb3f08> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:Frequency,
-            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/Frequency((http://purl.org/dc/terms/Frequency))" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9a77ee3e-8bc2-4651-a78c-b93f3108420c> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:license,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/license --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9c91b1aa-e7f0-4ed0-a916-bc9818123de6> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:Period,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/Period[http://purl.org/dc/terms/Period]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9d30bfb1-e480-483e-8a40-a43a51f9dfc8> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:accrualPolicy,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://purl.org/dc/dcmitype/Collection -- http://purl.org/dc/terms/accrualPolicy --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/a0c4177d-a633-46f6-9653-7e3ddb3d5547> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:Location,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://purl.org/dc/terms/Location((http://purl.org/dc/terms/Location)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((http://purl.org/dc/terms/LocationPeriodOrJurisdiction))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/a7180daa-87d1-424f-85a9-f51ccbb29740> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:accessRights,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/accessRights --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ab85193a-4cea-463a-ab5f-0c34c07ef05f> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:alternative,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/alternative --> http://www.w3.org/2000/01/rdf-schema#Literal" .
-
-    <https://mermaid.org/ontomermaid/doc/id/acd9ab58-20cd-4324-bbaa-edeb937c32d4> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:rightsHolder,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/rightsHolder --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ae99b4ae-8403-4ca4-a099-a87c0758ae9c> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:medium,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/medium --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/b65858d4-cee6-4796-9288-8df5bbf42191> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:valid,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/valid --> http://www.w3.org/2000/01/rdf-schema#Literal" .
-
-    <https://mermaid.org/ontomermaid/doc/id/b6f7ce1f-4267-4953-96e4-bbcaa5988210> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:provenance,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/provenance --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/b93f636c-736d-4a2e-8169-90b4e074bdd3> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:LocationPeriodOrJurisdiction,
-            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/LocationPeriodOrJurisdiction((http://purl.org/dc/terms/LocationPeriodOrJurisdiction))" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ba10bb4a-2b4f-42b5-934c-7e35f31cd68e> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:FileFormat,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://purl.org/dc/terms/FileFormat((http://purl.org/dc/terms/FileFormat)) -- subClassOf --> http://purl.org/dc/terms/MediaType((http://purl.org/dc/terms/MediaType))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/c0ad5b2a-f902-4971-80b2-21883bb7136e> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:MediaType,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://purl.org/dc/terms/MediaType((http://purl.org/dc/terms/MediaType)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((http://purl.org/dc/terms/MediaTypeOrExtent))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/c8eaf9f3-c24a-49f0-9e6f-3b5b58a8ce73> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/052d28b1-73c9-4956-ac36-4034093174ba> a mermaid:Code ;
         prov:wasDerivedFrom dcterms:tableOfContents,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
         mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/tableOfContents --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/c929853d-73c7-4996-b86e-ddc26666b833> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:instructionalMethod,
+    <https://mermaid.org/ontomermaid/doc/id/06a97685-69a6-446c-b426-759e8ad37b19> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:educationLevel,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/instructionalMethod --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/educationLevel --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/cb3ac61c-191d-4309-9887-1e62ba58efb5> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:Agent,
-            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/Agent((http://purl.org/dc/terms/Agent))" .
-
-    <https://mermaid.org/ontomermaid/doc/id/cc46ea3e-753b-4c55-9642-4eaf359827b5> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:conformsTo,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/conformsTo --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d0e5b4a0-7f4e-4afa-9ae8-50a62e2f4dc3> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:modified,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/modified --> http://www.w3.org/2000/01/rdf-schema#Literal" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d5dbc7c1-1508-4649-adc1-21416d7e9f44> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:Box,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/Box[http://purl.org/dc/terms/Box]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d82286c4-6b58-4d18-9b81-17dbb390a9f8> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:extent,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/extent --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d8a71659-5523-471f-9b3d-274be9b50567> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:mediator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/mediator --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d991ff7f-4bd5-4192-949a-6174d1f61f04> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:ISO639-3,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/ISO639-3[http://purl.org/dc/terms/ISO639-3]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/dcb004ce-30aa-49eb-9eb8-91937f9a2c21> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:W3CDTF,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/W3CDTF[http://purl.org/dc/terms/W3CDTF]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/dd1575a0-8bab-4bd7-8974-f0b009ee44f6> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:ProvenanceStatement,
-            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/ProvenanceStatement((http://purl.org/dc/terms/ProvenanceStatement))" .
-
-    <https://mermaid.org/ontomermaid/doc/id/dff0998b-cae7-4d8d-8511-8070b3f2fc4c> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:RFC5646,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
-        mermaid:fragment "http://purl.org/dc/terms/RFC5646[http://purl.org/dc/terms/RFC5646]:::Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/e49a3cc3-fd5a-4955-902f-c93bae4da584> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:AgentClass,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://purl.org/dc/terms/AgentClass((http://purl.org/dc/terms/AgentClass)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((http://www.w3.org/2000/01/rdf-schema#Class))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/e5f5db49-54cb-4093-880b-322cba13bd45> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:identifier,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/identifier --> http://www.w3.org/2000/01/rdf-schema#Literal" .
-
-    <https://mermaid.org/ontomermaid/doc/id/e7a19232-ed75-4340-8b0d-6de180bf3f36> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:accrualPeriodicity,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://purl.org/dc/dcmitype/Collection -- http://purl.org/dc/terms/accrualPeriodicity --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/e991f0a3-a4bd-4b5d-bdfa-3ce61953dbea> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:temporal,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/temporal --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f04aa2f4-0f8d-494c-a083-8d9bf57572c3> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:contributor,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/contributor --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f087d9a5-7e3d-4430-9474-5a23ac5603b1> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:Standard,
-            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/Standard((http://purl.org/dc/terms/Standard))" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f153b0dc-005d-47a3-8df1-c9b52cb26fc1> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:source,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/source --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f2c18c8e-fe54-4d3b-9ac2-dc94717465b7> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:subject,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/subject --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f52aa0d6-6899-46da-b7a9-8f6e5410ce2a> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:references,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/references --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f6f595f2-10ed-4f86-936f-f764085e27e4> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/0a3ef4ed-1638-4d40-a3ad-be17724c9989> a mermaid:Code ;
         prov:wasDerivedFrom dcterms:LicenseDocument,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
         mermaid:fragment """http://purl.org/dc/terms/LicenseDocument((http://purl.org/dc/terms/LicenseDocument)) -- subClassOf --> http://purl.org/dc/terms/RightsStatement((http://purl.org/dc/terms/RightsStatement))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/f9e09302-82f8-4e96-9aa1-d8c2edbf9bea> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:description,
+    <https://mermaid.org/ontomermaid/doc/id/1220d12c-60ba-44cc-b8a0-ad7252431e07> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:license,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/description --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/license --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/fa5b52e3-0e55-4399-af4c-91ba74b523f3> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:LinguisticSystem,
+    <https://mermaid.org/ontomermaid/doc/id/1488d8a1-92b7-4566-9728-24991802777c> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:dateCopyrighted,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/dateCopyrighted --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/1699ca87-05ec-4c4a-9066-b6c7825cebad> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:medium,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/medium --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/176ecab3-a6bb-4a4f-b9d3-9f3d4ff5cfd8> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:isPartOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isPartOf --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/1c3c2b65-88f0-4b32-b9b9-814d812f3993> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:Agent,
             <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
-        mermaid:fragment "http://purl.org/dc/terms/LinguisticSystem((http://purl.org/dc/terms/LinguisticSystem))" .
+        mermaid:fragment "http://purl.org/dc/terms/Agent((http://purl.org/dc/terms/Agent))" .
 
-    <https://mermaid.org/ontomermaid/doc/id/fb634a1c-2b1d-448b-aeae-a687d4ba23d3> a <https://www.w3.org/html/model/def/Text> ;
-        prov:wasDerivedFrom dcterms:publisher,
+    <https://mermaid.org/ontomermaid/doc/id/1e1e4b9a-441a-46af-bce1-c01a945564b4> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:created,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/publisher --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/created --> http://www.w3.org/2000/01/rdf-schema#Literal" .
 
-    <https://mermaid.org/ontomermaid/doc/id/fcdec3ae-7719-44b0-9ec4-776c7d9573db> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/1e59771f-1e6b-4df6-81b8-ade1a34edf14> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:Location,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/Location((http://purl.org/dc/terms/Location)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((http://purl.org/dc/terms/LocationPeriodOrJurisdiction))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/1eef90e2-9896-44f5-8f01-03c6219aff64> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:subject,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/subject --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2062c292-9efe-4168-92e1-dc81e869834a> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:PhysicalMedium,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/PhysicalMedium((http://purl.org/dc/terms/PhysicalMedium)) -- subClassOf --> http://purl.org/dc/terms/MediaType((http://purl.org/dc/terms/MediaType))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/20b224c7-37e5-4fae-a3d4-2251f6fcb881> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:RFC4646,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC4646[http://purl.org/dc/terms/RFC4646]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/27822cff-e6ab-41d8-899e-30497dc844ea> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:hasFormat,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/hasFormat --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/28c734b5-eba2-4410-9612-645e4b448787> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:isReferencedBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isReferencedBy --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/29d64d4c-824a-49b9-9907-0fe5701944f7> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:isVersionOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isVersionOf --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2a61365a-165b-42b1-a977-ac443f26fd32> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:hasVersion,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/hasVersion --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2a6cc7a7-4e8d-4379-b0ff-7f79fce58180> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:issued,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/issued --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/2aed6e52-216e-4614-ac65-1eb53cad3660> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:valid,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/valid --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/32ade9ac-ec1d-49d8-9bb7-ac98b0691fb4> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:available,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/available --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/3395d731-36af-40c4-b911-239252e18b2b> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:BibliographicResource,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/BibliographicResource((http://purl.org/dc/terms/BibliographicResource))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/3728ecb0-8c14-48ab-9e72-04aed15bd19e> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:Policy,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/Policy((http://purl.org/dc/terms/Policy))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/3ba6a57d-beef-4308-b516-5bb8cc0bd2a8> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:RFC5646,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC5646[http://purl.org/dc/terms/RFC5646]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/3c8dba34-396a-4160-b641-f6225b563d33> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:Standard,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/Standard((http://purl.org/dc/terms/Standard))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/3dc1d5c3-a132-4811-bc2b-c13e6b5fe61a> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:accrualPeriodicity,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://purl.org/dc/dcmitype/Collection -- http://purl.org/dc/terms/accrualPeriodicity --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/40b9ebea-ddb4-4864-afe3-0bad425bec56> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:format,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/format --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/426b2d09-c0b6-4f28-a400-09081039b740> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:Period,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/Period[http://purl.org/dc/terms/Period]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4571f18c-9484-422c-b177-ff7c2393fa25> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:abstract,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/abstract --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4da0cb8c-caed-47d8-b2c1-6674651bd9f4> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:ISO639-3,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/ISO639-3[http://purl.org/dc/terms/ISO639-3]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/4eceb438-faad-49e4-80d8-484cd4c4fdf9> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:W3CDTF,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/W3CDTF[http://purl.org/dc/terms/W3CDTF]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/53184009-dc02-4422-858e-8bd17cd876b6> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:MediaType,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/MediaType((http://purl.org/dc/terms/MediaType)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((http://purl.org/dc/terms/MediaTypeOrExtent))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/54472877-d08a-4630-bb05-27b471291fc7> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:MediaTypeOrExtent,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/MediaTypeOrExtent((http://purl.org/dc/terms/MediaTypeOrExtent))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/560ecd7d-6dd9-44a0-b47a-0d0baa30dd50> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:relation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/relation --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/56a5f37a-216a-4715-9290-9a79ba9d41ca> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:contributor,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/contributor --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/572ed73a-13c4-4044-b8cb-6b465238ca38> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:spatial,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/spatial --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/57e777fb-969d-4af8-9cc8-a0f138140197> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:LocationPeriodOrJurisdiction,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/LocationPeriodOrJurisdiction((http://purl.org/dc/terms/LocationPeriodOrJurisdiction))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/595acccb-b337-413b-baf7-2d3d7fa1f705> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:bibliographicCitation,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/bibliographicCitation --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/5966d447-0746-4cad-a99c-40eb25bb1c18> a mermaid:Code ;
         prov:wasDerivedFrom dcterms:dateAccepted,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
         mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/dateAccepted --> http://www.w3.org/2000/01/rdf-schema#Literal" .
 
-    <https://mermaid.org/ontomermaid/doc/id/fdac5377-59b2-4381-a62c-97eb46f57cda> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/5eade581-da35-4395-9b88-838c3ab5ccf6> a mermaid:Code ;
         prov:wasDerivedFrom dcterms:dateSubmitted,
             <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
         mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/dateSubmitted --> http://www.w3.org/2000/01/rdf-schema#Literal" .
 
-    <https://mermaid.org/ontomermaid/doc/id/fdc269d2-b303-49f2-ac55-1d97935d02d0> a <https://www.w3.org/html/model/def/Text> ;
+    <https://mermaid.org/ontomermaid/doc/id/6c78fe80-cc17-48d0-b0ce-e66f0a053876> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:rights,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/rights --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/6de1c7ff-1943-4e22-beb8-cc12052d2533> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:AgentClass,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/AgentClass((http://purl.org/dc/terms/AgentClass)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((http://www.w3.org/2000/01/rdf-schema#Class))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/70405f52-0eb1-469c-8b86-75367614e976> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:mediator,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/mediator --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/7405a981-53b2-45f9-a9af-34b80bfd836e> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:hasPart,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/hasPart --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/793ebced-ae23-40ca-a15d-d9f08f71f163> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:LinguisticSystem,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/LinguisticSystem((http://purl.org/dc/terms/LinguisticSystem))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/7c3fa98a-2673-4322-82cd-8ec369ebd50e> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:FileFormat,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/FileFormat((http://purl.org/dc/terms/FileFormat)) -- subClassOf --> http://purl.org/dc/terms/MediaType((http://purl.org/dc/terms/MediaType))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/7dd42a12-5654-4de2-98a5-0c6ffbba750f> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:instructionalMethod,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/instructionalMethod --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8dd70b1a-397d-4744-b19b-8fd3b40504a2> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:alternative,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/alternative --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/8eac7dce-cc21-4c72-922c-034e6d9d6b65> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:Jurisdiction,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/Jurisdiction((http://purl.org/dc/terms/Jurisdiction)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((http://purl.org/dc/terms/LocationPeriodOrJurisdiction))
+""" .
+
+    <https://mermaid.org/ontomermaid/doc/id/92b09ec0-e70f-4bb6-aad0-b8d6d0fd3ab1> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:audience,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/audience --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9715daad-2e41-4bfd-975f-937f3f80a0f1> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:accrualPolicy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://purl.org/dc/dcmitype/Collection -- http://purl.org/dc/terms/accrualPolicy --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/97a06825-15fd-46b1-a763-61a21ba8a01c> a mermaid:Code ;
         prov:wasDerivedFrom dcterms:MethodOfAccrual,
             <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
         mermaid:fragment "http://purl.org/dc/terms/MethodOfAccrual((http://purl.org/dc/terms/MethodOfAccrual))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/99e1036e-c18d-4025-91fe-5b80435b7cee> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:conformsTo,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/conformsTo --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/99e8cd3b-9ac1-4cde-b0eb-3138fa085dc8> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:accessRights,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/accessRights --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/9c6ebc5f-43f4-408d-a0e5-187fbce2ebfc> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:title,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/title --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a7319472-d234-455e-a645-f220b86de865> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:Point,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/Point[http://purl.org/dc/terms/Point]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/a7e41428-2761-4591-a5a2-083891b3f645> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:RFC3066,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC3066[http://purl.org/dc/terms/RFC3066]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ab3f885d-6c42-432c-bce2-eb19d29287f0> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:accrualMethod,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "http://purl.org/dc/dcmitype/Collection -- http://purl.org/dc/terms/accrualMethod --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/aca34e31-a026-44f8-ba36-96227a27d7aa> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:ISO3166,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/ISO3166[http://purl.org/dc/terms/ISO3166]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ad21c64e-ef59-4fa1-bd76-00e79f42be8f> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:requires,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/requires --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/af8a400e-4582-4676-9e01-e32f19498292> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:rightsHolder,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/rightsHolder --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b28b1104-b2d9-4f12-91c0-613daa548187> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:description,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/description --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b2c05ced-db83-4f98-ae5d-b2895b4d875a> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:publisher,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/publisher --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/b2f65e99-aa4c-48a0-86e1-666d03c3644f> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:ISO639-2,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/ISO639-2[http://purl.org/dc/terms/ISO639-2]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/be856f8b-c567-4053-8cb7-d12b794372dc> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:modified,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/modified --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c337f4c9-de16-4202-857d-934f9ea007ad> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:isFormatOf,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isFormatOf --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c60035f4-4c61-4ec8-896e-d1a47b845dbd> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:isRequiredBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isRequiredBy --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c88597e4-f1c4-4912-ab33-2c606aed8953> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:references,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/references --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/c89f8e51-82a9-43bc-8081-a96ab566718a> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:RightsStatement,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/RightsStatement((http://purl.org/dc/terms/RightsStatement))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d2a6ff2e-fbc9-4dc8-9729-48d4faa3cd07> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:URI,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/URI[http://purl.org/dc/terms/URI]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d44e637b-d0d2-4226-8538-438e5f647081> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:PhysicalResource,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/PhysicalResource((http://purl.org/dc/terms/PhysicalResource))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d49cbd61-b384-472e-9c73-f692a327a148> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:MethodOfInstruction,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/MethodOfInstruction((http://purl.org/dc/terms/MethodOfInstruction))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/d5c6581c-ad02-42c2-a84a-8ba72d5eebdb> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:temporal,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/temporal --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e1549374-dcc3-4ca6-8314-9ad17dc15578> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:coverage,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/coverage --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e1b0ee53-5d66-464f-b225-15654b01369d> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:type,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/type --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e3c59460-4655-4096-97a9-df8a59ba3db6> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:isReplacedBy,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/isReplacedBy --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e4bcfe21-e04b-4e2c-bcd3-8c4353032458> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:ProvenanceStatement,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/ProvenanceStatement((http://purl.org/dc/terms/ProvenanceStatement))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e7de0895-f123-4d50-bf67-3ee4172ade7e> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:replaces,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/replaces --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e8f0e977-ff3e-4415-8e1d-33744c72151a> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:language,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/language --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/e9120e43-b8f9-45b6-a85e-1723eaecbe4b> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:creator,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/creator --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ebae978e-da6a-4985-b8fa-6f9282a54b4b> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:extent,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/extent --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ec80fa78-0e9b-40f0-b719-9dcea74361e5> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:provenance,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/provenance --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/edc5d0bd-a689-4e70-b340-3447d12fc986> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:RFC1766,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC1766[http://purl.org/dc/terms/RFC1766]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/efc093e5-77b4-485f-a760-91f117b2ec2a> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:Box,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_Datatype> ;
+        mermaid:fragment "http://purl.org/dc/terms/Box[http://purl.org/dc/terms/Box]:::Datatype" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f007b618-8ba2-4074-83a2-78141d59d720> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:source,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/source --> rdfs:Resource" .
+
+    <https://mermaid.org/ontomermaid/doc/id/f0bc8366-bc85-48a6-b744-e30c288b38e5> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:date,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/date --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/fce5bd51-911f-458c-9bc3-3d992b47a52c> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:Frequency,
+            <https://mermaid.org/ontomermaid/model/shp/SerializableOwlClass> ;
+        mermaid:fragment "http://purl.org/dc/terms/Frequency((http://purl.org/dc/terms/Frequency))" .
+
+    <https://mermaid.org/ontomermaid/doc/id/fe5143c1-2b36-4597-abc7-e0b16af56125> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:identifier,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+        mermaid:fragment "rdfs:Resource -- http://purl.org/dc/terms/identifier --> http://www.w3.org/2000/01/rdf-schema#Literal" .
+
+    <https://mermaid.org/ontomermaid/doc/id/ff34fa98-edaa-4046-82ac-2f6cee667556> a mermaid:Code ;
+        prov:wasDerivedFrom dcterms:SizeOrDuration,
+            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+        mermaid:fragment """http://purl.org/dc/terms/SizeOrDuration((http://purl.org/dc/terms/SizeOrDuration)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((http://purl.org/dc/terms/MediaTypeOrExtent))
+""" .
 
     dcterms:Box a rdfs:Datatype ;
         rdfs:label "DCMI Box"@en ;

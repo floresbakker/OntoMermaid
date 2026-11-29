@@ -18,8 +18,9 @@ Usage:
 import os
 import pyshacl
 import rdflib 
-from rdflib import Namespace, Dataset
+from rdflib import Namespace, Dataset, RDF, Literal
 from pyshacl import shacl_rules
+import datetime
 
 try:
     # Command prompt execution: current directory is based on location of OntoMermaid.py file
@@ -50,6 +51,10 @@ mermaid_vocabulary    = readStringFromFile(directory_path + "/specification/merm
 mermaid_status_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidStatusQuery.rq")
 mermaid_result_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidResultQuery.rq")
 ontology_query        = readStringFromFile(directory_path + "/tools/playground/static/ontologyQuery.rq")
+
+documentNamespace = "https://example.org/mermaid/id/"
+documentLanguage = 'en'
+doc = Namespace(documentNamespace)
 
 # Function to write a graph to a file
 def writeGraph(graph):
@@ -143,6 +148,11 @@ for filename in os.listdir(directory_path+"/tools/input"):
         serializable_graph = Dataset(default_union=True)
         serializable_graph.parse(data=serializable_graph_string , format="trig")
         serializable_graph.bind("mermaid", mermaid)
+        serializable_graph.bind("doc", doc)          
+        generation_iri = hash(str(datetime.datetime.now()))
+        serializable_graph.add((doc[generation_iri], RDF.type, mermaid.Generation))
+        serializable_graph.add((doc[generation_iri], mermaid.documentLanguage, Literal(documentLanguage)))        
+        serializable_graph.add((doc[generation_iri], mermaid.documentNamespace, Literal(documentNamespace)))        
         
         # Inform user
         print ('\nCreating Mermaid diagram labels for file',filename, '...')
