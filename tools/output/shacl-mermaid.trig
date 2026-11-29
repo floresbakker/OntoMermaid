@@ -1,11 +1,2470 @@
-@prefix doc: <https://example.org/mermaid/id/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix decl: <https://mermaid.org/ontomermaid/model/decl/> .
+@prefix doc: <https://mermaid.org/ontomermaid/doc/id/> .
+@prefix doc1: <https://example.org/mermaid/id/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix function: <https://mermaid.org/ontomermaid/model/function/> .
+@prefix graph: <https://mermaid.org/ontomermaid/model/graph/> .
+@prefix list: <https://mermaid.org/ontomermaid/model/list/> .
 @prefix mermaid: <https://mermaid.org/ontomermaid/model/def/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix parameter: <https://mermaid.org/ontomermaid/model/parameter/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://mermaid.org/ontomermaid/model/rule/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://mermaid.org/ontomermaid/model/shp/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix standard: <https://mermaid.org/ontomermaid/id/standard/> .
+@prefix target: <https://mermaid.org/ontomermaid/model/target/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix void: <http://rdfs.org/ns/void#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mermaid: {
+    standard:mermaid a dcterms:Standard ;
+        dcterms:created "2023-07-19"^^xsd:date ;
+        dcterms:source "https://mermaid.js.org/"^^xsd:anyURI ;
+        skos:prefLabel "Mermaid diagram language"@en .
+
+    mermaid:fragment a owl:DatatypeProperty ;
+        rdfs:domain mermaid:Code ;
+        rdfs:isDefinedBy mermaid: ;
+        rdfs:range xsd:string ;
+        skos:definition "Property that contains a fragment of mermaid code."@en ;
+        skos:prefLabel "fragment"@en .
+
+    function:getNodeIRI a sh:SPARQLFunction ;
+        rdfs:comment "Returns a document node IRI." ;
+        sh:prefixes mermaid: ;
+        sh:returnType xsd:anyURI ;
+        sh:select """
+
+select ?result where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?result)
+}
+""" .
+
+    function:getPrefixedIRI a sh:SPARQLFunction ;
+        rdfs:comment "Gets prefixed IRI from full IRI." ;
+        skos:example "Assume an ontology with namespace \"http://example.org/\", prefix \"ex\" and a class \"Person\" as defined by this ontology. The function call will result in \"ex:Person\" for the IRI http://example.org/Person" ;
+        sh:parameter _:n8e43273507d247689f7f429f3dee6497b8 ;
+        sh:prefixes mermaid: ;
+        sh:returnType xsd:string ;
+        sh:select """
+
+SELECT ?result WHERE {
+
+  # Establish the default full IRI of the resource, e.g. ex:Person would lead to http://example.org/Person.
+  bind(str($IRI) as ?fullIRI)
+
+  # Establish possible namespaces through SHACL declarations
+  optional
+  {
+    ?ontology sh:declare ?namespaceDeclaration.
+    ?namespaceDeclaration sh:namespace ?namespace;
+              # e.g. "http://example.org/"
+              sh:prefix ?prefix.       # e.g. "ex"
+    filter(strstarts(?fullIRI, str(?namespace))) # e.g. "http://example.org/"
+  }
+  
+  # Establish possible namespaces through VANN declarations
+  optional
+  {
+    ?ontology vann:preferredNamespaceUri ?namespace;
+              # e.g. "http://example.org/"
+              vann:preferredNamespacePrefix ?prefix.  # e.g. "ex"
+    filter(strstarts(?fullIRI, str(?namespace))) # e.g. "http://example.org/"
+  }
+
+  # Establish possible namespaces through the Mermaid ontology (generic ontologies like OWL, RDF, et cetera)
+  optional 
+    {
+    mermaid: sh:declare ?namespaceDeclaration.
+    ?namespaceDeclaration sh:namespace ?namespace;
+              # e.g. "http://example.org/"
+              sh:prefix ?prefix.       # e.g. "ex"
+    filter(strstarts(?fullIRI, str(?namespace))) # e.g. "http://example.org/"
+  }
+
+  # Establish the local name
+  bind(strafter(?fullIRI, str(?namespace)) as ?localName)
+
+  # Establish the prefixed IRI if prefix and localName exist, e.g. "ex:Person" or None
+  bind(concat(str(?prefix),":",?localName) as ?prefixedIRI)
+
+  # Establish result, either a prefixed IRI or the full IRI, e.g. "ex:Person" or "http://example.org/Person"
+  bind(coalesce(?prefixedIRI, ?fullIRI) as ?result)
+}
+""" .
+
+    function:isBlank a sh:SPARQLFunction ;
+        rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the SPARQL function:isBlank() function. However, some triple stores use the 'well-known IRI' concept and then that function does not work well, despite such an IRI originating from a blank node." ;
+        sh:parameter _:n8e43273507d247689f7f429f3dee6497b13 ;
+        sh:prefixes mermaid: ;
+        sh:returnType xsd:boolean ;
+        sh:select """
+
+select ?result
+
+{
+# Pseudo-logic:
+# If the resource is a blank node, return true;
+# Else if it is not a blank node, but a well-known IRI then return true;
+# Else return false as the resource must be a real IRI.
+
+bind(if(isBlank($IRILike), true, contains(str($IRILike), '/.well-known/genid/')) as ?result)
+}
+
+""" .
+
+    rule:Serialize_equivalentProperty a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language for an owl:DatatypeProperty with an equivalentProperty relation."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:DatatypeProperty with an equivalentProperty relation."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL property to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_equivalentProperty.
+  
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:equivalentProperty ?superProperty.
+  
+  BIND(CONCAT(STR($this), " -- equivalentProperty --> ", STR(?superProperty)) as ?mermaidLabel)
+   
+}  
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_subPropertyOf a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language for an owl:DatatypeProperty with a subPropertyOf relation."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:DatatypeProperty with a subPropertyOf relation."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL property to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,	shp:Serializable_subPropertyOf.
+  
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this rdfs:subPropertyOf ?superProperty.
+  
+  BIND(CONCAT(STR($this), " -- subPropertyOf --> ", STR(?superProperty)) as ?mermaidLabel)
+   
+}  
+""" ;
+        sh:prefixes mermaid: .
+
+    shp:Diagram a sh:NodeShape ;
+        rdfs:isDefinedBy mermaid: ;
+        sh:description "A Mermaid diagram."@en ;
+        sh:name "Mermaid diagram"@en ;
+        sh:rule rule:Diagram ;
+        sh:target target:Diagram .
+
+    shp:SerializableConcept a sh:NodeShape ;
+        skos:prefLabel "Serializable SKOS Concept shape"@en ;
+        sh:rule rule:SerializeConcept ;
+        sh:targetClass skos:Concept .
+
+    shp:SerializableOwlClass a sh:NodeShape ;
+        skos:prefLabel "Serializable owl class shape"@en ;
+        sh:rule rule:SerializeOwlClass ;
+        sh:target target:SerializableOwlClass .
+
+    shp:SerializableOwlDisjointClass a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:AllDisjointClasses shape"@en ;
+        sh:rule rule:SerializeOwlDisjointClass ;
+        sh:target target:SerializableOwlDisjointClass .
+
+    shp:SerializableOwlRestriction_AllValuesFrom a sh:NodeShape ;
+        skos:prefLabel "Serializable owl restriction owl:allValuesFrom shape"@en ;
+        sh:rule rule:SerializeOwlRestriction_AllValuesFrom ;
+        sh:target target:SerializableOwlRestriction_AllValuesFrom .
+
+    shp:SerializableOwlRestriction_Datatype a sh:NodeShape ;
+        skos:prefLabel "Serializable owl restriction datatype owl:withRestrictions shape"@en ;
+        sh:rule rule:SerializeOwlRestriction_Datatype ;
+        sh:target target:SerializableOwlRestriction_Datatype .
+
+    shp:SerializableOwlRestriction_SomeValuesFrom a sh:NodeShape ;
+        skos:prefLabel "Serializable owl restriction owl:someValuesFrom shape"@en ;
+        sh:rule rule:SerializeOwlRestriction_SomeValuesFrom ;
+        sh:target target:SerializableOwlRestriction_SomeValuesFrom .
+
+    shp:SerializableOwlRestriction_cardinality a sh:NodeShape ;
+        skos:prefLabel "Serializable owl restriction owl:cardinality shape"@en ;
+        sh:rule rule:SerializeOwlRestriction_cardinality ;
+        sh:target target:SerializableOwlRestriction_cardinality .
+
+    shp:SerializableOwlRestriction_hasValue a sh:NodeShape ;
+        skos:prefLabel "Serializable owl restriction owl:hasValue shape"@en ;
+        sh:rule rule:SerializeOwlRestriction_hasValue ;
+        sh:target target:SerializableOwlRestriction_hasValue .
+
+    shp:SerializableOwlRestriction_maxCardinality a sh:NodeShape ;
+        skos:prefLabel "Serializable owl restriction owl:maxCardinality shape"@en ;
+        sh:rule rule:SerializeOwlRestriction_maxCardinality ;
+        sh:target target:SerializableOwlRestriction_maxCardinality .
+
+    shp:SerializableOwlRestriction_maxQualifiedCardinality a sh:NodeShape ;
+        skos:prefLabel "Serializable owl restriction owl:maxQualifiedCardinality shape"@en ;
+        sh:rule rule:SerializeOwlRestriction_maxQualifiedCardinality ;
+        sh:target target:SerializableOwlRestriction_maxQualifiedCardinality .
+
+    shp:SerializableOwlRestriction_minCardinality a sh:NodeShape ;
+        skos:prefLabel "Serializable owl restriction owl:minCardinality shape"@en ;
+        sh:rule rule:SerializeOwlRestriction_minCardinality ;
+        sh:target target:SerializableOwlRestriction_minCardinality .
+
+    shp:SerializableOwlRestriction_minQualifiedCardinality a sh:NodeShape ;
+        skos:prefLabel "Serializable owl restriction owl:minQualifiedCardinality shape"@en ;
+        sh:rule rule:SerializeOwlRestriction_minQualifiedCardinality ;
+        sh:target target:SerializableOwlRestriction_minQualifiedCardinality .
+
+    shp:SerializableOwlRestriction_qualifiedCardinality a sh:NodeShape ;
+        skos:prefLabel "Serializable owl restriction owl:qualifiedCardinality shape"@en ;
+        sh:rule rule:SerializeOwlRestriction_qualifiedCardinality ;
+        sh:target target:SerializableOwlRestriction_qualifiedCardinality .
+
+    shp:SerializableScheme a sh:NodeShape ;
+        skos:prefLabel "Serializable SKOS Scheme shape"@en ;
+        sh:rule rule:SerializeScheme ;
+        sh:targetClass skos:ConceptScheme .
+
+    shp:Serializable_Datatype a sh:NodeShape ;
+        skos:prefLabel "Serializable rdfs:Datatype shape"@en ;
+        sh:rule rule:Serialize_Datatype ;
+        sh:target target:Serializable_Datatype .
+
+    shp:Serializable_RDF_Property a sh:NodeShape ;
+        skos:prefLabel "Serializable rdf:Property shape"@en ;
+        sh:rule rule:Serialize_RDF_Property ;
+        sh:target target:Serialize_RDF_Property .
+
+    shp:Serializable_complementOf a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:complementOf shape"@en ;
+        sh:rule rule:Serialize_complementOf ;
+        sh:target target:Serializable_complementOf .
+
+    shp:Serializable_complementOf_Datatype a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:complementOf Datatype shape"@en ;
+        sh:rule rule:Serialize_complementOf_Datatype ;
+        sh:target target:Serializable_complementOf_Datatype .
+
+    shp:Serializable_datatypeProperty a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:DatatypeProperty shape"@en ;
+        sh:rule rule:Serialize_datatypeProperty ;
+        sh:target target:Serialize_datatypeProperty .
+
+    shp:Serializable_equivalentClass a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:equivalentClass shape"@en ;
+        sh:rule rule:Serialize_equivalentClass ;
+        sh:target target:Serializable_equivalentClass .
+
+    shp:Serializable_equivalentProperty a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:DatatypeProperty shape with a owl:equivalentProperty relation."@en ;
+        sh:target target:Serialize_equivalentProperty .
+
+    shp:Serializable_intersectionOf a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:intersectionOf shape"@en ;
+        sh:rule rule:Serialize_intersectionOf ;
+        sh:target target:Serializable_intersectionOf .
+
+    shp:Serializable_intersectionOf_Datatype a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:intersectionOf Datatype shape"@en ;
+        sh:rule rule:Serialize_intersectionOf_Datatype ;
+        sh:target target:Serializable_intersectionOf_Datatype .
+
+    shp:Serializable_inverseOf a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:DatatypeProperty shape with an owl:inverseOf relation."@en ;
+        sh:rule rule:Serialize_inverseOf ;
+        sh:target target:Serialize_inverseOf .
+
+    shp:Serializable_objectProperty a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:ObjectProperty shape"@en ;
+        sh:rule rule:Serialize_objectProperty ;
+        sh:target target:Serialize_objectProperty .
+
+    shp:Serializable_oneOf a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:oneOf shape"@en ;
+        sh:rule rule:Serialize_oneOf ;
+        sh:target target:Serializable_oneOf .
+
+    shp:Serializable_oneOf_Datatype a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:oneOf Datatype shape"@en ;
+        sh:rule rule:Serialize_oneOf_Datatype ;
+        sh:target target:Serializable_oneOf_Datatype .
+
+    shp:Serializable_subClassOf a sh:NodeShape ;
+        skos:prefLabel "Serializable rdfs:subClassOf shape"@en ;
+        sh:rule rule:Serialize_subClassOf ;
+        sh:target target:Serializable_subClassOf .
+
+    shp:Serializable_subPropertyOf a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:DatatypeProperty shape with a rdfs:subPropertyOf relation."@en ;
+        sh:target target:Serialize_subPropertyOf .
+
+    shp:Serializable_unionOf a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:unionOf shape"@en ;
+        sh:rule rule:Serialize_unionOf ;
+        sh:target target:Serializable_unionOf .
+
+    shp:Serializable_unionOf_Datatype a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:unionOf Datatype shape"@en ;
+        sh:rule rule:Serialize_unionOf_Datatype ;
+        sh:target target:Serializable_unionOf_Datatype .
+
+    decl:dcm sh:namespace "http://purl.org/dc/dcmitype/"^^xsd:anyURI ;
+        sh:prefix "dcm" .
+
+    decl:dct sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ;
+        sh:prefix "dct" .
+
+    decl:doc sh:namespace "https://mermaid.org/ontomermaid/doc/id/"^^xsd:anyURI ;
+        sh:prefix "doc" .
+
+    decl:foaf sh:namespace "http://xmlns.com/foaf/0.1/"^^xsd:anyURI ;
+        sh:prefix "foaf" .
+
+    decl:function sh:namespace "https://mermaid.org/ontomermaid/model/function/"^^xsd:anyURI ;
+        sh:prefix "function" .
+
+    decl:html sh:namespace "https://www.w3.org/html/model/def/"^^xsd:anyURI ;
+        sh:prefix "html" .
+
+    decl:mermaid sh:namespace "https://mermaid.org/ontomermaid/model/def/"^^xsd:anyURI ;
+        sh:prefix "mermaid" .
+
+    decl:org sh:namespace "http://www.w3.org/ns/org#"^^xsd:anyURI ;
+        sh:prefix "org" .
+
+    decl:owl sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ;
+        sh:prefix "owl" .
+
+    decl:prov sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
+        sh:prefix "prov" .
+
+    decl:rdf sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
+        sh:prefix "rdf" .
+
+    decl:rdfs sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+        sh:prefix "rdfs" .
+
+    decl:rule sh:namespace "https://mermaid.org/ontomermaid/model/rule/"^^xsd:anyURI ;
+        sh:prefix "rule" .
+
+    decl:schema sh:namespace "http://schema.org/"^^xsd:anyURI ;
+        sh:prefix "schema" .
+
+    decl:sh sh:namespace "http://www.w3.org/ns/shacl#"^^xsd:anyURI ;
+        sh:prefix "sh" .
+
+    decl:shp sh:namespace "https://mermaid.org/ontomermaid/model/shp/"^^xsd:anyURI ;
+        sh:prefix "shp" .
+
+    decl:skos sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+        sh:prefix "skos" .
+
+    decl:status sh:namespace "http://purl.org/adms/status/"^^xsd:anyURI ;
+        sh:prefix "status" .
+
+    decl:vann sh:namespace "http://purl.org/vocab/vann/"^^xsd:anyURI ;
+        sh:prefix "vann" .
+
+    decl:void sh:namespace "http://rdfs.org/ns/void#"^^xsd:anyURI ;
+        sh:prefix "void" .
+
+    decl:xsd sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+        sh:prefix "xsd" .
+
+    mermaid:Code a owl:Class ;
+        rdfs:isDefinedBy mermaid: ;
+        skos:definition "A mermaid fragment for a component of an ontology."@en ;
+        skos:prefLabel "Mermaid code"@en .
+
+    list:IRILike a rdf:List ;
+        rdf:first _:n8e43273507d247689f7f429f3dee6497b9 ;
+        rdf:rest list:URILike .
+
+    list:URILike a rdf:List ;
+        rdf:first _:n8e43273507d247689f7f429f3dee6497b10 ;
+        rdf:rest _:n8e43273507d247689f7f429f3dee6497b11 .
+
+    parameter:IRILike a sh:Parameter ;
+        sh:or list:IRILike ;
+        sh:order 1 ;
+        sh:path parameter:IRI .
+
+    rule:Diagram a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram for an ontology or part of an ontology."@en ;
+        rdfs:isDefinedBy mermaid: ;
+        skos:prefLabel "Mermaid diagram language serialisation rule"@en ;
+        sh:construct """
+
+CONSTRUCT {
+
+# Construct the entire HTML document containing the Mermaid diagram
+
+?doc
+  rdf:type html:Document;
+  prov:wasDerivedFrom $this, mermaid: ;
+  rdf:_1 ?docType ;
+  rdf:_2 ?root .
+
+?docType 
+  rdf:type html:DocumentType;
+  html:documentTypeName 'html'.
+  
+?root 
+  rdf:type html:Html; 
+  rdf:_1 ?head;
+  rdf:_2 ?body.
+
+?head
+  rdf:type html:Head.
+  
+?body
+  rdf:type html:Body;
+  rdf:_1 ?div.
+  
+?div
+  rdf:type html:Div;
+  rdf:_1 ?pre;
+  rdf:_2 ?script.
+  
+?pre
+  rdf:type html:Pre;
+  html:class "mermaid";
+  rdf:_1 ?preText.
+
+?preText
+  rdf:type html:Text;
+  html:fragment ?mermaidFragment.
+
+?script 
+  rdf:type html:Script;
+  html:type "module";
+  rdf:_1 ?scriptText.
+
+?scriptText
+  rdf:type html:Text;
+  html:fragment \"\"\"
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+\"\"\".
+  
+} where {
+
+$this mermaid:documentNamespace ?namespace.
+
+ {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
+  ?node mermaid:fragment ?mermaidNodeFragment.
+  
+   {select ?node
+   where{
+    ?node mermaid:fragment ?mermaidNodeFragment.
+    optional {           
+              ?prevNode mermaid:fragment ?prevFragment.
+              filter(?prevFragment < ?mermaidNodeFragment)
+             } 
+     } group by ?node
+ }
+ }
+ } 
+ 
+bind(\"\"\"
+%%{
+                  init: {
+                  "flowchart":{
+                  "useMaxWidth": 0
+                  }
+                  }
+                  }%%
+                  graph TB
+                  classDef Datatype fill:#9c6,stroke:#9c6;
+
+
+\"\"\" as ?mermaidPreFragment)
+
+bind(concat(?mermaidPreFragment, "\\n", ?mermaidContentFragment) as ?mermaidFragment)
+  
+bind(iri(concat(str(?namespace), struuid())) as ?doc)
+bind(iri(concat(str(?namespace), struuid())) as ?docType)
+bind(iri(concat(str(?namespace), struuid())) as ?root)
+bind(iri(concat(str(?namespace), struuid())) as ?head)
+bind(iri(concat(str(?namespace), struuid())) as ?body)
+bind(iri(concat(str(?namespace), struuid())) as ?div)
+bind(iri(concat(str(?namespace), struuid())) as ?pre)
+bind(iri(concat(str(?namespace), struuid())) as ?script)
+bind(iri(concat(str(?namespace), struuid())) as ?preText)
+bind(iri(concat(str(?namespace), struuid())) as ?scriptText)
+
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeConcept a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for a SKOS concept."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for SKOS concept"@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this, shp:SerializableConcept.
+         
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  
+  {BIND(CONCAT(STR($this),"[",function:getPrefixedIRI($this), "]:::Concept") as ?mermaidLabel)}
+    
+  UNION
+  {$this ?someProperty ?someConcept.
+  ?someConcept rdf:type skos:Concept.  
+  BIND(function:getPrefixedIRI(?someProperty) as ?propertyLabel)  
+  BIND(CONCAT(STR($this), " -- ", ?propertyLabel," --> ", STR(?someConcept)) as ?mermaidLabel)}
+  
+  UNION
+  {$this ?someProperty ?someConceptScheme.
+  ?someConceptScheme rdf:type skos:ConceptScheme.     
+  BIND(function:getPrefixedIRI(?someProperty) as ?propertyLabel)
+  BIND(CONCAT(STR($this), " -- ", ?propertyLabel," --> ", STR(?someConceptScheme)) as ?mermaidLabel)}
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlClass a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for an OWL Class."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl class"@en ;
+        sh:construct """
+    
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this, shp:SerializableOwlClass.
+  
+} where {
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(if(function:isBlank($this),str($this),concat(str($this),"((",function:getPrefixedIRI($this), "))")) as ?mermaidLabel)
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlDisjointClass a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for owl:AllDisjointClasses."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:AllDisjointClasses."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:SerializableOwlDisjointClass.
+
+} where {
+  
+  bind(iri(concat(str(doc:), struuid())) as ?node)  
+  {select (group_concat(str(?mermaidClass);separator='\\n') as ?mermaidDefinition) where {
+           $this owl:members/rdf:rest*/rdf:first ?someClass.
+		   
+		  BIND(IF(function:isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
+		  
+    }		   
+  }
+  
+  BIND(IF(function:isBlank($this),"DisjointClasses",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[DisjointClasses]\\n", ?mermaidDefinition, "\\nend\\n"),
+                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Disjoint]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)  
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlRestriction_AllValuesFrom a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for OWL Restriction owl:allValuesFrom."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl restriction owl:allValuesFrom"@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_AllValuesFrom.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:allValuesFrom ?someClass;
+        owl:onProperty ?someProperty.
+		
+  # Establish the label and identifier for the inner OWL logic
+  BIND(IF(function:isBlank(?someClass), str(?someClass), function:getPrefixedIRI(?someClass)) as ?mermaidLabelClass)
+  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(function:isBlank(?someClass)   ,CONCAT(?mermaidLabelClass   , "\\n"),CONCAT(str($this),str(?someClass)   , "((", ?mermaidLabelClass,   "))\\n")) as ?mermaidClass)
+  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  
+  # Establish the inner OWL logic 
+  BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- only --> ", ?mermaidClass) as ?mermaidDefinition)
+   
+  # Establish label and identifier for the outer OWL logic
+  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  
+  # Establish the outer OWL logic
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Restriction &forall; R C]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction &forall; R C]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+  
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlRestriction_Datatype a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for OWL Datatype Restriction owl:withRestrictions."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl datatype restriction owl:withRestrictions"@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL datatype to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_Datatype.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  
+  $this owl:onDatatype ?someDatatype.
+  
+  {select (group_concat(str(?mermaidDatatype);separator='\\n') as ?mermaidDefinition) where {
+			
+    $this owl:withRestrictions/rdf:rest*/rdf:first ?someRestriction.
+			OPTIONAL
+			{?someRestriction xsd:minInclusive ?number.
+			 BIND(STR(?number) as ?restriction)
+             BIND(xsd:minInclusive as ?property)}
+			OPTIONAL
+			{?someRestriction xsd:maxInclusive ?number.
+			 BIND(STR(?number) as ?restriction)
+             BIND(xsd:maxInclusive as ?property)}
+			OPTIONAL
+		    {?someRestriction xsd:minExclusive ?number.
+			 BIND(STR(?number) as ?restriction)
+             BIND(xsd:minExclusive as ?property)}
+			OPTIONAL
+			{?someRestriction xsd:maxExclusive ?number.
+			 BIND(STR(?number) as ?restriction) 
+             BIND(xsd:maxExclusive as ?property)}
+			OPTIONAL
+			{?someRestriction xsd:pattern ?pattern.
+			 BIND(STR(?pattern) as ?restriction) 
+             BIND(xsd:pattern as ?property)}             
+	
+    # Establish the inner OWL logic	   
+	BIND(CONCAT(STR($this), STR(?someRestriction),'thing((thing)) --> ', STR($this), STR(?someRestriction),function:getPrefixedIRI(?property), '\\n', STR($this), STR(?someRestriction),function:getPrefixedIRI(?property), '[',function:getPrefixedIRI(?property), '] --> ', STR($this), STR(?someRestriction), '(("',?restriction, '")):::Datatype') as ?mermaidDatatype)
+    }		   
+  }
+  
+  # Establish the label & identifier for the outer OWL logic
+  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  
+  # Establish the outer OWL logic
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Datatype Restriction]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction ≥ N R]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlRestriction_SomeValuesFrom a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for OWL Restriction owl:someValuesFrom."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl restriction owl:someValuesFrom"@en ;
+        sh:construct """
+    
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_SomeValuesFrom.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:someValuesFrom ?someClass;
+        owl:onProperty ?someProperty.
+  
+  # Establish the label and identifier for the inner OWL logic
+  BIND(IF(function:isBlank(?someClass), str(?someClass), function:getPrefixedIRI(?someClass)) as ?mermaidLabelClass)
+  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(function:isBlank(?someClass)   ,CONCAT(?mermaidLabelClass   , "\\n"),CONCAT(str($this),str(?someClass)   , "((", ?mermaidLabelClass,   "))\\n")) as ?mermaidClass)
+  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  
+  # Establish the inner OWL logic 
+  BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- some --> ", ?mermaidClass) as ?mermaidDefinition)
+   
+  # Establish label and identifier for the outer OWL logic
+  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  
+  # Establish the outer OWL logic
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Restriction &exist; R C]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction 	&exist; R C]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+}  """ ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlRestriction_cardinality a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for OWL Restriction owl:cardinality."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl restriction owl:cardinality"@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_cardinality.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:cardinality ?n;
+        owl:onProperty ?someProperty.
+  
+  # Establish the label and identifier for the inner OWL logic
+  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  
+  # Establish the inner OWL logic 
+  BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- exactly --> ", str(?n)) as ?mermaidDefinition)
+  
+  # Establish label and identifier for the outer OWL logic 
+  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  
+  # Establish the outer OWL logic  
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+}
+
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlRestriction_hasValue a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for OWL Restriction owl:hasValue."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl restriction owl:hasValue"@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_hasValue.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:hasValue ?someIndividual;
+        owl:onProperty ?someProperty.
+  
+  # Establish the label and identifier for the inner OWL logic
+  BIND(IF(function:isBlank(?someIndividual), str(?someIndividual),function:getPrefixedIRI(?someIndividual)) as ?mermaidLabelIndividual)
+  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(function:isBlank(?someIndividual),CONCAT(?mermaidLabelIndividual, "\\n"),CONCAT(str($this),str(?someIndividual), "((", ?mermaidLabelIndividual,"))\\n")) as ?mermaidIndividual)
+  BIND(IF(function:isBlank(?someProperty)  ,CONCAT(?mermaidLabelProperty,   "\\n"),CONCAT(str($this),str(?someProperty),   "[",  ?mermaidLabelProperty  ,"]\\n"))  as ?mermaidProperty)
+
+  # Establish the inner OWL logic   
+  BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- value --> ", ?mermaidIndividual) as ?mermaidDefinition)
+    
+  # Establish label and identifier for the outer OWL logic
+  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  
+  # Establish the outer OWL logic
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction &exist; R x]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction &exist; R x]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+} """ ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlRestriction_maxCardinality a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for OWL Restriction owl:maxCardinality."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl restriction owl:maxCardinality"@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxCardinality.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:maxCardinality ?n;
+        owl:onProperty ?someProperty.
+  
+  # Establish the label and identifier for the inner OWL logic
+  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  
+  # Establish the inner OWL logic 
+  BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- max --> ", str(?n)) as ?mermaidDefinition)
+  
+  # Establish label and identifier for the outer OWL logic  
+  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  
+  # Establish the outer OWL logic  
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction ≤ N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction ≤ N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlRestriction_maxQualifiedCardinality a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for OWL Restriction owl:maxQualifiedCardinality."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl restriction owl:maxQualifiedCardinality"@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxQualifiedCardinality.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:maxQualifiedCardinality ?n;
+        owl:onProperty ?someProperty;
+		owl:onClass ?someClass.
+  
+  # Establish the label and identifier for the inner OWL logic
+  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(function:isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+
+  # Establish the inner OWL logic 
+  BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- max ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
+  
+  # Establish label and identifier for the outer OWL logic    
+  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+
+  # Establish the outer OWL logic   
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction ≤ N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction ≤ N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlRestriction_minCardinality a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for OWL Restriction owl:minCardinality."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl restriction owl:minCardinality"@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_minCardinality.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:minCardinality ?n;
+        owl:onProperty ?someProperty.
+  
+  # Establish the label and identifier for the inner OWL logic
+  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  
+  # Establish the inner OWL logic 
+  BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- min --> ", str(?n)) as ?mermaidDefinition)
+  
+  # Establish label and identifier for the outer OWL logic  
+  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  
+  # Establish the outer OWL logic  
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction ≥ N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction ≥ N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlRestriction_minQualifiedCardinality a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for OWL Restriction owl:minQualifiedCardinality."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl restriction owl:minQualifiedCardinality"@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_minQualifiedCardinality.
+
+} where {
+
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  
+  $this owl:minQualifiedCardinality ?n;
+        owl:onProperty ?someProperty;
+		owl:onClass ?someClass.
+  
+  # Establish the label and identifier for the inner OWL logic
+  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(function:isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+
+  # Establish the inner OWL logic 
+  BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- min ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
+  
+  # Establish label and identifier for the outer OWL logic    
+  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  
+  # Establish the outer OWL logic    
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeOwlRestriction_qualifiedCardinality a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for OWL Restriction owl:qualifiedCardinality."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl restriction owl:qualifiedCardinality"@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_qualifiedCardinality.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:qualifiedCardinality ?n;
+        owl:onProperty ?someProperty;
+		owl:onClass ?someClass.
+  
+  # Establish the label and identifier for the inner OWL logic
+  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(function:isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+
+  # Establish the inner OWL logic 
+  BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- exactly ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
+  
+  # Establish label and identifier for the outer OWL logic    
+  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  
+  # Establish the outer OWL logic    
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+}
+
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeScheme a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for a SKOS scheme."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for SKOS scheme"@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:SerializableScheme.
+         
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  BIND(CONCAT(STR($this),"[",function:getPrefixedIRI($this), "]:::Scheme") as ?mermaidLabel)
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_Datatype a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for rdfs:Datatype."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for rdfs:Datatype datatypes."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the datatype to be serialized.
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_Datatype.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this rdf:type rdfs:Datatype.
+    
+  BIND(IF(function:isBlank($this),STR($this),CONCAT(STR($this),"[",function:getPrefixedIRI($this), "]:::Datatype")) as ?mermaidLabel)
+
+} """ ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_RDF_Property a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for the rdfs:domain and rdfs:range of a rdf:Property."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for rdf:Property."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL property to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_RDF_Property.
+        
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  BIND(function:getPrefixedIRI($this) as ?propertyLabel)
+
+  # Domain
+  OPTIONAL
+   {$this rdfs:domain ?domainExternalClass.
+    filter not exists {
+     ?domainExternalClass ?predicate []
+    }
+   bind(if(isBlank(?domainExternalClass), ?domainExternalClass, function:getPrefixedIRI(?domainExternalClass)) as ?domainClass)
+   }
+   
+  OPTIONAL
+   {$this rdfs:domain ?domainClass.
+    filter exists {
+     ?domainClass ?predicate []
+    }
+   }
+  BIND(COALESCE(STR(?domainClass), "rdfs:Resource") as ?mermaidDomain)
+
+  # Range 
+  OPTIONAL
+   {$this rdfs:range ?rangeExternalClass.
+    filter not exists {
+     ?rangeExternalClass ?predicate []
+    }
+   bind(if(isBlank(?rangeExternalClass), ?rangeExternalClass, function:getPrefixedIRI(?rangeExternalClass)) as ?rangeClass)
+   }
+   
+  OPTIONAL
+   {$this rdfs:range ?rangeClass.
+    filter exists {
+     ?rangeClass ?predicate []
+    }
+   }
+   
+  BIND(COALESCE(STR(?rangeClass), "rdfs:Resource") as ?mermaidRange)
+    
+  # Establish the label of the property to be serialized.
+  BIND(CONCAT(STR(?mermaidDomain)," -- ",?propertyLabel," --> ", ?mermaidRange) as ?mermaidLabel)
+}    
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_complementOf a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for owl:complementOf classes."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:complementOf classes."@en ;
+        sh:construct """
+    
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_complementOf.
+        
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:complementOf ?someClass.
+		   
+  BIND(IF(function:isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidDefinition)
+  BIND(IF(function:isBlank($this),"Negation &not; C",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Negation &not; C]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, " [Negation &not; C]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_complementOf_Datatype a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for owl:dataComplementOf datatype."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:dataComplementOf datatype."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL datatype to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_complementOf_Datatype.
+        
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  
+  $this owl:datatypeComplementOf ?someDatatype.
+		   
+  BIND(IF(function:isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), ")):::Datatype")) as ?mermaidDefinition)
+  BIND(IF(function:isBlank($this),"Negation &not; C",function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Negation &not; C]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, " [Negation &not; C]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_datatypeProperty a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for the rdfs:domain of an owl:DatatypeProperty."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:DatatypeProperty."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL property to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_datatypeProperty.
+        
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)  
+  BIND(function:getPrefixedIRI($this) as ?propertyLabel)
+  
+  # Domain
+  OPTIONAL
+   {$this rdfs:domain ?domainExternalClass.
+    filter not exists {
+     ?domainExternalClass ?predicate []
+    }
+   bind(if(isBlank(?domainExternalClass), ?domainExternalClass, function:getPrefixedIRI(?domainExternalClass)) as ?domainClass)
+   }
+   
+  OPTIONAL
+   {$this rdfs:domain ?domainClass.
+    filter exists {
+     ?domainClass ?predicate []
+    }
+   }
+  BIND(COALESCE(STR(?domainClass), "rdfs:Resource") as ?mermaidDomain)
+  
+  # Range 
+
+  OPTIONAL
+   {$this rdfs:range ?rangeExternalDatatype.
+    filter not exists {
+     ?rangeExternalDatatype ?predicate []
+    }
+   bind(if(isBlank(?rangeExternalDatatype), ?rangeExternalDatatype, function:getPrefixedIRI(?rangeExternalDatatype)) as ?rangeDatatype)
+   }
+   
+  OPTIONAL
+   {$this rdfs:range ?rangeDatatype.
+    filter exists {
+     ?rangeDatatype ?predicate []
+    }
+   }
+  
+  BIND(COALESCE(STR(?rangeDatatype), "rdfs:Resource") as ?mermaidRange)  
+  
+  # Establish the label of the property to be serialized.
+  BIND(CONCAT(STR(?mermaidDomain)," -- ",?propertyLabel," --> ", ?mermaidRange,":::Datatype") as ?mermaidLabel)
+}  
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_equivalentClass a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for owl:equivalentClass classes."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:equivalentClass classes."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the class to be serialized.
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_equivalentClass.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:equivalentClass ?superClass.
+    
+  BIND(IF(function:isBlank($this), "Anonymous class", function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(function:isBlank(?superClass), "Anonymous class", function:getPrefixedIRI(?superClass)) as ?superClassLabel)
+  
+  BIND(CONCAT(STR($this), "((",?classLabel,")) -- equivalentTo --> ", str(?superClass), "((", ?superClassLabel, "))\\n") as ?mermaidLabel)
+
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_intersectionOf a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for owl:intersectionOf classes."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:intersectionOf classes."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_intersectionOf.
+        
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  {select (group_concat(str(?mermaidClass);separator=' -- and --- ') as ?mermaidDefinition) where {
+           $this owl:intersectionOf/rdf:rest*/rdf:first ?someClass.
+		   
+		  BIND(IF(function:isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
+		  
+    }		   
+  }
+  
+  BIND(IF(function:isBlank($this),"Intersection &cap;",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Intersection C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n"),
+                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Intersection C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+  
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_intersectionOf_Datatype a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for owl:intersectionOf datatypes."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:intersectionOf datatypes."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL datatype to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_intersectionOf_Datatype.
+        
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  
+  {select (group_concat(str(?mermaidDatatype);separator=' -- and --- ') as ?mermaidDefinition) where {
+           $this owl:intersectionOf/rdf:rest*/rdf:first ?someDatatype.
+		   
+		  BIND(IF(function:isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
+		  
+    }		   
+  }
+  
+  BIND(IF(function:isBlank($this),"Intersection &cap;",function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Intersection C &cap; D]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
+                          CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Intersection C &cap; D]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
+  
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_inverseOf a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language for an owl:ObjectProperty with an inverseOf relation."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:ObjectProperty with an inverseOf relation."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL property to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_inverseOf.
+  
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this owl:inverseOf ?someProperty.
+  
+  
+  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(CONCAT("subgraph ", STR($this), "[inverseOf]", "\\n",STR($this), ?mermaidLabelProperty,"[",?mermaidLabelProperty, "]\\nend\\n") as ?mermaidLabel)
+   
+}  
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_objectProperty a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for the rdfs:domain and rdfs:range of an owl:ObjectProperty."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:ObjectProperty."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL property to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_objectProperty.
+        
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  BIND(function:getPrefixedIRI($this) as ?propertyLabel)
+  
+  # Domain
+  OPTIONAL
+   {$this rdfs:domain ?domainExternalClass.
+    filter not exists {
+     ?domainExternalClass ?predicate []
+    }
+  bind(if(isBlank(?domainExternalClass), ?domainExternalClass, function:getPrefixedIRI(?domainExternalClass)) as ?domainClass)
+   }
+   
+  OPTIONAL
+   {$this rdfs:domain ?domainClass.
+    filter exists {
+     ?domainClass ?predicate []
+    }
+   }
+  BIND(COALESCE(STR(?domainClass), "rdfs:Resource") as ?mermaidDomain)
+
+  # Range 
+  OPTIONAL
+   {$this rdfs:range ?rangeExternalClass.
+    filter not exists {
+     ?rangeExternalClass ?predicate []
+    }
+   bind(if(isBlank(?rangeExternalClass), ?rangeExternalClass, function:getPrefixedIRI(?rangeExternalClass)) as ?rangeClass)
+   }
+   
+  OPTIONAL
+   {$this rdfs:range ?rangeClass.
+    filter exists {
+     ?rangeClass ?predicate []
+    }
+   }
+   
+  BIND(COALESCE(STR(?rangeClass), "rdfs:Resource") as ?mermaidRange)
+  
+  # Establish the label of the property to be serialized.
+  BIND(CONCAT(STR(?mermaidDomain)," -- ",?propertyLabel," --> ", ?mermaidRange) as ?mermaidLabel)
+}    
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_oneOf a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for owl:oneOf classes."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:oneOf classes."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_oneOf.
+        
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+
+  {select (group_concat(str(?mermaidIndividual);separator='\\n') as ?mermaidDefinition) where {
+           $this owl:oneOf/rdf:rest*/rdf:first ?someIndividual.
+		   
+          BIND(function:getPrefixedIRI(?someIndividual) as ?mermaidLabelIndividual)
+		  BIND(CONCAT(STR($this), STR(?someIndividual),"((",?mermaidLabelIndividual, "))") as ?mermaidIndividual)
+		  
+    }	   
+  }
+  
+  BIND(IF(function:isBlank($this),"Enumeration x &cap; y",function:getPrefixedIRI($this)) as ?classLabel)  
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_oneOf_Datatype a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for owl:oneOf datatypes."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:oneOf datatypes."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL datatype to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_oneOf_Datatype.
+        
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+
+  {select (group_concat(str(?mermaidLiteral);separator='\\n') as ?mermaidDefinition) where {
+           $this owl:oneOf/rdf:rest*/rdf:first ?someLiteral.
+		   
+          BIND(function:getPrefixedIRI(?someLiteral) as ?mermaidLabelLiteral)
+		  BIND(CONCAT(STR($this), STR(?someLiteral),"((",?mermaidLabelLiteral, ")):::Datatype") as ?mermaidLiteral)
+		  
+    }	   
+  }
+  
+  BIND(IF(function:isBlank($this),"Enumeration x &cap; y",function:getPrefixedIRI($this)) as ?datatypeLabel)  
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Enumeration x &cap; y]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_subClassOf a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for rdfs:subClassOf classes."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for rdfs:subClassOf classes."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the class to be serialized.
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_subClassOf.
+
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  $this rdfs:subClassOf ?superClass.
+    
+  BIND(IF(function:isBlank($this), "Anonymous class", function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(function:isBlank(?superClass), "Anonymous class", function:getPrefixedIRI(?superClass)) as ?superClassLabel)
+  
+  BIND(CONCAT(STR($this), "((",?classLabel,")) -- subClassOf --> ", str(?superClass), "((", ?superClassLabel, "))\\n") as ?mermaidLabel)
+
+} """ ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_unionOf a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for owl:unionOf classes."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:unionOf classes."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL class to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_unionOf.
+        
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  {select (group_concat(str(?mermaidClass);separator=' -- or --- ') as ?mermaidDefinition) where {
+           $this owl:unionOf/rdf:rest*/rdf:first ?someClass.
+		   
+          BIND(IF(function:isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
+    }
+  }
+   
+
+  BIND(IF(function:isBlank($this),"Union &cup;",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Union C &cup; D]\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Union C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
+  
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Serialize_unionOf_Datatype a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for owl:unionOf datatypes."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for owl:unionOf datatypes."@en ;
+        sh:construct """
+
+construct {
+
+  # create the Mermaid diagram language for the OWL datatype to be serialized.
+  
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this,shp:Serializable_unionOf_Datatype.
+        
+} where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  
+  {select (group_concat(str(?mermaidDatatype);separator=' -- or --- ') as ?mermaidDefinition) where {
+           $this owl:unionOf/rdf:rest*/rdf:first ?someDatatype.
+		   
+		  BIND(IF(function:isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
+    }
+  }
+   
+
+  BIND(IF(function:isBlank($this),"Union &cup;",function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
+  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Union C &cup; D]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
+                         CONCAT(STR($this),"[", ?datatypeLabel, "] -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Union C &cap; D]\\n", ?mermaidDefinition,"\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
+  
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    target:Diagram a sh:SPARQLTarget ;
+        rdfs:isDefinedBy mermaid: ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+  $this a mermaid:Generation.
+  
+  filter not exists {
+  []
+    rdf:type html:Document;
+    prov:wasDerivedFrom $this.
+  }
+  
+  filter not exists
+  { 
+    {
+      select ?modelComponent where {
+        {
+          ?modelComponent a owl:Class.
+        }
+        union
+        {
+          ?modelComponent a rdfs:Class.
+        }
+        union
+        {
+          ?modelComponent rdfs:subClassOf []
+        }
+        union
+        {
+          ?modelComponent owl:equivalentClass []
+        }
+        union
+        {
+          ?modelComponent owl:unionOf []
+            filter not exists {
+              [] owl:annotatedTarget ?modelComponent.
+              filter(function:isBlank(?modelComponent))
+              }
+  
+            filter not exists {
+              [] owl:annotatedSource ?modelComponent.
+              filter(function:isBlank(?modelComponent))
+              }
+        }
+        union
+        {
+          ?modelComponent owl:intersectionOf []
+        }
+        union
+        {
+          ?modelComponent owl:complementOf []
+        }
+        union
+        {
+          ?modelComponent owl:oneOf []
+        }
+        union
+        {
+          ?modelComponent owl:allValuesFrom []
+        }
+        union
+        {
+          ?modelComponent owl:someValuesFrom []
+        }
+        union
+        {
+          ?modelComponent owl:hasValue []
+        }
+        union
+        {
+          ?modelComponent owl:cardinality []
+        }
+        union
+        {
+          ?modelComponent owl:maxCardinality []
+        }
+        union
+        {
+          ?modelComponent owl:minCardinality []
+        }
+        union
+        {
+          ?modelComponent rdf:type rdf:Property
+        }
+        union
+        {
+          ?modelComponent rdf:type owl:DatatypeProperty.
+        }
+        union
+        {
+          ?modelComponent rdf:type owl:ObjectProperty.
+        }
+        union
+        {
+          ?modelComponent rdfs:subPropertyOf []
+          filter not exists {
+            ?modelComponent rdf:type owl:AnnotationProperty
+          }.
+          filter not exists {
+            ?modelComponent rdf:type owl:InverseFunctionalProperty
+          }
+          filter not exists {
+            ?modelComponent rdf:type owl:FunctionalProperty
+          }
+        }
+        union
+        {
+          ?modelComponent owl:equivalentProperty [].
+        }
+        union
+        {
+          ?modelComponent owl:inverseOf [].
+        }
+      }
+    }
+
+    filter not exists {
+      ?node
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom ?modelComponent.
+    }
+    
+    filter not exists {
+    ?modelComponent rdfs:isDefinedBy mermaid:   
+    }
+  }
+}
+""" .
+
+    target:SerializableOwlClass a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+  # Any OWL or RDFS class that is not further expressed in class expression
+  
+  {$this a owl:Class.}
+  UNION
+  {$this a rdfs:Class.}
+  
+  filter not exists {
+    $this rdfs:subClassOf []
+  }
+  filter not exists {
+    $this owl:equivalentClass []
+  }
+  filter not exists {
+    $this owl:unionOf []
+  }
+  filter not exists {
+    $this owl:intersectionOf []
+  }
+  filter not exists {
+    $this owl:complementOf []
+  }
+  filter not exists {
+    $this owl:oneOf []
+  }
+  
+  # The OWL class must not have an Mermaid diagram language string yet
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this, shp:SerializableOwlClass.
+  }
+  
+  # Skip any mermaid artefacts
+  filter not exists {
+  $this rdfs:isDefinedBy mermaid:.
+  }
+}
+  """ .
+
+    target:SerializableOwlDisjointClass a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # Get the class of all disjoint classes
+  
+  $this a owl:AllDisjointClasses;
+        owl:members [].
+		
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableOwlDisjointClass.
+  }
+}
+ """ .
+
+    target:SerializableOwlRestriction_AllValuesFrom a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL class restriction for which the underlying expressions are already serialized to Mermaid diagram language
+  
+  $this a owl:Restriction;
+        owl:allValuesFrom [];
+        owl:onProperty ?someProperty.
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_AllValuesFrom.
+  }
+}
+ """ .
+
+    target:SerializableOwlRestriction_Datatype a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL datatype restriction for which the underlying datatype expressions are already serialized to Mermaid diagram language
+  
+  $this a rdfs:Datatype;
+        owl:onDatatype [];
+		owl:withRestrictions [].
+   
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_Datatype.
+  }
+}
+  """ .
+
+    target:SerializableOwlRestriction_SomeValuesFrom a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+    
+select $this {
+
+  # A OWL class restriction for which the underlying class expressions are already serialized to Mermaid diagram language
+  
+  $this a owl:Restriction;
+        owl:someValuesFrom [];
+        owl:onProperty ?someProperty.    
+		
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_SomeValuesFrom.
+  }
+}
+ """ .
+
+    target:SerializableOwlRestriction_cardinality a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL class restriction for which the underlying class expressions are already serialized to Mermaid diagram language
+  
+  $this a owl:Restriction;
+        owl:cardinality [];
+        owl:onProperty ?someProperty.
+   
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_cardinality.
+  }
+}
+  """ .
+
+    target:SerializableOwlRestriction_hasValue a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL class restriction for which the underlying named individual is already serialized to Mermaid diagram language
+  
+  $this a owl:Restriction;
+        owl:hasValue [];
+        owl:onProperty ?someProperty.
+
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_hasValue.
+  }
+ }
+  """ .
+
+    target:SerializableOwlRestriction_maxCardinality a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL class restriction for which the underlying class expressions are already serialized to Mermaid diagram language
+  
+  $this a owl:Restriction;
+        owl:maxCardinality [];
+        owl:onProperty ?someProperty.
+   
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxCardinality.
+  }
+}
+  """ .
+
+    target:SerializableOwlRestriction_maxQualifiedCardinality a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL class restriction for which the underlying class expressions are already serialized to Mermaid diagram language
+  
+  $this a owl:Restriction;
+        owl:maxQualifiedCardinality [];
+        owl:onProperty ?someProperty.
+   
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxQualifiedCardinality.
+  }
+}
+  """ .
+
+    target:SerializableOwlRestriction_minCardinality a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL class restriction for which the underlying class expressions are already serialized to Mermaid diagram language
+  
+  $this a owl:Restriction;
+        owl:minCardinality [];
+        owl:onProperty ?someProperty.
+   
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_minCardinality.
+  }
+}
+  """ .
+
+    target:SerializableOwlRestriction_minQualifiedCardinality a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL class restriction for which the underlying class expressions are already serialized to Mermaid diagram language
+  
+  $this a owl:Restriction;
+        owl:minQualifiedCardinality [];
+        owl:onProperty ?someProperty.
+   
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_minQualifiedCardinality.
+  }
+}
+  """ .
+
+    target:SerializableOwlRestriction_qualifiedCardinality a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL class restriction for which the underlying class expressions are already serialized to Mermaid diagram language
+  
+  $this a owl:Restriction;
+        owl:qualifiedCardinality [];
+        owl:onProperty ?someProperty.
+   
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_qualifiedCardinality.
+  }
+}
+  """ .
+
+    target:Serializable_Datatype a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A datatype
+  
+  $this rdf:type rdfs:Datatype .
+   
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_Datatype.
+  }
+  
+  filter not exists {
+    $this owl:unionOf []
+  }
+  filter not exists {
+    $this owl:intersectionOf []
+  }
+  filter not exists {
+    $this owl:oneOf []
+  }
+  filter not exists {
+    $this owl:datatypeComplementOf []
+  }
+  filter not exists {
+    $this owl:withRestrictions []
+    }
+  }
+  """ .
+
+    target:Serializable_complementOf a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A class that is the complement of some other class, of which the latter's underlying class expressions are already serialized to Mermaid diagram language.
+  
+  $this owl:complementOf [].
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_complementOf.
+  }
+}
+  """ .
+
+    target:Serializable_complementOf_Datatype a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A datatype that is the complement of some other datatype, of which the latter's underlying datatype expressions are already serialized to Mermaid diagram language.
+  
+  $this owl:datatypeComplementOf [].
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_complementOf_Datatype.
+  }
+}
+  """ .
+
+    target:Serializable_equivalentClass a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # An equivalent class of some other class, of which the latter's underlying class expressions are already serialized to Mermaid diagram language.
+  
+  {$this owl:equivalentClass [].
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this, shp:Serializable_equivalentClass.
+  }
+  }
+  # Also get any equivalent of some atomic class, the latter being undefined. We will infer the mermaid diagram language for this with an heuristic.
+  
+  UNION 
+  
+  { $this owl:equivalentClass ?undefinedClass.
+  filter not exists {?undefinedClass rdf:type owl:Class}
+  filter not exists {?undefinedClass rdf:type owl:Restriction}
+  filter not exists {?undefinedClass rdfs:subClassOf []}
+  filter not exists {?undefinedClass owl:equivalentClass []}
+  filter not exists {?undefinedClass owl:oneOf []}
+  filter not exists {?undefinedClass owl:unionOf []}
+  filter not exists {?undefinedClass owl:intersectionOf []}
+  filter not exists {?undefinedClass owl:complementOf []}
+  }
+ }
+ 
+  """ .
+
+    target:Serializable_intersectionOf a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A class that is the intersection of other classes for which the latter's underlying class expressions are already serialized to Mermaid diagram language
+  
+  $this owl:intersectionOf [].
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_intersectionOf.
+  }
+  
+  # Only classes, not datatypes 
+  filter not exists {
+   $this rdf:type rdfs:Datatype
+   }
+}
+  """ .
+
+    target:Serializable_intersectionOf_Datatype a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A datatype that is the intersection of other datatypes for which the latter's underlying datatype expressions are already serialized to Mermaid diagram language
+  
+  $this owl:intersectionOf [];
+        rdf:type rdfs:Datatype.
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_intersectionOf_Datatype.
+  }
+}
+  """ .
+
+    target:Serializable_oneOf a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL class restriction for which the underlying class expressions are already serialized to Mermaid diagram language
+  
+  $this owl:oneOf [].
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_oneOf.
+  }
+   
+  # Only classes, not datatypes 
+  filter not exists {
+   $this rdf:type rdfs:Datatype
+   }
+ }
+  """ .
+
+    target:Serializable_oneOf_Datatype a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL oneOf datatype for which the underlying datatype expressions are already serialized to Mermaid diagram language
+  
+  $this owl:oneOf [];
+        rdf:type rdfs:Datatype.
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_oneOf_Datatype.
+  }
+}
+  """ .
+
+    target:Serializable_subClassOf a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A subclass of some other class
+  
+  $this rdfs:subClassOf [].
+   
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_subClassOf.
+  }
+}
+""" .
+
+    target:Serializable_unionOf a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL class restriction for which the underlying class expressions are already serialized to Mermaid diagram language
+  
+  $this owl:unionOf [].
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_unionOf.
+  }
+   
+  # Only classes, not datatypes 
+  filter not exists {
+   $this rdf:type rdfs:Datatype
+   }
+   
+  # Annotations should not be rendered. This is mostly a problem for blank nodes.
+  filter not exists {
+  [] owl:annotatedTarget $this.
+  filter(function:isBlank($this))
+  }
+  
+  filter not exists {
+  [] owl:annotatedSource $this.
+  filter(function:isBlank($this))
+  }
+}
+  """ .
+
+    target:Serializable_unionOf_Datatype a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A OWL unionOf datatype for which the underlying datatype expressions are already serialized to Mermaid diagram language
+  
+  $this owl:unionOf [];
+        rdf:type rdfs:Datatype.
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_unionOf_Datatype.
+  }
+}
+  """ .
+
+    target:Serialize_RDF_Property a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # An object property for which underlying class expressions are already serialized to Mermaid diagram language, but which does not have subPropertyOf or equivalentProperty relations.
+  
+  $this rdf:type rdf:Property.
+  
+  # Design choice to not show a RDF-property if that property is an OWL object property or OWL datatype property, as these are subclass of RDF property.
+  filter not exists {
+  $this rdf:type owl:ObjectProperty.
+  }
+  
+  filter not exists {
+  $this rdf:type owl:DatatypeProperty.
+  }
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_RDF_Property.
+  }
+}
+  """ .
+
+    target:Serialize_datatypeProperty a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A datatype property for which underlying class expressions are already serialized to Mermaid diagram language, but which does not have subPropertyOf or equivalentProperty relations.
+  
+  $this rdf:type owl:DatatypeProperty.
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_datatypeProperty.
+  }
+  
+  # Skip any mermaid artefacts
+  filter not exists {
+  $this rdfs:isDefinedBy mermaid:.
+  }  
+}
+  """ .
+
+    target:Serialize_equivalentProperty a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A datatype or object property for which exists some equivalent property relation.
+  $this owl:equivalentProperty ?someProperty.
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_equivalentProperty.
+  }
+}
+""" .
+
+    target:Serialize_inverseOf a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # An anonymous inverseOf relation.
+
+  $this owl:inverseOf ?someProperty.
+  filter(function:isBlank($this))
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_inverseOf.
+  }
+}
+""" .
+
+    target:Serialize_objectProperty a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+    
+select $this {
+
+  # An object property that has not been serialized yet, but which does not have subPropertyOf or equivalentProperty relations.
+  
+  $this rdf:type owl:ObjectProperty.
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_objectProperty.
+  }
+}
+  """ .
+
+    target:Serialize_subPropertyOf a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+
+  # A datatype or object property for which exists some subproperty relation.
+  
+  $this rdfs:subPropertyOf ?someProperty.
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:Serializable_subPropertyOf.
+  }
+}
+""" .
+
+    mermaid: a void:Dataset,
+            owl:Ontology ;
+        dcterms:abstract "The OntoMermaid Vocabulary models OWL constructs into Mermaid. Mermaid itself is a JavaScript-based diagramming and charting tool that uses Markdown-inspired text definitions and a renderer to create and modify complex diagrams. The main purpose of Mermaid is to help documentation catch up with development. This ontology defines the elements and relationships used within Mermaid diagrams, allowing for a standardized way to describe and interact with Mermaid diagrams in the context of the Semantic Web."@en ;
+        dcterms:conformsTo "https://mermaid.js.org/"^^xsd:anyURI ;
+        dcterms:created "2023-07-19"^^xsd:date ;
+        dcterms:creator "Flores Bakker",
+            "Wouter Beek" ;
+        dcterms:description "The OntoMermaid Vocabulary models OWL constructs into Mermaid. Mermaid itself is a JavaScript-based diagramming and charting tool that uses Markdown-inspired text definitions and a renderer to create and modify complex diagrams. The main purpose of Mermaid is to help documentation catch up with development. This ontology defines the elements and relationships used within Mermaid diagrams, allowing for a standardized way to describe and interact with Mermaid diagrams in the context of the Semantic Web."@en ;
+        dcterms:language "iso639-1:en" ;
+        dcterms:license "http://creativecommons.org/licenses/by/4.0"^^xsd:anyURI ;
+        dcterms:publisher <https://www.w3.org/community/mermaid/> ;
+        dcterms:source <https://github.com/floresbakker/mermaid/> ;
+        dcterms:subject "Mermaid"@en ;
+        dcterms:title "OntoMermaid Vocabulary"@en ;
+        vann:preferredNamespacePrefix "mermaid" ;
+        vann:preferredNamespaceUri "https://mermaid.org/ontomermaid/model/def/"^^xsd:anyURI ;
+        void:subSet graph:model ;
+        void:uriRegexPattern "^https://mermaid.org/ontomermaid/model/def/" ;
+        void:uriSpace "https://mermaid.org/ontomermaid/model/def/"^^xsd:anyURI ;
+        owl:imports dcterms:,
+            rdf:,
+            rdfs:,
+            owl:,
+            skos:,
+            prov:,
+            sh: ;
+        owl:versionIRI <https://github.com/floresbakker/mermaid/tree/main> ;
+        owl:versionInfo "0.1.0" ;
+        sh:declare decl:dcm,
+            decl:dct,
+            decl:doc,
+            decl:foaf,
+            decl:function,
+            decl:html,
+            decl:mermaid,
+            decl:org,
+            decl:owl,
+            decl:prov,
+            decl:rdf,
+            decl:rdfs,
+            decl:rule,
+            decl:schema,
+            decl:sh,
+            decl:shp,
+            decl:skos,
+            decl:status,
+            decl:vann,
+            decl:void,
+            decl:xsd ;
+        foaf:homepage "https://www.w3.org/community/mermaid/"^^xsd:anyURI .
+
+    _:n8e43273507d247689f7f429f3dee6497b10 sh:datatype xsd:anyuri .
+
+    _:n8e43273507d247689f7f429f3dee6497b11 rdf:first _:n8e43273507d247689f7f429f3dee6497b12 ;
+        rdf:rest () .
+
+    _:n8e43273507d247689f7f429f3dee6497b12 sh:datatype xsd:string .
+
+    _:n8e43273507d247689f7f429f3dee6497b13 sh:datatype xsd:anyURI ;
+        sh:description "An IRI-like pattern." ;
+        sh:path parameter:IRILike .
+
+    _:n8e43273507d247689f7f429f3dee6497b8 sh:datatype xsd:anyURI ;
+        sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:path function:IRI .
+
+    _:n8e43273507d247689f7f429f3dee6497b9 sh:class rdfs:Resource .
+}
 
 {
     sh:AbstractResult a rdfs:Class ;
@@ -480,179 +2939,238 @@
         rdfs:comment "A node expression that represents the current focus node."@en ;
         rdfs:isDefinedBy sh: .
 
-    doc: a mermaid:Generation ;
+    doc1: a mermaid:Generation ;
         mermaid:documentLanguage "en" ;
         mermaid:documentNamespace "https://example.org/mermaid/id/" .
 
-    <https://mermaid.org/ontomermaid/doc/id/00b0fc41-8a23-45fd-abba-119e2bd6af94> a mermaid:Code ;
-        prov:wasDerivedFrom sh:subject,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:subject --> rdfs:Resource" .
+    doc:00b564aa-38ab-4eda-9749-d1e1223a01fb a mermaid:Code ;
+        prov:wasDerivedFrom sh:shapesGraphWellFormed,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:shapesGraphWellFormed --> xsd:boolean" .
 
-    <https://mermaid.org/ontomermaid/doc/id/0432dc84-1e33-42b0-bd92-5ceda885575d> a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLSelectExecutable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+    doc:03d83352-ca8c-4ebb-b2bf-e22878dce167 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Parameter,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Parameter((sh:Parameter)) -- subClassOf --> http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/05166902-292f-483f-8832-93ebb1bce871> a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLExecutable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+    doc:04d14c2f-b830-416a-9afa-868a146bebd4 a mermaid:Code ;
+        prov:wasDerivedFrom sh:ResultAnnotation,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/08b811f4-42b7-47b4-a2f1-7db0e989c4ac> a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSConstraint,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSConstraint((sh:JSConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+    doc:107e33d7-0ab8-4417-a4ad-256a78e45a60 a mermaid:Code ;
+        prov:wasDerivedFrom sh:sourceConstraintComponent,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraintComponent --> http://www.w3.org/ns/shacl#ConstraintComponent" .
+
+    doc:14774049-bf88-40bf-909c-e4ce5ba5a5d4 a mermaid:Code ;
+        prov:wasDerivedFrom sh:PropertyShape,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/0ab11c2a-b127-4dd3-a157-65b850cfd4b9> a mermaid:Code ;
-        prov:wasDerivedFrom sh:validator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:validator --> http://www.w3.org/ns/shacl#Validator" .
+    doc:1b12c4f0-016b-47f0-89aa-075eded04998 a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSExecutable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
 
-    <https://mermaid.org/ontomermaid/doc/id/10378e06-845c-45e3-b2ff-a24910de57b6> a mermaid:Code ;
-        prov:wasDerivedFrom sh:ignoredProperties,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:ignoredProperties --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
+    doc:1b8e1395-a71b-46fc-b1e9-088f42623117 a mermaid:Code ;
+        prov:wasDerivedFrom sh:nodeKind,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:nodeKind --> http://www.w3.org/ns/shacl#NodeKind" .
 
-    <https://mermaid.org/ontomermaid/doc/id/134c32d3-5a91-4ab6-93f8-eba711ae3a7c> a mermaid:Code ;
-        prov:wasDerivedFrom sh:TargetType,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((http://www.w3.org/2000/01/rdf-schema#Class))
+    doc:1beb60cd-5efa-4f39-93c9-1b85e7952c4d a mermaid:Code ;
+        prov:wasDerivedFrom sh:path,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:path --> rdfs:Resource" .
+
+    doc:1c731ec7-2e4e-458d-a50c-253e655f9333 a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxExclusive,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:maxExclusive --> rdfs:Resource" .
+
+    doc:20e28d39-c0b7-4c7c-8701-2b02e568875e a mermaid:Code ;
+        prov:wasDerivedFrom sh:node,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:node --> http://www.w3.org/ns/shacl#NodeShape" .
+
+    doc:2194fdfd-d26a-402b-a09b-900c0a4bba62 a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSValidator,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
 """,
-            """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+            """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/136156a4-88f1-4592-8c37-72c44f07b789> a mermaid:Code ;
-        prov:wasDerivedFrom sh:qualifiedValueShape,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShape --> http://www.w3.org/ns/shacl#Shape" .
+    doc:22b341be-2a59-49c3-85e1-b8208f83926f a mermaid:Code ;
+        prov:wasDerivedFrom sh:deactivated,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:deactivated --> xsd:boolean" .
 
-    <https://mermaid.org/ontomermaid/doc/id/13d7605c-b56b-4a64-9166-ceacc3f647c4> a mermaid:Code ;
-        prov:wasDerivedFrom sh:update,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLUpdateExecutable -- sh:update --> http://www.w3.org/2001/XMLSchema#string" .
+    doc:238f75e3-e984-4ac4-99e0-fa18504f1948 a mermaid:Code ;
+        prov:wasDerivedFrom sh:equals,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:equals --> rdf:Property" .
 
-    <https://mermaid.org/ontomermaid/doc/id/15eb1c04-876e-464a-92af-265f09ae60c8> a mermaid:Code ;
+    doc:239f6f1a-a6f6-4ced-8194-8c530606a362 a mermaid:Code ;
         prov:wasDerivedFrom sh:message,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+            shp:Serializable_RDF_Property ;
         mermaid:fragment "rdfs:Resource -- sh:message --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/1ad57029-93bd-460d-9c9a-8b33f04c8fae> a mermaid:Code ;
-        prov:wasDerivedFrom sh:prefix,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:prefix --> http://www.w3.org/2001/XMLSchema#string" .
+    doc:23c4d102-94f0-4370-bd29-919c508e0fc8 a mermaid:Code ;
+        prov:wasDerivedFrom sh:annotationProperty,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationProperty --> rdf:Property" .
 
-    <https://mermaid.org/ontomermaid/doc/id/1b403803-8758-4386-873e-3a09e71b315e> a mermaid:Code ;
-        prov:wasDerivedFrom sh:ValidationReport,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#ValidationReport((sh:ValidationReport)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+    doc:24386adf-423c-431d-9d7c-b40e4094e9e7 a mermaid:Code ;
+        prov:wasDerivedFrom sh:not,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:not --> http://www.w3.org/ns/shacl#Shape" .
+
+    doc:25d5b120-7235-4dc5-9e40-f08f7e881aa5 a mermaid:Code ;
+        prov:wasDerivedFrom sh:inversePath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:inversePath --> rdfs:Resource" .
+
+    doc:2970d6cc-9d81-400e-a65b-1bcb42db12c5 a mermaid:Code ;
+        prov:wasDerivedFrom sh:in,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:in --> rdf:List" .
+
+    doc:29901d60-3a55-4506-be5b-e4db21e3f422 a mermaid:Code ;
+        prov:wasDerivedFrom sh:resultPath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultPath --> rdfs:Resource" .
+
+    doc:2a1a2a61-eaf8-4e89-a8c8-9bb087242ad6 a mermaid:Code ;
+        prov:wasDerivedFrom sh:object,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:object --> rdfs:Resource" .
+
+    doc:2bb341fb-856d-4301-be34-3884a560e51c a mermaid:Code ;
+        prov:wasDerivedFrom sh:xone,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:xone --> rdf:List" .
+
+    doc:2dc83196-1366-4f48-86ba-31e9b3da8e54 a mermaid:Code ;
+        prov:wasDerivedFrom sh:select,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectExecutable -- sh:select --> xsd:string" .
+
+    doc:302cd019-43d6-457b-bc52-0e9a34888e2c a mermaid:Code ;
+        prov:wasDerivedFrom sh:NodeShape,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#NodeShape((sh:NodeShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/2055130a-8467-4d70-b2d7-9aae92afe7c9> a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLTarget,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
-""",
-            """http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
-""",
-            """http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
-""" .
+    doc:30d25cd2-e472-4c3f-9242-ecd4c68c344c a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxCount,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:maxCount --> xsd:integer" .
 
-    <https://mermaid.org/ontomermaid/doc/id/23388e3d-40ef-4878-8845-ee169a22b146> a mermaid:Code ;
-        prov:wasDerivedFrom sh:target,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:target --> http://www.w3.org/ns/shacl#Target" .
+    doc:33871665-f0db-4694-bd18-c2a6f7a361fe a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedMaxCount,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedMaxCount --> xsd:integer" .
 
-    <https://mermaid.org/ontomermaid/doc/id/234c4815-b677-42cb-897e-e2ac056fddbf> a mermaid:Code ;
-        prov:wasDerivedFrom sh:disjoint,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:disjoint --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
+    doc:3850c728-5157-4af7-bcac-3063c4446e06 a mermaid:Code ;
+        prov:wasDerivedFrom sh:pattern,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:pattern --> xsd:string" .
 
-    <https://mermaid.org/ontomermaid/doc/id/23b9708a-1383-4865-96c1-1ce475d2e214> a mermaid:Code ;
-        prov:wasDerivedFrom sh:name,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:name --> rdfs:Resource" .
+    doc:38789e09-1142-45ba-8fc3-6ab69ee9dc61 a mermaid:Code ;
+        prov:wasDerivedFrom sh:js,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:js --> http://www.w3.org/ns/shacl#JSConstraint" .
 
-    <https://mermaid.org/ontomermaid/doc/id/26b7b752-1d71-44be-99ff-25f7aadac8e4> a mermaid:Code ;
+    doc:3a1d1efb-4610-420e-b510-01055a752b76 a mermaid:Code ;
+        prov:wasDerivedFrom sh:zeroOrMorePath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:zeroOrMorePath --> rdfs:Resource" .
+
+    doc:3ad10eeb-92cb-404d-85d6-d6de1fb5e0f4 a mermaid:Code ;
+        prov:wasDerivedFrom sh:ignoredProperties,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:ignoredProperties --> rdf:List" .
+
+    doc:3af4610c-5279-44b8-ac84-d4786a2b5f84 a mermaid:Code ;
         prov:wasDerivedFrom sh:shapesGraph,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:shapesGraph --> http://www.w3.org/2002/07/owl#Ontology" .
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "owl:Ontology -- sh:shapesGraph --> owl:Ontology" .
 
-    <https://mermaid.org/ontomermaid/doc/id/274c82c6-4031-4a12-8739-85f3a7602968> a mermaid:Code ;
-        prov:wasDerivedFrom sh:union,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:union --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/2a25a74d-f7a2-46f8-b083-b1f5e08b607c> a mermaid:Code ;
-        prov:wasDerivedFrom sh:TripleRule,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
+    doc:3c46c97a-8e62-43eb-b19b-f38761f40979 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLExecutable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/2eca76a2-9846-4ca2-8443-5b88157a7592> a mermaid:Code ;
-        prov:wasDerivedFrom sh:closed,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:closed --> http://www.w3.org/2001/XMLSchema#boolean" .
-
-    <https://mermaid.org/ontomermaid/doc/id/33807c29-a974-4a75-b49c-fa6e978d48fc> a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSLibrary,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/35b60b1f-3069-4fd6-ba01-5c415cdc0da3> a mermaid:Code ;
-        prov:wasDerivedFrom sh:ConstraintComponent,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/361b91e8-97ac-4812-bd60-d9faa4b5a37b> a mermaid:Code ;
+    doc:3ce1f723-c98b-48ea-b024-5350a6133412 a mermaid:Code ;
         prov:wasDerivedFrom sh:SPARQLConstructExecutable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+            shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/3656e31c-4eb3-4c7a-a3da-4dc5af0a8683> a mermaid:Code ;
-        prov:wasDerivedFrom sh:select,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectExecutable -- sh:select --> http://www.w3.org/2001/XMLSchema#string" .
+    doc:3f9acd5c-ac3d-4c89-969d-e6313d08a06c a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLRule,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
+""",
+            """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable))
+""" .
 
-    <https://mermaid.org/ontomermaid/doc/id/3aade6bd-96a8-4038-925d-d95da57ccc8a> a mermaid:Code ;
-        prov:wasDerivedFrom sh:labelTemplate,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Parameterizable -- sh:labelTemplate --> rdfs:Resource" .
+    doc:404edf7e-4e9f-48c0-93d1-34b2a8aa5db3 a mermaid:Code ;
+        prov:wasDerivedFrom sh:nodeValidator,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:nodeValidator --> http://www.w3.org/ns/shacl#Validator" .
 
-    <https://mermaid.org/ontomermaid/doc/id/3c34e337-11c8-49bb-907d-909e980f22e0> a mermaid:Code ;
-        prov:wasDerivedFrom sh:xone,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:xone --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
+    doc:4156ee74-74b6-4dca-9f86-a5122029fa0f a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxLength,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:maxLength --> xsd:integer" .
 
-    <https://mermaid.org/ontomermaid/doc/id/403442dc-abb4-4a3c-b036-dabfec947b71> a mermaid:Code ;
-        prov:wasDerivedFrom sh:or,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:or --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
+    doc:4191232a-6814-46fa-a8fb-68966af7455d a mermaid:Code ;
+        prov:wasDerivedFrom sh:name,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:name --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/4052bd01-366d-4ed3-8b53-c8414282584e> a mermaid:Code ;
-        prov:wasDerivedFrom sh:shapesGraphWellFormed,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:shapesGraphWellFormed --> http://www.w3.org/2001/XMLSchema#boolean" .
+    doc:4336abe0-33ce-4217-9d2b-7edd66458727 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLAskExecutable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+""" .
 
-    <https://mermaid.org/ontomermaid/doc/id/40538706-ad54-4d0c-93d4-3608e1ee5055> a mermaid:Code ;
-        prov:wasDerivedFrom sh:inversePath,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:inversePath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
+    doc:4454fc7c-7da8-47be-bbe5-9fe3b85220a0 a mermaid:Code ;
+        prov:wasDerivedFrom sh:union,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:union --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/424aa2f4-9e8c-4bb1-8fb4-af9e656e3c90> a mermaid:Code ;
-        prov:wasDerivedFrom sh:defaultValue,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:defaultValue --> rdfs:Resource" .
+    doc:48c33081-937b-4b61-b63d-703497b700f5 a mermaid:Code ;
+        prov:wasDerivedFrom sh:value,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:value --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/42ccee78-14f7-4cd5-9849-66af5aef8e97> a mermaid:Code ;
+    doc:49028b49-ea31-417c-9b45-b197784b5021 a mermaid:Code ;
+        prov:wasDerivedFrom sh:optional,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Parameter -- sh:optional --> xsd:boolean" .
+
+    doc:4c0ad4f7-c37c-46f8-afc4-570e6a9ea716 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Parameterizable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:4c7c9124-7658-4d52-8fdd-8813eb21c55e a mermaid:Code ;
+        prov:wasDerivedFrom sh:jsLibraryURL,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#JSLibrary -- sh:jsLibraryURL --> xsd:anyURI" .
+
+    doc:4fb76d1c-70fb-40d2-a8d9-2dd3a9d02de8 a mermaid:Code ;
         prov:wasDerivedFrom sh:SPARQLTargetType,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+            shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
 """,
             """http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
@@ -660,14 +3178,310 @@
             """http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/430e61ca-e27c-402d-aaed-a0b225adc058> a mermaid:Code ;
+    doc:5056775e-0843-481a-9e7d-95c408f701ed a mermaid:Code ;
+        prov:wasDerivedFrom sh:Severity,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Severity((sh:Severity)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:50585fc2-0f8f-4ec1-b38d-df2439b9795e a mermaid:Code ;
+        prov:wasDerivedFrom sh:update,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLUpdateExecutable -- sh:update --> xsd:string" .
+
+    doc:514febdd-33f8-49d8-81a3-2d90346a8422 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Target,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Target((sh:Target)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:5776882f-bb29-45c2-92a3-6b34a0dcea1c a mermaid:Code ;
+        prov:wasDerivedFrom sh:jsFunctionName,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#JSExecutable -- sh:jsFunctionName --> xsd:string" .
+
+    doc:5887259f-14b7-43e3-9ab5-1714eedcc2e7 a mermaid:Code ;
+        prov:wasDerivedFrom sh:returnType,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Function -- sh:returnType --> rdfs:Class" .
+
+    doc:5a58e1ad-1d64-4859-9787-b701a5e63b48 a mermaid:Code ;
+        prov:wasDerivedFrom sh:jsLibrary,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:jsLibrary --> http://www.w3.org/ns/shacl#JSLibrary" .
+
+    doc:5b45947e-f8ad-41c5-88c1-9b56f02d906a a mermaid:Code ;
+        prov:wasDerivedFrom sh:construct,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLConstructExecutable -- sh:construct --> xsd:string" .
+
+    doc:5dc22bd0-5b72-404a-a7a8-2dbbed70f0ae a mermaid:Code ;
+        prov:wasDerivedFrom sh:Rule,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Rule((sh:Rule)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:61259108-afcf-43ef-b0c5-68a74df3e787 a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedValueShape,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShape --> http://www.w3.org/ns/shacl#Shape" .
+
+    doc:61b2183b-df89-4d7b-bb9b-2ed4e207429e a mermaid:Code ;
+        prov:wasDerivedFrom sh:detail,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:detail --> http://www.w3.org/ns/shacl#AbstractResult" .
+
+    doc:625b3a3d-fb8c-4590-b625-ebe3a0b495a8 a mermaid:Code ;
+        prov:wasDerivedFrom sh:prefixes,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLExecutable -- sh:prefixes --> owl:Ontology" .
+
+    doc:62b93b52-b2b1-4147-a6c0-dfe6dc3063a3 a mermaid:Code ;
+        prov:wasDerivedFrom sh:ValidationResult,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#ValidationResult((sh:ValidationResult)) -- subClassOf --> http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult))
+""" .
+
+    doc:66d92ff8-03b3-46b5-b224-b38193f439fe a mermaid:Code ;
+        prov:wasDerivedFrom sh:minInclusive,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:minInclusive --> rdfs:Resource" .
+
+    doc:67d5a3af-2bbf-422b-8fae-cc207666ad03 a mermaid:Code ;
+        prov:wasDerivedFrom sh:predicate,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:predicate --> rdfs:Resource" .
+
+    doc:698f4111-a80c-4aba-a8bf-166d70446add a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSFunction,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
+""",
+            """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""" .
+
+    doc:69a5d0c2-0da1-4957-9f3b-bbb90e88169d a mermaid:Code ;
+        prov:wasDerivedFrom sh:validator,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:validator --> http://www.w3.org/ns/shacl#Validator" .
+
+    doc:6a1f0006-02c3-4fc0-9449-a02bf5f7002b a mermaid:Code ;
+        prov:wasDerivedFrom sh:uniqueLang,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:uniqueLang --> xsd:boolean" .
+
+    doc:6b050210-b017-460c-b7bb-42d15edafd3a a mermaid:Code ;
+        prov:wasDerivedFrom sh:declare,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "owl:Ontology -- sh:declare --> http://www.w3.org/ns/shacl#PrefixDeclaration" .
+
+    doc:6d73b6c5-7809-4ce2-ba02-b76739d2f6dd a mermaid:Code ;
+        prov:wasDerivedFrom sh:suggestedShapesGraph,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "owl:Ontology -- sh:suggestedShapesGraph --> owl:Ontology" .
+
+    doc:6da1fb62-c35c-47a0-b1f8-b8d696d0b411 a mermaid:Code ;
+        prov:wasDerivedFrom sh:minLength,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:minLength --> xsd:integer" .
+
+    doc:6f4c7d93-ce3d-41d3-bbb9-199dd028317e a mermaid:Code ;
+        prov:wasDerivedFrom sh:ConstraintComponent,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+""" .
+
+    doc:6ff02a94-3887-4387-876e-26227f9958ae a mermaid:Code ;
+        prov:wasDerivedFrom sh:disjoint,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:disjoint --> rdf:Property" .
+
+    doc:703cfd3d-114f-4000-8cb7-9ed3cb098011 a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetClass,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetClass --> rdfs:Class" .
+
+    doc:7159b885-cd40-4745-8203-5ea19181b33b a mermaid:Code ;
+        prov:wasDerivedFrom sh:propertyValidator,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:propertyValidator --> http://www.w3.org/ns/shacl#Validator" .
+
+    doc:7455c3d9-b2f9-4677-973c-2e2461f0ebb0 a mermaid:Code ;
+        prov:wasDerivedFrom sh:resultMessage,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultMessage --> rdfs:Resource" .
+
+    doc:74e70a89-b097-4e0d-8ccc-f25424b0c98e a mermaid:Code ;
+        prov:wasDerivedFrom sh:hasValue,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:hasValue --> rdfs:Resource" .
+
+    doc:773b47ea-b3b9-48b8-9daf-9a73652d5722 a mermaid:Code ;
+        prov:wasDerivedFrom sh:languageIn,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:languageIn --> rdf:List" .
+
+    doc:776c35cd-c735-4604-94ad-c12fa9bb7f2e a mermaid:Code ;
+        prov:wasDerivedFrom sh:subject,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:subject --> rdfs:Resource" .
+
+    doc:77b04ade-6901-45df-be25-f209f2fb93e0 a mermaid:Code ;
+        prov:wasDerivedFrom sh:severity,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:severity --> http://www.w3.org/ns/shacl#Severity" .
+
+    doc:79024955-2657-473d-ba6b-ad230ce6b324 a mermaid:Code ;
+        prov:wasDerivedFrom sh:entailment,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "owl:Ontology -- sh:entailment --> rdfs:Resource" .
+
+    doc:79ce2075-b8ee-457c-9f62-f2af67c90d24 a mermaid:Code ;
+        prov:wasDerivedFrom sh:closed,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:closed --> xsd:boolean" .
+
+    doc:7b8a76b2-305d-4b8d-820f-e03cf25914da a mermaid:Code ;
         prov:wasDerivedFrom sh:parameter,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+            shp:Serializable_RDF_Property ;
         mermaid:fragment "http://www.w3.org/ns/shacl#Parameterizable -- sh:parameter --> http://www.w3.org/ns/shacl#Parameter" .
 
-    <https://mermaid.org/ontomermaid/doc/id/44d5bf6e-af6d-4544-a99b-6b17460b0dca> a mermaid:Code ;
+    doc:7e882cde-8891-4b12-be2a-a9fb6740734f a mermaid:Code ;
+        prov:wasDerivedFrom sh:annotationValue,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationValue --> rdfs:Resource" .
+
+    doc:7ed9364c-6414-4fa1-8bb2-d0a2d62bd435 a mermaid:Code ;
+        prov:wasDerivedFrom sh:namespace,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:namespace --> xsd:anyURI" .
+
+    doc:80a12504-ca6f-4fcc-8a7c-0e11d56f206e a mermaid:Code ;
+        prov:wasDerivedFrom sh:resultAnnotation,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectValidator -- sh:resultAnnotation --> http://www.w3.org/ns/shacl#ResultAnnotation" .
+
+    doc:80fd7a4d-2c7c-41e5-a5e7-cb2e1d64ef47 a mermaid:Code ;
+        prov:wasDerivedFrom sh:filterShape,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:filterShape --> http://www.w3.org/ns/shacl#Shape" .
+
+    doc:8117afce-9a04-44b9-9d29-15329660fbc0 a mermaid:Code ;
+        prov:wasDerivedFrom sh:property,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:property --> http://www.w3.org/ns/shacl#PropertyShape" .
+
+    doc:81ef169f-5c09-4702-a782-316ded78a3aa a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetObjectsOf,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetObjectsOf --> rdf:Property" .
+
+    doc:831fb3c2-c141-4ba5-a430-6fb77372483f a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetNode,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetNode --> rdfs:Resource" .
+
+    doc:83a917e6-b271-40cd-8c88-e61bae262cdd a mermaid:Code ;
+        prov:wasDerivedFrom sh:lessThanOrEquals,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:lessThanOrEquals --> rdf:Property" .
+
+    doc:86a5c1be-7303-4248-97e6-902bb26a601c a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSRule,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""",
+            """http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
+""" .
+
+    doc:8a845fd6-c42e-45df-b316-3c9c467e139e a mermaid:Code ;
+        prov:wasDerivedFrom sh:minCount,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:minCount --> xsd:integer" .
+
+    doc:8dcb6022-c876-4f2e-8b12-cbb185708faa a mermaid:Code ;
+        prov:wasDerivedFrom sh:defaultValue,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:defaultValue --> rdfs:Resource" .
+
+    doc:9111cfdf-ce04-4941-9146-c005ec52d496 a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedMinCount,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedMinCount --> xsd:integer" .
+
+    doc:93adc381-8577-40da-a8cb-725556961dcc a mermaid:Code ;
+        prov:wasDerivedFrom sh:lessThan,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:lessThan --> rdf:Property" .
+
+    doc:953663b1-912a-4512-949a-23ec67dd811d a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedValueShapesDisjoint,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShapesDisjoint --> xsd:boolean" .
+
+    doc:95b2f757-1b2f-43bc-80a2-3cbe0d673d66 a mermaid:Code ;
+        prov:wasDerivedFrom sh:prefix,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:prefix --> xsd:string" .
+
+    doc:9b8fd915-21f9-4cea-9488-231a71bdaf51 a mermaid:Code ;
+        prov:wasDerivedFrom sh:focusNode,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:focusNode --> rdfs:Resource" .
+
+    doc:9bc5f003-69a2-4a4f-a677-a50c166b5922 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLSelectValidator,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+""",
+            """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
+""" .
+
+    doc:9d354584-f060-4fc3-8582-1a3c8a463a88 a mermaid:Code ;
+        prov:wasDerivedFrom sh:or,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:or --> rdf:List" .
+
+    doc:9e76636f-a199-423d-a0c4-1cc8981f0c08 a mermaid:Code ;
+        prov:wasDerivedFrom sh:and,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:and --> rdf:List" .
+
+    doc:9f488445-2869-43b6-883d-682e8c68ce27 a mermaid:Code ;
+        prov:wasDerivedFrom sh:conforms,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:conforms --> xsd:boolean" .
+
+    doc:a2205869-090b-4d22-ab9f-e92f7eccf83c a mermaid:Code ;
+        prov:wasDerivedFrom sh:oneOrMorePath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:oneOrMorePath --> rdfs:Resource" .
+
+    doc:a5d4c25d-5c17-4040-bfe1-071082c68b91 a mermaid:Code ;
+        prov:wasDerivedFrom sh:AbstractResult,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:a6f32e12-164f-469c-96b7-f63f4c821193 a mermaid:Code ;
+        prov:wasDerivedFrom sh:PrefixDeclaration,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:a7d9d9dd-230b-453c-84bb-388aaacc6aad a mermaid:Code ;
+        prov:wasDerivedFrom sh:result,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:result --> http://www.w3.org/ns/shacl#ValidationResult" .
+
+    doc:aa904bdb-ec9d-4f49-bad1-0f59417feea6 a mermaid:Code ;
+        prov:wasDerivedFrom sh:intersection,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:intersection --> rdfs:Resource" .
+
+    doc:ab4ce486-2a78-426e-be04-fa48faa48413 a mermaid:Code ;
         prov:wasDerivedFrom sh:SPARQLFunction,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+            shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
 """,
             """http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
@@ -675,589 +3489,234 @@
             """http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/46fc1265-a41e-44be-86bc-a8abee93a8a1> a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSValidator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+    doc:acde3863-221a-47a7-a8a6-382b6e0c7c18 a mermaid:Code ;
+        prov:wasDerivedFrom sh:flags,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:flags --> xsd:string" .
+
+    doc:ad9d74c8-45d9-4025-a56d-ec099da996a8 a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSConstraint,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSConstraint((sh:JSConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""" .
+
+    doc:b0d01b98-501b-4dab-b32f-04fd5eecf8da a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLTarget,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
 """,
-            """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/48c7976a-7491-4d44-8418-7ec1a2ba0aa3> a mermaid:Code ;
-        prov:wasDerivedFrom sh:Target,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Target((sh:Target)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4a451f24-3639-4c85-a286-67e002e20597> a mermaid:Code ;
-        prov:wasDerivedFrom sh:lessThanOrEquals,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:lessThanOrEquals --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4d2178ef-c378-4a83-bf91-d9192936d428> a mermaid:Code ;
-        prov:wasDerivedFrom sh:js,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:js --> http://www.w3.org/ns/shacl#JSConstraint" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4d5ee66b-04af-4984-b4dc-a82b5c35f3a0> a mermaid:Code ;
-        prov:wasDerivedFrom sh:Validator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Validator((sh:Validator)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4f0b7315-10f7-40dc-aeb2-872693dff481> a mermaid:Code ;
-        prov:wasDerivedFrom sh:targetSubjectsOf,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetSubjectsOf --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
-
-    <https://mermaid.org/ontomermaid/doc/id/4fecb5a9-6206-4c60-8a8f-4331f49fc550> a mermaid:Code ;
-        prov:wasDerivedFrom sh:nodeKind,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:nodeKind --> http://www.w3.org/ns/shacl#NodeKind" .
-
-    <https://mermaid.org/ontomermaid/doc/id/51382880-cf71-47b8-910e-a18f75bc9011> a mermaid:Code ;
-        prov:wasDerivedFrom sh:sourceConstraint,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraint --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/524bee65-dcd5-45f3-85ef-5419beea359c> a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSRule,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+            """http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
 """,
-            """http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
+            """http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/5506d2e4-5299-4430-8f12-462196ab1213> a mermaid:Code ;
-        prov:wasDerivedFrom sh:path,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:path --> http://www.w3.org/2000/01/rdf-schema#Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/55a9c71d-f48d-496a-bbec-8d1a3a3fe395> a mermaid:Code ;
-        prov:wasDerivedFrom sh:Rule,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Rule((sh:Rule)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+    doc:b0e1d149-431c-4178-9d10-3077a520a708 a mermaid:Code ;
+        prov:wasDerivedFrom sh:PropertyGroup,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyGroup((sh:PropertyGroup)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/55b50941-1cfa-4216-b170-28d8e97e046f> a mermaid:Code ;
-        prov:wasDerivedFrom sh:namespace,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:namespace --> http://www.w3.org/2001/XMLSchema#anyURI" .
+    doc:b70c46c1-0516-4927-b6a7-72c39e99df8f a mermaid:Code ;
+        prov:wasDerivedFrom sh:group,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:group --> http://www.w3.org/ns/shacl#PropertyGroup" .
 
-    <https://mermaid.org/ontomermaid/doc/id/57d2063c-9837-4484-bb2c-fa51179bc1c4> a mermaid:Code ;
-        prov:wasDerivedFrom sh:value,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:value --> rdfs:Resource" .
+    doc:bc3d7396-fd37-4d9a-a50b-907d8bf0cd46 a mermaid:Code ;
+        prov:wasDerivedFrom sh:zeroOrOnePath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:zeroOrOnePath --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/59d6b7e5-964e-4db8-a2dd-4ebdcfe71e44> a mermaid:Code ;
-        prov:wasDerivedFrom sh:nodes,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:nodes --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/5cc6bdc8-5976-416f-8b69-98e6b713e64f> a mermaid:Code ;
-        prov:wasDerivedFrom sh:severity,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:severity --> http://www.w3.org/ns/shacl#Severity" .
-
-    <https://mermaid.org/ontomermaid/doc/id/5de2879a-ef21-4a62-bb8a-3ca251db5906> a mermaid:Code ;
-        prov:wasDerivedFrom sh:resultPath,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultPath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/5f48de7b-3db6-44ab-9d48-8c57c888d881> a mermaid:Code ;
-        prov:wasDerivedFrom sh:class,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:class --> http://www.w3.org/2000/01/rdf-schema#Class" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6133e00a-20c5-4f13-ae19-aa3f7a6c367a> a mermaid:Code ;
-        prov:wasDerivedFrom sh:languageIn,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:languageIn --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6509b9a4-6ddf-43c1-b944-1729e0503b66> a mermaid:Code ;
-        prov:wasDerivedFrom sh:declare,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:declare --> http://www.w3.org/ns/shacl#PrefixDeclaration" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6545302e-6b69-4b09-b6ac-9342a334b1f9> a mermaid:Code ;
-        prov:wasDerivedFrom sh:result,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:result --> http://www.w3.org/ns/shacl#ValidationResult" .
-
-    <https://mermaid.org/ontomermaid/doc/id/68ff3f7e-97be-4284-b6ff-39f7186b382e> a mermaid:Code ;
-        prov:wasDerivedFrom sh:ask,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLAskExecutable -- sh:ask --> http://www.w3.org/2001/XMLSchema#string" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6a0f9213-11c1-472e-a5f3-a73bffcb8cd7> a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLRule,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
-""",
-            """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6b601ab0-ed39-47dc-810a-c90fa642ba44> a mermaid:Code ;
-        prov:wasDerivedFrom sh:minCount,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:minCount --> http://www.w3.org/2001/XMLSchema#integer" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6e4392bd-49dd-45c4-9a4d-a9b5cf51ea50> a mermaid:Code ;
-        prov:wasDerivedFrom sh:datatype,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:datatype --> http://www.w3.org/2000/01/rdf-schema#Datatype" .
-
-    <https://mermaid.org/ontomermaid/doc/id/6f73cfc3-3734-463a-b3ad-267026c826bd> a mermaid:Code ;
+    doc:bcbd92cf-d3fa-4e0b-aa40-4b8cda1b8c70 a mermaid:Code ;
         prov:wasDerivedFrom sh:JSTarget,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+            shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
 """,
             """http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/72512c2f-72ef-48dc-a526-4d5c66cfc617> a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLSelectValidator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
-""",
-            """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
-""" .
+    doc:bcd34f3b-4c53-40c4-b315-bcd8a8994ea7 a mermaid:Code ;
+        prov:wasDerivedFrom sh:datatype,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:datatype --> rdfs:Datatype" .
 
-    <https://mermaid.org/ontomermaid/doc/id/76620bae-270f-48ea-b76d-bfc658d6167b> a mermaid:Code ;
-        prov:wasDerivedFrom sh:lessThan,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:lessThan --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
-
-    <https://mermaid.org/ontomermaid/doc/id/76a4dfd4-42bb-4dc6-9154-a82e66f22f52> a mermaid:Code ;
-        prov:wasDerivedFrom sh:sourceShape,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceShape --> http://www.w3.org/ns/shacl#Shape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/795e2554-cba9-42f7-8a9c-87c3175187e6> a mermaid:Code ;
-        prov:wasDerivedFrom sh:targetNode,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetNode --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/7c0f7cec-fad9-4079-b96a-0b6af88ad62a> a mermaid:Code ;
-        prov:wasDerivedFrom sh:optional,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Parameter -- sh:optional --> http://www.w3.org/2001/XMLSchema#boolean" .
-
-    <https://mermaid.org/ontomermaid/doc/id/7ef281b1-6bb6-425f-acb1-53fe1a2e05b0> a mermaid:Code ;
-        prov:wasDerivedFrom sh:qualifiedValueShapesDisjoint,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShapesDisjoint --> http://www.w3.org/2001/XMLSchema#boolean" .
-
-    <https://mermaid.org/ontomermaid/doc/id/81d33047-a0ad-4c01-b25a-3504ac62233e> a mermaid:Code ;
-        prov:wasDerivedFrom sh:maxInclusive,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:maxInclusive --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/83569c75-b333-45df-80c8-115c8cd4d299> a mermaid:Code ;
-        prov:wasDerivedFrom sh:construct,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLConstructExecutable -- sh:construct --> http://www.w3.org/2001/XMLSchema#string" .
-
-    <https://mermaid.org/ontomermaid/doc/id/837f5ad1-5ecb-46b3-9f7f-c6c0a65d923b> a mermaid:Code ;
-        prov:wasDerivedFrom sh:alternativePath,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:alternativePath --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
-
-    <https://mermaid.org/ontomermaid/doc/id/838b7c88-dd4c-4084-8a15-56e29bd9e06f> a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSExecutable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/87a7bb33-ddc1-471e-b097-97c034f299ee> a mermaid:Code ;
-        prov:wasDerivedFrom sh:resultMessage,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultMessage --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/89e958fb-cee7-4a2e-9b63-4926d0668ba7> a mermaid:Code ;
-        prov:wasDerivedFrom sh:Shape,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/8a787cd9-531d-40bc-ac8b-208fb5fedb40> a mermaid:Code ;
-        prov:wasDerivedFrom sh:zeroOrMorePath,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:zeroOrMorePath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/903212ab-0b4c-46bc-8f7a-f60b58b231fc> a mermaid:Code ;
-        prov:wasDerivedFrom sh:filterShape,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:filterShape --> http://www.w3.org/ns/shacl#Shape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/90476487-f0af-4ae0-98dc-718c5b72d37d> a mermaid:Code ;
-        prov:wasDerivedFrom sh:suggestedShapesGraph,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:suggestedShapesGraph --> http://www.w3.org/2002/07/owl#Ontology" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9099c416-9b32-4f43-ab55-fb0d0bc9c95f> a mermaid:Code ;
-        prov:wasDerivedFrom sh:jsLibrary,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:jsLibrary --> http://www.w3.org/ns/shacl#JSLibrary" .
-
-    <https://mermaid.org/ontomermaid/doc/id/91e14d7b-e5dd-4db6-9424-b6952206ab8f> a mermaid:Code ;
-        prov:wasDerivedFrom sh:returnType,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Function -- sh:returnType --> http://www.w3.org/2000/01/rdf-schema#Class" .
-
-    <https://mermaid.org/ontomermaid/doc/id/94c7e510-4bde-41d9-9558-0ea3dcfb42da> a mermaid:Code ;
-        prov:wasDerivedFrom sh:property,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:property --> http://www.w3.org/ns/shacl#PropertyShape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/950e872a-3841-4b98-8073-2d240eb5ca49> a mermaid:Code ;
-        prov:wasDerivedFrom sh:maxCount,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:maxCount --> http://www.w3.org/2001/XMLSchema#integer" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9583519a-0af4-4006-86d3-95644cc523a3> a mermaid:Code ;
-        prov:wasDerivedFrom sh:ResultAnnotation,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/96cabd81-ae5d-4be6-ade0-0ea800710f5f> a mermaid:Code ;
-        prov:wasDerivedFrom sh:Function,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Function((sh:Function)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9728f0e9-af50-4842-8647-b898c8ee7a5d> a mermaid:Code ;
-        prov:wasDerivedFrom sh:not,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:not --> http://www.w3.org/ns/shacl#Shape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/982ba238-a674-4611-b9c9-c07797b239fd> a mermaid:Code ;
-        prov:wasDerivedFrom sh:NodeKind,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/982f30c4-d503-4d24-8272-cc6752168c8b> a mermaid:Code ;
-        prov:wasDerivedFrom sh:condition,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Rule -- sh:condition --> http://www.w3.org/ns/shacl#Shape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9a091da7-34f7-4f14-8077-ca51de839e3e> a mermaid:Code ;
-        prov:wasDerivedFrom sh:sparql,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:sparql --> http://www.w3.org/ns/shacl#SPARQLConstraint" .
-
-    <https://mermaid.org/ontomermaid/doc/id/9ac4824c-e022-414c-a8e0-9fd2905ac743> a mermaid:Code ;
+    doc:bceb39c9-8f85-4d8a-8ee6-2c16ce1afd5e a mermaid:Code ;
         prov:wasDerivedFrom sh:description,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
+            shp:Serializable_RDF_Property ;
         mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:description --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/9f8643ce-b2d1-40ed-9d35-06e12bbe0335> a mermaid:Code ;
-        prov:wasDerivedFrom sh:Parameterizable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
+    doc:bede4004-1b8d-41c0-a11d-c0292e90658e a mermaid:Code ;
+        prov:wasDerivedFrom sh:target,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:target --> http://www.w3.org/ns/shacl#Target" .
 
-    <https://mermaid.org/ontomermaid/doc/id/a77634a0-6acf-4f02-95a7-0103d49a31b3> a mermaid:Code ;
-        prov:wasDerivedFrom sh:ValidationResult,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#ValidationResult((sh:ValidationResult)) -- subClassOf --> http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult))
-""" .
+    doc:c526fe2d-8ea9-44c9-9976-fc5602897638 a mermaid:Code ;
+        prov:wasDerivedFrom sh:annotationVarName,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationVarName --> xsd:string" .
 
-    <https://mermaid.org/ontomermaid/doc/id/a854bb87-a2bb-4897-b6d6-f760dbb720b9> a mermaid:Code ;
-        prov:wasDerivedFrom sh:maxExclusive,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:maxExclusive --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/a9ecb1a9-38fe-4fbf-ab05-65982e114b6f> a mermaid:Code ;
-        prov:wasDerivedFrom sh:deactivated,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:deactivated --> http://www.w3.org/2001/XMLSchema#boolean" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ad20d6bb-0236-4969-9aef-948fc12b21cf> a mermaid:Code ;
-        prov:wasDerivedFrom sh:PropertyGroup,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyGroup((sh:PropertyGroup)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/add95add-5c9f-4e02-bff9-fed5c73816a5> a mermaid:Code ;
-        prov:wasDerivedFrom sh:targetClass,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetClass --> http://www.w3.org/2000/01/rdf-schema#Class" .
-
-    <https://mermaid.org/ontomermaid/doc/id/adfc72a7-6804-434c-b5da-6eab1ce57dc0> a mermaid:Code ;
-        prov:wasDerivedFrom sh:Severity,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Severity((sh:Severity)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ae4ae1ab-b069-4b94-b7d0-e418f9b934a6> a mermaid:Code ;
-        prov:wasDerivedFrom sh:resultAnnotation,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectValidator -- sh:resultAnnotation --> http://www.w3.org/ns/shacl#ResultAnnotation" .
-
-    <https://mermaid.org/ontomermaid/doc/id/aee767d0-50a2-4ce4-a563-af36739e60ce> a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLUpdateExecutable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLUpdateExecutable((sh:SPARQLUpdateExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/b05067fd-e52d-43f7-a39f-bac6b9aaa696> a mermaid:Code ;
-        prov:wasDerivedFrom sh:nodeValidator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:nodeValidator --> http://www.w3.org/ns/shacl#Validator" .
-
-    <https://mermaid.org/ontomermaid/doc/id/bba04023-c68d-495c-9c44-cfe3472b289f> a mermaid:Code ;
-        prov:wasDerivedFrom sh:detail,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:detail --> http://www.w3.org/ns/shacl#AbstractResult" .
-
-    <https://mermaid.org/ontomermaid/doc/id/bf5b5601-3619-4979-8c1f-3ddc5a48b566> a mermaid:Code ;
-        prov:wasDerivedFrom sh:predicate,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:predicate --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/c059796b-c8fb-4f14-9557-9f5ae1fab13b> a mermaid:Code ;
-        prov:wasDerivedFrom sh:propertyValidator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:propertyValidator --> http://www.w3.org/ns/shacl#Validator" .
-
-    <https://mermaid.org/ontomermaid/doc/id/c23cd94c-4843-4da2-a78c-351bd23a43ef> a mermaid:Code ;
-        prov:wasDerivedFrom sh:targetObjectsOf,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetObjectsOf --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
-
-    <https://mermaid.org/ontomermaid/doc/id/c74c33ef-a64a-4c0a-88a2-4eea40fd3416> a mermaid:Code ;
-        prov:wasDerivedFrom sh:equals,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:equals --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
-
-    <https://mermaid.org/ontomermaid/doc/id/c8201b59-f2a6-4d63-b115-41911f3d812a> a mermaid:Code ;
-        prov:wasDerivedFrom sh:resultSeverity,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultSeverity --> http://www.w3.org/ns/shacl#Severity" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ca30954b-b695-4f71-bc5e-902b862cc212> a mermaid:Code ;
-        prov:wasDerivedFrom sh:Parameter,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Parameter((sh:Parameter)) -- subClassOf --> http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ca640de9-e6c1-4345-8ac6-9532a38fde72> a mermaid:Code ;
-        prov:wasDerivedFrom sh:annotationValue,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationValue --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/cad8d7c3-88dd-4b74-8fbf-2ea17c5af68f> a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSFunction,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
-""",
-            """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/cbb6bdf9-02e5-460c-9980-adc28921c861> a mermaid:Code ;
-        prov:wasDerivedFrom sh:jsFunctionName,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#JSExecutable -- sh:jsFunctionName --> http://www.w3.org/2001/XMLSchema#string" .
-
-    <https://mermaid.org/ontomermaid/doc/id/cbba1864-ca59-4317-a4b3-a472150de15d> a mermaid:Code ;
-        prov:wasDerivedFrom sh:minExclusive,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:minExclusive --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ccf65ddc-ad47-431f-8130-6849cd3f2d43> a mermaid:Code ;
-        prov:wasDerivedFrom sh:rule,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:rule --> http://www.w3.org/ns/shacl#Rule" .
-
-    <https://mermaid.org/ontomermaid/doc/id/cd06d33d-9d1d-48b5-8a1a-3478f527614a> a mermaid:Code ;
-        prov:wasDerivedFrom sh:object,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:object --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/cd82423d-9e12-46eb-8e28-5812cd74e7e4> a mermaid:Code ;
-        prov:wasDerivedFrom sh:conforms,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:conforms --> http://www.w3.org/2001/XMLSchema#boolean" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d0c9d899-c62b-49a5-84cf-2f24a23bba84> a mermaid:Code ;
-        prov:wasDerivedFrom sh:prefixes,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLExecutable -- sh:prefixes --> http://www.w3.org/2002/07/owl#Ontology" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d3e5dd39-c861-4252-af45-8c0c0c4d3d06> a mermaid:Code ;
-        prov:wasDerivedFrom sh:and,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:and --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d55247d1-fb6d-4d25-b244-70200bebc932> a mermaid:Code ;
-        prov:wasDerivedFrom sh:in,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:in --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d55e3a9b-eb8e-429d-86cc-82f4a1e4aa81> a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLAskExecutable,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d659b11c-d82b-4c6d-8eee-e306cf1f52f4> a mermaid:Code ;
-        prov:wasDerivedFrom sh:sourceConstraintComponent,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraintComponent --> http://www.w3.org/ns/shacl#ConstraintComponent" .
-
-    <https://mermaid.org/ontomermaid/doc/id/d89b4929-df5d-44a1-b1ac-14959403b5bb> a mermaid:Code ;
-        prov:wasDerivedFrom sh:PropertyShape,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/dc68f981-d1eb-4ea7-a3cc-72689a870b2d> a mermaid:Code ;
-        prov:wasDerivedFrom sh:NodeShape,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#NodeShape((sh:NodeShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/dd61725e-6790-4c64-aedc-d55611044a0c> a mermaid:Code ;
+    doc:c54a7c5a-2e31-4c8b-9739-d68238493475 a mermaid:Code ;
         prov:wasDerivedFrom sh:SPARQLAskValidator,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+            shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
 """,
             """http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/dd652991-fe8d-4281-89b8-2d41d6aa4d87> a mermaid:Code ;
-        prov:wasDerivedFrom sh:hasValue,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:hasValue --> rdfs:Resource" .
+    doc:c56fbadd-0449-482a-b9e4-47465a14d50d a mermaid:Code ;
+        prov:wasDerivedFrom sh:alternativePath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:alternativePath --> rdf:List" .
 
-    <https://mermaid.org/ontomermaid/doc/id/ddc97a3e-456d-42fb-a219-4365b1e99883> a mermaid:Code ;
-        prov:wasDerivedFrom sh:oneOrMorePath,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:oneOrMorePath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
+    doc:c736de99-b666-4ccf-ab1d-21276812b3f0 a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSLibrary,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
 
-    <https://mermaid.org/ontomermaid/doc/id/df30c604-1678-4a26-90e2-c63440b6f7c2> a mermaid:Code ;
-        prov:wasDerivedFrom sh:jsLibraryURL,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#JSLibrary -- sh:jsLibraryURL --> http://www.w3.org/2001/XMLSchema#anyURI" .
+    doc:c770a2b6-5c00-4183-b7b2-1ba06a277342 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLSelectExecutable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+""" .
 
-    <https://mermaid.org/ontomermaid/doc/id/e493181b-bb43-45bc-b8bb-3c960fd1ed6d> a mermaid:Code ;
-        prov:wasDerivedFrom sh:qualifiedMaxCount,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedMaxCount --> http://www.w3.org/2001/XMLSchema#integer" .
+    doc:c827fba1-8595-44a6-bca3-83d8f160d03c a mermaid:Code ;
+        prov:wasDerivedFrom sh:sourceConstraint,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraint --> rdfs:Resource" .
 
-    <https://mermaid.org/ontomermaid/doc/id/e4e0d45f-de83-4b37-a2d0-b9fa9dbdeaeb> a mermaid:Code ;
-        prov:wasDerivedFrom sh:maxLength,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:maxLength --> http://www.w3.org/2001/XMLSchema#integer" .
+    doc:ca3bb159-22e0-47c6-9027-27fbde8ec381 a mermaid:Code ;
+        prov:wasDerivedFrom sh:ValidationReport,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#ValidationReport((sh:ValidationReport)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
 
-    <https://mermaid.org/ontomermaid/doc/id/e50ad6b2-1c57-451c-9e39-b8a563c35209> a mermaid:Code ;
+    doc:cdc94294-9eb4-4cf7-9492-329970790cde a mermaid:Code ;
+        prov:wasDerivedFrom sh:ask,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLAskExecutable -- sh:ask --> xsd:string" .
+
+    doc:ce4eb705-5d35-4ef0-9f82-c3f92d079ad6 a mermaid:Code ;
+        prov:wasDerivedFrom sh:class,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:class --> rdfs:Class" .
+
+    doc:cf298a96-00c5-41ea-a430-cd60123f45c3 a mermaid:Code ;
+        prov:wasDerivedFrom sh:nodes,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:nodes --> rdfs:Resource" .
+
+    doc:d50bea4f-c789-45a3-b2fc-f96fa4cf6254 a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetSubjectsOf,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetSubjectsOf --> rdf:Property" .
+
+    doc:d5ca5030-5f69-4ea7-9989-9c5d18deb386 a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxInclusive,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:maxInclusive --> rdfs:Resource" .
+
+    doc:d68c61b7-3baa-4160-ac97-0bd26f73f972 a mermaid:Code ;
+        prov:wasDerivedFrom sh:sourceShape,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceShape --> http://www.w3.org/ns/shacl#Shape" .
+
+    doc:df9867a5-f338-4d5f-962e-a6b12b5ac09c a mermaid:Code ;
+        prov:wasDerivedFrom sh:NodeKind,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:dfe0bcfd-2718-43e6-b30b-dfebad8cdb8c a mermaid:Code ;
+        prov:wasDerivedFrom sh:TripleRule,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
+""" .
+
+    doc:dffd2acc-6d19-484a-93e6-23add24d9a33 a mermaid:Code ;
+        prov:wasDerivedFrom sh:TargetType,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+""",
+            """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+""" .
+
+    doc:e163f650-6bf8-434f-a0f2-b0c626609e4a a mermaid:Code ;
+        prov:wasDerivedFrom sh:rule,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:rule --> http://www.w3.org/ns/shacl#Rule" .
+
+    doc:e25762f6-d256-41e3-9329-03cf06d7b6d1 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Function,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Function((sh:Function)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+""" .
+
+    doc:e4c46b8d-ad50-40b5-98d3-0e14a59f7ea7 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLUpdateExecutable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLUpdateExecutable((sh:SPARQLUpdateExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+""" .
+
+    doc:e59bd946-1bfb-4205-b966-3ccb40312ad1 a mermaid:Code ;
+        prov:wasDerivedFrom sh:order,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:order --> rdfs:Resource" .
+
+    doc:e6885272-bd4d-431f-9323-21c669a7a9bd a mermaid:Code ;
+        prov:wasDerivedFrom sh:condition,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Rule -- sh:condition --> http://www.w3.org/ns/shacl#Shape" .
+
+    doc:e815aa25-7c13-479d-8530-ff5709b89759 a mermaid:Code ;
+        prov:wasDerivedFrom sh:expression,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:expression --> rdfs:Resource" .
+
+    doc:eaef90a8-a6b9-4030-9f21-587aa524bcc8 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLConstraint,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLConstraint((sh:SPARQLConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+""" .
+
+    doc:eb36b649-b88a-4712-bb3a-983b71b03273 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Validator,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Validator((sh:Validator)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:ec49e5b4-d5f6-49b5-b25b-10958a6206c3 a mermaid:Code ;
+        prov:wasDerivedFrom sh:minExclusive,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:minExclusive --> rdfs:Resource" .
+
+    doc:facdc17f-2fba-4d43-9b7a-a0962c7ca96a a mermaid:Code ;
+        prov:wasDerivedFrom sh:resultSeverity,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultSeverity --> http://www.w3.org/ns/shacl#Severity" .
+
+    doc:fad3a5ff-e4a8-46dc-8b5a-d356f61170c0 a mermaid:Code ;
+        prov:wasDerivedFrom sh:sparql,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:sparql --> http://www.w3.org/ns/shacl#SPARQLConstraint" .
+
+    doc:fce1d11b-fa1f-4ed1-8742-d3ec5605e016 a mermaid:Code ;
+        prov:wasDerivedFrom sh:labelTemplate,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Parameterizable -- sh:labelTemplate --> rdfs:Resource" .
+
+    doc:fed47908-84bd-4fb2-8360-0a503441213b a mermaid:Code ;
         prov:wasDerivedFrom sh:JSTargetType,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
+            shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
 """,
             """http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
 """ .
 
-    <https://mermaid.org/ontomermaid/doc/id/e725aea6-2fd2-4951-967f-65e4c3425cee> a mermaid:Code ;
-        prov:wasDerivedFrom sh:order,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:order --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/e73ba5f3-8706-41de-a6d2-2818192d5205> a mermaid:Code ;
-        prov:wasDerivedFrom sh:entailment,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Ontology -- sh:entailment --> http://www.w3.org/2000/01/rdf-schema#Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/e7dd01b6-f301-44a6-b1b9-b5f75ece65c5> a mermaid:Code ;
-        prov:wasDerivedFrom sh:AbstractResult,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
+    doc:ff4b8ff9-dc50-4056-819e-d7a16183caea a mermaid:Code ;
+        prov:wasDerivedFrom sh:Shape,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
 """ .
-
-    <https://mermaid.org/ontomermaid/doc/id/eb929b74-377a-4cd3-8494-61b6ab28492a> a mermaid:Code ;
-        prov:wasDerivedFrom sh:pattern,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:pattern --> http://www.w3.org/2001/XMLSchema#string" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ec0f5f3e-845b-4db2-8f8c-f116cbaaec65> a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLConstraint,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLConstraint((sh:SPARQLConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ec59d6da-3101-49e2-8000-1c78362ecaf6> a mermaid:Code ;
-        prov:wasDerivedFrom sh:zeroOrOnePath,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:zeroOrOnePath --> http://www.w3.org/2000/01/rdf-schema#Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ef59fd4a-a7d5-4e22-a715-19b6ad8d5be0> a mermaid:Code ;
-        prov:wasDerivedFrom sh:focusNode,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:focusNode --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f037fa7e-56d8-485e-83df-8abb88582a69> a mermaid:Code ;
-        prov:wasDerivedFrom sh:annotationVarName,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationVarName --> http://www.w3.org/2001/XMLSchema#string" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f28aec9b-93c5-41f5-997e-c7a76a165137> a mermaid:Code ;
-        prov:wasDerivedFrom sh:PrefixDeclaration,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_subClassOf> ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((http://www.w3.org/2000/01/rdf-schema#Resource))
-""" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f389a6fa-0820-4166-98a3-1e9b8a375b19> a mermaid:Code ;
-        prov:wasDerivedFrom sh:group,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:group --> http://www.w3.org/ns/shacl#PropertyGroup" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f5310e16-b9b1-48e6-bdb5-fb14c0104b67> a mermaid:Code ;
-        prov:wasDerivedFrom sh:expression,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:expression --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f549cb0a-d460-4d52-9725-e7662f36f806> a mermaid:Code ;
-        prov:wasDerivedFrom sh:minLength,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:minLength --> http://www.w3.org/2001/XMLSchema#integer" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f7808aea-bc22-4ff1-a134-867a993d8289> a mermaid:Code ;
-        prov:wasDerivedFrom sh:node,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:node --> http://www.w3.org/ns/shacl#NodeShape" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f9586752-0953-4287-aa4e-bdbeeafd2028> a mermaid:Code ;
-        prov:wasDerivedFrom sh:annotationProperty,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationProperty --> http://www.w3.org/1999/02/22-rdf-syntax-ns#Property" .
-
-    <https://mermaid.org/ontomermaid/doc/id/f9b7104d-bdfc-4d16-ae41-1d93cc7dedb7> a mermaid:Code ;
-        prov:wasDerivedFrom sh:uniqueLang,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:uniqueLang --> http://www.w3.org/2001/XMLSchema#boolean" .
-
-    <https://mermaid.org/ontomermaid/doc/id/fadc96cc-f5d8-4779-8bd8-f9dae9e8364f> a mermaid:Code ;
-        prov:wasDerivedFrom sh:minInclusive,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:minInclusive --> rdfs:Resource" .
-
-    <https://mermaid.org/ontomermaid/doc/id/faf68891-4c56-49b0-a77d-fd34de372f13> a mermaid:Code ;
-        prov:wasDerivedFrom sh:flags,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:flags --> http://www.w3.org/2001/XMLSchema#string" .
-
-    <https://mermaid.org/ontomermaid/doc/id/fe0aa648-3e0b-4445-8476-d49bcc018a6c> a mermaid:Code ;
-        prov:wasDerivedFrom sh:qualifiedMinCount,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedMinCount --> http://www.w3.org/2001/XMLSchema#integer" .
-
-    <https://mermaid.org/ontomermaid/doc/id/ff5a1f97-7d18-4aee-bb9d-93b1b3d2a0c3> a mermaid:Code ;
-        prov:wasDerivedFrom sh:intersection,
-            <https://mermaid.org/ontomermaid/model/shp/Serializable_RDF_Property> ;
-        mermaid:fragment "rdfs:Resource -- sh:intersection --> rdfs:Resource" .
 
     sh:AndConstraintComponent-and a sh:Parameter ;
         rdfs:isDefinedBy sh: ;
@@ -1400,7 +3859,7 @@
 
     sh:NodeKindConstraintComponent-nodeKind a sh:Parameter ;
         rdfs:isDefinedBy sh: ;
-        sh:in _:nbec70d68af4249909277a286db7389b2b2 ;
+        sh:in _:n8e43273507d247689f7f429f3dee6497b2 ;
         sh:maxCount 1 ;
         sh:path sh:nodeKind .
 
@@ -2120,28 +4579,28 @@
     sh: a owl:Ontology ;
         rdfs:label "W3C Shapes Constraint Language (SHACL) Vocabulary"@en ;
         rdfs:comment "This vocabulary defines terms used in SHACL, the W3C Shapes Constraint Language."@en ;
-        sh:declare _:nbec70d68af4249909277a286db7389b2b1 ;
+        sh:declare _:n8e43273507d247689f7f429f3dee6497b1 ;
         sh:suggestedShapesGraph <http://www.w3.org/ns/shacl-shacl#> .
 
-    _:nbec70d68af4249909277a286db7389b2b1 sh:namespace "http://www.w3.org/ns/shacl#" ;
+    _:n8e43273507d247689f7f429f3dee6497b1 sh:namespace "http://www.w3.org/ns/shacl#" ;
         sh:prefix "sh" .
 
-    _:nbec70d68af4249909277a286db7389b2b2 rdf:first sh:BlankNode ;
-        rdf:rest _:nbec70d68af4249909277a286db7389b2b3 .
+    _:n8e43273507d247689f7f429f3dee6497b2 rdf:first sh:BlankNode ;
+        rdf:rest _:n8e43273507d247689f7f429f3dee6497b3 .
 
-    _:nbec70d68af4249909277a286db7389b2b3 rdf:first sh:IRI ;
-        rdf:rest _:nbec70d68af4249909277a286db7389b2b4 .
+    _:n8e43273507d247689f7f429f3dee6497b3 rdf:first sh:IRI ;
+        rdf:rest _:n8e43273507d247689f7f429f3dee6497b4 .
 
-    _:nbec70d68af4249909277a286db7389b2b4 rdf:first sh:Literal ;
-        rdf:rest _:nbec70d68af4249909277a286db7389b2b5 .
+    _:n8e43273507d247689f7f429f3dee6497b4 rdf:first sh:Literal ;
+        rdf:rest _:n8e43273507d247689f7f429f3dee6497b5 .
 
-    _:nbec70d68af4249909277a286db7389b2b5 rdf:first sh:BlankNodeOrIRI ;
-        rdf:rest _:nbec70d68af4249909277a286db7389b2b6 .
+    _:n8e43273507d247689f7f429f3dee6497b5 rdf:first sh:BlankNodeOrIRI ;
+        rdf:rest _:n8e43273507d247689f7f429f3dee6497b6 .
 
-    _:nbec70d68af4249909277a286db7389b2b6 rdf:first sh:BlankNodeOrLiteral ;
-        rdf:rest _:nbec70d68af4249909277a286db7389b2b7 .
+    _:n8e43273507d247689f7f429f3dee6497b6 rdf:first sh:BlankNodeOrLiteral ;
+        rdf:rest _:n8e43273507d247689f7f429f3dee6497b7 .
 
-    _:nbec70d68af4249909277a286db7389b2b7 rdf:first sh:IRIOrLiteral ;
+    _:n8e43273507d247689f7f429f3dee6497b7 rdf:first sh:IRIOrLiteral ;
         rdf:rest () .
 }
 

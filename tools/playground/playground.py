@@ -175,7 +175,7 @@ def runOntoMermaid():
     
     #1 Add content from user
     generationGraph.add((doc[generation_iri], RDF.type, mermaid.Generation))
-   
+    generationGraph.add((doc[generation_iri], mermaid.documentNamespace, Literal(documentNamespace)))        
     #2 Establish which components of the ontology need to be specified in the document
     if conceptSchemes:
         generationGraph.add((doc[generation_iri], mermaid.include, Literal("conceptschemes")))
@@ -212,7 +212,8 @@ def runOntoMermaid():
 
     # Let us establish which ontology needs to be documented in ReSpec
     try:
-       generationGraph.parse(data=ontology , format="trig")
+       generationGraph.parse(data=ontology+ '\n\n' + mermaid_vocabulary , format="trig")
+       
     except Exception as e:
         error_message = str(e)
         return render_template('index.html', 
