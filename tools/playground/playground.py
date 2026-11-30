@@ -1,8 +1,13 @@
 from flask import Flask, request, render_template, url_for
-from rdflib import Graph, Namespace, Literal, RDF, URIRef, XSD, Dataset
-import pyshacl
+from rdflib import Namespace, Literal, RDF, URIRef, Dataset
+from pyshacl import shacl_rules
 import datetime
 import os
+import logging
+
+# html5rdf triggers unnecessary warnings
+logging.getLogger("html5rdf").setLevel(logging.CRITICAL)
+logging.getLogger("rdflib").setLevel(logging.CRITICAL)
 
 try:
     # Command prompt execution: current directory is based on location of playground.py file
@@ -44,12 +49,16 @@ mermaid_vocabulary    = readStringFromFile(directory_path + "/specification/merm
 mermaid_status_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidStatusQuery.rq")
 mermaid_result_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidResultQuery.rq")
 ontology_query        = readStringFromFile(directory_path + "/tools/playground/static/ontologyQuery.rq")
+dom_vocabulary        = readStringFromFile(directory_path + "/specification/dom - core.trig")
+html_vocabulary       = readStringFromFile(directory_path + "/specification/html - core.trig")
+html_status_query     = readStringFromFile(directory_path + "/tools/playground/static/htmlStatusQuery.rq")
+html_result_query     = readStringFromFile(directory_path + "/tools/playground/static/htmlResultQuery.rq")
 
 def generateDiagram(mermaid_generator, serializable_graph):
         
-        print ("iteration run Diagram")
-        # call PyShacl engine and apply the HTML vocabulary to the serializable HTML document
-        pyshacl.validate(
+        print ("Executing SHACL - Mermaid-diagram")
+        # call PyShacl engine and apply the Mermaid vocabulary to the ontology to be visualized
+        shacl_rules(
         data_graph=serializable_graph,
         shacl_graph=mermaid_generator,
         data_graph_format="trig",
@@ -61,22 +70,52 @@ def generateDiagram(mermaid_generator, serializable_graph):
         debug=False,
         )
         
-        statusquery = serializable_graph.query(mermaid_status_query)
-        resultquery = serializable_graph.query(mermaid_result_query)  
+        statusquery = serializable_graph.query(mermaid_status_query)       
         writeGraph(serializable_graph, 'diagram')
         # Check whether another iteration is needed. If every OWL and RDFS construct contains a mermaid:syntax statement, the processing is considered done.
         for status in statusquery:
-            if status == True:
-                generateDiagram(mermaid_generator, serializable_graph)
-            else:     
-                 for result in resultquery:
-                    mermaidFragment = result["mermaidFragment"]
-                    output_file_path = directory_path+"/tools/playground/static/diagram.html"
+            if status == False:
+                return generateDiagram(mermaid_generator, serializable_graph)
+            else:        
+                serializable_graph.parse(data=html_vocabulary, format="trig")
+                serializable_graph.parse(data=dom_vocabulary, format="trig")
+                mermaidFragment = generateHTML(html_vocabulary, serializable_graph)
+                output_file_path = directory_path+"/tools/playground/static/diagram.html"
                     
                     # Write the HTML content to the output file
-                    with open(output_file_path, "w", encoding="utf-8") as file:
-                        file.write(mermaidFragment) 
+                with open(output_file_path, "w", encoding="utf-8") as file:
+                     file.write(mermaidFragment) 
+                return serializable_graph                     
 
+def generateHTML(shaclgraph, serializable_graph):
+        
+        print ("Executing SHACL - HTML-document")
+        # call PyShacl engine and apply the html vocabulary to the serializable html document
+        shacl_rules(
+        data_graph=serializable_graph,
+        shacl_graph=shaclgraph,
+        data_graph_format="trig",
+        shacl_graph_format="trig",
+        advanced=True,
+        inplace=True,
+        inference=None
+        )
+      
+        # Query to know if the document has been fully serialised by testing whether the root has a html:fragment property. If it has, the algorithm has reached the final level of the document.
+        statusQuery = serializable_graph.query(html_status_query) 
+
+        # Check whether another iteration is needed. If the html root of the document contains a html:fragment statement then the serialisation is considered done.
+        for status in statusQuery:
+            if status == False:
+                writeGraph(serializable_graph, 'html')
+                return generateHTML(shaclgraph, serializable_graph)
+         
+            else:
+                writeGraph(serializable_graph,'html')
+                htmlQuery = serializable_graph.query(html_result_query)
+                for html in htmlQuery:
+                    return html.fragment
+                
 @app.route('/runOntoMermaid', methods=['POST'])
 def runOntoMermaid():
     print("Starting generation of the Mermaid diagram")
@@ -114,7 +153,8 @@ def runOntoMermaid():
     
     #1 Add content from user
     generationGraph.add((doc[generation_iri], RDF.type, mermaid.Generation))
-    generationGraph.add((doc[generation_iri], mermaid.documentNamespace, Literal(documentNamespace)))        
+    generationGraph.add((doc[generation_iri], mermaid.documentNamespace, Literal(documentNamespace)))  
+      
     #2 Establish which components of the ontology need to be specified in the document
     if conceptSchemes:
         generationGraph.add((doc[generation_iri], mermaid.include, Literal("conceptschemes")))
@@ -173,7 +213,6 @@ def runOntoMermaid():
         generationGraph.add((doc[generation_iri], dct.subject, URIRef(result.ontology)))
         
     # Generating Mermaid diagram 
-    print("Step #1. Creating Mermaid diagram...")
     generateDiagram(mermaid_vocabulary, generationGraph)
     writeGraph(generationGraph, 'diagram')
     

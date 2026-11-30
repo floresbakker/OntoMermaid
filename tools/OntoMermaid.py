@@ -72,7 +72,7 @@ def writeGraph(graph, name):
 # Function that calls the PyShacl engine and applies the Mermaid vocabulary so that the ontology can be visualized
 def generateMermaid(mermaid_generator, serializable_graph):
             
-        output_graph = shacl_rules(
+        shacl_rules(
          data_graph=serializable_graph, 
          shacl_graph=mermaid_generator,  
          data_graph_format="trig",

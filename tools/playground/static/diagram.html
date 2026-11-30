@@ -1,113 +1,113 @@
+<!DOCTYPE html><html><head></head><body><div><pre class=mermaid>%%{
+                  init: {
+                  "flowchart":{
+                  "useMaxWidth": 0
+                  }
+                  }
+                  }%%
+                  graph TB
+                  classDef Datatype fill:#9c6,stroke:#9c6;
 
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                    <style>
-                    html, body {
-                      margin: 0;
-                      padding: 0;
-                      height: 100%;
-                      width: 100%;
-                      display: flex;
-                      justify-content: center;
-                      align-items: center;
-                      overflow: auto; /* allows internal scroll when diagram is genuinely too big */
-                    }
-                    
-                    .mermaid {
-                      display: block;
-                      width: 100%;
-                      height: auto;
-                      max-width: none;
-                      transform: scale(1.05);  /* tiny boost to fill the initial space */
-                      transform-origin: center;
-                    }
-                    </style>
-                    </head>
-                    <body>
-                    <div><pre class="mermaid">
-                    %%{
-                    init: {
-                    "flowchart":{
-                    "useMaxWidth": 0
-                    }
-                    }
-                    }%%
-                    graph TB
-                    classDef Datatype fill:#9c6,stroke:#9c6;
-                    classDef Scheme fill:#FFFF00,stroke:#FFFF00;
-                    classDef Concept fill:#FFFFcc,stroke:#FFFFCC;
-                    
-                    
-                    
-                    http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
+
+
+http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
 http://purl.org/dc/terms/PhysicalResource((dct:PhysicalResource))
 http://purl.org/dc/terms/RightsStatement((dct:RightsStatement))
-http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
-http://purl.org/dc/terms/LinguisticSystem((dct:LinguisticSystem))
-http://purl.org/dc/terms/Policy((dct:Policy))
-http://purl.org/dc/terms/BibliographicResource((dct:BibliographicResource))
-http://purl.org/dc/terms/MethodOfInstruction((dct:MethodOfInstruction))
 http://purl.org/dc/terms/MethodOfAccrual((dct:MethodOfAccrual))
+http://purl.org/dc/terms/MethodOfInstruction((dct:MethodOfInstruction))
+http://purl.org/dc/terms/LinguisticSystem((dct:LinguisticSystem))
 http://purl.org/dc/terms/ProvenanceStatement((dct:ProvenanceStatement))
 http://purl.org/dc/terms/Standard((dct:Standard))
-http://purl.org/dc/terms/Frequency((dct:Frequency))
+http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
 http://purl.org/dc/terms/Agent((dct:Agent))
-http://purl.org/dc/terms/AgentClass((dct:AgentClass)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+http://purl.org/dc/terms/Policy((dct:Policy))
+http://purl.org/dc/terms/BibliographicResource((dct:BibliographicResource))
+http://purl.org/dc/terms/Frequency((dct:Frequency))
+http://purl.org/dc/terms/PhysicalMedium((dct:PhysicalMedium)) -- subClassOf --&gt; http://purl.org/dc/terms/MediaType((dct:MediaType))
 
-http://purl.org/dc/terms/LicenseDocument((dct:LicenseDocument)) -- subClassOf --> http://purl.org/dc/terms/RightsStatement((dct:RightsStatement))
+http://purl.org/dc/terms/MediaType((dct:MediaType)) -- subClassOf --&gt; http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
 
-http://purl.org/dc/terms/MediaType((dct:MediaType)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
+http://purl.org/dc/terms/LicenseDocument((dct:LicenseDocument)) -- subClassOf --&gt; http://purl.org/dc/terms/RightsStatement((dct:RightsStatement))
 
-http://purl.org/dc/terms/PeriodOfTime((dct:PeriodOfTime)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/Jurisdiction((dct:Jurisdiction)) -- subClassOf --&gt; http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
 
-http://purl.org/dc/terms/FileFormat((dct:FileFormat)) -- subClassOf --> http://purl.org/dc/terms/MediaType((dct:MediaType))
+http://purl.org/dc/terms/PeriodOfTime((dct:PeriodOfTime)) -- subClassOf --&gt; http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
 
-http://purl.org/dc/terms/SizeOrDuration((dct:SizeOrDuration)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
+http://purl.org/dc/terms/Location((dct:Location)) -- subClassOf --&gt; http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
 
-http://purl.org/dc/terms/Jurisdiction((dct:Jurisdiction)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/AgentClass((dct:AgentClass)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
 
-http://purl.org/dc/terms/PhysicalMedium((dct:PhysicalMedium)) -- subClassOf --> http://purl.org/dc/terms/MediaType((dct:MediaType))
+http://purl.org/dc/terms/FileFormat((dct:FileFormat)) -- subClassOf --&gt; http://purl.org/dc/terms/MediaType((dct:MediaType))
 
-http://purl.org/dc/terms/Location((dct:Location)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/SizeOrDuration((dct:SizeOrDuration)) -- subClassOf --&gt; http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
 
-rdfs:Resource -- dct:rightsHolder --> rdfs:Resource
-rdfs:Resource -- dct:hasVersion --> rdfs:Resource
-rdfs:Resource -- dct:conformsTo --> rdfs:Resource
-rdfs:Resource -- dct:requires --> rdfs:Resource
-rdfs:Resource -- dct:isRequiredBy --> rdfs:Resource
-rdfs:Resource -- dct:format --> rdfs:Resource
-rdfs:Resource -- dct:tableOfContents --> rdfs:Resource
-rdfs:Resource -- dct:provenance --> rdfs:Resource
-rdfs:Resource -- dct:title --> rdfs:Literal
-rdfs:Resource -- dct:isFormatOf --> rdfs:Resource
-rdfs:Resource -- dct:license --> rdfs:Resource
-dcm:Collection -- dct:accrualMethod --> rdfs:Resource
-rdfs:Resource -- dct:isVersionOf --> rdfs:Resource
-rdfs:Resource -- dct:hasFormat --> rdfs:Resource
-rdfs:Resource -- dct:isReplacedBy --> rdfs:Resource
-rdfs:Resource -- dct:dateSubmitted --> rdfs:Literal
-rdfs:Resource -- dct:type --> rdfs:Resource
-rdfs:Resource -- dct:instructionalMethod --> rdfs:Resource
-rdfs:Resource -- dct:relation --> rdfs:Resource
-rdfs:Resource -- dct:replaces --> rdfs:Resource
-rdfs:Resource -- dct:coverage --> rdfs:Resource
-rdfs:Resource -- dct:dateCopyrighted --> rdfs:Literal
-rdfs:Resource -- dct:hasPart --> rdfs:Resource
-rdfs:Resource -- dct:isPartOf --> rdfs:Resource
-rdfs:Resource -- dct:valid --> rdfs:Resource
-rdfs:Resource -- dct:available --> rdfs:Literal
-rdfs:Resource -- dct:isReferencedBy --> rdfs:Resource
-rdfs:Resource -- dct:rights --> rdfs:Resource
-rdfs:Resource -- dct:source --> rdfs:Resource
-                    
-                    
-                    </pre>
-                    <script type="module">
-                      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';
-                      mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
-                    </script>
-                    </div>
-                    </body>
-                    </html>
-                    
+rdfs:Resource -- dct:type --&gt; rdfs:Resource
+rdfs:Resource -- dct:alternative --&gt; rdfs:Literal
+rdfs:Resource -- dct:valid --&gt; rdfs:Literal
+rdfs:Resource -- dct:audience --&gt; rdfs:Resource
+rdfs:Resource -- dct:references --&gt; rdfs:Resource
+rdfs:Resource -- dct:subject --&gt; rdfs:Resource
+dcm:Collection -- dct:accrualMethod --&gt; rdfs:Resource
+rdfs:Resource -- dct:isFormatOf --&gt; rdfs:Resource
+dcm:Collection -- dct:accrualPeriodicity --&gt; rdfs:Resource
+rdfs:Resource -- dct:isPartOf --&gt; rdfs:Resource
+rdfs:Resource -- dct:hasPart --&gt; rdfs:Resource
+rdfs:Resource -- dct:coverage --&gt; rdfs:Resource
+rdfs:Resource -- dct:hasVersion --&gt; rdfs:Resource
+rdfs:Resource -- dct:instructionalMethod --&gt; rdfs:Resource
+rdfs:Resource -- dct:extent --&gt; rdfs:Resource
+rdfs:Resource -- dct:description --&gt; rdfs:Resource
+rdfs:Resource -- dct:date --&gt; rdfs:Literal
+rdfs:Resource -- dct:medium --&gt; rdfs:Resource
+rdfs:Resource -- dct:created --&gt; rdfs:Literal
+rdfs:Resource -- dct:dateSubmitted --&gt; rdfs:Literal
+rdfs:Resource -- dct:dateCopyrighted --&gt; rdfs:Literal
+rdfs:Resource -- dct:license --&gt; rdfs:Resource
+rdfs:Resource -- dct:educationLevel --&gt; rdfs:Resource
+rdfs:Resource -- dct:rightsHolder --&gt; rdfs:Resource
+rdfs:Resource -- dct:publisher --&gt; rdfs:Resource
+rdfs:Resource -- dct:bibliographicCitation --&gt; rdfs:Literal
+rdfs:Resource -- dct:conformsTo --&gt; rdfs:Resource
+rdfs:Resource -- dct:issued --&gt; rdfs:Literal
+rdfs:Resource -- dct:identifier --&gt; rdfs:Literal
+rdfs:Resource -- dct:modified --&gt; rdfs:Literal
+rdfs:Resource -- dct:language --&gt; rdfs:Resource
+rdfs:Resource -- dct:provenance --&gt; rdfs:Resource
+rdfs:Resource -- dct:available --&gt; rdfs:Literal
+rdfs:Resource -- dct:temporal --&gt; rdfs:Resource
+rdfs:Resource -- dct:abstract --&gt; rdfs:Resource
+rdfs:Resource -- dct:replaces --&gt; rdfs:Resource
+rdfs:Resource -- dct:dateAccepted --&gt; rdfs:Literal
+rdfs:Resource -- dct:mediator --&gt; rdfs:Resource
+rdfs:Resource -- dct:isVersionOf --&gt; rdfs:Resource
+rdfs:Resource -- dct:contributor --&gt; rdfs:Resource
+rdfs:Resource -- dct:hasFormat --&gt; rdfs:Resource
+rdfs:Resource -- dct:rights --&gt; rdfs:Resource
+rdfs:Resource -- dct:title --&gt; rdfs:Literal
+rdfs:Resource -- dct:isRequiredBy --&gt; rdfs:Resource
+rdfs:Resource -- dct:isReferencedBy --&gt; rdfs:Resource
+rdfs:Resource -- dct:isReplacedBy --&gt; rdfs:Resource
+rdfs:Resource -- dct:requires --&gt; rdfs:Resource
+rdfs:Resource -- dct:relation --&gt; rdfs:Resource
+rdfs:Resource -- dct:creator --&gt; rdfs:Resource
+rdfs:Resource -- dct:format --&gt; rdfs:Resource
+rdfs:Resource -- dct:spatial --&gt; rdfs:Resource
+rdfs:Resource -- dct:tableOfContents --&gt; rdfs:Resource
+rdfs:Resource -- dct:source --&gt; rdfs:Resource
+rdfs:Resource -- dct:accessRights --&gt; rdfs:Resource
+dcm:Collection -- dct:accrualPolicy --&gt; rdfs:Resource
+http://purl.org/dc/terms/Period[dct:Period]:::Datatype
+http://purl.org/dc/terms/RFC5646[dct:RFC5646]:::Datatype
+http://purl.org/dc/terms/RFC1766[dct:RFC1766]:::Datatype
+http://purl.org/dc/terms/ISO3166[dct:ISO3166]:::Datatype
+http://purl.org/dc/terms/RFC4646[dct:RFC4646]:::Datatype
+http://purl.org/dc/terms/RFC3066[dct:RFC3066]:::Datatype
+http://purl.org/dc/terms/Box[dct:Box]:::Datatype
+http://purl.org/dc/terms/W3CDTF[dct:W3CDTF]:::Datatype
+http://purl.org/dc/terms/ISO639-2[dct:ISO639-2]:::Datatype
+http://purl.org/dc/terms/Point[dct:Point]:::Datatype
+http://purl.org/dc/terms/URI[dct:URI]:::Datatype
+http://purl.org/dc/terms/ISO639-3[dct:ISO639-3]:::Datatype</pre><script type=module>
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+</script></div></body></html>
