@@ -1,0 +1,12 @@
+PREFIX html:    <https://www.w3.org/html/model/def/>
+prefix mermaid: <https://mermaid.org/ontomermaid/model/def/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+select ?fragment
+WHERE {
+  ?diagram 
+    a html:Document;
+    html:fragment ?fragment;
+    prov:wasDerivedFrom mermaid:.
+  }

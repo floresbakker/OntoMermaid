@@ -16,11 +16,15 @@ Usage:
 
 """
 import os
-import pyshacl
-import rdflib 
 from rdflib import Namespace, Dataset, RDF, Literal
 from pyshacl import shacl_rules
 import datetime
+import contextlib
+import logging
+
+# html5rdf triggers unnecessary warnings
+logging.getLogger("html5rdf").setLevel(logging.CRITICAL)
+logging.getLogger("rdflib").setLevel(logging.CRITICAL)
 
 try:
     # Command prompt execution: current directory is based on location of OntoMermaid.py file
@@ -37,6 +41,7 @@ except NameError:
 rdf      = Namespace("http://www.w3.org/1999/02/22-rdf-syntax-ns#")
 rdfs     = Namespace("http://www.w3.org/2000/01/rdf-schema#")
 dct      = Namespace("http://purl.org/dc/terms/")
+html     = Namespace("https://www.w3.org/html/model/def/")
 mermaid  = Namespace('https://mermaid.org/ontomermaid/model/def/')
 
 # Function to read a graph (as a string) from a file 
@@ -51,89 +56,81 @@ mermaid_vocabulary    = readStringFromFile(directory_path + "/specification/merm
 mermaid_status_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidStatusQuery.rq")
 mermaid_result_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidResultQuery.rq")
 ontology_query        = readStringFromFile(directory_path + "/tools/playground/static/ontologyQuery.rq")
+dom_vocabulary        = readStringFromFile(directory_path + "/specification/dom - core.trig")
+html_vocabulary       = readStringFromFile(directory_path + "/specification/html - core.trig")
+html_status_query     = readStringFromFile(directory_path + "/tools/playground/static/htmlStatusQuery.rq")
+html_result_query     = readStringFromFile(directory_path + "/tools/playground/static/htmlResultQuery.rq")
 
 documentNamespace = "https://example.org/mermaid/id/"
 documentLanguage = 'en'
 doc = Namespace(documentNamespace)
 
 # Function to write a graph to a file
-def writeGraph(graph):
-    graph.serialize(destination=directory_path+"/tools/output/"+filename_stem+"-mermaid.trig", format="trig")
+def writeGraph(graph, name):
+    graph.serialize(destination=directory_path + "/tools/output/" + name + ".trig", format="trig")
 
-# Function to call the PyShacl engine so that a RDF model of an HTML document can be serialized to HTML-code.
-def iteratePyShacl(mermaid_generator, serializable_graph):
-        
-        # call PyShacl engine and apply the HTML vocabulary to the serializable HTML document
-        
-        output_graph = shacl_rules(data_graph=serializable_graph, shacl_graph=mermaid_generator,  data_graph_format="trig",
+# Function that calls the PyShacl engine and applies the Mermaid vocabulary so that the ontology can be visualized
+def generateMermaid(mermaid_generator, serializable_graph):
+            
+        output_graph = shacl_rules(
+         data_graph=serializable_graph, 
+         shacl_graph=mermaid_generator,  
+         data_graph_format="trig",
          shacl_graph_format="trig",
          advanced=True,
          inplace=True,
          inference=None)
               
         statusquery = serializable_graph.query(mermaid_status_query)
-        resultquery = serializable_graph.query(mermaid_result_query) 
 
-        # Check whether another iteration is needed. If every OWL and RDFS construct contains a mermaid:syntax statement, the processing is considered done.
+        # Check whether another iteration is needed. 
         for status in statusquery:
-            if status == True:
-                writeGraph(serializable_graph)
-                iteratePyShacl(mermaid_generator, serializable_graph)
+            if status == False:
+                writeGraph(serializable_graph, filename_stem + "-mermaid")
+                return generateMermaid(mermaid_generator, serializable_graph)
             else: 
-                 print ("File " + filename_stem+"-mermaid.trig" + " created in output folder.")
-                 writeGraph(serializable_graph)
+                 print ('...succesfully generated RDF-triples representing a Mermaid-diagram.')
+                 writeGraph(serializable_graph, filename_stem + "-mermaid")  
+                 return serializable_graph
+
+def generateHTML(shaclgraph, serializable_graph):
         
-                 for result in resultquery:
-                    mermaid_code = result["mermaidFragment"]
-                    output_file_path = directory_path+"/tools/output/"+filename_stem+"-mermaid.html"
-                    # Create the HTML content with the Mermaid code
-                    html_start =  '''
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                    </head>
-                    <body>
-                    <div><pre class="mermaid">
-                    %%{
-                    init: {
-                    "flowchart":{
-                    "useMaxWidth": 0
-                    }
-                    }
-                    }%%
-                    graph TB
-                    classDef Datatype fill:#9c6,stroke:#9c6;                    
-                    '''
-                    
-                    html_graph = f'''
-                  
-                    {mermaid_code}
-                    
-                    ''' 
-                    
-                    html_end = '''
-                    </pre>
-                    <script type="module">
-                      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';
-                      mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999, maxElements : 99999999 });
-                    </script>
-                    </div>
-                    </body>
-                    </html>
-                    '''
-                    
-                    html_content = html_start + html_graph + html_end
-                    
-                    # Write the HTML content to the output file
-                    with open(output_file_path, "w", encoding="utf-8") as file:
-                        file.write(html_content)
-                    print ("File " + filename_stem+"-mermaid.html" + " created in output folder.")
+        # call PyShacl engine and apply the html vocabulary to the serializable html document
+        shacl_rules(
+        data_graph=serializable_graph,
+        shacl_graph=shaclgraph,
+        data_graph_format="trig",
+        shacl_graph_format="trig",
+        advanced=True,
+        inplace=True,
+        inference=None
+        )
+      
+        # Query to know if the document has been fully serialised by testing whether the root has a html:fragment property. If it has, the algorithm has reached the final level of the document.
+        statusQuery = serializable_graph.query(html_status_query) 
+
+        # Check whether another iteration is needed. If the html root of the document contains a html:fragment statement then the serialisation is considered done.
+        for status in statusQuery:
+            if status == False:
+                writeGraph(serializable_graph, filename_stem + '-html')
+                return generateHTML(shaclgraph, serializable_graph)
+         
+            else:
+                writeGraph(serializable_graph, filename_stem + '-html')
+                htmlQuery = serializable_graph.query(html_result_query)
+                for html in htmlQuery:
+                    print ('...succesfully generated RDF-triples representing a HTML-document with a Mermaid-diagram.')
+                    return html.fragment
 
                  
 # loop through any turtle files in the input directory
 for filename in os.listdir(directory_path+"/tools/input"):
     if filename.endswith(".trig" or ".ttl" ):
         file_path = os.path.join(directory_path+"/tools/input", filename)
+
+        serializable_graph = Dataset(default_union=True)
+        diagram_graph = Dataset(default_union=True)
+        
         
         # Establish the stem of the file name for reuse in newly created files
         filename_stem = os.path.splitext(filename)[0]
@@ -145,20 +142,29 @@ for filename in os.listdir(directory_path+"/tools/input"):
         serializable_graph_string = ontology_graph +'\n\n' + mermaid_vocabulary
         
         # Create a graph of the string consisting of the manchester syntax and the ontology to be transformed 
-        serializable_graph = Dataset(default_union=True)
+
         serializable_graph.parse(data=serializable_graph_string , format="trig")
         serializable_graph.bind("mermaid", mermaid)
         serializable_graph.bind("doc", doc)          
-        generation_iri = hash(str(datetime.datetime.now()))
+        generation_iri = str(hash(str(datetime.datetime.now())))      
         serializable_graph.add((doc[generation_iri], RDF.type, mermaid.Generation))
         serializable_graph.add((doc[generation_iri], mermaid.documentLanguage, Literal(documentLanguage)))        
         serializable_graph.add((doc[generation_iri], mermaid.documentNamespace, Literal(documentNamespace)))        
         
         # Inform user
-        print ('\nCreating Mermaid diagram labels for file',filename, '...')
+        print ('\nStarting to generate a Mermaid-diagram for the ontology as contained in file ',filename, '...')
         
-        # Call the shacl engine with the HTML vocabulary and the document to be serialized
-        iteratePyShacl(mermaid_vocabulary, serializable_graph)
+        # Call the shacl engine with the Mermaid vocabulary and the ontology to be visualized
+        diagram_graph = generateMermaid(mermaid_vocabulary, serializable_graph)   
+        diagram_graph.parse(data=html_vocabulary, format="trig")
+        diagram_graph.parse(data=dom_vocabulary, format="trig")
         
+        with open(os.devnull, 'w') as devnull:
+             with contextlib.redirect_stderr(devnull):        
+                  html_fragment = generateHTML(html_vocabulary, diagram_graph)
+        filepath = directory_path+"/tools/output/" + filename_stem + "-diagram.html"
+        with open(filepath, 'w', encoding='utf-8') as file:
+           file.write(html_fragment)
         # Inform user
-        print ('Done.')
+        print ('...succesfully generated a HTML-document containing a Mermaid-diagram based on the previously generated RDF-triples...')
+        print ('Done.')        

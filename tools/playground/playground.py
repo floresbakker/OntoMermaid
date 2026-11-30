@@ -72,71 +72,10 @@ def generateDiagram(mermaid_generator, serializable_graph):
                  for result in resultquery:
                     mermaidFragment = result["mermaidFragment"]
                     output_file_path = directory_path+"/tools/playground/static/diagram.html"
-                    # Create the HTML content with the Mermaid code
-                    html_start =  '''
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                    <style>
-                    html, body {
-                      margin: 0;
-                      padding: 0;
-                      height: 100%;
-                      width: 100%;
-                      display: flex;
-                      justify-content: center;
-                      align-items: center;
-                      overflow: auto; /* allows internal scroll when diagram is genuinely too big */
-                    }
-                    
-                    .mermaid {
-                      display: block;
-                      width: 100%;
-                      height: auto;
-                      max-width: none;
-                      transform: scale(1.05);  /* tiny boost to fill the initial space */
-                      transform-origin: center;
-                    }
-                    </style>
-                    </head>
-                    <body>
-                    <div><pre class="mermaid">
-                    %%{
-                    init: {
-                    "flowchart":{
-                    "useMaxWidth": 0
-                    }
-                    }
-                    }%%
-                    graph TB
-                    classDef Datatype fill:#9c6,stroke:#9c6;
-                    classDef Scheme fill:#FFFF00,stroke:#FFFF00;
-                    classDef Concept fill:#FFFFcc,stroke:#FFFFCC;
-                    
-                    '''
-                    
-                    html_graph = f'''
-                  
-                    {mermaidFragment}
-                    
-                    ''' 
-                    
-                    html_end = '''
-                    </pre>
-                    <script type="module">
-                      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';
-                      mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
-                    </script>
-                    </div>
-                    </body>
-                    </html>
-                    '''
-                    
-                    html_content = html_start + html_graph + html_end
                     
                     # Write the HTML content to the output file
                     with open(output_file_path, "w", encoding="utf-8") as file:
-                        file.write(html_content) 
+                        file.write(mermaidFragment) 
 
 @app.route('/runOntoMermaid', methods=['POST'])
 def runOntoMermaid():

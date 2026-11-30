@@ -5,6 +5,7 @@
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix function: <https://mermaid.org/ontomermaid/model/function/> .
 @prefix graph: <https://mermaid.org/ontomermaid/model/graph/> .
+@prefix html: <https://www.w3.org/html/model/def/> .
 @prefix list: <https://mermaid.org/ontomermaid/model/list/> .
 @prefix mermaid: <https://mermaid.org/ontomermaid/model/def/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -50,7 +51,7 @@ select ?result where {
     function:getPrefixedIRI a sh:SPARQLFunction ;
         rdfs:comment "Gets prefixed IRI from full IRI." ;
         skos:example "Assume an ontology with namespace \"http://example.org/\", prefix \"ex\" and a class \"Person\" as defined by this ontology. The function call will result in \"ex:Person\" for the IRI http://example.org/Person" ;
-        sh:parameter _:n3d140a0837974d36a3193402439b941eb77 ;
+        sh:parameter _:n046c3d06f260476eb69451b062181d18b77 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -101,8 +102,8 @@ SELECT ?result WHERE {
 """ .
 
     function:isBlank a sh:SPARQLFunction ;
-        rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the SPARQL function:isBlank() function. However, some triple stores use the 'well-known IRI' concept and then that function does not work well, despite such an IRI originating from a blank node." ;
-        sh:parameter _:n3d140a0837974d36a3193402439b941eb82 ;
+        rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the SPARQL isBlank() function. However, some triple stores use the 'well-known IRI' concept and then that function does not work well, despite such an IRI originating from a blank node." ;
+        sh:parameter _:n046c3d06f260476eb69451b062181d18b82 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:boolean ;
         sh:select """
@@ -399,12 +400,12 @@ construct {
         skos:prefLabel "Mermaid code"@en .
 
     list:IRILike a rdf:List ;
-        rdf:first _:n3d140a0837974d36a3193402439b941eb78 ;
+        rdf:first _:n046c3d06f260476eb69451b062181d18b78 ;
         rdf:rest list:URILike .
 
     list:URILike a rdf:List ;
-        rdf:first _:n3d140a0837974d36a3193402439b941eb79 ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb80 .
+        rdf:first _:n046c3d06f260476eb69451b062181d18b79 ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b80 .
 
     parameter:IRILike a sh:Parameter ;
         sh:or list:IRILike ;
@@ -569,7 +570,7 @@ construct {
   
 } where {
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(if(function:isBlank($this),str($this),concat(str($this),"((",function:getPrefixedIRI($this), "))")) as ?mermaidLabel)
+  bind(if(isBlank($this),str($this),concat(str($this),"((",function:getPrefixedIRI($this), "))")) as ?mermaidLabel)
 }
 """ ;
         sh:prefixes mermaid: .
@@ -594,14 +595,14 @@ construct {
   {select (group_concat(str(?mermaidClass);separator='\\n') as ?mermaidDefinition) where {
            $this owl:members/rdf:rest*/rdf:first ?someClass.
 		   
-		  BIND(IF(function:isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
+		  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
 		  
     }		   
   }
   
-  BIND(IF(function:isBlank($this),"DisjointClasses",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this),"DisjointClasses",function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[DisjointClasses]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[DisjointClasses]\\n", ?mermaidDefinition, "\\nend\\n"),
                           CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Disjoint]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)  
 }
 """ ;
@@ -628,20 +629,20 @@ construct {
         owl:onProperty ?someProperty.
 		
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(function:isBlank(?someClass), str(?someClass), function:getPrefixedIRI(?someClass)) as ?mermaidLabelClass)
-  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(function:isBlank(?someClass)   ,CONCAT(?mermaidLabelClass   , "\\n"),CONCAT(str($this),str(?someClass)   , "((", ?mermaidLabelClass,   "))\\n")) as ?mermaidClass)
-  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  BIND(IF(isBlank(?someClass), str(?someClass), function:getPrefixedIRI(?someClass)) as ?mermaidLabelClass)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass)   ,CONCAT(?mermaidLabelClass   , "\\n"),CONCAT(str($this),str(?someClass)   , "((", ?mermaidLabelClass,   "))\\n")) as ?mermaidClass)
+  BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- only --> ", ?mermaidClass) as ?mermaidDefinition)
    
   # Establish label and identifier for the outer OWL logic
-  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Restriction &forall; R C]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Restriction &forall; R C]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction &forall; R C]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
   
 }
@@ -698,11 +699,11 @@ construct {
   }
   
   # Establish the label & identifier for the outer OWL logic
-  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Datatype Restriction]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), " [Datatype Restriction]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction ≥ N R]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
 }
 """ ;
@@ -729,20 +730,20 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(function:isBlank(?someClass), str(?someClass), function:getPrefixedIRI(?someClass)) as ?mermaidLabelClass)
-  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(function:isBlank(?someClass)   ,CONCAT(?mermaidLabelClass   , "\\n"),CONCAT(str($this),str(?someClass)   , "((", ?mermaidLabelClass,   "))\\n")) as ?mermaidClass)
-  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  BIND(IF(isBlank(?someClass), str(?someClass), function:getPrefixedIRI(?someClass)) as ?mermaidLabelClass)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass)   ,CONCAT(?mermaidLabelClass   , "\\n"),CONCAT(str($this),str(?someClass)   , "((", ?mermaidLabelClass,   "))\\n")) as ?mermaidClass)
+  BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- some --> ", ?mermaidClass) as ?mermaidDefinition)
    
   # Establish label and identifier for the outer OWL logic
-  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Restriction &exist; R C]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Restriction &exist; R C]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction 	&exist; R C]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
 }  """ ;
         sh:prefixes mermaid: .
@@ -768,18 +769,18 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- exactly --> ", str(?n)) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic 
-  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic  
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
 }
 
@@ -807,20 +808,20 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(function:isBlank(?someIndividual), str(?someIndividual),function:getPrefixedIRI(?someIndividual)) as ?mermaidLabelIndividual)
-  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(function:isBlank(?someIndividual),CONCAT(?mermaidLabelIndividual, "\\n"),CONCAT(str($this),str(?someIndividual), "((", ?mermaidLabelIndividual,"))\\n")) as ?mermaidIndividual)
-  BIND(IF(function:isBlank(?someProperty)  ,CONCAT(?mermaidLabelProperty,   "\\n"),CONCAT(str($this),str(?someProperty),   "[",  ?mermaidLabelProperty  ,"]\\n"))  as ?mermaidProperty)
+  BIND(IF(isBlank(?someIndividual), str(?someIndividual),function:getPrefixedIRI(?someIndividual)) as ?mermaidLabelIndividual)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someIndividual),CONCAT(?mermaidLabelIndividual, "\\n"),CONCAT(str($this),str(?someIndividual), "((", ?mermaidLabelIndividual,"))\\n")) as ?mermaidIndividual)
+  BIND(IF(isBlank(?someProperty)  ,CONCAT(?mermaidLabelProperty,   "\\n"),CONCAT(str($this),str(?someProperty),   "[",  ?mermaidLabelProperty  ,"]\\n"))  as ?mermaidProperty)
 
   # Establish the inner OWL logic   
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- value --> ", ?mermaidIndividual) as ?mermaidDefinition)
     
   # Establish label and identifier for the outer OWL logic
-  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction &exist; R x]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction &exist; R x]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction &exist; R x]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
 } """ ;
         sh:prefixes mermaid: .
@@ -846,18 +847,18 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- max --> ", str(?n)) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic  
-  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic  
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction ≤ N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction ≤ N R]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction ≤ N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
 }
 """ ;
@@ -885,19 +886,19 @@ construct {
 		owl:onClass ?someClass.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(function:isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
-  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
 
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- max ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic    
-  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
 
   # Establish the outer OWL logic   
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction ≤ N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction ≤ N R]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction ≤ N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
 }
 """ ;
@@ -924,18 +925,18 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- min --> ", str(?n)) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic  
-  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic  
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction ≥ N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction ≥ N R]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction ≥ N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
 }
 """ ;
@@ -965,19 +966,19 @@ construct {
 		owl:onClass ?someClass.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(function:isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
-  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
 
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- min ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic    
-  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic    
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
 }
 """ ;
@@ -1005,19 +1006,19 @@ construct {
 		owl:onClass ?someClass.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(function:isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
-  BIND(IF(function:isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
 
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- exactly ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic    
-  BIND(IF(function:isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic    
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), " [Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, "[Restriction = N R]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
 }
 
@@ -1064,7 +1065,7 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this rdf:type rdfs:Datatype.
     
-  BIND(IF(function:isBlank($this),STR($this),CONCAT(STR($this),"[",function:getPrefixedIRI($this), "]:::Datatype")) as ?mermaidLabel)
+  BIND(IF(isBlank($this),STR($this),CONCAT(STR($this),"[",function:getPrefixedIRI($this), "]:::Datatype")) as ?mermaidLabel)
 
 } """ ;
         sh:prefixes mermaid: .
@@ -1148,10 +1149,10 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this owl:complementOf ?someClass.
 		   
-  BIND(IF(function:isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidDefinition)
-  BIND(IF(function:isBlank($this),"Negation &not; C",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidDefinition)
+  BIND(IF(isBlank($this),"Negation &not; C",function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Negation &not; C]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Negation &not; C]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, " [Negation &not; C]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
 }
 """ ;
@@ -1177,10 +1178,10 @@ construct {
   
   $this owl:datatypeComplementOf ?someDatatype.
 		   
-  BIND(IF(function:isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), ")):::Datatype")) as ?mermaidDefinition)
-  BIND(IF(function:isBlank($this),"Negation &not; C",function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), ")):::Datatype")) as ?mermaidDefinition)
+  BIND(IF(isBlank($this),"Negation &not; C",function:getPrefixedIRI($this)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Negation &not; C]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Negation &not; C]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, " [Negation &not; C]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
 }
 """ ;
@@ -1265,8 +1266,8 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this owl:equivalentClass ?superClass.
     
-  BIND(IF(function:isBlank($this), "Anonymous class", function:getPrefixedIRI($this)) as ?classLabel)
-  BIND(IF(function:isBlank(?superClass), "Anonymous class", function:getPrefixedIRI(?superClass)) as ?superClassLabel)
+  BIND(IF(isBlank($this), "Anonymous class", function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank(?superClass), "Anonymous class", function:getPrefixedIRI(?superClass)) as ?superClassLabel)
   
   BIND(CONCAT(STR($this), "((",?classLabel,")) -- equivalentTo --> ", str(?superClass), "((", ?superClassLabel, "))\\n") as ?mermaidLabel)
 
@@ -1294,14 +1295,14 @@ construct {
   {select (group_concat(str(?mermaidClass);separator=' -- and --- ') as ?mermaidDefinition) where {
            $this owl:intersectionOf/rdf:rest*/rdf:first ?someClass.
 		   
-		  BIND(IF(function:isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
+		  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
 		  
     }		   
   }
   
-  BIND(IF(function:isBlank($this),"Intersection &cap;",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this),"Intersection &cap;",function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Intersection C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Intersection C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n"),
                           CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Intersection C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
   
 }
@@ -1329,14 +1330,14 @@ construct {
   {select (group_concat(str(?mermaidDatatype);separator=' -- and --- ') as ?mermaidDefinition) where {
            $this owl:intersectionOf/rdf:rest*/rdf:first ?someDatatype.
 		   
-		  BIND(IF(function:isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
+		  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
 		  
     }		   
   }
   
-  BIND(IF(function:isBlank($this),"Intersection &cap;",function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(IF(isBlank($this),"Intersection &cap;",function:getPrefixedIRI($this)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Intersection C &cap; D]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Intersection C &cap; D]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                           CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Intersection C &cap; D]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
   
 }
@@ -1363,7 +1364,7 @@ construct {
   $this owl:inverseOf ?someProperty.
   
   
-  BIND(IF(function:isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
   BIND(CONCAT("subgraph ", STR($this), "[inverseOf]", "\\n",STR($this), ?mermaidLabelProperty,"[",?mermaidLabelProperty, "]\\nend\\n") as ?mermaidLabel)
    
 }  
@@ -1457,9 +1458,9 @@ construct {
     }	   
   }
   
-  BIND(IF(function:isBlank($this),"Enumeration x &cap; y",function:getPrefixedIRI($this)) as ?classLabel)  
+  BIND(IF(isBlank($this),"Enumeration x &cap; y",function:getPrefixedIRI($this)) as ?classLabel)  
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
 }
 """ ;
@@ -1492,9 +1493,9 @@ construct {
     }	   
   }
   
-  BIND(IF(function:isBlank($this),"Enumeration x &cap; y",function:getPrefixedIRI($this)) as ?datatypeLabel)  
+  BIND(IF(isBlank($this),"Enumeration x &cap; y",function:getPrefixedIRI($this)) as ?datatypeLabel)  
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Enumeration x &cap; y]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Enumeration x &cap; y]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
 }
 """ ;
@@ -1518,8 +1519,8 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this rdfs:subClassOf ?superClass.
     
-  BIND(IF(function:isBlank($this), "Anonymous class", function:getPrefixedIRI($this)) as ?classLabel)
-  BIND(IF(function:isBlank(?superClass), "Anonymous class", function:getPrefixedIRI(?superClass)) as ?superClassLabel)
+  BIND(IF(isBlank($this), "Anonymous class", function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank(?superClass), "Anonymous class", function:getPrefixedIRI(?superClass)) as ?superClassLabel)
   
   BIND(CONCAT(STR($this), "((",?classLabel,")) -- subClassOf --> ", str(?superClass), "((", ?superClassLabel, "))\\n") as ?mermaidLabel)
 
@@ -1546,14 +1547,14 @@ construct {
   {select (group_concat(str(?mermaidClass);separator=' -- or --- ') as ?mermaidDefinition) where {
            $this owl:unionOf/rdf:rest*/rdf:first ?someClass.
 		   
-          BIND(IF(function:isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
+          BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
     }
   }
    
 
-  BIND(IF(function:isBlank($this),"Union &cup;",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this),"Union &cup;",function:getPrefixedIRI($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Union C &cup; D]\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Union C &cup; D]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Union C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
   
 }
@@ -1581,14 +1582,14 @@ construct {
   {select (group_concat(str(?mermaidDatatype);separator=' -- or --- ') as ?mermaidDefinition) where {
            $this owl:unionOf/rdf:rest*/rdf:first ?someDatatype.
 		   
-		  BIND(IF(function:isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
+		  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
     }
   }
    
 
-  BIND(IF(function:isBlank($this),"Union &cup;",function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(IF(isBlank($this),"Union &cup;",function:getPrefixedIRI($this)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
-  BIND(IF(function:isBlank($this),CONCAT("subgraph ",STR($this), "[Union C &cup; D]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
+  BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Union C &cup; D]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"[", ?datatypeLabel, "] -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Union C &cap; D]\\n", ?mermaidDefinition,"\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
   
 }
@@ -1615,6 +1616,15 @@ select $this {
       select ?modelComponent where {
         {
           ?modelComponent a owl:Class.
+            filter not exists {
+              [] owl:annotatedTarget ?modelComponent.
+              filter(isBlank(?modelComponent))
+              }
+  
+            filter not exists {
+              [] owl:annotatedSource ?modelComponent.
+              filter(isBlank(?modelComponent))
+              }
         }
         union
         {
@@ -1633,12 +1643,12 @@ select $this {
           ?modelComponent owl:unionOf []
             filter not exists {
               [] owl:annotatedTarget ?modelComponent.
-              filter(function:isBlank(?modelComponent))
+              filter(isBlank(?modelComponent))
               }
   
             filter not exists {
               [] owl:annotatedSource ?modelComponent.
-              filter(function:isBlank(?modelComponent))
+              filter(isBlank(?modelComponent))
               }
         }
         union
@@ -2243,12 +2253,12 @@ select $this {
   # Annotations should not be rendered. This is mostly a problem for blank nodes.
   filter not exists {
   [] owl:annotatedTarget $this.
-  filter(function:isBlank($this))
+  filter(isBlank($this))
   }
   
   filter not exists {
   [] owl:annotatedSource $this.
-  filter(function:isBlank($this))
+  filter(isBlank($this))
   }
 }
   """ .
@@ -2351,7 +2361,7 @@ select $this {
   # An anonymous inverseOf relation.
 
   $this owl:inverseOf ?someProperty.
-  filter(function:isBlank($this))
+  filter(isBlank($this))
   filter not exists {
   ?node 
         rdf:type mermaid:Code;
@@ -2448,20 +2458,20 @@ select $this {
             decl:xsd ;
         foaf:homepage "https://www.w3.org/community/mermaid/"^^xsd:anyURI .
 
-    _:n3d140a0837974d36a3193402439b941eb77 sh:datatype xsd:anyURI ;
+    _:n046c3d06f260476eb69451b062181d18b77 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:n3d140a0837974d36a3193402439b941eb78 sh:class rdfs:Resource .
+    _:n046c3d06f260476eb69451b062181d18b78 sh:class rdfs:Resource .
 
-    _:n3d140a0837974d36a3193402439b941eb79 sh:datatype xsd:anyuri .
+    _:n046c3d06f260476eb69451b062181d18b79 sh:datatype xsd:anyuri .
 
-    _:n3d140a0837974d36a3193402439b941eb80 rdf:first _:n3d140a0837974d36a3193402439b941eb81 ;
+    _:n046c3d06f260476eb69451b062181d18b80 rdf:first _:n046c3d06f260476eb69451b062181d18b81 ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb81 sh:datatype xsd:string .
+    _:n046c3d06f260476eb69451b062181d18b81 sh:datatype xsd:string .
 
-    _:n3d140a0837974d36a3193402439b941eb82 sh:datatype xsd:anyURI ;
+    _:n046c3d06f260476eb69451b062181d18b82 sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
         sh:path parameter:IRILike .
 }
@@ -2558,284 +2568,58 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:subPropertyOf rdfs:seeAlso .
 
-    doc1: a mermaid:Generation ;
-        mermaid:documentLanguage "en" ;
-        mermaid:documentNamespace "https://example.org/mermaid/id/" .
+    doc1:de8a2ea1-7e5e-4986-a4f5-967d1d25f75d a html:Document ;
+        rdf:_1 doc1:2134e01d-34bb-449a-b911-3e3b1d410462 ;
+        rdf:_2 doc1:c99a25c1-85e5-4c96-b574-7f965b375efa ;
+        prov:wasDerivedFrom <https://example.org/mermaid/id/-2491814826151012568>,
+            mermaid: .
 
-    doc:0176ffbb-8b1e-4d52-aaa5-67cddb199a97 a mermaid:Code ;
-        prov:wasDerivedFrom prov:hadMember,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Collection -- prov:hadMember --> http://www.w3.org/ns/prov#Entity" .
-
-    doc:0474c846-1899-4b07-89a3-fc416cfd9da3 a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedDerivation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedDerivation --> http://www.w3.org/ns/prov#Derivation" .
-
-    doc:0e4c828e-953e-423d-84a9-d3c486e2032a a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedInvalidation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedInvalidation --> http://www.w3.org/ns/prov#Invalidation" .
-
-    doc:0f65a6bd-6236-4015-8536-a248dd666514 a mermaid:Code ;
+    doc:004f3cd6-b39c-418f-9c92-a3f1a1f29200 a mermaid:Code ;
         prov:wasDerivedFrom prov:qualifiedDelegation,
             shp:Serializable_objectProperty ;
         mermaid:fragment "http://www.w3.org/ns/prov#Agent -- prov:qualifiedDelegation --> http://www.w3.org/ns/prov#Delegation" .
 
-    doc:0f88bc77-f60e-4efe-900e-814d3d674f27 a mermaid:Code ;
-        prov:wasDerivedFrom prov:wasStartedBy,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:wasStartedBy --> http://www.w3.org/ns/prov#Entity" .
-
-    doc:1139d4af-6239-405a-be19-c4faba92a97c a mermaid:Code ;
-        prov:wasDerivedFrom prov:activity,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#ActivityInfluence -- prov:activity --> http://www.w3.org/ns/prov#Activity" .
-
-    doc:1520544d-a9bb-4d4f-88af-036b201eb093 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Derivation,
+    doc:0542d3e7-fba0-4f3a-92dd-9ee584378e57 a mermaid:Code ;
+        prov:wasDerivedFrom prov:AgentInfluence,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+        mermaid:fragment """http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
 """ .
 
-    doc:153b3619-7eac-499b-9fad-094863fdd8e7 a mermaid:Code ;
-        prov:wasDerivedFrom prov:EmptyCollection,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#EmptyCollection((prov:EmptyCollection)) -- subClassOf --> http://www.w3.org/ns/prov#Collection((prov:Collection))
-""" .
-
-    doc:1f0705c8-427b-4cef-a9f6-4ebcdcde6d04 a mermaid:Code ;
-        prov:wasDerivedFrom prov:wasEndedBy,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:wasEndedBy --> http://www.w3.org/ns/prov#Entity" .
-
-    doc:1f52f50f-a507-4623-8e74-e6f2b97a0d87 a mermaid:Code ;
-        prov:wasDerivedFrom prov:wasInformedBy,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:wasInformedBy --> http://www.w3.org/ns/prov#Activity" .
-
-    doc:207dd2d2-806c-46e4-9421-4745bb29c280 a mermaid:Code ;
-        prov:wasDerivedFrom _:n3d140a0837974d36a3193402439b941eb1,
-            shp:SerializableOwlRestriction_maxCardinality .
-
-    doc:243add83-0b94-4b90-8589-3d7b95cb3252 a mermaid:Code ;
-        prov:wasDerivedFrom _:n3d140a0837974d36a3193402439b941eb16,
-            shp:Serializable_unionOf .
-
-    doc:24cb28b3-2f4a-468a-84c1-7ca18f4af870 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Person,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Person((prov:Person)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-""" .
-
-    doc:2ca8941f-b573-4f11-bacc-254b02c6c255 a mermaid:Code ;
-        prov:wasDerivedFrom prov:atLocation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "n3d140a0837974d36a3193402439b941eb4 -- prov:atLocation --> http://www.w3.org/ns/prov#Location" .
-
-    doc:2ce24504-6978-4795-b50a-c38acc92c644 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Association,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Association((prov:Association)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
-""" .
-
-    doc:2d0bfd68-2836-455d-99b5-c4f59c6ee8ec a mermaid:Code ;
-        prov:wasDerivedFrom prov:wasGeneratedBy,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:wasGeneratedBy --> http://www.w3.org/ns/prov#Activity" .
-
-    doc:32c7c966-cb6f-4d42-a5b1-a13161080bcf a mermaid:Code ;
-        prov:wasDerivedFrom prov:value,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:value --> rdfs:Resource:::Datatype" .
-
-    doc:35edd908-d2d9-4485-a332-0d64eb34d8d2 a mermaid:Code ;
-        prov:wasDerivedFrom prov:hadActivity,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity",
-            "n3d140a0837974d36a3193402439b941eb9 -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity" .
-
-    doc:40236b28-291f-446a-bc15-65392b62b4bc a mermaid:Code ;
-        prov:wasDerivedFrom prov:hadPlan,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Association -- prov:hadPlan --> http://www.w3.org/ns/prov#Plan" .
-
-    doc:40e51003-40e4-4798-8bb5-b8b2436eea5a a mermaid:Code ;
+    doc:05a297be-2dfc-437f-899e-bd72451fc0a9 a mermaid:Code ;
         prov:wasDerivedFrom prov:hadGeneration,
             shp:Serializable_objectProperty ;
         mermaid:fragment "http://www.w3.org/ns/prov#Derivation -- prov:hadGeneration --> http://www.w3.org/ns/prov#Generation" .
 
-    doc:41f86187-4c86-4930-9186-efe5dbdc8386 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Start,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
-""",
-            """http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
-""" .
-
-    doc:43a023df-1d05-4905-8809-73073d4eaac9 a mermaid:Code ;
-        prov:wasDerivedFrom prov:generatedAtTime,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:generatedAtTime --> xsd:dateTime:::Datatype" .
-
-    doc:44a21344-b7db-49e9-a456-e65b86e95c9c a mermaid:Code ;
-        prov:wasDerivedFrom _:n3d140a0837974d36a3193402439b941eb39,
-            shp:Serializable_unionOf .
-
-    doc:462966e0-d260-4387-810d-db4356acd59f a mermaid:Code ;
-        prov:wasDerivedFrom prov:Usage,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
-""",
-            """http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
-""" .
-
-    doc:49b721ff-f008-4804-b62f-48e295e3c2c0 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Attribution,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Attribution((prov:Attribution)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
-""" .
-
-    doc:4b55011a-54f3-4ac3-806b-eefd9cd74a8f a mermaid:Code ;
-        prov:wasDerivedFrom prov:Revision,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Revision((prov:Revision)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
-""" .
-
-    doc:4c52fb8f-a345-4242-a485-36efa3ae07e7 a mermaid:Code ;
-        prov:wasDerivedFrom prov:hadPrimarySource,
+    doc:06991ceb-cda8-4bfe-bbe4-d6331eee1fde a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedEnd,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:hadPrimarySource --> http://www.w3.org/ns/prov#Entity" .
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:qualifiedEnd --> http://www.w3.org/ns/prov#End" .
 
-    doc:683de8f5-5a6c-4801-b351-0774633e97e2 a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedAttribution,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedAttribution --> http://www.w3.org/ns/prov#Attribution" .
-
-    doc:6b09a2ae-c008-489c-a509-9cb715845b4e a mermaid:Code ;
-        prov:wasDerivedFrom prov:Plan,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Plan((prov:Plan)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-""" .
-
-    doc:6dc8299b-35f9-46fa-b1ac-ba7cee374d01 a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedPrimarySource,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedPrimarySource --> http://www.w3.org/ns/prov#PrimarySource" .
-
-    doc:6e78b2e6-01d0-46db-9902-5ec1dd63035e a mermaid:Code ;
-        prov:wasDerivedFrom prov:actedOnBehalfOf,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Agent -- prov:actedOnBehalfOf --> http://www.w3.org/ns/prov#Agent" .
-
-    doc:6fde62ae-1ace-488e-b9d5-105274096a93 a mermaid:Code ;
-        prov:wasDerivedFrom _:n3d140a0837974d36a3193402439b941eb69,
-            shp:Serializable_unionOf .
-
-    doc:71152e74-8900-4136-a836-588de63d860c a mermaid:Code ;
-        prov:wasDerivedFrom prov:alternateOf,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:alternateOf --> http://www.w3.org/ns/prov#Entity" .
-
-    doc:7224380d-449d-407b-8553-2c979f4d447e a mermaid:Code ;
-        prov:wasDerivedFrom prov:Bundle,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Bundle((prov:Bundle)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-""" .
-
-    doc:7261d7e3-668b-48b6-b88d-58fca16037d8 a mermaid:Code ;
-        prov:wasDerivedFrom prov:wasAssociatedWith,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:wasAssociatedWith --> http://www.w3.org/ns/prov#Agent" .
-
-    doc:74176090-d89f-4063-949f-e5ead218cf10 a mermaid:Code ;
-        prov:wasDerivedFrom prov:influencer,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- prov:influencer --> http://www.w3.org/2002/07/owl#Thing" .
-
-    doc:76d9348c-7237-400d-bb8f-e2bc0dc16fe5 a mermaid:Code ;
-        prov:wasDerivedFrom prov:hadUsage,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Derivation -- prov:hadUsage --> http://www.w3.org/ns/prov#Usage" .
-
-    doc:7dc490b1-7fc3-452f-84ae-69e0a79a3f7e a mermaid:Code ;
-        prov:wasDerivedFrom prov:Generation,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
-""",
-            """http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
-""" .
-
-    doc:7f860db0-a46d-4fdc-b25c-b2352652c668 a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedGeneration,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedGeneration --> http://www.w3.org/ns/prov#Generation" .
-
-    doc:896f9fd5-8e8e-4e2b-afc6-45d62538a64c a mermaid:Code ;
-        prov:wasDerivedFrom prov:hadRole,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- prov:hadRole --> http://www.w3.org/ns/prov#Role",
-            "n3d140a0837974d36a3193402439b941eb16 -- prov:hadRole --> http://www.w3.org/ns/prov#Role" .
-
-    doc:8d8511e7-f0a3-494b-84b2-b7b7605dc5dd a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedRevision,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedRevision --> http://www.w3.org/ns/prov#Revision" .
-
-    doc:8fc18a7b-661f-479b-8303-0720abaed909 a mermaid:Code ;
-        prov:wasDerivedFrom prov:atTime,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent -- prov:atTime --> xsd:dateTime:::Datatype" .
-
-    doc:911dc424-b421-4595-9e7d-7c4caab2a1a0 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Organization,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Organization((prov:Organization)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-""" .
-
-    doc:91e4d072-e0a0-4233-9b02-5a7426f0dede a mermaid:Code ;
-        prov:wasDerivedFrom prov:endedAtTime,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:endedAtTime --> xsd:dateTime:::Datatype" .
-
-    doc:98914482-69d4-472d-8e3c-93d23b5ab6e9 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Communication,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Communication((prov:Communication)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
-""" .
-
-    doc:99488132-dce1-43af-938a-65e87dbc1199 a mermaid:Code ;
-        prov:wasDerivedFrom prov:InstantaneousEvent,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))" .
-
-    doc:9bd835e5-7170-43a1-b60c-aa2690fcc750 a mermaid:Code ;
+    doc:0a1d972c-83ba-4b5f-951c-d0490d84f256 a mermaid:Code ;
         prov:wasDerivedFrom prov:wasInfluencedBy,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "n3d140a0837974d36a3193402439b941eb35 -- prov:wasInfluencedBy --> n3d140a0837974d36a3193402439b941eb39" .
+        mermaid:fragment "n046c3d06f260476eb69451b062181d18b35 -- prov:wasInfluencedBy --> n046c3d06f260476eb69451b062181d18b39" .
 
-    doc:9d9e1936-9182-4268-b1df-400c42656641 a mermaid:Code ;
-        prov:wasDerivedFrom prov:EntityInfluence,
+    doc:0b5e6a71-c5c5-4ed8-a366-327b4287142e a mermaid:Code ;
+        prov:wasDerivedFrom prov:Collection,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+        mermaid:fragment """http://www.w3.org/ns/prov#Collection((prov:Collection)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
 """ .
 
-    doc:9ec10f59-94a1-4fc6-af9c-8b670df5b23c a mermaid:Code ;
-        prov:wasDerivedFrom prov:startedAtTime,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:startedAtTime --> xsd:dateTime:::Datatype" .
-
-    doc:a121cd6e-c0b5-4ccf-b049-b66078b002e9 a mermaid:Code ;
-        prov:wasDerivedFrom prov:wasQuotedFrom,
+    doc:0f5bad8c-1041-4419-88c2-92478baba0bf a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedInfluence,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:wasQuotedFrom --> http://www.w3.org/ns/prov#Entity" .
+        mermaid:fragment "n046c3d06f260476eb69451b062181d18b19 -- prov:qualifiedInfluence --> http://www.w3.org/ns/prov#Influence" .
 
-    doc:a42bee3a-d5fe-41e8-851c-a8014b21da7a a mermaid:Code ;
-        prov:wasDerivedFrom prov:Location,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Location((prov:Location))" .
+    doc:1189c9f6-08de-4e29-a77c-1151846bf369 a mermaid:Code ;
+        prov:wasDerivedFrom _:n046c3d06f260476eb69451b062181d18b19,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n046c3d06f260476eb69451b062181d18b19[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b19http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n046c3d06f260476eb69451b062181d18b19http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n046c3d06f260476eb69451b062181d18b19http://www.w3.org/ns/prov#Entity((prov:Entity))
+end
+""" .
 
-    doc:a53b2006-ad2f-4045-9814-fb62155285e5 a mermaid:Code ;
+    doc:20e16b5b-e804-4b89-868c-cea7322f5ab3 a mermaid:Code ;
         prov:wasDerivedFrom prov:End,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
@@ -2843,113 +2627,270 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
             """http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
 """ .
 
-    doc:a8a36c88-d574-47fc-bb46-ff4710a4895e a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedQuotation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedQuotation --> http://www.w3.org/ns/prov#Quotation" .
-
-    doc:a8cb8d1b-7617-4a38-83a4-7a667c44a4f2 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Delegation,
+    doc:25facd7e-0004-4022-a038-f776e510454b a mermaid:Code ;
+        prov:wasDerivedFrom prov:Organization,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+        mermaid:fragment """http://www.w3.org/ns/prov#Organization((prov:Organization)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
 """ .
 
-    doc:ac307d99-4c8e-4d56-8e47-7cd325022675 a mermaid:Code ;
-        prov:wasDerivedFrom prov:PrimarySource,
+    doc:27f7f4b6-bd40-42ef-9e9b-b0f9ea8505d0 a mermaid:Code ;
+        prov:wasDerivedFrom prov:EntityInfluence,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#PrimarySource((prov:PrimarySource)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+        mermaid:fragment """http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
 """ .
 
-    doc:ac855a12-2529-4533-9603-8ff3d727fa9c a mermaid:Code ;
+    doc:2810aef9-9f71-495e-8814-2e113649392c a mermaid:Code ;
         prov:wasDerivedFrom prov:Influence,
             shp:SerializableOwlClass ;
         mermaid:fragment "http://www.w3.org/ns/prov#Influence((prov:Influence))" .
 
-    doc:adce2c0f-bbcd-4f5c-b389-174e2a0e1bd6 a mermaid:Code ;
-        prov:wasDerivedFrom prov:wasAttributedTo,
+    doc:2a2a1f11-0178-4c63-b4a3-cdae29885922 a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedStart,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:wasAttributedTo --> http://www.w3.org/ns/prov#Agent" .
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:qualifiedStart --> http://www.w3.org/ns/prov#Start" .
 
-    doc:b0b72e2c-7f84-4246-92c4-90c40b05d2e8 a mermaid:Code ;
-        prov:wasDerivedFrom _:n3d140a0837974d36a3193402439b941eb63,
-            shp:Serializable_unionOf .
-
-    doc:b3d1eae0-2e0c-4291-9689-fd65d1687edc a mermaid:Code ;
-        prov:wasDerivedFrom prov:agent,
+    doc:316f7587-c25e-4a0b-91de-ce86920b30c6 a mermaid:Code ;
+        prov:wasDerivedFrom prov:hadMember,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#AgentInfluence -- prov:agent --> http://www.w3.org/ns/prov#Agent" .
+        mermaid:fragment "http://www.w3.org/ns/prov#Collection -- prov:hadMember --> http://www.w3.org/ns/prov#Entity" .
 
-    doc:b75ebfee-fcec-45c2-a00f-717f0a7df7ab a mermaid:Code ;
-        prov:wasDerivedFrom prov:used,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:used --> http://www.w3.org/ns/prov#Entity" .
-
-    doc:b845513d-9345-4727-bed2-60837616393b a mermaid:Code ;
-        prov:wasDerivedFrom prov:wasDerivedFrom,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:wasDerivedFrom --> http://www.w3.org/ns/prov#Entity" .
-
-    doc:bba6ccf6-1768-4029-a871-cc84c1462bfd a mermaid:Code ;
-        prov:wasDerivedFrom prov:Collection,
+    doc:31cbd501-7b8f-43d7-aaa1-16c02643e23f a mermaid:Code ;
+        prov:wasDerivedFrom prov:Usage,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Collection((prov:Collection)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+        mermaid:fragment """http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+""",
+            """http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
 """ .
 
-    doc:bc75a739-3b81-438c-b019-1a07fe2f871e a mermaid:Code ;
-        prov:wasDerivedFrom prov:invalidated,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:invalidated --> http://www.w3.org/ns/prov#Entity" .
-
-    doc:bd822a95-d874-4a86-88bd-ec56f5e84fcb a mermaid:Code ;
-        prov:wasDerivedFrom prov:generated,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:generated --> http://www.w3.org/ns/prov#Entity" .
-
-    doc:c7a78e81-0205-4eb6-a05d-3704f5754b08 a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedCommunication,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:qualifiedCommunication --> http://www.w3.org/ns/prov#Communication" .
-
-    doc:c9695cef-a706-43d4-831d-74a7ef04308c a mermaid:Code ;
-        prov:wasDerivedFrom _:n3d140a0837974d36a3193402439b941eb9,
-            shp:Serializable_unionOf .
-
-    doc:c9c80d5d-dfa4-4e0f-ab56-ea5afde15ce9 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Role,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Role((prov:Role))" .
-
-    doc:c9cfe476-3af3-44e8-ba3d-346bf8f6fba2 a mermaid:Code ;
-        prov:wasDerivedFrom prov:wasRevisionOf,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:wasRevisionOf --> http://www.w3.org/ns/prov#Entity" .
-
-    doc:cb5ce210-12df-4ba9-b9b2-a660a4133ac3 a mermaid:Code ;
-        prov:wasDerivedFrom prov:AgentInfluence,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
-""" .
-
-    doc:d1c6c511-6587-4fc2-9b45-c4fa86a0499d a mermaid:Code ;
-        prov:wasDerivedFrom prov:influenced,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- prov:influenced --> rdfs:Resource" .
-
-    doc:d486eabd-9955-484b-b977-e6567c630046 a mermaid:Code ;
+    doc:3436a0b5-85d6-4221-a71e-83172fa7f673 a mermaid:Code ;
         prov:wasDerivedFrom owl:Thing,
             shp:SerializableOwlClass ;
         mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
 
-    doc:d67def8a-efa7-4a2d-b7c2-84742bb5dd9d a mermaid:Code ;
-        prov:wasDerivedFrom _:n3d140a0837974d36a3193402439b941eb19,
-            shp:Serializable_unionOf .
+    doc:3437aa4c-dc0b-4c2e-a7fd-9860588d93aa a mermaid:Code ;
+        prov:wasDerivedFrom _:n046c3d06f260476eb69451b062181d18b4,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n046c3d06f260476eb69451b062181d18b4[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b4http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n046c3d06f260476eb69451b062181d18b4http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n046c3d06f260476eb69451b062181d18b4http://www.w3.org/ns/prov#Entity((prov:Entity)) -- or --- n046c3d06f260476eb69451b062181d18b4http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+end
+""" .
 
-    doc:d68e1605-7ba7-4fbb-a3cd-2f217813a134 a mermaid:Code ;
+    doc:345b9fc7-246c-454c-9f79-b65eee1b10bb a mermaid:Code ;
+        prov:wasDerivedFrom prov:Agent,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Agent((prov:Agent))" .
+
+    doc:36c193dc-2c2d-4925-afcc-dcd4200c9d75 a mermaid:Code ;
+        prov:wasDerivedFrom prov:influenced,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- prov:influenced --> rdfs:Resource" .
+
+    doc:37d74d3f-a970-4f65-9379-5def38a6fb07 a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedUsage,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:qualifiedUsage --> http://www.w3.org/ns/prov#Usage" .
+
+    doc:3cd81d90-8068-4379-97a0-554717b2db5f a mermaid:Code ;
+        prov:wasDerivedFrom prov:Activity,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity))" .
+
+    doc:3ddbcd11-74d0-48d5-a4b4-10025753e68f a mermaid:Code ;
+        prov:wasDerivedFrom prov:Role,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Role((prov:Role))" .
+
+    doc:3f300b25-fc2b-4888-9ce0-9c2bca32f170 a mermaid:Code ;
+        prov:wasDerivedFrom _:n046c3d06f260476eb69451b062181d18b39,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n046c3d06f260476eb69451b062181d18b39[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b39http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n046c3d06f260476eb69451b062181d18b39http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n046c3d06f260476eb69451b062181d18b39http://www.w3.org/ns/prov#Entity((prov:Entity))
+end
+""" .
+
+    doc:423a1939-0fc5-40bf-8157-34b0ec6c9cef a mermaid:Code ;
+        prov:wasDerivedFrom _:n046c3d06f260476eb69451b062181d18b16,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n046c3d06f260476eb69451b062181d18b16[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b16http://www.w3.org/ns/prov#Association((prov:Association)) -- or --- n046c3d06f260476eb69451b062181d18b16http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+end
+""" .
+
+    doc:4253fde6-3cc3-45f2-9a59-9121ec7f11d6 a mermaid:Code ;
+        prov:wasDerivedFrom prov:invalidated,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:invalidated --> http://www.w3.org/ns/prov#Entity" .
+
+    doc:43a5b8ee-3942-4c8a-88db-96cea2c58ae6 a mermaid:Code ;
+        prov:wasDerivedFrom prov:wasDerivedFrom,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:wasDerivedFrom --> http://www.w3.org/ns/prov#Entity" .
+
+    doc:4720ed94-aa36-4ca0-9534-bd8cea7e7ee5 a mermaid:Code ;
+        prov:wasDerivedFrom prov:hadRole,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- prov:hadRole --> http://www.w3.org/ns/prov#Role",
+            "n046c3d06f260476eb69451b062181d18b16 -- prov:hadRole --> http://www.w3.org/ns/prov#Role" .
+
+    doc:475fd5d4-9c04-49ac-a216-0a8a9acac66e a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedQuotation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedQuotation --> http://www.w3.org/ns/prov#Quotation" .
+
+    doc:4bc854d3-a1d5-4aa2-8a00-4d4f78578d81 a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedDerivation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedDerivation --> http://www.w3.org/ns/prov#Derivation" .
+
+    doc:4edd463b-06c8-4827-93e3-ec4043a9311a a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedGeneration,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedGeneration --> http://www.w3.org/ns/prov#Generation" .
+
+    doc:509d2594-934b-40f8-8ea7-2915b4e09af7 a mermaid:Code ;
+        prov:wasDerivedFrom prov:Entity,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity))" .
+
+    doc:53aa6ec9-f1c4-480e-821a-8c7127e47c0b a mermaid:Code ;
+        prov:wasDerivedFrom prov:Quotation,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Quotation((prov:Quotation)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+""" .
+
+    doc:53aba09a-3ebb-449c-9d7c-cb61610c14eb a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedInvalidation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedInvalidation --> http://www.w3.org/ns/prov#Invalidation" .
+
+    doc:5c3ff566-ba40-48d6-b715-150700f96831 a mermaid:Code ;
+        prov:wasDerivedFrom prov:InstantaneousEvent,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))" .
+
+    doc:5d029ec7-7c98-4868-8f4b-acd89c75c780 a mermaid:Code ;
+        prov:wasDerivedFrom prov:wasInformedBy,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:wasInformedBy --> http://www.w3.org/ns/prov#Activity" .
+
+    doc:5d45417d-0716-4bf3-8b91-5ba356703292 a mermaid:Code ;
+        prov:wasDerivedFrom prov:EmptyCollection,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#EmptyCollection((prov:EmptyCollection)) -- subClassOf --> http://www.w3.org/ns/prov#Collection((prov:Collection))
+""" .
+
+    doc:605167ee-f970-4a11-a163-a76c8493dde1 a mermaid:Code ;
+        prov:wasDerivedFrom prov:hadPrimarySource,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:hadPrimarySource --> http://www.w3.org/ns/prov#Entity" .
+
+    doc:65088a67-5436-4f26-a401-3e0afe9ce0a2 a mermaid:Code ;
+        prov:wasDerivedFrom prov:Start,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+""",
+            """http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+""" .
+
+    doc:65c3e889-0db4-4b7e-9507-d8640b12d7af a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedPrimarySource,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedPrimarySource --> http://www.w3.org/ns/prov#PrimarySource" .
+
+    doc:6658d170-47ec-4009-a602-292beb961ea6 a mermaid:Code ;
+        prov:wasDerivedFrom prov:SoftwareAgent,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#SoftwareAgent((prov:SoftwareAgent)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
+""" .
+
+    doc:66d04f19-b2ba-4738-843e-62d1f0ac0bb4 a mermaid:Code ;
+        prov:wasDerivedFrom prov:hadPlan,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Association -- prov:hadPlan --> http://www.w3.org/ns/prov#Plan" .
+
+    doc:6846f353-c041-4a1b-a5f0-492987a5505d a mermaid:Code ;
         prov:wasDerivedFrom prov:entity,
             shp:Serializable_objectProperty ;
         mermaid:fragment "http://www.w3.org/ns/prov#EntityInfluence -- prov:entity --> http://www.w3.org/ns/prov#Entity" .
 
-    doc:dad5b017-8cd4-4fd7-8d93-3081ab7e6b83 a mermaid:Code ;
+    doc:6a7c9518-7af1-4e43-94d9-eef9ff9b4ffc a mermaid:Code ;
+        prov:wasDerivedFrom prov:hadUsage,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Derivation -- prov:hadUsage --> http://www.w3.org/ns/prov#Usage" .
+
+    doc:6b660183-06bc-42b8-8d8b-a606e3115240 a mermaid:Code ;
+        prov:wasDerivedFrom prov:startedAtTime,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:startedAtTime --> xsd:dateTime:::Datatype" .
+
+    doc:779b95f0-2ae7-4bc7-a50f-e6e626b79cb1 a mermaid:Code ;
+        prov:wasDerivedFrom prov:hadActivity,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity",
+            "n046c3d06f260476eb69451b062181d18b9 -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity" .
+
+    doc:7a869d14-d5ef-431d-bfb9-8c9829089236 a mermaid:Code ;
+        prov:wasDerivedFrom prov:wasAttributedTo,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:wasAttributedTo --> http://www.w3.org/ns/prov#Agent" .
+
+    doc:7a96fb34-470d-441c-a57e-b8603147afab a mermaid:Code ;
+        prov:wasDerivedFrom prov:Association,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Association((prov:Association)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+""" .
+
+    doc:7e174f15-8ee7-4dc7-9113-732268fd81bc a mermaid:Code ;
+        prov:wasDerivedFrom prov:Person,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Person((prov:Person)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
+""" .
+
+    doc:85444069-0d97-486d-a7cb-30e40a8e3373 a mermaid:Code ;
+        prov:wasDerivedFrom prov:Generation,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+""",
+            """http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+""" .
+
+    doc:8581121a-5259-41ec-beaa-04f08fb3608e a mermaid:Code ;
+        prov:wasDerivedFrom prov:endedAtTime,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:endedAtTime --> xsd:dateTime:::Datatype" .
+
+    doc:89865965-45f8-4347-88b0-4848b159fdb7 a mermaid:Code ;
+        prov:wasDerivedFrom prov:used,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:used --> http://www.w3.org/ns/prov#Entity" .
+
+    doc:8bcb1ce3-0312-48f9-9862-487e5a7bb0c0 a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedCommunication,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:qualifiedCommunication --> http://www.w3.org/ns/prov#Communication" .
+
+    doc:8c1261c6-19f7-4449-981c-907606976cd6 a mermaid:Code ;
+        prov:wasDerivedFrom prov:influencer,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Influence -- prov:influencer --> http://www.w3.org/2002/07/owl#Thing" .
+
+    doc:8dd19c1a-faa9-43b3-9674-f52d97adfe29 a mermaid:Code ;
+        prov:wasDerivedFrom prov:generatedAtTime,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:generatedAtTime --> xsd:dateTime:::Datatype" .
+
+    doc:98f19861-3161-4849-826d-dbb59116e1e0 a mermaid:Code ;
+        prov:wasDerivedFrom prov:wasRevisionOf,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:wasRevisionOf --> http://www.w3.org/ns/prov#Entity" .
+
+    doc:9ca46f90-e5c8-4944-ad0c-609aafeaa496 a mermaid:Code ;
+        prov:wasDerivedFrom prov:Plan,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Plan((prov:Plan)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+""" .
+
+    doc:9d2288b9-63a3-4db6-9366-5ee849c25a46 a mermaid:Code ;
         prov:wasDerivedFrom prov:Invalidation,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
@@ -2957,86 +2898,182 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
             """http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
 """ .
 
-    doc:de0fc902-35f4-4256-a587-feb7e7ea7211 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Activity,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity))" .
+    doc:9db4c038-7f87-4468-a149-a8884dbe4d3a a mermaid:Code ;
+        prov:wasDerivedFrom prov:value,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:value --> rdfs:Resource:::Datatype" .
 
-    doc:e32273b8-498e-4344-b2cb-49951c7255fc a mermaid:Code ;
+    doc:9fd161f3-00ba-44ef-85fa-e32b6fdf8fd3 a mermaid:Code ;
+        prov:wasDerivedFrom prov:wasGeneratedBy,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:wasGeneratedBy --> http://www.w3.org/ns/prov#Activity" .
+
+    doc:a6afe29f-069c-4239-870f-40e53afa9614 a mermaid:Code ;
+        prov:wasDerivedFrom prov:generated,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:generated --> http://www.w3.org/ns/prov#Entity" .
+
+    doc:a77fc20c-cdc3-404e-a562-5d7ef1841896 a mermaid:Code ;
+        prov:wasDerivedFrom prov:wasEndedBy,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:wasEndedBy --> http://www.w3.org/ns/prov#Entity" .
+
+    doc:a82fb5e3-484d-40be-b3f8-5c668066c3f1 a mermaid:Code ;
+        prov:wasDerivedFrom prov:wasStartedBy,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:wasStartedBy --> http://www.w3.org/ns/prov#Entity" .
+
+    doc:ae407ee4-d956-4f5c-88e2-b656fcce73ba a mermaid:Code ;
+        prov:wasDerivedFrom _:n046c3d06f260476eb69451b062181d18b1,
+            shp:SerializableOwlRestriction_maxCardinality ;
+        mermaid:fragment """subgraph n046c3d06f260476eb69451b062181d18b1 [Restriction ≤ N R]
+n046c3d06f260476eb69451b062181d18b1thing((thing)) --> n046c3d06f260476eb69451b062181d18b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
+
+n046c3d06f260476eb69451b062181d18b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
+ -- max --> 0
+end
+""" .
+
+    doc:ae5e8734-30ad-4669-9289-45b22b30649b a mermaid:Code ;
+        prov:wasDerivedFrom prov:activity,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#ActivityInfluence -- prov:activity --> http://www.w3.org/ns/prov#Activity" .
+
+    doc:afcfecc4-be2e-4c91-aa45-09fc88374c76 a mermaid:Code ;
+        prov:wasDerivedFrom prov:ActivityInfluence,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+""",
+            """http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --> n046c3d06f260476eb69451b062181d18b1((Anonymous class))
+""" .
+
+    doc:b16f456e-cb18-49df-9980-1e5c946dd1c4 a mermaid:Code ;
+        prov:wasDerivedFrom prov:atTime,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent -- prov:atTime --> xsd:dateTime:::Datatype" .
+
+    doc:b3f25a06-47d9-444c-b22c-00b488333ee5 a mermaid:Code ;
         prov:wasDerivedFrom prov:wasInvalidatedBy,
             shp:Serializable_objectProperty ;
         mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:wasInvalidatedBy --> http://www.w3.org/ns/prov#Activity" .
 
-    doc:e8f7eb8f-b434-4ae4-9757-618c9036128a a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedAssociation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:qualifiedAssociation --> http://www.w3.org/ns/prov#Association" .
+    doc:c38695cc-7736-4974-9f48-2581541aadf1 a mermaid:Code ;
+        prov:wasDerivedFrom prov:Derivation,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+""" .
 
-    doc:ed300d8c-c048-4fbf-aaf7-3cf1c2192cb7 a mermaid:Code ;
-        prov:wasDerivedFrom prov:invalidatedAtTime,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:invalidatedAtTime --> xsd:dateTime:::Datatype" .
-
-    doc:f1fd7f39-6a3f-4fa8-abff-f8ec3f18599d a mermaid:Code ;
+    doc:c4fa973d-c836-483a-aabc-c6c506882f4f a mermaid:Code ;
         prov:wasDerivedFrom prov:specializationOf,
             shp:Serializable_objectProperty ;
         mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:specializationOf --> http://www.w3.org/ns/prov#Entity" .
 
-    doc:f26baefb-5704-48cd-b948-528da903af2a a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedStart,
+    doc:ceaaca4b-6949-4cd0-a9c0-5837dd182e8f a mermaid:Code ;
+        prov:wasDerivedFrom prov:agent,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:qualifiedStart --> http://www.w3.org/ns/prov#Start" .
+        mermaid:fragment "http://www.w3.org/ns/prov#AgentInfluence -- prov:agent --> http://www.w3.org/ns/prov#Agent" .
 
-    doc:f33c937a-0bc1-4ac0-a41f-4ae0a6ad7fc8 a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedUsage,
+    doc:ceaccf6e-ff7a-415d-8ff8-6c2d4b40aa87 a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedAttribution,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:qualifiedUsage --> http://www.w3.org/ns/prov#Usage" .
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedAttribution --> http://www.w3.org/ns/prov#Attribution" .
 
-    doc:f3e9890c-28d6-4d66-bbb8-fec9e6793ec8 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Entity,
+    doc:cec7a4e3-8607-45a8-a1d9-7305193c8219 a mermaid:Code ;
+        prov:wasDerivedFrom prov:wasAssociatedWith,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:wasAssociatedWith --> http://www.w3.org/ns/prov#Agent" .
+
+    doc:d082be69-6528-4b5f-b4fd-63db642fcc3e a mermaid:Code ;
+        prov:wasDerivedFrom prov:PrimarySource,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#PrimarySource((prov:PrimarySource)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+""" .
+
+    doc:db559052-8cbd-4b57-82e1-76cae377bd68 a mermaid:Code ;
+        prov:wasDerivedFrom prov:Delegation,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+""" .
+
+    doc:dcde22e9-a914-4316-8e9f-127572f959e0 a mermaid:Code ;
+        prov:wasDerivedFrom prov:Revision,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Revision((prov:Revision)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+""" .
+
+    doc:e12e7749-608e-48c6-8c30-934972d95316 a mermaid:Code ;
+        prov:wasDerivedFrom prov:Attribution,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Attribution((prov:Attribution)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+""" .
+
+    doc:e635e349-1ab0-4f8e-b91d-365f9287e166 a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedRevision,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:qualifiedRevision --> http://www.w3.org/ns/prov#Revision" .
+
+    doc:e67fbb6b-3b27-42ee-a0d9-4f8f3d8a900c a mermaid:Code ;
+        prov:wasDerivedFrom prov:wasQuotedFrom,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:wasQuotedFrom --> http://www.w3.org/ns/prov#Entity" .
+
+    doc:ec229ee6-3dd7-46e4-8395-032db24e1852 a mermaid:Code ;
+        prov:wasDerivedFrom prov:actedOnBehalfOf,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Agent -- prov:actedOnBehalfOf --> http://www.w3.org/ns/prov#Agent" .
+
+    doc:ed59ff72-1989-4648-a8c9-eb5852273d0d a mermaid:Code ;
+        prov:wasDerivedFrom prov:Bundle,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Bundle((prov:Bundle)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+""" .
+
+    doc:eeff7d24-2403-4708-8662-3bc187474079 a mermaid:Code ;
+        prov:wasDerivedFrom prov:atLocation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "n046c3d06f260476eb69451b062181d18b4 -- prov:atLocation --> http://www.w3.org/ns/prov#Location" .
+
+    doc:f0947414-8a91-44b8-b564-0cf6e0ee16e6 a mermaid:Code ;
+        prov:wasDerivedFrom _:n046c3d06f260476eb69451b062181d18b9,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n046c3d06f260476eb69451b062181d18b9[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b9http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- or --- n046c3d06f260476eb69451b062181d18b9http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- or --- n046c3d06f260476eb69451b062181d18b9http://www.w3.org/ns/prov#End((prov:End)) -- or --- n046c3d06f260476eb69451b062181d18b9http://www.w3.org/ns/prov#Start((prov:Start))
+end
+""" .
+
+    doc:f1af546d-eb1e-4b5c-8fef-7b2f85fee5e9 a mermaid:Code ;
+        prov:wasDerivedFrom prov:Communication,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Communication((prov:Communication)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+""" .
+
+    doc:f41ba274-267a-424e-9e9e-b79aef668bf4 a mermaid:Code ;
+        prov:wasDerivedFrom _:n046c3d06f260476eb69451b062181d18b35,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n046c3d06f260476eb69451b062181d18b35[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b35http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n046c3d06f260476eb69451b062181d18b35http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n046c3d06f260476eb69451b062181d18b35http://www.w3.org/ns/prov#Entity((prov:Entity))
+end
+""" .
+
+    doc:f8bdac57-a54f-4a14-acf0-5477e41f0e55 a mermaid:Code ;
+        prov:wasDerivedFrom prov:qualifiedAssociation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:qualifiedAssociation --> http://www.w3.org/ns/prov#Association" .
+
+    doc:fc8d193a-b42e-4831-a368-7c154fd71076 a mermaid:Code ;
+        prov:wasDerivedFrom prov:Location,
             shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity))" .
+        mermaid:fragment "http://www.w3.org/ns/prov#Location((prov:Location))" .
 
-    doc:f4f37e7e-ab11-42d7-b7a6-0cb62f432fb8 a mermaid:Code ;
-        prov:wasDerivedFrom prov:ActivityInfluence,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
-""" .
+    doc:fd856258-8d04-4908-91d2-6b0c690d6c80 a mermaid:Code ;
+        prov:wasDerivedFrom prov:invalidatedAtTime,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:invalidatedAtTime --> xsd:dateTime:::Datatype" .
 
-    doc:f84d6564-4275-4708-8464-ffff7dadb7c4 a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedEnd,
+    doc:fd9bc4bb-425d-4d6b-ae02-fb25a7cc1829 a mermaid:Code ;
+        prov:wasDerivedFrom prov:alternateOf,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity -- prov:qualifiedEnd --> http://www.w3.org/ns/prov#End" .
-
-    doc:f9570eea-ecb1-4a59-8f5f-fd73d3cfbe3a a mermaid:Code ;
-        prov:wasDerivedFrom prov:qualifiedInfluence,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "n3d140a0837974d36a3193402439b941eb19 -- prov:qualifiedInfluence --> http://www.w3.org/ns/prov#Influence" .
-
-    doc:f9fd9f69-ce8a-469e-82ec-6c32ec0f69a2 a mermaid:Code ;
-        prov:wasDerivedFrom prov:Agent,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Agent((prov:Agent))" .
-
-    doc:fa0a230d-6976-477a-9679-c683cf0345d1 a mermaid:Code ;
-        prov:wasDerivedFrom prov:SoftwareAgent,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#SoftwareAgent((prov:SoftwareAgent)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-""" .
-
-    doc:fae3751a-7a3f-4c31-a6a5-100064b56f04 a mermaid:Code ;
-        prov:wasDerivedFrom _:n3d140a0837974d36a3193402439b941eb35,
-            shp:Serializable_unionOf .
-
-    doc:faea24d0-0bf6-499a-a484-62025db9145c a mermaid:Code ;
-        prov:wasDerivedFrom prov:Quotation,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Quotation((prov:Quotation)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
-""" .
-
-    doc:ffbc986e-8025-4d19-bdc4-43e1a3f7a3c6 a mermaid:Code ;
-        prov:wasDerivedFrom _:n3d140a0837974d36a3193402439b941eb4,
-            shp:Serializable_unionOf .
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity -- prov:alternateOf --> http://www.w3.org/ns/prov#Entity" .
 
     prov: a owl:Ontology .
 
@@ -3163,13 +3200,211 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:editorialNote "The editor's definition comes from http://www.w3.org/TR/rdf-primer/#rdfvalue",
             "This property serves the same purpose as rdf:value, but has been reintroduced to avoid some of the definitional ambiguity in the RDF specification (specifically, 'may be used in describing structured values')."@en .
 
+    <https://example.org/mermaid/id/-2491814826151012568> a mermaid:Generation ;
+        mermaid:documentLanguage "en" ;
+        mermaid:documentNamespace "https://example.org/mermaid/id/" .
+
+    doc1:2134e01d-34bb-449a-b911-3e3b1d410462 a html:DocumentType ;
+        html:documentTypeName "html" .
+
+    doc1:22844cad-b89a-4b8d-a2d6-d6eff400fbb4 a html:Head .
+
+    doc1:27c9aa32-870f-4100-8f60-abaa3085085c a html:Text ;
+        html:fragment """
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+""" .
+
+    doc1:40c1883f-28a1-407e-866c-b3bee5067ccf a html:Pre ;
+        rdf:_1 doc1:ad3c9bcb-9025-4d45-99c9-4f68010efbf2 ;
+        html:class "mermaid" .
+
+    doc1:8d263dd7-a8ae-4c7a-b979-85fe5f82b430 a html:Body ;
+        rdf:_1 doc1:9d359a03-8de1-409b-b30f-806e885cf564 .
+
+    doc1:9d359a03-8de1-409b-b30f-806e885cf564 a html:Div ;
+        rdf:_1 doc1:40c1883f-28a1-407e-866c-b3bee5067ccf ;
+        rdf:_2 doc1:ce42df2d-8149-45e0-80e0-c70e67f0b8a9 .
+
+    doc1:ad3c9bcb-9025-4d45-99c9-4f68010efbf2 a html:Text ;
+        html:fragment """
+%%{
+                  init: {
+                  "flowchart":{
+                  "useMaxWidth": 0
+                  }
+                  }
+                  }%%
+                  graph TB
+                  classDef Datatype fill:#9c6,stroke:#9c6;
+
+
+
+http://www.w3.org/ns/prov#Agent((prov:Agent))
+http://www.w3.org/ns/prov#Role((prov:Role))
+http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://www.w3.org/ns/prov#Activity((prov:Activity))
+http://www.w3.org/ns/prov#Entity((prov:Entity))
+http://www.w3.org/ns/prov#Influence((prov:Influence))
+http://www.w3.org/ns/prov#Location((prov:Location))
+subgraph n046c3d06f260476eb69451b062181d18b1 [Restriction ≤ N R]
+n046c3d06f260476eb69451b062181d18b1thing((thing)) --> n046c3d06f260476eb69451b062181d18b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
+
+n046c3d06f260476eb69451b062181d18b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
+ -- max --> 0
+end
+
+http://www.w3.org/ns/prov#Association((prov:Association)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+
+http://www.w3.org/ns/prov#Communication((prov:Communication)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+
+http://www.w3.org/ns/prov#Plan((prov:Plan)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+
+http://www.w3.org/ns/prov#Organization((prov:Organization)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
+
+http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+
+http://www.w3.org/ns/prov#Quotation((prov:Quotation)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+
+http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+
+http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+
+http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+
+http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+
+http://www.w3.org/ns/prov#Revision((prov:Revision)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+
+http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+
+http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --> n046c3d06f260476eb69451b062181d18b1((Anonymous class))
+
+http://www.w3.org/ns/prov#Attribution((prov:Attribution)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+
+http://www.w3.org/ns/prov#PrimarySource((prov:PrimarySource)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+
+http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+
+http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+
+http://www.w3.org/ns/prov#Person((prov:Person)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
+
+http://www.w3.org/ns/prov#Collection((prov:Collection)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+
+http://www.w3.org/ns/prov#SoftwareAgent((prov:SoftwareAgent)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
+
+http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+
+http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+
+http://www.w3.org/ns/prov#Bundle((prov:Bundle)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+
+http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+
+http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+
+http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+
+http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+
+http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+
+http://www.w3.org/ns/prov#EmptyCollection((prov:EmptyCollection)) -- subClassOf --> http://www.w3.org/ns/prov#Collection((prov:Collection))
+
+subgraph n046c3d06f260476eb69451b062181d18b16[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b16http://www.w3.org/ns/prov#Association((prov:Association)) -- or --- n046c3d06f260476eb69451b062181d18b16http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+end
+
+subgraph n046c3d06f260476eb69451b062181d18b9[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b9http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- or --- n046c3d06f260476eb69451b062181d18b9http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- or --- n046c3d06f260476eb69451b062181d18b9http://www.w3.org/ns/prov#End((prov:End)) -- or --- n046c3d06f260476eb69451b062181d18b9http://www.w3.org/ns/prov#Start((prov:Start))
+end
+
+subgraph n046c3d06f260476eb69451b062181d18b4[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b4http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n046c3d06f260476eb69451b062181d18b4http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n046c3d06f260476eb69451b062181d18b4http://www.w3.org/ns/prov#Entity((prov:Entity)) -- or --- n046c3d06f260476eb69451b062181d18b4http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+end
+
+subgraph n046c3d06f260476eb69451b062181d18b19[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b19http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n046c3d06f260476eb69451b062181d18b19http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n046c3d06f260476eb69451b062181d18b19http://www.w3.org/ns/prov#Entity((prov:Entity))
+end
+
+subgraph n046c3d06f260476eb69451b062181d18b39[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b39http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n046c3d06f260476eb69451b062181d18b39http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n046c3d06f260476eb69451b062181d18b39http://www.w3.org/ns/prov#Entity((prov:Entity))
+end
+
+subgraph n046c3d06f260476eb69451b062181d18b35[Union C &cup; D]
+n046c3d06f260476eb69451b062181d18b35http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n046c3d06f260476eb69451b062181d18b35http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n046c3d06f260476eb69451b062181d18b35http://www.w3.org/ns/prov#Entity((prov:Entity))
+end
+
+http://www.w3.org/ns/prov#Activity -- prov:endedAtTime --> xsd:dateTime:::Datatype
+http://www.w3.org/ns/prov#Entity -- prov:value --> rdfs:Resource:::Datatype
+http://www.w3.org/ns/prov#Entity -- prov:generatedAtTime --> xsd:dateTime:::Datatype
+http://www.w3.org/ns/prov#Entity -- prov:invalidatedAtTime --> xsd:dateTime:::Datatype
+http://www.w3.org/ns/prov#Activity -- prov:startedAtTime --> xsd:dateTime:::Datatype
+http://www.w3.org/ns/prov#InstantaneousEvent -- prov:atTime --> xsd:dateTime:::Datatype
+http://www.w3.org/ns/prov#Entity -- prov:wasGeneratedBy --> http://www.w3.org/ns/prov#Activity
+n046c3d06f260476eb69451b062181d18b19 -- prov:qualifiedInfluence --> http://www.w3.org/ns/prov#Influence
+http://www.w3.org/ns/prov#Entity -- prov:wasRevisionOf --> http://www.w3.org/ns/prov#Entity
+http://www.w3.org/ns/prov#Entity -- prov:qualifiedInvalidation --> http://www.w3.org/ns/prov#Invalidation
+http://www.w3.org/ns/prov#Association -- prov:hadPlan --> http://www.w3.org/ns/prov#Plan
+http://www.w3.org/ns/prov#Entity -- prov:wasAttributedTo --> http://www.w3.org/ns/prov#Agent
+http://www.w3.org/ns/prov#Entity -- prov:qualifiedQuotation --> http://www.w3.org/ns/prov#Quotation
+http://www.w3.org/ns/prov#Activity -- prov:qualifiedStart --> http://www.w3.org/ns/prov#Start
+http://www.w3.org/ns/prov#Entity -- prov:specializationOf --> http://www.w3.org/ns/prov#Entity
+n046c3d06f260476eb69451b062181d18b35 -- prov:wasInfluencedBy --> n046c3d06f260476eb69451b062181d18b39
+http://www.w3.org/ns/prov#EntityInfluence -- prov:entity --> http://www.w3.org/ns/prov#Entity
+http://www.w3.org/ns/prov#Entity -- prov:qualifiedGeneration --> http://www.w3.org/ns/prov#Generation
+http://www.w3.org/ns/prov#Influence -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity
+n046c3d06f260476eb69451b062181d18b9 -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity
+http://www.w3.org/ns/prov#Derivation -- prov:hadGeneration --> http://www.w3.org/ns/prov#Generation
+http://www.w3.org/ns/prov#Entity -- prov:qualifiedDerivation --> http://www.w3.org/ns/prov#Derivation
+n046c3d06f260476eb69451b062181d18b16 -- prov:hadRole --> http://www.w3.org/ns/prov#Role
+http://www.w3.org/ns/prov#Influence -- prov:hadRole --> http://www.w3.org/ns/prov#Role
+http://www.w3.org/ns/prov#Activity -- prov:used --> http://www.w3.org/ns/prov#Entity
+http://www.w3.org/ns/prov#AgentInfluence -- prov:agent --> http://www.w3.org/ns/prov#Agent
+http://www.w3.org/ns/prov#ActivityInfluence -- prov:activity --> http://www.w3.org/ns/prov#Activity
+http://www.w3.org/ns/prov#Activity -- prov:wasAssociatedWith --> http://www.w3.org/ns/prov#Agent
+http://www.w3.org/ns/prov#Agent -- prov:qualifiedDelegation --> http://www.w3.org/ns/prov#Delegation
+http://www.w3.org/ns/prov#Entity -- prov:qualifiedPrimarySource --> http://www.w3.org/ns/prov#PrimarySource
+http://www.w3.org/ns/prov#Influence -- prov:influencer --> http://www.w3.org/2002/07/owl#Thing
+rdfs:Resource -- prov:influenced --> rdfs:Resource
+http://www.w3.org/ns/prov#Entity -- prov:qualifiedRevision --> http://www.w3.org/ns/prov#Revision
+http://www.w3.org/ns/prov#Activity -- prov:qualifiedCommunication --> http://www.w3.org/ns/prov#Communication
+http://www.w3.org/ns/prov#Entity -- prov:wasQuotedFrom --> http://www.w3.org/ns/prov#Entity
+http://www.w3.org/ns/prov#Collection -- prov:hadMember --> http://www.w3.org/ns/prov#Entity
+http://www.w3.org/ns/prov#Entity -- prov:alternateOf --> http://www.w3.org/ns/prov#Entity
+http://www.w3.org/ns/prov#Activity -- prov:qualifiedUsage --> http://www.w3.org/ns/prov#Usage
+http://www.w3.org/ns/prov#Activity -- prov:wasInformedBy --> http://www.w3.org/ns/prov#Activity
+http://www.w3.org/ns/prov#Entity -- prov:qualifiedAttribution --> http://www.w3.org/ns/prov#Attribution
+http://www.w3.org/ns/prov#Activity -- prov:wasStartedBy --> http://www.w3.org/ns/prov#Entity
+http://www.w3.org/ns/prov#Entity -- prov:hadPrimarySource --> http://www.w3.org/ns/prov#Entity
+n046c3d06f260476eb69451b062181d18b4 -- prov:atLocation --> http://www.w3.org/ns/prov#Location
+http://www.w3.org/ns/prov#Activity -- prov:qualifiedEnd --> http://www.w3.org/ns/prov#End
+http://www.w3.org/ns/prov#Activity -- prov:generated --> http://www.w3.org/ns/prov#Entity
+http://www.w3.org/ns/prov#Agent -- prov:actedOnBehalfOf --> http://www.w3.org/ns/prov#Agent
+http://www.w3.org/ns/prov#Entity -- prov:wasInvalidatedBy --> http://www.w3.org/ns/prov#Activity
+http://www.w3.org/ns/prov#Activity -- prov:wasEndedBy --> http://www.w3.org/ns/prov#Entity
+http://www.w3.org/ns/prov#Derivation -- prov:hadUsage --> http://www.w3.org/ns/prov#Usage
+http://www.w3.org/ns/prov#Activity -- prov:invalidated --> http://www.w3.org/ns/prov#Entity
+http://www.w3.org/ns/prov#Activity -- prov:qualifiedAssociation --> http://www.w3.org/ns/prov#Association
+http://www.w3.org/ns/prov#Entity -- prov:wasDerivedFrom --> http://www.w3.org/ns/prov#Entity""" .
+
+    doc1:c99a25c1-85e5-4c96-b574-7f965b375efa a html:Html ;
+        rdf:_1 doc1:22844cad-b89a-4b8d-a2d6-d6eff400fbb4 ;
+        rdf:_2 doc1:8d263dd7-a8ae-4c7a-b979-85fe5f82b430 .
+
+    doc1:ce42df2d-8149-45e0-80e0-c70e67f0b8a9 a html:Script ;
+        rdf:_1 doc1:27c9aa32-870f-4100-8f60-abaa3085085c ;
+        html:type "module" .
+
     owl:Thing a owl:Class .
 
     prov:atLocation a owl:ObjectProperty ;
         rdfs:label "atLocation" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "The Location of any resource."@en ;
-        rdfs:domain _:n3d140a0837974d36a3193402439b941eb4 ;
+        rdfs:domain _:n046c3d06f260476eb69451b062181d18b4 ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Location ;
         prov:category "expanded" ;
@@ -3206,7 +3441,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:label "hadActivity" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "The _optional_ Activity of an Influence, which used, generated, invalidated, or was the responsibility of some Entity. This property is _not_ used by ActivityInfluence (use prov:activity instead)."@en ;
-        rdfs:domain _:n3d140a0837974d36a3193402439b941eb9,
+        rdfs:domain _:n046c3d06f260476eb69451b062181d18b9,
             prov:Influence ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
@@ -3231,7 +3466,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:label "hadRole" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "The _optional_ Role that an Entity assumed in the context of an Activity. For example, :baking prov:used :spoon; prov:qualified [ a prov:Usage; prov:entity :spoon; prov:hadRole roles:mixing_implement ]."@en ;
-        rdfs:domain _:n3d140a0837974d36a3193402439b941eb16,
+        rdfs:domain _:n046c3d06f260476eb69451b062181d18b16,
             prov:Influence ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Role ;
@@ -3288,7 +3523,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb43 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b43 ;
         prov:category "starting-point" ;
         prov:component "entities-activities" ;
         prov:inverse "informed" ;
@@ -3333,7 +3568,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Agent ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb2 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b2 ;
         prov:category "starting-point" ;
         prov:component "agents-responsibility" ;
         prov:inverse "hadDelegate" ;
@@ -3539,7 +3774,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb23 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b23 ;
         prov:category "starting-point" ;
         prov:component "entities-activities" ;
         prov:inverse "wasUsedBy" ;
@@ -3553,7 +3788,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Agent ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb25 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b25 ;
         prov:category "starting-point" ;
         prov:component "agents-responsibility" ;
         prov:inverse "wasAssociateFor" ;
@@ -3567,7 +3802,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb31 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b31 ;
         prov:category "expanded" ;
         prov:component "entities-activities" ;
         prov:inverse "ended" ;
@@ -3581,7 +3816,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb51 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b51 ;
         prov:category "expanded" ;
         prov:component "entities-activities" ;
         prov:inverse "started" ;
@@ -3658,7 +3893,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasDerivedFrom ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb14 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b14 ;
         prov:category "expanded" ;
         prov:component "derivations" ;
         prov:inverse "wasPrimarySourceOf" ;
@@ -3684,7 +3919,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Agent ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb27 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b27 ;
         prov:category "starting-point" ;
         prov:component "agents-responsibility" ;
         prov:definition "Attribution is the ascribing of an entity to an agent."@en ;
@@ -3698,7 +3933,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb33 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b33 ;
         prov:category "starting-point" ;
         prov:component "entities-activities" ;
         prov:inverse "generated" ;
@@ -3711,7 +3946,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb45 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b45 ;
         prov:category "expanded" ;
         prov:component "entities-activities" ;
         prov:inverse "invalidated" ;
@@ -3725,7 +3960,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasDerivedFrom ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb47 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b47 ;
         prov:category "expanded" ;
         prov:component "derivations" ;
         prov:inverse "quotedAs" ;
@@ -3740,7 +3975,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasDerivedFrom ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb49 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b49 ;
         prov:category "expanded" ;
         prov:component "derivations" ;
         prov:inverse "hadRevision" ;
@@ -3753,7 +3988,7 @@ A primary source relation is a particular case of derivation of secondary materi
             "It is not recommended that the type ActivityInfluence be asserted without also asserting one of its more specific subclasses."@en ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:seeAlso prov:activity ;
-        rdfs:subClassOf _:n3d140a0837974d36a3193402439b941eb1,
+        rdfs:subClassOf _:n046c3d06f260476eb69451b062181d18b1,
             prov:Influence ;
         owl:disjointWith prov:EntityInfluence ;
         prov:category "qualified" ;
@@ -3959,7 +4194,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3d140a0837974d36a3193402439b941eb29 ;
+        owl:propertyChainAxiom _:n046c3d06f260476eb69451b062181d18b29 ;
         prov:category "starting-point" ;
         prov:component "derivations" ;
         prov:definition "A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity."@en ;
@@ -3991,7 +4226,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
     prov:qualifiedInfluence a owl:ObjectProperty ;
         rdfs:label "qualifiedInfluence" ;
         rdfs:comment "Because prov:qualifiedInfluence is a broad relation, the more specific relations (qualifiedCommunication, qualifiedDelegation, qualifiedEnd, etc.) should be used when applicable."@en ;
-        rdfs:domain _:n3d140a0837974d36a3193402439b941eb19 ;
+        rdfs:domain _:n046c3d06f260476eb69451b062181d18b19 ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Influence ;
         prov:category "qualified" ;
@@ -4014,9 +4249,9 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         rdfs:label "wasInfluencedBy" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "Because prov:wasInfluencedBy is a broad relation, its more specific subproperties (e.g. prov:wasInformedBy, prov:actedOnBehalfOf, prov:wasEndedBy, etc.) should be used when applicable."@en ;
-        rdfs:domain _:n3d140a0837974d36a3193402439b941eb35 ;
+        rdfs:domain _:n046c3d06f260476eb69451b062181d18b35 ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:range _:n3d140a0837974d36a3193402439b941eb39 ;
+        rdfs:range _:n046c3d06f260476eb69451b062181d18b39 ;
         prov:category "qualified" ;
         prov:component "agents-responsibility" ;
         prov:editorialNote """The sub-properties of prov:wasInfluencedBy can be elaborated in more detail using the Qualification Pattern. For example, the binary relation :baking prov:used :spoon can be qualified by asserting :baking prov:qualifiedUsage [ a prov:Usage; prov:entity :spoon; prov:atLocation :kitchen ] .
@@ -4064,238 +4299,238 @@ If you wish to make comments regarding this document, please send them to public
         prov:specializationOf <http://www.w3.org/ns/prov-o> ;
         prov:wasRevisionOf <http://www.w3.org/ns/prov-o-20130312> .
 
-    _:n3d140a0837974d36a3193402439b941eb54 a owl:Axiom ;
+    _:n046c3d06f260476eb69451b062181d18b54 a owl:Axiom ;
         rdfs:comment "A collection is an entity that provides a structure to some constituents, which are themselves entities. These constituents are said to be member of the collections."@en ;
         owl:annotatedProperty rdfs:range ;
         owl:annotatedSource prov:hadMember ;
         owl:annotatedTarget prov:Entity ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-collection" .
 
-    _:n3d140a0837974d36a3193402439b941eb56 a owl:Axiom ;
+    _:n046c3d06f260476eb69451b062181d18b56 a owl:Axiom ;
         rdfs:comment "hadPrimarySource property is a particular case of wasDerivedFrom (see http://www.w3.org/TR/prov-dm/#term-original-source) that aims to give credit to the source that originated some information." ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:hadPrimarySource ;
         owl:annotatedTarget prov:wasDerivedFrom .
 
-    _:n3d140a0837974d36a3193402439b941eb58 a owl:Axiom ;
+    _:n046c3d06f260476eb69451b062181d18b58 a owl:Axiom ;
         rdfs:comment "Attribution is a particular case of trace (see http://www.w3.org/TR/prov-dm/#concept-trace), in the sense that it links an entity to the agent that ascribed it." ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasAttributedTo ;
         owl:annotatedTarget prov:wasInfluencedBy ;
         prov:definition "IF wasAttributedTo(e2,ag1,aAttr) holds, THEN wasInfluencedBy(e2,ag1) also holds. " .
 
-    _:n3d140a0837974d36a3193402439b941eb60 a owl:Axiom ;
+    _:n046c3d06f260476eb69451b062181d18b60 a owl:Axiom ;
         rdfs:comment "Derivation is a particular case of trace (see http://www.w3.org/TR/prov-dm/#term-trace), since it links an entity to another entity that contributed to its existence." ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasDerivedFrom ;
         owl:annotatedTarget prov:wasInfluencedBy .
 
-    _:n3d140a0837974d36a3193402439b941eb62 a owl:Axiom ;
+    _:n046c3d06f260476eb69451b062181d18b62 a owl:Axiom ;
         owl:annotatedProperty rdfs:range ;
         owl:annotatedSource prov:wasInfluencedBy ;
-        owl:annotatedTarget _:n3d140a0837974d36a3193402439b941eb63 ;
+        owl:annotatedTarget _:n046c3d06f260476eb69451b062181d18b63 ;
         prov:definition "influencer: an identifier (o1) for an ancestor entity, activity, or agent that the former depends on;" ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence" .
 
-    _:n3d140a0837974d36a3193402439b941eb68 a owl:Axiom ;
+    _:n046c3d06f260476eb69451b062181d18b68 a owl:Axiom ;
         owl:annotatedProperty rdfs:domain ;
         owl:annotatedSource prov:wasInfluencedBy ;
-        owl:annotatedTarget _:n3d140a0837974d36a3193402439b941eb69 ;
+        owl:annotatedTarget _:n046c3d06f260476eb69451b062181d18b69 ;
         prov:definition "influencee: an identifier (o2) for an entity, activity, or agent; " ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence" .
 
-    _:n3d140a0837974d36a3193402439b941eb74 a owl:Axiom ;
+    _:n046c3d06f260476eb69451b062181d18b74 a owl:Axiom ;
         rdfs:comment "Quotation is a particular case of derivation (see http://www.w3.org/TR/prov-dm/#term-quotation) in which an entity is derived from an original entity by copying, or \"quoting\", some or all of it. " ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasQuotedFrom ;
         owl:annotatedTarget prov:wasDerivedFrom .
 
-    _:n3d140a0837974d36a3193402439b941eb76 a owl:Axiom ;
+    _:n046c3d06f260476eb69451b062181d18b76 a owl:Axiom ;
         rdfs:comment """Revision is a derivation (see http://www.w3.org/TR/prov-dm/#term-Revision). Moreover, according to 
 http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 2012 'wasRevisionOf is a strict sub-relation of wasDerivedFrom since two entities e2 and e1 may satisfy wasDerivedFrom(e2,e1) without being a variant of each other.'""" ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasRevisionOf ;
         owl:annotatedTarget prov:wasDerivedFrom .
 
-    _:n3d140a0837974d36a3193402439b941eb10 rdf:first prov:Delegation ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb11 .
+    _:n046c3d06f260476eb69451b062181d18b10 rdf:first prov:Delegation ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b11 .
 
-    _:n3d140a0837974d36a3193402439b941eb11 rdf:first prov:Derivation ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb12 .
+    _:n046c3d06f260476eb69451b062181d18b11 rdf:first prov:Derivation ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b12 .
 
-    _:n3d140a0837974d36a3193402439b941eb12 rdf:first prov:End ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb13 .
+    _:n046c3d06f260476eb69451b062181d18b12 rdf:first prov:End ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b13 .
 
-    _:n3d140a0837974d36a3193402439b941eb13 rdf:first prov:Start ;
+    _:n046c3d06f260476eb69451b062181d18b13 rdf:first prov:Start ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb14 rdf:first prov:qualifiedPrimarySource ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb15 .
+    _:n046c3d06f260476eb69451b062181d18b14 rdf:first prov:qualifiedPrimarySource ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b15 .
 
-    _:n3d140a0837974d36a3193402439b941eb15 rdf:first prov:entity ;
+    _:n046c3d06f260476eb69451b062181d18b15 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb17 rdf:first prov:Association ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb18 .
+    _:n046c3d06f260476eb69451b062181d18b17 rdf:first prov:Association ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b18 .
 
-    _:n3d140a0837974d36a3193402439b941eb18 rdf:first prov:InstantaneousEvent ;
+    _:n046c3d06f260476eb69451b062181d18b18 rdf:first prov:InstantaneousEvent ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb2 rdf:first prov:qualifiedDelegation ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb3 .
+    _:n046c3d06f260476eb69451b062181d18b2 rdf:first prov:qualifiedDelegation ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b3 .
 
-    _:n3d140a0837974d36a3193402439b941eb20 rdf:first prov:Activity ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb21 .
+    _:n046c3d06f260476eb69451b062181d18b20 rdf:first prov:Activity ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b21 .
 
-    _:n3d140a0837974d36a3193402439b941eb21 rdf:first prov:Agent ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb22 .
+    _:n046c3d06f260476eb69451b062181d18b21 rdf:first prov:Agent ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b22 .
 
-    _:n3d140a0837974d36a3193402439b941eb22 rdf:first prov:Entity ;
+    _:n046c3d06f260476eb69451b062181d18b22 rdf:first prov:Entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb23 rdf:first prov:qualifiedUsage ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb24 .
+    _:n046c3d06f260476eb69451b062181d18b23 rdf:first prov:qualifiedUsage ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b24 .
 
-    _:n3d140a0837974d36a3193402439b941eb24 rdf:first prov:entity ;
+    _:n046c3d06f260476eb69451b062181d18b24 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb25 rdf:first prov:qualifiedAssociation ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb26 .
+    _:n046c3d06f260476eb69451b062181d18b25 rdf:first prov:qualifiedAssociation ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b26 .
 
-    _:n3d140a0837974d36a3193402439b941eb26 rdf:first prov:agent ;
+    _:n046c3d06f260476eb69451b062181d18b26 rdf:first prov:agent ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb27 rdf:first prov:qualifiedAttribution ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb28 .
+    _:n046c3d06f260476eb69451b062181d18b27 rdf:first prov:qualifiedAttribution ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b28 .
 
-    _:n3d140a0837974d36a3193402439b941eb28 rdf:first prov:agent ;
+    _:n046c3d06f260476eb69451b062181d18b28 rdf:first prov:agent ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb29 rdf:first prov:qualifiedDerivation ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb30 .
+    _:n046c3d06f260476eb69451b062181d18b29 rdf:first prov:qualifiedDerivation ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b30 .
 
-    _:n3d140a0837974d36a3193402439b941eb3 rdf:first prov:agent ;
+    _:n046c3d06f260476eb69451b062181d18b3 rdf:first prov:agent ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb30 rdf:first prov:entity ;
+    _:n046c3d06f260476eb69451b062181d18b30 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb31 rdf:first prov:qualifiedEnd ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb32 .
+    _:n046c3d06f260476eb69451b062181d18b31 rdf:first prov:qualifiedEnd ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b32 .
 
-    _:n3d140a0837974d36a3193402439b941eb32 rdf:first prov:entity ;
+    _:n046c3d06f260476eb69451b062181d18b32 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb33 rdf:first prov:qualifiedGeneration ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb34 .
+    _:n046c3d06f260476eb69451b062181d18b33 rdf:first prov:qualifiedGeneration ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b34 .
 
-    _:n3d140a0837974d36a3193402439b941eb34 rdf:first prov:activity ;
+    _:n046c3d06f260476eb69451b062181d18b34 rdf:first prov:activity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb36 rdf:first prov:Activity ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb37 .
+    _:n046c3d06f260476eb69451b062181d18b36 rdf:first prov:Activity ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b37 .
 
-    _:n3d140a0837974d36a3193402439b941eb37 rdf:first prov:Agent ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb38 .
+    _:n046c3d06f260476eb69451b062181d18b37 rdf:first prov:Agent ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b38 .
 
-    _:n3d140a0837974d36a3193402439b941eb38 rdf:first prov:Entity ;
+    _:n046c3d06f260476eb69451b062181d18b38 rdf:first prov:Entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb40 rdf:first prov:Activity ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb41 .
+    _:n046c3d06f260476eb69451b062181d18b40 rdf:first prov:Activity ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b41 .
 
-    _:n3d140a0837974d36a3193402439b941eb41 rdf:first prov:Agent ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb42 .
+    _:n046c3d06f260476eb69451b062181d18b41 rdf:first prov:Agent ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b42 .
 
-    _:n3d140a0837974d36a3193402439b941eb42 rdf:first prov:Entity ;
+    _:n046c3d06f260476eb69451b062181d18b42 rdf:first prov:Entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb43 rdf:first prov:qualifiedCommunication ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb44 .
+    _:n046c3d06f260476eb69451b062181d18b43 rdf:first prov:qualifiedCommunication ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b44 .
 
-    _:n3d140a0837974d36a3193402439b941eb44 rdf:first prov:activity ;
+    _:n046c3d06f260476eb69451b062181d18b44 rdf:first prov:activity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb45 rdf:first prov:qualifiedInvalidation ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb46 .
+    _:n046c3d06f260476eb69451b062181d18b45 rdf:first prov:qualifiedInvalidation ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b46 .
 
-    _:n3d140a0837974d36a3193402439b941eb46 rdf:first prov:activity ;
+    _:n046c3d06f260476eb69451b062181d18b46 rdf:first prov:activity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb47 rdf:first prov:qualifiedQuotation ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb48 .
+    _:n046c3d06f260476eb69451b062181d18b47 rdf:first prov:qualifiedQuotation ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b48 .
 
-    _:n3d140a0837974d36a3193402439b941eb48 rdf:first prov:entity ;
+    _:n046c3d06f260476eb69451b062181d18b48 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb49 rdf:first prov:qualifiedRevision ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb50 .
+    _:n046c3d06f260476eb69451b062181d18b49 rdf:first prov:qualifiedRevision ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b50 .
 
-    _:n3d140a0837974d36a3193402439b941eb5 rdf:first prov:Activity ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb6 .
+    _:n046c3d06f260476eb69451b062181d18b5 rdf:first prov:Activity ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b6 .
 
-    _:n3d140a0837974d36a3193402439b941eb50 rdf:first prov:entity ;
+    _:n046c3d06f260476eb69451b062181d18b50 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb51 rdf:first prov:qualifiedStart ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb52 .
+    _:n046c3d06f260476eb69451b062181d18b51 rdf:first prov:qualifiedStart ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b52 .
 
-    _:n3d140a0837974d36a3193402439b941eb52 rdf:first prov:entity ;
+    _:n046c3d06f260476eb69451b062181d18b52 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb6 rdf:first prov:Agent ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb7 .
+    _:n046c3d06f260476eb69451b062181d18b6 rdf:first prov:Agent ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b7 .
 
-    _:n3d140a0837974d36a3193402439b941eb64 rdf:first prov:Activity ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb65 .
+    _:n046c3d06f260476eb69451b062181d18b63 a owl:Class ;
+        owl:unionOf _:n046c3d06f260476eb69451b062181d18b64 .
 
-    _:n3d140a0837974d36a3193402439b941eb65 rdf:first prov:Agent ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb66 .
+    _:n046c3d06f260476eb69451b062181d18b64 rdf:first prov:Activity ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b65 .
 
-    _:n3d140a0837974d36a3193402439b941eb66 rdf:first prov:Entity ;
+    _:n046c3d06f260476eb69451b062181d18b65 rdf:first prov:Agent ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b66 .
+
+    _:n046c3d06f260476eb69451b062181d18b66 rdf:first prov:Entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb7 rdf:first prov:Entity ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb8 .
+    _:n046c3d06f260476eb69451b062181d18b69 a owl:Class ;
+        owl:unionOf _:n046c3d06f260476eb69451b062181d18b70 .
 
-    _:n3d140a0837974d36a3193402439b941eb70 rdf:first prov:Activity ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb71 .
+    _:n046c3d06f260476eb69451b062181d18b7 rdf:first prov:Entity ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b8 .
 
-    _:n3d140a0837974d36a3193402439b941eb71 rdf:first prov:Agent ;
-        rdf:rest _:n3d140a0837974d36a3193402439b941eb72 .
+    _:n046c3d06f260476eb69451b062181d18b70 rdf:first prov:Activity ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b71 .
 
-    _:n3d140a0837974d36a3193402439b941eb72 rdf:first prov:Entity ;
+    _:n046c3d06f260476eb69451b062181d18b71 rdf:first prov:Agent ;
+        rdf:rest _:n046c3d06f260476eb69451b062181d18b72 .
+
+    _:n046c3d06f260476eb69451b062181d18b72 rdf:first prov:Entity ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb8 rdf:first prov:InstantaneousEvent ;
+    _:n046c3d06f260476eb69451b062181d18b8 rdf:first prov:InstantaneousEvent ;
         rdf:rest () .
 
-    _:n3d140a0837974d36a3193402439b941eb1 a owl:Restriction ;
+    _:n046c3d06f260476eb69451b062181d18b1 a owl:Restriction ;
         owl:maxCardinality "0"^^xsd:nonNegativeInteger ;
         owl:onProperty prov:hadActivity .
 
-    _:n3d140a0837974d36a3193402439b941eb16 a owl:Class ;
-        owl:unionOf _:n3d140a0837974d36a3193402439b941eb17 .
+    _:n046c3d06f260476eb69451b062181d18b16 a owl:Class ;
+        owl:unionOf _:n046c3d06f260476eb69451b062181d18b17 .
 
-    _:n3d140a0837974d36a3193402439b941eb19 a owl:Class ;
-        owl:unionOf _:n3d140a0837974d36a3193402439b941eb20 .
+    _:n046c3d06f260476eb69451b062181d18b19 a owl:Class ;
+        owl:unionOf _:n046c3d06f260476eb69451b062181d18b20 .
 
-    _:n3d140a0837974d36a3193402439b941eb35 a owl:Class ;
-        owl:unionOf _:n3d140a0837974d36a3193402439b941eb36 .
+    _:n046c3d06f260476eb69451b062181d18b35 a owl:Class ;
+        owl:unionOf _:n046c3d06f260476eb69451b062181d18b36 .
 
-    _:n3d140a0837974d36a3193402439b941eb39 a owl:Class ;
-        owl:unionOf _:n3d140a0837974d36a3193402439b941eb40 .
+    _:n046c3d06f260476eb69451b062181d18b39 a owl:Class ;
+        owl:unionOf _:n046c3d06f260476eb69451b062181d18b40 .
 
-    _:n3d140a0837974d36a3193402439b941eb4 a owl:Class ;
-        owl:unionOf _:n3d140a0837974d36a3193402439b941eb5 .
+    _:n046c3d06f260476eb69451b062181d18b4 a owl:Class ;
+        owl:unionOf _:n046c3d06f260476eb69451b062181d18b5 .
 
-    _:n3d140a0837974d36a3193402439b941eb63 a owl:Class ;
-        owl:unionOf _:n3d140a0837974d36a3193402439b941eb64 .
-
-    _:n3d140a0837974d36a3193402439b941eb69 a owl:Class ;
-        owl:unionOf _:n3d140a0837974d36a3193402439b941eb70 .
-
-    _:n3d140a0837974d36a3193402439b941eb9 a owl:Class ;
-        owl:unionOf _:n3d140a0837974d36a3193402439b941eb10 .
+    _:n046c3d06f260476eb69451b062181d18b9 a owl:Class ;
+        owl:unionOf _:n046c3d06f260476eb69451b062181d18b10 .
 }
 
