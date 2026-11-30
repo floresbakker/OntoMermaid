@@ -55,7 +55,7 @@ select ?result where {
     function:getPrefixedIRI a sh:SPARQLFunction ;
         rdfs:comment "Gets prefixed IRI from full IRI." ;
         skos:example "Assume an ontology with namespace \"http://example.org/\", prefix \"ex\" and a class \"Person\" as defined by this ontology. The function call will result in \"ex:Person\" for the IRI http://example.org/Person" ;
-        sh:parameter _:nd641b238cb7f44b1bae5c33226183407b2 ;
+        sh:parameter _:n8f82ac5758c94f0d9215e34d922c3bd2b2 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -107,7 +107,7 @@ SELECT ?result WHERE {
 
     function:isBlank a sh:SPARQLFunction ;
         rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the SPARQL isBlank() function. However, some triple stores use the 'well-known IRI' concept and then that function does not work well, despite such an IRI originating from a blank node." ;
-        sh:parameter _:nd641b238cb7f44b1bae5c33226183407b7 ;
+        sh:parameter _:n8f82ac5758c94f0d9215e34d922c3bd2b7 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:boolean ;
         sh:select """
@@ -350,6 +350,9 @@ construct {
     decl:function sh:namespace "https://mermaid.org/ontomermaid/model/function/"^^xsd:anyURI ;
         sh:prefix "function" .
 
+    decl:gr sh:namespace "http://purl.org/goodrelations/v1#"^^xsd:anyURI ;
+        sh:prefix "gr" .
+
     decl:html sh:namespace "https://www.w3.org/html/model/def/"^^xsd:anyURI ;
         sh:prefix "html" .
 
@@ -404,12 +407,12 @@ construct {
         skos:prefLabel "Mermaid code"@en .
 
     list:IRILike a rdf:List ;
-        rdf:first _:nd641b238cb7f44b1bae5c33226183407b3 ;
+        rdf:first _:n8f82ac5758c94f0d9215e34d922c3bd2b3 ;
         rdf:rest list:URILike .
 
     list:URILike a rdf:List ;
-        rdf:first _:nd641b238cb7f44b1bae5c33226183407b4 ;
-        rdf:rest _:nd641b238cb7f44b1bae5c33226183407b5 .
+        rdf:first _:n8f82ac5758c94f0d9215e34d922c3bd2b4 ;
+        rdf:rest _:n8f82ac5758c94f0d9215e34d922c3bd2b5 .
 
     parameter:IRILike a sh:Parameter ;
         sh:or list:IRILike ;
@@ -2444,6 +2447,7 @@ select $this {
             decl:doc,
             decl:foaf,
             decl:function,
+            decl:gr,
             decl:html,
             decl:mermaid,
             decl:org,
@@ -2462,20 +2466,20 @@ select $this {
             decl:xsd ;
         foaf:homepage "https://www.w3.org/community/mermaid/"^^xsd:anyURI .
 
-    _:nd641b238cb7f44b1bae5c33226183407b2 sh:datatype xsd:anyURI ;
+    _:n8f82ac5758c94f0d9215e34d922c3bd2b2 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:nd641b238cb7f44b1bae5c33226183407b3 sh:class rdfs:Resource .
+    _:n8f82ac5758c94f0d9215e34d922c3bd2b3 sh:class rdfs:Resource .
 
-    _:nd641b238cb7f44b1bae5c33226183407b4 sh:datatype xsd:anyuri .
+    _:n8f82ac5758c94f0d9215e34d922c3bd2b4 sh:datatype xsd:anyuri .
 
-    _:nd641b238cb7f44b1bae5c33226183407b5 rdf:first _:nd641b238cb7f44b1bae5c33226183407b6 ;
+    _:n8f82ac5758c94f0d9215e34d922c3bd2b5 rdf:first _:n8f82ac5758c94f0d9215e34d922c3bd2b6 ;
         rdf:rest () .
 
-    _:nd641b238cb7f44b1bae5c33226183407b6 sh:datatype xsd:string .
+    _:n8f82ac5758c94f0d9215e34d922c3bd2b6 sh:datatype xsd:string .
 
-    _:nd641b238cb7f44b1bae5c33226183407b7 sh:datatype xsd:anyURI ;
+    _:n8f82ac5758c94f0d9215e34d922c3bd2b7 sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
         sh:path parameter:IRILike .
 }
@@ -2493,183 +2497,183 @@ select $this {
         rdfs:isDefinedBy dom: ;
         skos:prefLabel "4.9.1. Interface NamedNodeMap"@en .
 
-    doc1:f9e4ef79-606a-427f-8b26-3b53b021ddd3 a html:Document ;
-        rdf:_1 doc1:a9fe9dca-8fba-411f-8188-39ea19c0f140 ;
-        rdf:_2 doc1:01d634aa-c5fb-4655-b1cf-3a219933d814 ;
-        prov:wasDerivedFrom <https://example.org/mermaid/id/-8566925728458812842>,
+    doc1:6702c312-fbc6-4ce6-bdaa-c57377c03006 a html:Document ;
+        rdf:_1 doc1:994b75f0-31b5-46fa-8b4d-02f7c3dc3743 ;
+        rdf:_2 doc1:8359734c-bf6d-4187-8e90-547259f17b4a ;
+        prov:wasDerivedFrom <https://example.org/mermaid/id/-1942875804131208488>,
             mermaid: .
 
-    doc:03d59757-53f4-454d-beb4-13077572ec48 a mermaid:Code ;
-        prov:wasDerivedFrom dom:DocumentType,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/DOM/model/def/DocumentType((dom:DocumentType)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
-""" .
-
-    doc:1389cace-501f-4102-9f79-a5a0d730aa40 a mermaid:Code ;
-        prov:wasDerivedFrom dom:DocumentFragment,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/DOM/model/def/DocumentFragment((dom:DocumentFragment)) -- subClassOf --> http://www.w3.org/DOM/model/def/Node((dom:Node))
-""" .
-
-    doc:182ba730-8c61-4319-a7a2-5f17eee36e11 a mermaid:Code ;
-        prov:wasDerivedFrom dom:Attribute,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/DOM/model/def/Attribute((dom:Attribute)) -- subClassOf --> http://www.w3.org/DOM/model/def/Node((dom:Node))
-""" .
-
-    doc:18d1e539-659d-45d2-b62b-a58670efde01 a mermaid:Code ;
-        prov:wasDerivedFrom dom:DocumentTreeNode,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode)) -- subClassOf --> http://www.w3.org/DOM/model/def/Node((dom:Node))
-""" .
-
-    doc:1df845e9-90ce-4047-a526-af38f96e60d1 a mermaid:Code ;
-        prov:wasDerivedFrom dom:nodeName,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Node -- dom:nodeName --> xsd:string:::Datatype" .
-
-    doc:2ea61da7-6ce7-4a0c-8477-bdf8a57befeb a mermaid:Code ;
-        prov:wasDerivedFrom dom:class,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:class --> xsd:string:::Datatype" .
-
-    doc:3681d3b3-d72c-478f-b9e5-a0c31479a1e4 a mermaid:Code ;
-        prov:wasDerivedFrom dom:Text,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/DOM/model/def/Text((dom:Text)) -- subClassOf --> http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
-""" .
-
-    doc:37511a4c-76cc-4f1f-a20c-e50c542ffa4a a mermaid:Code ;
-        prov:wasDerivedFrom dom:customElementState,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:customElementState --> xsd:string:::Datatype" .
-
-    doc:37fd7fe6-fc8a-41b8-8061-8c5bf0e474b2 a mermaid:Code ;
-        prov:wasDerivedFrom dom:ShadowRoot,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/DOM/model/def/ShadowRoot((dom:ShadowRoot)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentFragment((dom:DocumentFragment))
-""" .
-
-    doc:398ce850-72c8-4a07-9640-269e1af04529 a mermaid:Code ;
-        prov:wasDerivedFrom dom:Node,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Node((dom:Node))" .
-
-    doc:3d436669-dabd-416e-8e11-dee6daae4da6 a mermaid:Code ;
-        prov:wasDerivedFrom dom:namespacePrefix,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:namespacePrefix --> xsd:string:::Datatype" .
-
-    doc:52fdf95d-f53e-487a-a540-9d927f242958 a mermaid:Code ;
-        prov:wasDerivedFrom dom:documentBaseURL,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Document -- dom:documentBaseURL --> xsd:string:::Datatype" .
-
-    doc:567691c6-a625-4ad8-bf8d-312d584dad7c a mermaid:Code ;
-        prov:wasDerivedFrom dom:CharacterData,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
-""" .
-
-    doc:56cef5cb-38f5-44a2-935e-6ec2eaeeef6a a mermaid:Code ;
-        prov:wasDerivedFrom dom:Tree,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Tree((dom:Tree))" .
-
-    doc:656406e2-53c1-4e30-a8d0-456624de2a84 a mermaid:Code ;
-        prov:wasDerivedFrom dom:Comment,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/DOM/model/def/Comment((dom:Comment)) -- subClassOf --> http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
-""" .
-
-    doc:66620d65-0a82-40f4-a3a2-78aa953d1cbe a mermaid:Code ;
-        prov:wasDerivedFrom dom:namespace,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:namespace --> xsd:anyUri:::Datatype" .
-
-    doc:6dba0acd-ba3a-4344-8aeb-db497ea7eb86 a mermaid:Code ;
-        prov:wasDerivedFrom dom:id,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:id --> xsd:string:::Datatype" .
-
-    doc:81cf758c-6314-417e-8add-1e4af7da5b77 a mermaid:Code ;
+    doc:016d00b6-c79c-434a-9d0f-a32a825c23d7 a mermaid:Code ;
         prov:wasDerivedFrom dom:Document,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/DOM/model/def/Document((dom:Document)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
 """ .
 
-    doc:86e57d46-220f-4d0f-8fe3-4d3200c65f32 a mermaid:Code ;
-        prov:wasDerivedFrom dom:CDATASection,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/DOM/model/def/CDATASection((dom:CDATASection)) -- subClassOf --> http://www.w3.org/DOM/model/def/Text((dom:Text))
+    doc:0b30dd96-ddbc-48f3-ac27-93148816c2f1 a mermaid:Code ;
+        prov:wasDerivedFrom dom:localName,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:localName --> xsd:string:::Datatype" .
+
+    doc:2179a71c-2eb3-4709-94a4-6024f703e067 a mermaid:Code ;
+        prov:wasDerivedFrom _:n8f82ac5758c94f0d9215e34d922c3bd2b1,
+            shp:SerializableOwlRestriction_AllValuesFrom ;
+        mermaid:fragment """subgraph n8f82ac5758c94f0d9215e34d922c3bd2b1[Restriction &forall; R C]
+n8f82ac5758c94f0d9215e34d922c3bd2b1thing((thing)) --> n8f82ac5758c94f0d9215e34d922c3bd2b1http://www.w3.org/2000/01/rdf-schema#member[rdfs:member]
+
+n8f82ac5758c94f0d9215e34d922c3bd2b1http://www.w3.org/2000/01/rdf-schema#member[rdfs:member]
+ -- only --> n8f82ac5758c94f0d9215e34d922c3bd2b1http://www.w3.org/DOM/model/def/Node((dom:Node))
+
+end
 """ .
 
-    doc:8f0fc51d-0506-43dc-a130-b097be69a1ac a mermaid:Code ;
+    doc:29706662-1ee2-4887-a486-7d511a02ccb8 a mermaid:Code ;
         prov:wasDerivedFrom dom:Element,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/DOM/model/def/Element((dom:Element)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
 """ .
 
-    doc:92ccd684-7e53-44ba-9236-3d71c60a7345 a mermaid:Code ;
-        prov:wasDerivedFrom dom:slot,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:slot --> xsd:string:::Datatype" .
+    doc:3474d5e1-04b0-4154-8bc3-4b0d23750b3a a mermaid:Code ;
+        prov:wasDerivedFrom dom:Node,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Node((dom:Node))" .
 
-    doc:a88fbeec-a85f-4897-833d-dcaa98b9a8ae a mermaid:Code ;
-        prov:wasDerivedFrom dom:name,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:name --> xsd:string:::Datatype" .
+    doc:3b4fa140-2dc2-4c2f-895b-2c2c8caff845 a mermaid:Code ;
+        prov:wasDerivedFrom dom:CharacterData,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
+""" .
 
-    doc:bc738539-01a4-4a96-bcd6-880ee649ff1d a mermaid:Code ;
-        prov:wasDerivedFrom dom:localName,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:localName --> xsd:string:::Datatype" .
-
-    doc:ca8cb0e1-19de-404b-bbdc-794f70cf2869 a mermaid:Code ;
-        prov:wasDerivedFrom dom:isValue,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:isValue --> xsd:string:::Datatype" .
-
-    doc:d7df39ec-dd4e-4040-bbcd-c8b7edaf4a5a a mermaid:Code ;
+    doc:47653037-c17f-47c7-9740-67d9c17d4de9 a mermaid:Code ;
         prov:wasDerivedFrom dom:NodeTree,
             shp:Serializable_equivalentClass ;
-        mermaid:fragment """http://www.w3.org/DOM/model/def/NodeTree((dom:NodeTree)) -- equivalentTo --> nd641b238cb7f44b1bae5c33226183407b1((Anonymous class))
+        mermaid:fragment """http://www.w3.org/DOM/model/def/NodeTree((dom:NodeTree)) -- equivalentTo --> n8f82ac5758c94f0d9215e34d922c3bd2b1((Anonymous class))
 """ .
 
-    doc:dc423bfb-ea25-4203-b51c-0fc9188481c1 a mermaid:Code ;
-        prov:wasDerivedFrom dom:DocumentElement,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/DOM/model/def/DocumentElement((dom:DocumentElement)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
-""" .
-
-    doc:f2b2b08a-ae7f-450d-814e-1d3d1f27f843 a mermaid:Code ;
+    doc:4f8c0992-b8c8-4822-b76b-c73a12e21fee a mermaid:Code ;
         prov:wasDerivedFrom dom:ProcessingInstruction,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/DOM/model/def/ProcessingInstruction((dom:ProcessingInstruction)) -- subClassOf --> http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
 """ .
 
-    doc:f33d60c3-1bf4-4767-a45f-af700087b208 a mermaid:Code ;
-        prov:wasDerivedFrom dom:customElementDefinition,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:customElementDefinition --> xsd:string:::Datatype" .
+    doc:526727f8-12df-408c-afa3-3de4253f4ec8 a mermaid:Code ;
+        prov:wasDerivedFrom dom:Text,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/DOM/model/def/Text((dom:Text)) -- subClassOf --> http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
+""" .
 
-    doc:f4da343d-cca8-40b9-af1e-41399f327c05 a mermaid:Code ;
+    doc:559d72da-b37e-4152-8e54-3e9f3da0bd88 a mermaid:Code ;
+        prov:wasDerivedFrom dom:name,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:name --> xsd:string:::Datatype" .
+
+    doc:5bab1a13-b620-485a-bdbc-51f6a13ab3d1 a mermaid:Code ;
+        prov:wasDerivedFrom dom:DocumentFragment,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/DOM/model/def/DocumentFragment((dom:DocumentFragment)) -- subClassOf --> http://www.w3.org/DOM/model/def/Node((dom:Node))
+""" .
+
+    doc:794c4006-659f-4785-85ca-c124071041aa a mermaid:Code ;
+        prov:wasDerivedFrom dom:Attribute,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/DOM/model/def/Attribute((dom:Attribute)) -- subClassOf --> http://www.w3.org/DOM/model/def/Node((dom:Node))
+""" .
+
+    doc:806bfe9f-355d-4889-ab48-594efc9ced8a a mermaid:Code ;
+        prov:wasDerivedFrom dom:id,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:id --> xsd:string:::Datatype" .
+
+    doc:8b107f6d-f6b0-4dae-8fbd-68e000394493 a mermaid:Code ;
+        prov:wasDerivedFrom dom:DocumentType,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/DOM/model/def/DocumentType((dom:DocumentType)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
+""" .
+
+    doc:8d527bc7-3ba7-4fe0-ae77-28d70e736327 a mermaid:Code ;
+        prov:wasDerivedFrom dom:Tree,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Tree((dom:Tree))" .
+
+    doc:96033d8a-4018-42bf-90e5-a47368b8d692 a mermaid:Code ;
+        prov:wasDerivedFrom dom:ShadowRoot,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/DOM/model/def/ShadowRoot((dom:ShadowRoot)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentFragment((dom:DocumentFragment))
+""" .
+
+    doc:9dbc3fe9-f521-49f6-a894-1f57ec209ed2 a mermaid:Code ;
+        prov:wasDerivedFrom dom:namespace,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:namespace --> xsd:anyUri:::Datatype" .
+
+    doc:a0a084fb-020c-4911-a806-0eec656fdde0 a mermaid:Code ;
+        prov:wasDerivedFrom dom:Comment,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/DOM/model/def/Comment((dom:Comment)) -- subClassOf --> http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
+""" .
+
+    doc:a7f9251d-05cf-446c-83ab-1a0f91f607db a mermaid:Code ;
+        prov:wasDerivedFrom dom:DocumentTreeNode,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode)) -- subClassOf --> http://www.w3.org/DOM/model/def/Node((dom:Node))
+""" .
+
+    doc:b0f49af3-0321-496b-ae50-84ebfe5e7d5b a mermaid:Code ;
+        prov:wasDerivedFrom dom:documentBaseURL,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Document -- dom:documentBaseURL --> xsd:string:::Datatype" .
+
+    doc:b8d97fc0-1887-4257-91c6-3871658754b7 a mermaid:Code ;
+        prov:wasDerivedFrom dom:nodeName,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Node -- dom:nodeName --> xsd:string:::Datatype" .
+
+    doc:c11a05c0-13bf-490d-b765-f182e834bca8 a mermaid:Code ;
         prov:wasDerivedFrom dom:NodeTree,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/DOM/model/def/NodeTree((dom:NodeTree)) -- subClassOf --> http://www.w3.org/DOM/model/def/Tree((dom:Tree))
 """ .
 
-    doc:f662a6ff-8e2b-4b60-82f5-2232beb2f67c a mermaid:Code ;
-        prov:wasDerivedFrom _:nd641b238cb7f44b1bae5c33226183407b1,
-            shp:SerializableOwlRestriction_AllValuesFrom ;
-        mermaid:fragment """subgraph nd641b238cb7f44b1bae5c33226183407b1[Restriction &forall; R C]
-nd641b238cb7f44b1bae5c33226183407b1thing((thing)) --> nd641b238cb7f44b1bae5c33226183407b1http://www.w3.org/2000/01/rdf-schema#member[rdfs:member]
+    doc:c6376fb1-acb2-4612-9ff0-6a69579aad6c a mermaid:Code ;
+        prov:wasDerivedFrom dom:isValue,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:isValue --> xsd:string:::Datatype" .
 
-nd641b238cb7f44b1bae5c33226183407b1http://www.w3.org/2000/01/rdf-schema#member[rdfs:member]
- -- only --> nd641b238cb7f44b1bae5c33226183407b1http://www.w3.org/DOM/model/def/Node((dom:Node))
+    doc:cf7b1b55-01ed-4eb8-a8cb-458664154a75 a mermaid:Code ;
+        prov:wasDerivedFrom dom:namespacePrefix,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:namespacePrefix --> xsd:string:::Datatype" .
 
-end
+    doc:d913a1fd-d8b5-4509-bd36-e74661eb471c a mermaid:Code ;
+        prov:wasDerivedFrom dom:DocumentElement,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/DOM/model/def/DocumentElement((dom:DocumentElement)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
 """ .
+
+    doc:ddcb3d2d-f527-4b53-a0f4-b2599825f0ed a mermaid:Code ;
+        prov:wasDerivedFrom dom:slot,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:slot --> xsd:string:::Datatype" .
+
+    doc:e13f5270-b44b-4082-8222-a30526a1c2d2 a mermaid:Code ;
+        prov:wasDerivedFrom dom:customElementDefinition,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:customElementDefinition --> xsd:string:::Datatype" .
+
+    doc:f09ea678-066a-461c-9e74-492ef9d90335 a mermaid:Code ;
+        prov:wasDerivedFrom dom:CDATASection,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/DOM/model/def/CDATASection((dom:CDATASection)) -- subClassOf --> http://www.w3.org/DOM/model/def/Text((dom:Text))
+""" .
+
+    doc:fc5507e0-fb20-4ea9-9bec-2ee737b4c8cc a mermaid:Code ;
+        prov:wasDerivedFrom dom:customElementState,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:customElementState --> xsd:string:::Datatype" .
+
+    doc:fcdfd878-0bd2-42ee-b32d-b466f4bdc129 a mermaid:Code ;
+        prov:wasDerivedFrom dom:class,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/DOM/model/def/Element -- dom:class --> xsd:string:::Datatype" .
 
     section:Attribute a dcmitype:Text ;
         dcterms:isPartOf <http://www.w3.org/DOM/id/standard/dom> ;
@@ -2906,29 +2910,11 @@ end
         skos:prefLabel "the slot attribute"@en ;
         dom:key "slot" .
 
-    <https://example.org/mermaid/id/-8566925728458812842> a mermaid:Generation ;
+    <https://example.org/mermaid/id/-1942875804131208488> a mermaid:Generation ;
         mermaid:documentLanguage "en" ;
         mermaid:documentNamespace "https://example.org/mermaid/id/" .
 
-    doc1:01d634aa-c5fb-4655-b1cf-3a219933d814 a html:Html ;
-        rdf:_1 doc1:b90fe954-5a69-4105-8ee6-53e4cde2aa8a ;
-        rdf:_2 doc1:c78ef96a-ec69-4128-8fc8-72de284f496f .
-
-    doc1:25d38275-91a4-4ba5-81b4-e7e96ea13d2c a html:Text ;
-        html:fragment """
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
-""" .
-
-    doc1:33ee6c8e-d472-4971-94ff-9a0c70ab2c49 a html:Pre ;
-        rdf:_1 doc1:951db0d2-bd60-43b8-a9d6-463c113ab00c ;
-        html:class "mermaid" .
-
-    doc1:6500b0d2-b782-42e3-a3ce-e12258e5a86b a html:Div ;
-        rdf:_1 doc1:33ee6c8e-d472-4971-94ff-9a0c70ab2c49 ;
-        rdf:_2 doc1:c3a75a0c-cde1-4261-9832-4de2f317b783 .
-
-    doc1:951db0d2-bd60-43b8-a9d6-463c113ab00c a html:Text ;
+    doc1:54e3b77d-baf6-469b-b409-c013c365683e a html:Text ;
         html:fragment """
 %%{
                   init: {
@@ -2944,68 +2930,86 @@ import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.mi
 
 http://www.w3.org/DOM/model/def/Tree((dom:Tree))
 http://www.w3.org/DOM/model/def/Node((dom:Node))
-subgraph nd641b238cb7f44b1bae5c33226183407b1[Restriction &forall; R C]
-nd641b238cb7f44b1bae5c33226183407b1thing((thing)) --> nd641b238cb7f44b1bae5c33226183407b1http://www.w3.org/2000/01/rdf-schema#member[rdfs:member]
+subgraph n8f82ac5758c94f0d9215e34d922c3bd2b1[Restriction &forall; R C]
+n8f82ac5758c94f0d9215e34d922c3bd2b1thing((thing)) --> n8f82ac5758c94f0d9215e34d922c3bd2b1http://www.w3.org/2000/01/rdf-schema#member[rdfs:member]
 
-nd641b238cb7f44b1bae5c33226183407b1http://www.w3.org/2000/01/rdf-schema#member[rdfs:member]
- -- only --> nd641b238cb7f44b1bae5c33226183407b1http://www.w3.org/DOM/model/def/Node((dom:Node))
+n8f82ac5758c94f0d9215e34d922c3bd2b1http://www.w3.org/2000/01/rdf-schema#member[rdfs:member]
+ -- only --> n8f82ac5758c94f0d9215e34d922c3bd2b1http://www.w3.org/DOM/model/def/Node((dom:Node))
 
 end
 
-http://www.w3.org/DOM/model/def/DocumentType((dom:DocumentType)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
-
-http://www.w3.org/DOM/model/def/DocumentElement((dom:DocumentElement)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
-
-http://www.w3.org/DOM/model/def/ProcessingInstruction((dom:ProcessingInstruction)) -- subClassOf --> http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
+http://www.w3.org/DOM/model/def/Attribute((dom:Attribute)) -- subClassOf --> http://www.w3.org/DOM/model/def/Node((dom:Node))
 
 http://www.w3.org/DOM/model/def/NodeTree((dom:NodeTree)) -- subClassOf --> http://www.w3.org/DOM/model/def/Tree((dom:Tree))
 
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
+http://www.w3.org/DOM/model/def/DocumentType((dom:DocumentType)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
 
-http://www.w3.org/DOM/model/def/Comment((dom:Comment)) -- subClassOf --> http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
-
-http://www.w3.org/DOM/model/def/Text((dom:Text)) -- subClassOf --> http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
-
-http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode)) -- subClassOf --> http://www.w3.org/DOM/model/def/Node((dom:Node))
-
-http://www.w3.org/DOM/model/def/Attribute((dom:Attribute)) -- subClassOf --> http://www.w3.org/DOM/model/def/Node((dom:Node))
-
-http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
-
-http://www.w3.org/DOM/model/def/ShadowRoot((dom:ShadowRoot)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentFragment((dom:DocumentFragment))
+http://www.w3.org/DOM/model/def/Document((dom:Document)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
 
 http://www.w3.org/DOM/model/def/DocumentFragment((dom:DocumentFragment)) -- subClassOf --> http://www.w3.org/DOM/model/def/Node((dom:Node))
 
 http://www.w3.org/DOM/model/def/CDATASection((dom:CDATASection)) -- subClassOf --> http://www.w3.org/DOM/model/def/Text((dom:Text))
 
-http://www.w3.org/DOM/model/def/Document((dom:Document)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
+http://www.w3.org/DOM/model/def/Element((dom:Element)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
 
-http://www.w3.org/DOM/model/def/NodeTree((dom:NodeTree)) -- equivalentTo --> nd641b238cb7f44b1bae5c33226183407b1((Anonymous class))
+http://www.w3.org/DOM/model/def/Comment((dom:Comment)) -- subClassOf --> http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
 
-http://www.w3.org/DOM/model/def/Element -- dom:id --> xsd:string:::Datatype
-http://www.w3.org/DOM/model/def/Element -- dom:namespace --> xsd:anyUri:::Datatype
-http://www.w3.org/DOM/model/def/Element -- dom:namespacePrefix --> xsd:string:::Datatype
-http://www.w3.org/DOM/model/def/Element -- dom:customElementDefinition --> xsd:string:::Datatype
-http://www.w3.org/DOM/model/def/Element -- dom:name --> xsd:string:::Datatype
-http://www.w3.org/DOM/model/def/Element -- dom:slot --> xsd:string:::Datatype
-http://www.w3.org/DOM/model/def/Node -- dom:nodeName --> xsd:string:::Datatype
+http://www.w3.org/DOM/model/def/ShadowRoot((dom:ShadowRoot)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentFragment((dom:DocumentFragment))
+
+http://www.w3.org/DOM/model/def/Text((dom:Text)) -- subClassOf --> http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
+
+http://www.w3.org/DOM/model/def/ProcessingInstruction((dom:ProcessingInstruction)) -- subClassOf --> http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
+
+http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode)) -- subClassOf --> http://www.w3.org/DOM/model/def/Node((dom:Node))
+
+http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
+
+http://www.w3.org/DOM/model/def/DocumentElement((dom:DocumentElement)) -- subClassOf --> http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
+
+http://www.w3.org/DOM/model/def/NodeTree((dom:NodeTree)) -- equivalentTo --> n8f82ac5758c94f0d9215e34d922c3bd2b1((Anonymous class))
+
 http://www.w3.org/DOM/model/def/Element -- dom:class --> xsd:string:::Datatype
-http://www.w3.org/DOM/model/def/Element -- dom:isValue --> xsd:string:::Datatype
-http://www.w3.org/DOM/model/def/Element -- dom:localName --> xsd:string:::Datatype
 http://www.w3.org/DOM/model/def/Element -- dom:customElementState --> xsd:string:::Datatype
-http://www.w3.org/DOM/model/def/Document -- dom:documentBaseURL --> xsd:string:::Datatype""" .
+http://www.w3.org/DOM/model/def/Document -- dom:documentBaseURL --> xsd:string:::Datatype
+http://www.w3.org/DOM/model/def/Element -- dom:slot --> xsd:string:::Datatype
+http://www.w3.org/DOM/model/def/Element -- dom:namespace --> xsd:anyUri:::Datatype
+http://www.w3.org/DOM/model/def/Element -- dom:customElementDefinition --> xsd:string:::Datatype
+http://www.w3.org/DOM/model/def/Element -- dom:id --> xsd:string:::Datatype
+http://www.w3.org/DOM/model/def/Element -- dom:namespacePrefix --> xsd:string:::Datatype
+http://www.w3.org/DOM/model/def/Element -- dom:isValue --> xsd:string:::Datatype
+http://www.w3.org/DOM/model/def/Element -- dom:name --> xsd:string:::Datatype
+http://www.w3.org/DOM/model/def/Node -- dom:nodeName --> xsd:string:::Datatype
+http://www.w3.org/DOM/model/def/Element -- dom:localName --> xsd:string:::Datatype""" .
 
-    doc1:a9fe9dca-8fba-411f-8188-39ea19c0f140 a html:DocumentType ;
+    doc1:79f898c0-bf2a-4519-beae-3b3aa07ae0d5 a html:Head .
+
+    doc1:8359734c-bf6d-4187-8e90-547259f17b4a a html:Html ;
+        rdf:_1 doc1:79f898c0-bf2a-4519-beae-3b3aa07ae0d5 ;
+        rdf:_2 doc1:8d40128f-0a9a-4406-b92a-9c690ac6fee5 .
+
+    doc1:8d40128f-0a9a-4406-b92a-9c690ac6fee5 a html:Body ;
+        rdf:_1 doc1:c24b222f-d0d9-4301-9b38-46ea9689c894 .
+
+    doc1:97c893ca-1a69-4e48-a569-f10c2e516b63 a html:Text ;
+        html:fragment """
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+""" .
+
+    doc1:994b75f0-31b5-46fa-8b4d-02f7c3dc3743 a html:DocumentType ;
         html:documentTypeName "html" .
 
-    doc1:b90fe954-5a69-4105-8ee6-53e4cde2aa8a a html:Head .
+    doc1:be70c01a-3fb8-483a-b5ba-b39db2a5f425 a html:Pre ;
+        rdf:_1 doc1:54e3b77d-baf6-469b-b409-c013c365683e ;
+        html:class "mermaid" .
 
-    doc1:c3a75a0c-cde1-4261-9832-4de2f317b783 a html:Script ;
-        rdf:_1 doc1:25d38275-91a4-4ba5-81b4-e7e96ea13d2c ;
+    doc1:c24b222f-d0d9-4301-9b38-46ea9689c894 a html:Div ;
+        rdf:_1 doc1:be70c01a-3fb8-483a-b5ba-b39db2a5f425 ;
+        rdf:_2 doc1:c47581a4-c7d6-4b38-a2b6-f06c50b47954 .
+
+    doc1:c47581a4-c7d6-4b38-a2b6-f06c50b47954 a html:Script ;
+        rdf:_1 doc1:97c893ca-1a69-4e48-a569-f10c2e516b63 ;
         html:type "module" .
-
-    doc1:c78ef96a-ec69-4128-8fc8-72de284f496f a html:Body ;
-        rdf:_1 doc1:6500b0d2-b782-42e3-a3ce-e12258e5a86b .
 
     dom:Document a owl:Class ;
         dcterms:conformsTo section:Document ;
@@ -3025,7 +3029,7 @@ http://www.w3.org/DOM/model/def/Document -- dom:documentBaseURL --> xsd:string::
         dcterms:conformsTo section:NodeTree ;
         rdfs:isDefinedBy dom: ;
         rdfs:subClassOf dom:Tree ;
-        owl:equivalentClass _:nd641b238cb7f44b1bae5c33226183407b1 ;
+        owl:equivalentClass _:n8f82ac5758c94f0d9215e34d922c3bd2b1 ;
         skos:definition "A node tree consists of an ordered set of nodes."@en ;
         skos:prefLabel "Node tree"@en .
 
@@ -3120,7 +3124,7 @@ http://www.w3.org/DOM/model/def/Document -- dom:documentBaseURL --> xsd:string::
         foaf:depiction "https://www.rijksfinancien.nl/themes/custom/indicia_theme/files/logo-rijksoverheid.svg"^^xsd:anyURI ;
         foaf:homepage "https://www.rijksfinancien.nl/"^^xsd:anyURI .
 
-    _:nd641b238cb7f44b1bae5c33226183407b1 a owl:Restriction ;
+    _:n8f82ac5758c94f0d9215e34d922c3bd2b1 a owl:Restriction ;
         owl:allValuesFrom dom:Node ;
         owl:onProperty rdfs:member .
 }

@@ -51,7 +51,7 @@ select ?result where {
     function:getPrefixedIRI a sh:SPARQLFunction ;
         rdfs:comment "Gets prefixed IRI from full IRI." ;
         skos:example "Assume an ontology with namespace \"http://example.org/\", prefix \"ex\" and a class \"Person\" as defined by this ontology. The function call will result in \"ex:Person\" for the IRI http://example.org/Person" ;
-        sh:parameter _:n802c36125a914f3fbd0e09631a8d17d6b8 ;
+        sh:parameter _:na7c6bbd178ab46e79a003486d35f2892b8 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -103,7 +103,7 @@ SELECT ?result WHERE {
 
     function:isBlank a sh:SPARQLFunction ;
         rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the SPARQL isBlank() function. However, some triple stores use the 'well-known IRI' concept and then that function does not work well, despite such an IRI originating from a blank node." ;
-        sh:parameter _:n802c36125a914f3fbd0e09631a8d17d6b13 ;
+        sh:parameter _:na7c6bbd178ab46e79a003486d35f2892b13 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:boolean ;
         sh:select """
@@ -346,6 +346,9 @@ construct {
     decl:function sh:namespace "https://mermaid.org/ontomermaid/model/function/"^^xsd:anyURI ;
         sh:prefix "function" .
 
+    decl:gr sh:namespace "http://purl.org/goodrelations/v1#"^^xsd:anyURI ;
+        sh:prefix "gr" .
+
     decl:html sh:namespace "https://www.w3.org/html/model/def/"^^xsd:anyURI ;
         sh:prefix "html" .
 
@@ -400,12 +403,12 @@ construct {
         skos:prefLabel "Mermaid code"@en .
 
     list:IRILike a rdf:List ;
-        rdf:first _:n802c36125a914f3fbd0e09631a8d17d6b9 ;
+        rdf:first _:na7c6bbd178ab46e79a003486d35f2892b9 ;
         rdf:rest list:URILike .
 
     list:URILike a rdf:List ;
-        rdf:first _:n802c36125a914f3fbd0e09631a8d17d6b10 ;
-        rdf:rest _:n802c36125a914f3fbd0e09631a8d17d6b11 .
+        rdf:first _:na7c6bbd178ab46e79a003486d35f2892b10 ;
+        rdf:rest _:na7c6bbd178ab46e79a003486d35f2892b11 .
 
     parameter:IRILike a sh:Parameter ;
         sh:or list:IRILike ;
@@ -2440,6 +2443,7 @@ select $this {
             decl:doc,
             decl:foaf,
             decl:function,
+            decl:gr,
             decl:html,
             decl:mermaid,
             decl:org,
@@ -2458,22 +2462,22 @@ select $this {
             decl:xsd ;
         foaf:homepage "https://www.w3.org/community/mermaid/"^^xsd:anyURI .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b10 sh:datatype xsd:anyuri .
+    _:na7c6bbd178ab46e79a003486d35f2892b10 sh:datatype xsd:anyuri .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b11 rdf:first _:n802c36125a914f3fbd0e09631a8d17d6b12 ;
+    _:na7c6bbd178ab46e79a003486d35f2892b11 rdf:first _:na7c6bbd178ab46e79a003486d35f2892b12 ;
         rdf:rest () .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b12 sh:datatype xsd:string .
+    _:na7c6bbd178ab46e79a003486d35f2892b12 sh:datatype xsd:string .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b13 sh:datatype xsd:anyURI ;
+    _:na7c6bbd178ab46e79a003486d35f2892b13 sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
         sh:path parameter:IRILike .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b8 sh:datatype xsd:anyURI ;
+    _:na7c6bbd178ab46e79a003486d35f2892b8 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b9 sh:class rdfs:Resource .
+    _:na7c6bbd178ab46e79a003486d35f2892b9 sh:class rdfs:Resource .
 }
 
 {
@@ -2949,23 +2953,287 @@ select $this {
         rdfs:comment "A node expression that represents the current focus node."@en ;
         rdfs:isDefinedBy sh: .
 
-    doc1:55a0b8c7-c75a-4ad9-a357-680a1ef5d903 a html:Document ;
-        rdf:_1 doc1:0c314564-db97-4467-bbdc-cc6c0bcbb1fe ;
-        rdf:_2 doc1:accc25f0-83bd-4dad-8d0b-ffe59e0e2bff ;
-        prov:wasDerivedFrom <https://example.org/mermaid/id/-260645452958400980>,
+    doc1:70ada26a-939a-4fdd-bfa1-56796d451a59 a html:Document ;
+        rdf:_1 doc1:146bac5b-5d3d-4f28-a401-3aea166fd087 ;
+        rdf:_2 doc1:f37552ae-b268-4e9f-b365-784f40af749e ;
+        prov:wasDerivedFrom doc1:673465636251853738,
             mermaid: .
 
-    doc:00fba0e3-29a1-4567-a0c4-0ba46bbe0b1f a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLFunction,
+    doc:0adae0c1-281f-4fcc-99f4-419e52449564 a mermaid:Code ;
+        prov:wasDerivedFrom sh:annotationVarName,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationVarName --> xsd:string" .
+
+    doc:0ca67b7e-8eea-4f42-afa7-55f95b36d33c a mermaid:Code ;
+        prov:wasDerivedFrom sh:annotationValue,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationValue --> rdfs:Resource" .
+
+    doc:0cc82798-4fe8-4375-9c97-55c46e6d9d92 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLSelectExecutable,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
-""",
-            """http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
-""",
-            """http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
 """ .
 
-    doc:02c31361-c50b-49b2-947f-decb5cd43713 a mermaid:Code ;
+    doc:0ef6a778-fb0b-49c7-a1ef-dbdf478756a0 a mermaid:Code ;
+        prov:wasDerivedFrom sh:hasValue,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:hasValue --> rdfs:Resource" .
+
+    doc:11928992-07fb-4883-9f23-dd3af2fdd28f a mermaid:Code ;
+        prov:wasDerivedFrom sh:xone,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:xone --> rdf:List" .
+
+    doc:12e9d5bc-790f-4b6a-a986-7bb5fa6e31f0 a mermaid:Code ;
+        prov:wasDerivedFrom sh:shapesGraphWellFormed,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:shapesGraphWellFormed --> xsd:boolean" .
+
+    doc:13411076-2757-4343-983d-c3c86f407e6d a mermaid:Code ;
+        prov:wasDerivedFrom sh:AbstractResult,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:1409c811-7e19-4604-a158-fd7c7efe376c a mermaid:Code ;
+        prov:wasDerivedFrom sh:path,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:path --> rdfs:Resource" .
+
+    doc:15884390-2240-4ffa-966a-b8ec8cc88085 a mermaid:Code ;
+        prov:wasDerivedFrom sh:filterShape,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:filterShape --> http://www.w3.org/ns/shacl#Shape" .
+
+    doc:18506cc2-5272-45b6-9883-9dea1cf32d4c a mermaid:Code ;
+        prov:wasDerivedFrom sh:description,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:description --> rdfs:Resource" .
+
+    doc:18a3e72d-b59e-4594-abe7-75e7c2ca4169 a mermaid:Code ;
+        prov:wasDerivedFrom sh:union,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:union --> rdfs:Resource" .
+
+    doc:1a3b6f49-6e1d-4aaf-b508-c83e4b8b1aeb a mermaid:Code ;
+        prov:wasDerivedFrom sh:ValidationResult,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#ValidationResult((sh:ValidationResult)) -- subClassOf --> http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult))
+""" .
+
+    doc:1e3afc4c-efac-48b2-8323-5d08b27c0f5d a mermaid:Code ;
+        prov:wasDerivedFrom sh:minExclusive,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:minExclusive --> rdfs:Resource" .
+
+    doc:1ec85d89-76b9-49e2-abc7-0daf49a34012 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLAskExecutable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+""" .
+
+    doc:24fb9304-fa25-4bf4-b216-d05db9ffb0cd a mermaid:Code ;
+        prov:wasDerivedFrom sh:zeroOrOnePath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:zeroOrOnePath --> rdfs:Resource" .
+
+    doc:25859760-7b15-4c0c-b918-909ef607f237 a mermaid:Code ;
+        prov:wasDerivedFrom sh:predicate,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:predicate --> rdfs:Resource" .
+
+    doc:2c365b6e-4cce-4914-af28-c342a20de818 a mermaid:Code ;
+        prov:wasDerivedFrom sh:conforms,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:conforms --> xsd:boolean" .
+
+    doc:2cbcb101-9da7-4424-9066-7086d8b9e197 a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSLibrary,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:2e8bef0c-24bc-4e4f-882a-62b283779258 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Validator,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Validator((sh:Validator)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:303d5da0-e208-4cbc-982a-d9e94798a61a a mermaid:Code ;
+        prov:wasDerivedFrom sh:subject,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:subject --> rdfs:Resource" .
+
+    doc:30a41569-f8a7-419b-a00f-86df7efbf832 a mermaid:Code ;
+        prov:wasDerivedFrom sh:validator,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:validator --> http://www.w3.org/ns/shacl#Validator" .
+
+    doc:30e78a02-414f-4214-a6ad-a0a3085c0b23 a mermaid:Code ;
+        prov:wasDerivedFrom sh:js,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:js --> http://www.w3.org/ns/shacl#JSConstraint" .
+
+    doc:325cd756-80f9-4605-b7b9-4227aca13c3f a mermaid:Code ;
+        prov:wasDerivedFrom sh:PropertyGroup,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyGroup((sh:PropertyGroup)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:331dc123-6ce7-4de3-b41a-5a7bd6530562 a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSExecutable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:335c9346-f822-4e1b-8a87-05ae03c1acbf a mermaid:Code ;
+        prov:wasDerivedFrom sh:alternativePath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:alternativePath --> rdf:List" .
+
+    doc:336abf49-2ae4-4a3a-8c76-68f1be569f5e a mermaid:Code ;
+        prov:wasDerivedFrom sh:ResultAnnotation,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:340546b4-9d1c-4b69-9d85-c2c5ab889f73 a mermaid:Code ;
+        prov:wasDerivedFrom sh:uniqueLang,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:uniqueLang --> xsd:boolean" .
+
+    doc:35429e55-5585-4d85-88b7-cc1a5b68e20c a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSValidator,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""",
+            """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
+""" .
+
+    doc:3639b014-b308-4109-b67f-9dbcdbc8282e a mermaid:Code ;
+        prov:wasDerivedFrom sh:shapesGraph,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "owl:Ontology -- sh:shapesGraph --> owl:Ontology" .
+
+    doc:3b01357d-cf14-4257-aecf-a75fa6f3b0ce a mermaid:Code ;
+        prov:wasDerivedFrom sh:parameter,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Parameterizable -- sh:parameter --> http://www.w3.org/ns/shacl#Parameter" .
+
+    doc:3c2797fe-41ef-4d14-8bbc-de6b7d956d10 a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxInclusive,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:maxInclusive --> rdfs:Resource" .
+
+    doc:3dfd006b-0f07-4915-876a-b42dde6fef77 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Function,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Function((sh:Function)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+""" .
+
+    doc:40483123-1072-4b07-959c-0171e56fb781 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLConstraint,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLConstraint((sh:SPARQLConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+""" .
+
+    doc:40f66723-8fab-484f-b3a6-19c7708f51e9 a mermaid:Code ;
+        prov:wasDerivedFrom sh:detail,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:detail --> http://www.w3.org/ns/shacl#AbstractResult" .
+
+    doc:42beb751-5331-467f-8768-8f6b15d0940c a mermaid:Code ;
+        prov:wasDerivedFrom sh:prefix,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:prefix --> xsd:string" .
+
+    doc:438caae7-3654-48f2-a520-4fe0795ce017 a mermaid:Code ;
+        prov:wasDerivedFrom sh:focusNode,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:focusNode --> rdfs:Resource" .
+
+    doc:466c4849-de2c-4d29-a5d7-1cfb6ba1c9a5 a mermaid:Code ;
+        prov:wasDerivedFrom sh:resultMessage,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultMessage --> rdfs:Resource" .
+
+    doc:49975328-c5c4-4305-9ec7-bed5f0a6bf53 a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetObjectsOf,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetObjectsOf --> rdf:Property" .
+
+    doc:49e4f753-0524-4bbb-a286-fd237d8862ef a mermaid:Code ;
+        prov:wasDerivedFrom sh:entailment,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "owl:Ontology -- sh:entailment --> rdfs:Resource" .
+
+    doc:4fc1a5bd-41f8-4091-8c97-5ce307ac6c86 a mermaid:Code ;
+        prov:wasDerivedFrom sh:ignoredProperties,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:ignoredProperties --> rdf:List" .
+
+    doc:5284cd8b-606d-4d05-8217-1f7413029b38 a mermaid:Code ;
+        prov:wasDerivedFrom sh:order,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:order --> rdfs:Resource" .
+
+    doc:542c483a-383b-48de-9a67-2e60f5ca7db6 a mermaid:Code ;
+        prov:wasDerivedFrom sh:closed,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:closed --> xsd:boolean" .
+
+    doc:5543659c-c092-4d34-b971-afc155b3a6dd a mermaid:Code ;
+        prov:wasDerivedFrom sh:labelTemplate,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Parameterizable -- sh:labelTemplate --> rdfs:Resource" .
+
+    doc:5a35281b-534f-4b98-80f5-408901ab3250 a mermaid:Code ;
+        prov:wasDerivedFrom sh:deactivated,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:deactivated --> xsd:boolean" .
+
+    doc:5cd84d3b-eda0-4662-9e65-d5ddace8a405 a mermaid:Code ;
+        prov:wasDerivedFrom sh:languageIn,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:languageIn --> rdf:List" .
+
+    doc:610abfd9-7e8c-4653-a1e3-b6c3a66ec2d8 a mermaid:Code ;
+        prov:wasDerivedFrom sh:resultAnnotation,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectValidator -- sh:resultAnnotation --> http://www.w3.org/ns/shacl#ResultAnnotation" .
+
+    doc:653062ce-a822-448c-a800-643cb0264b13 a mermaid:Code ;
+        prov:wasDerivedFrom sh:returnType,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Function -- sh:returnType --> rdfs:Class" .
+
+    doc:66d44bb8-cb7b-4569-bc08-46aa46d9fdb2 a mermaid:Code ;
+        prov:wasDerivedFrom sh:namespace,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:namespace --> xsd:anyURI" .
+
+    doc:67637adc-f649-47f7-87e8-3ea8ad4136c1 a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxLength,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:maxLength --> xsd:integer" .
+
+    doc:6a2d7b34-d4af-4a2d-a9eb-de76a00564b1 a mermaid:Code ;
+        prov:wasDerivedFrom sh:minInclusive,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:minInclusive --> rdfs:Resource" .
+
+    doc:6a8e9691-068a-4bb7-bcce-ede1bb6f395b a mermaid:Code ;
+        prov:wasDerivedFrom sh:object,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:object --> rdfs:Resource" .
+
+    doc:6a92f3d7-4ff1-4605-9297-6fcec10d2b8e a mermaid:Code ;
+        prov:wasDerivedFrom sh:jsFunctionName,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#JSExecutable -- sh:jsFunctionName --> xsd:string" .
+
+    doc:702f134a-de97-4e5c-8ce7-f7c3ad257594 a mermaid:Code ;
         prov:wasDerivedFrom sh:JSRule,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
@@ -2973,18 +3241,41 @@ select $this {
             """http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
 """ .
 
-    doc:040fd483-1411-42f4-a343-49b564915609 a mermaid:Code ;
-        prov:wasDerivedFrom sh:resultPath,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultPath --> rdfs:Resource" .
-
-    doc:09306294-416e-4aff-811b-dc60e3b65fb0 a mermaid:Code ;
-        prov:wasDerivedFrom sh:PropertyShape,
+    doc:709d0ca2-381d-4852-939c-f13a24f3e3e6 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLSelectValidator,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+""",
+            """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
 """ .
 
-    doc:0a53742c-0649-4f0e-8b4b-c110d5ba81c2 a mermaid:Code ;
+    doc:71cb295f-c5d6-4dcc-a576-3f33fa8e7a1f a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLConstructExecutable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+""" .
+
+    doc:723a5b06-cd4a-462e-9e09-c69c5631cd8a a mermaid:Code ;
+        prov:wasDerivedFrom sh:zeroOrMorePath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:zeroOrMorePath --> rdfs:Resource" .
+
+    doc:74b9d87c-2009-47d9-9029-19f699b70a4a a mermaid:Code ;
+        prov:wasDerivedFrom sh:pattern,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:pattern --> xsd:string" .
+
+    doc:74e2d5fb-3028-4b07-a328-eb6fcab44df2 a mermaid:Code ;
+        prov:wasDerivedFrom sh:sparql,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:sparql --> http://www.w3.org/ns/shacl#SPARQLConstraint" .
+
+    doc:75cd33c6-8efa-40a3-a343-6fe02f6fafa4 a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedMinCount,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedMinCount --> xsd:integer" .
+
+    doc:76f005de-2d0a-42f1-913a-02d33d16f57f a mermaid:Code ;
         prov:wasDerivedFrom sh:SPARQLAskValidator,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
@@ -2992,66 +3283,13 @@ select $this {
             """http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
 """ .
 
-    doc:0bd52c0f-ac9b-4d86-bc1c-367f76815983 a mermaid:Code ;
-        prov:wasDerivedFrom sh:resultAnnotation,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectValidator -- sh:resultAnnotation --> http://www.w3.org/ns/shacl#ResultAnnotation" .
-
-    doc:0cf36938-9781-40db-8104-95a429d43bf3 a mermaid:Code ;
-        prov:wasDerivedFrom sh:targetObjectsOf,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetObjectsOf --> rdf:Property" .
-
-    doc:105638fc-fba2-4672-9ce6-e802a1ee2702 a mermaid:Code ;
-        prov:wasDerivedFrom sh:union,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:union --> rdfs:Resource" .
-
-    doc:130f264b-a545-4142-b8fb-b989c4bd9c7f a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLSelectExecutable,
+    doc:781be698-5c40-49f8-b9e4-b4f1b575503c a mermaid:Code ;
+        prov:wasDerivedFrom sh:ConstraintComponent,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+        mermaid:fragment """http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
 """ .
 
-    doc:169d6446-84b0-4ebf-8aae-4bbe67637cf5 a mermaid:Code ;
-        prov:wasDerivedFrom sh:Rule,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Rule((sh:Rule)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:16abce5d-bdc1-460f-8663-aa29a39cd6f9 a mermaid:Code ;
-        prov:wasDerivedFrom sh:PropertyGroup,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyGroup((sh:PropertyGroup)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:16f98276-b4e4-43e0-8afe-9e81e240776b a mermaid:Code ;
-        prov:wasDerivedFrom sh:sourceConstraint,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraint --> rdfs:Resource" .
-
-    doc:18f0b11b-ee37-498a-b75a-2e9d39c8783d a mermaid:Code ;
-        prov:wasDerivedFrom sh:entailment,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "owl:Ontology -- sh:entailment --> rdfs:Resource" .
-
-    doc:1939057d-6dae-48a0-8857-8d5b27f3825e a mermaid:Code ;
-        prov:wasDerivedFrom sh:PrefixDeclaration,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:1ea4fed2-2204-41b9-a3c7-2aca35c223eb a mermaid:Code ;
-        prov:wasDerivedFrom sh:jsFunctionName,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#JSExecutable -- sh:jsFunctionName --> xsd:string" .
-
-    doc:2055ce9a-a7d2-4cbc-9b07-f9396ede7da4 a mermaid:Code ;
-        prov:wasDerivedFrom sh:lessThan,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:lessThan --> rdf:Property" .
-
-    doc:22b1050e-91cf-4235-a6ca-d24e6da0765f a mermaid:Code ;
+    doc:7914fdd5-35be-4c65-a5e5-6be481c4c346 a mermaid:Code ;
         prov:wasDerivedFrom sh:SPARQLTarget,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
@@ -3061,69 +3299,402 @@ select $this {
             """http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
 """ .
 
-    doc:239b646f-bf12-416f-81ce-9f3654ae3a20 a mermaid:Code ;
-        prov:wasDerivedFrom sh:qualifiedMinCount,
+    doc:7c0d9047-4aa5-4afb-a445-d302fd99bf87 a mermaid:Code ;
+        prov:wasDerivedFrom sh:jsLibraryURL,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedMinCount --> xsd:integer" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#JSLibrary -- sh:jsLibraryURL --> xsd:anyURI" .
 
-    doc:24cf063e-e869-4ba9-8ce2-13688c57ad89 a mermaid:Code ;
-        prov:wasDerivedFrom sh:declare,
+    doc:81497de5-2c9a-4d64-a638-9b7c02b151fd a mermaid:Code ;
+        prov:wasDerivedFrom sh:flags,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "owl:Ontology -- sh:declare --> http://www.w3.org/ns/shacl#PrefixDeclaration" .
+        mermaid:fragment "rdfs:Resource -- sh:flags --> xsd:string" .
 
-    doc:258d0ac6-64ef-47a2-9635-8b81337f151e a mermaid:Code ;
-        prov:wasDerivedFrom sh:node,
+    doc:834bff33-84a9-498e-b995-f4ca403fbaa8 a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetNode,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:node --> http://www.w3.org/ns/shacl#NodeShape" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetNode --> rdfs:Resource" .
 
-    doc:25f39bfe-b497-45b7-8a58-c3e257facf95 a mermaid:Code ;
-        prov:wasDerivedFrom sh:defaultValue,
+    doc:83e1b8ba-ed43-44cd-83ea-3a356d30623c a mermaid:Code ;
+        prov:wasDerivedFrom sh:minCount,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:defaultValue --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- sh:minCount --> xsd:integer" .
 
-    doc:284f6923-0d93-43c2-be58-839005b30317 a mermaid:Code ;
-        prov:wasDerivedFrom sh:nodes,
+    doc:842fd32e-ada3-4dc1-8507-b6220c130c21 a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedMaxCount,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:nodes --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedMaxCount --> xsd:integer" .
 
-    doc:2925b5c8-f699-438a-918a-f9185db4d9a4 a mermaid:Code ;
-        prov:wasDerivedFrom sh:inversePath,
+    doc:8784097f-d6b4-4f52-8d8f-43d9310eacc7 a mermaid:Code ;
+        prov:wasDerivedFrom sh:intersection,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:inversePath --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- sh:intersection --> rdfs:Resource" .
 
-    doc:29b6ce3c-77cf-45bb-84e2-9b9975ba880a a mermaid:Code ;
-        prov:wasDerivedFrom sh:minExclusive,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:minExclusive --> rdfs:Resource" .
-
-    doc:2ee4d130-6dc0-467b-9c3c-889f548ba191 a mermaid:Code ;
-        prov:wasDerivedFrom sh:detail,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:detail --> http://www.w3.org/ns/shacl#AbstractResult" .
-
-    doc:3679316f-46ee-4417-b752-f9c75f49e235 a mermaid:Code ;
-        prov:wasDerivedFrom sh:Shape,
+    doc:8c88ed6b-c2d7-45b4-8ea6-a79af3c16f74 a mermaid:Code ;
+        prov:wasDerivedFrom sh:TargetType,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+        mermaid:fragment """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+""",
+            """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
 """ .
 
-    doc:3745655d-b710-4cd7-910f-2b975892f528 a mermaid:Code ;
+    doc:8d3cb865-bbfa-44d8-82a9-fe6d0be8e26a a mermaid:Code ;
+        prov:wasDerivedFrom sh:target,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:target --> http://www.w3.org/ns/shacl#Target" .
+
+    doc:8e2f7e08-6815-4d18-8ee0-aa1a3b484133 a mermaid:Code ;
         prov:wasDerivedFrom sh:result,
             shp:Serializable_RDF_Property ;
         mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:result --> http://www.w3.org/ns/shacl#ValidationResult" .
 
-    doc:3798092c-697f-4e11-a4e3-1e1605070c3f a mermaid:Code ;
-        prov:wasDerivedFrom sh:name,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:name --> rdfs:Resource" .
+    doc:8f519f8b-351b-4831-a81b-ab0ad6501e57 a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSConstraint,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSConstraint((sh:JSConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""" .
 
-    doc:37d74a2f-56cf-4a0d-aabd-47efce70f807 a mermaid:Code ;
+    doc:8f72f793-6a4f-45f6-a754-fc7494b8c56b a mermaid:Code ;
+        prov:wasDerivedFrom sh:suggestedShapesGraph,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "owl:Ontology -- sh:suggestedShapesGraph --> owl:Ontology" .
+
+    doc:8fb8edcf-5fb6-490f-8105-a5d35ccb9421 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Parameterizable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:906c9a0c-efb3-493e-ab44-8d709ff0a573 a mermaid:Code ;
+        prov:wasDerivedFrom sh:nodeValidator,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:nodeValidator --> http://www.w3.org/ns/shacl#Validator" .
+
+    doc:90740690-e856-4b6c-936c-1cddfb78e5ed a mermaid:Code ;
+        prov:wasDerivedFrom sh:resultSeverity,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultSeverity --> http://www.w3.org/ns/shacl#Severity" .
+
+    doc:937008e7-ff27-4cc0-8c4e-317d8c13f8b9 a mermaid:Code ;
+        prov:wasDerivedFrom sh:in,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:in --> rdf:List" .
+
+    doc:938e3fce-4625-4b36-99b5-39a3c082ad0a a mermaid:Code ;
         prov:wasDerivedFrom sh:NodeShape,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/shacl#NodeShape((sh:NodeShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
 """ .
 
-    doc:3814aed5-7391-4b52-ba85-74a599dec665 a mermaid:Code ;
+    doc:93c11cce-07cb-4da6-959b-15f9a3215adf a mermaid:Code ;
+        prov:wasDerivedFrom sh:minLength,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:minLength --> xsd:integer" .
+
+    doc:95664b66-d15b-43a1-8c26-2d4acd91859a a mermaid:Code ;
+        prov:wasDerivedFrom sh:name,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:name --> rdfs:Resource" .
+
+    doc:96755740-e8c5-4b71-bfa3-036e97772d5a a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSTarget,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""",
+            """http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
+""" .
+
+    doc:98390975-ed4c-41e1-a4cf-17d89474d14f a mermaid:Code ;
+        prov:wasDerivedFrom sh:rule,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:rule --> http://www.w3.org/ns/shacl#Rule" .
+
+    doc:9b7c0148-7b83-4872-b9e8-d4edf5936194 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLUpdateExecutable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLUpdateExecutable((sh:SPARQLUpdateExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+""" .
+
+    doc:9cdef89d-03e8-4aad-8cc1-517ca133166b a mermaid:Code ;
+        prov:wasDerivedFrom sh:lessThanOrEquals,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:lessThanOrEquals --> rdf:Property" .
+
+    doc:9d42794b-98ba-4d26-baf1-a75ebc19e019 a mermaid:Code ;
+        prov:wasDerivedFrom sh:disjoint,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:disjoint --> rdf:Property" .
+
+    doc:9e0746c9-87f2-4826-b52e-7b64dfaaef58 a mermaid:Code ;
+        prov:wasDerivedFrom sh:update,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLUpdateExecutable -- sh:update --> xsd:string" .
+
+    doc:9ec25677-66a5-46b7-91ef-c4f76852cce3 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLExecutable,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:9fadc817-56d7-4c40-8fac-d74c68a8efce a mermaid:Code ;
+        prov:wasDerivedFrom sh:nodes,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:nodes --> rdfs:Resource" .
+
+    doc:a0bacbc4-57a6-48e0-b9b0-7b0f33d43099 a mermaid:Code ;
+        prov:wasDerivedFrom sh:value,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:value --> rdfs:Resource" .
+
+    doc:a39e8314-9fb3-44d2-9ab9-5a2ceb7e8dab a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSFunction,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
+""",
+            """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""" .
+
+    doc:a4f22562-b7bb-498e-9654-742d9aa02ee7 a mermaid:Code ;
+        prov:wasDerivedFrom sh:oneOrMorePath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:oneOrMorePath --> rdfs:Resource" .
+
+    doc:a6531e00-965b-4e5e-939f-c7ce13397476 a mermaid:Code ;
+        prov:wasDerivedFrom sh:PropertyShape,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
+""" .
+
+    doc:a7956fc3-9465-46a6-944f-35a16103a80a a mermaid:Code ;
+        prov:wasDerivedFrom sh:NodeKind,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:a960624a-66ef-4291-ac34-5298cadc595f a mermaid:Code ;
+        prov:wasDerivedFrom sh:resultPath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultPath --> rdfs:Resource" .
+
+    doc:aa6416b3-6456-41a0-b48c-515a5f3c9130 a mermaid:Code ;
+        prov:wasDerivedFrom sh:prefixes,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLExecutable -- sh:prefixes --> owl:Ontology" .
+
+    doc:b2d38e7e-2fe7-490d-9dd1-2e6900dc05e3 a mermaid:Code ;
+        prov:wasDerivedFrom sh:equals,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:equals --> rdf:Property" .
+
+    doc:b3d71e20-d2d6-4a74-8308-b74a6d9304ba a mermaid:Code ;
+        prov:wasDerivedFrom sh:sourceShape,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceShape --> http://www.w3.org/ns/shacl#Shape" .
+
+    doc:b59b1c15-223d-450d-ba88-15e8d38a97b0 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Rule,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Rule((sh:Rule)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:b7ef1b1b-0825-47f7-bb7d-bd1115a1c20f a mermaid:Code ;
+        prov:wasDerivedFrom sh:Parameter,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Parameter((sh:Parameter)) -- subClassOf --> http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
+""" .
+
+    doc:b98c1e0b-b8f8-4a81-b989-404f03e121ec a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxExclusive,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:maxExclusive --> rdfs:Resource" .
+
+    doc:ba3dfb6f-812f-450e-8756-92f99abd8a1b a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedValueShape,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShape --> http://www.w3.org/ns/shacl#Shape" .
+
+    doc:bc3b2b9b-1f62-4b81-beb7-f590a7198862 a mermaid:Code ;
+        prov:wasDerivedFrom sh:sourceConstraint,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraint --> rdfs:Resource" .
+
+    doc:bd7533e4-bda2-44a3-9e63-7bc116cd407b a mermaid:Code ;
+        prov:wasDerivedFrom sh:defaultValue,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:defaultValue --> rdfs:Resource" .
+
+    doc:c14eaf83-6d62-4545-ad17-0f2320b28683 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Shape,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:c2aac876-4916-4c7d-9adc-00dabaf081b7 a mermaid:Code ;
+        prov:wasDerivedFrom sh:annotationProperty,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationProperty --> rdf:Property" .
+
+    doc:c5c9b0a2-6950-449c-919a-dc62e7b32470 a mermaid:Code ;
+        prov:wasDerivedFrom sh:JSTargetType,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+""",
+            """http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
+""" .
+
+    doc:c797f0e9-390c-447d-bc9c-fbfe93c11a24 a mermaid:Code ;
+        prov:wasDerivedFrom sh:construct,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLConstructExecutable -- sh:construct --> xsd:string" .
+
+    doc:c84c68ba-e2bb-4b2d-88c3-61d6bf01ffd1 a mermaid:Code ;
+        prov:wasDerivedFrom sh:PrefixDeclaration,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:c87d470c-573c-4b7f-a3f5-8774ecc30936 a mermaid:Code ;
+        prov:wasDerivedFrom sh:class,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:class --> rdfs:Class" .
+
+    doc:c8de66d4-0bb7-4db3-81ef-4dcf8a249464 a mermaid:Code ;
+        prov:wasDerivedFrom sh:nodeKind,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:nodeKind --> http://www.w3.org/ns/shacl#NodeKind" .
+
+    doc:cacae8ea-db2e-4351-90f9-347800a68dd9 a mermaid:Code ;
+        prov:wasDerivedFrom sh:propertyValidator,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:propertyValidator --> http://www.w3.org/ns/shacl#Validator" .
+
+    doc:cbee560d-b1c3-4f96-b390-83d2553614a4 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLFunction,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
+""",
+            """http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
+""",
+            """http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+""" .
+
+    doc:cc234d48-46ab-4452-8bc9-bc80d3c2b2cc a mermaid:Code ;
+        prov:wasDerivedFrom sh:message,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:message --> rdfs:Resource" .
+
+    doc:cc2f788a-fa73-47e4-820a-130902bb8fb2 a mermaid:Code ;
+        prov:wasDerivedFrom sh:sourceConstraintComponent,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraintComponent --> http://www.w3.org/ns/shacl#ConstraintComponent" .
+
+    doc:cdedea47-953d-4353-aa2e-5e2b91bc3837 a mermaid:Code ;
+        prov:wasDerivedFrom sh:qualifiedValueShapesDisjoint,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShapesDisjoint --> xsd:boolean" .
+
+    doc:d04b641a-e6b1-4279-ac18-2a21d316020d a mermaid:Code ;
+        prov:wasDerivedFrom sh:condition,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Rule -- sh:condition --> http://www.w3.org/ns/shacl#Shape" .
+
+    doc:d0ad3508-facb-467f-a518-c9a64207e1b4 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Severity,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Severity((sh:Severity)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:d0eac674-b6ee-4cc5-9db5-05af55d9cb94 a mermaid:Code ;
+        prov:wasDerivedFrom sh:jsLibrary,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:jsLibrary --> http://www.w3.org/ns/shacl#JSLibrary" .
+
+    doc:d29ed423-841d-4df1-a4c4-92cddd411c2d a mermaid:Code ;
+        prov:wasDerivedFrom sh:select,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectExecutable -- sh:select --> xsd:string" .
+
+    doc:d6ea9ef4-10ed-44c9-9cc2-35824d39bb55 a mermaid:Code ;
+        prov:wasDerivedFrom sh:and,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:and --> rdf:List" .
+
+    doc:d72e42fe-c996-4e2f-a068-e2e0cfa8836b a mermaid:Code ;
+        prov:wasDerivedFrom sh:node,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:node --> http://www.w3.org/ns/shacl#NodeShape" .
+
+    doc:d8b6f20f-5cbc-49e6-bd58-cb1caf2ff198 a mermaid:Code ;
+        prov:wasDerivedFrom sh:SPARQLRule,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
+""",
+            """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable))
+""" .
+
+    doc:da11bf5d-071a-4b56-b7b7-7292f3d889b1 a mermaid:Code ;
+        prov:wasDerivedFrom sh:severity,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:severity --> http://www.w3.org/ns/shacl#Severity" .
+
+    doc:da9961bb-0d81-45d9-8fa6-b15c47e15cdb a mermaid:Code ;
+        prov:wasDerivedFrom sh:lessThan,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:lessThan --> rdf:Property" .
+
+    doc:db125e49-1ef3-4ed4-82d4-1195da997f3e a mermaid:Code ;
+        prov:wasDerivedFrom sh:datatype,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:datatype --> rdfs:Datatype" .
+
+    doc:db424696-f5cc-4734-a2dc-f11dcd0ca1f5 a mermaid:Code ;
+        prov:wasDerivedFrom sh:group,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:group --> http://www.w3.org/ns/shacl#PropertyGroup" .
+
+    doc:ddb756b4-139f-40ce-a0b1-a134e940a1f2 a mermaid:Code ;
+        prov:wasDerivedFrom sh:inversePath,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:inversePath --> rdfs:Resource" .
+
+    doc:df3bd456-96ed-4750-aef2-e8eff0efbf2c a mermaid:Code ;
+        prov:wasDerivedFrom sh:TripleRule,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
+""" .
+
+    doc:e0bbddf1-8ff3-4664-902a-6c594c2db1f9 a mermaid:Code ;
+        prov:wasDerivedFrom sh:optional,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Parameter -- sh:optional --> xsd:boolean" .
+
+    doc:e48d0584-8797-474f-b820-01d3f41f3d43 a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetSubjectsOf,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetSubjectsOf --> rdf:Property" .
+
+    doc:e5c1d301-f19c-4702-8557-b70ab524f997 a mermaid:Code ;
+        prov:wasDerivedFrom sh:Target,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#Target((sh:Target)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:e621d84e-57c2-43ef-8a0e-c041944ff188 a mermaid:Code ;
+        prov:wasDerivedFrom sh:expression,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- sh:expression --> rdfs:Resource" .
+
+    doc:e8a40c01-ed61-4782-b5a3-510c57accac7 a mermaid:Code ;
+        prov:wasDerivedFrom sh:targetClass,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetClass --> rdfs:Class" .
+
+    doc:eb55e8ec-4d75-46f1-bdfd-1a1d7702f2e3 a mermaid:Code ;
+        prov:wasDerivedFrom sh:ValidationReport,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/shacl#ValidationReport((sh:ValidationReport)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+""" .
+
+    doc:ec8ba6cf-2ccf-4fe6-a146-b7448720f982 a mermaid:Code ;
         prov:wasDerivedFrom sh:SPARQLTargetType,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
@@ -3133,602 +3704,35 @@ select $this {
             """http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
 """ .
 
-    doc:3bbd6cd8-90fc-485b-8854-36f2cd6ba1f1 a mermaid:Code ;
-        prov:wasDerivedFrom sh:filterShape,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:filterShape --> http://www.w3.org/ns/shacl#Shape" .
-
-    doc:3cadc889-43e8-46c2-bb48-cc35cb6323ec a mermaid:Code ;
-        prov:wasDerivedFrom sh:Severity,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Severity((sh:Severity)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:3e1891c1-8e82-48c6-919d-09b85b064b20 a mermaid:Code ;
-        prov:wasDerivedFrom sh:not,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:not --> http://www.w3.org/ns/shacl#Shape" .
-
-    doc:3eb45ef5-00a7-410a-8b38-5a532357ca4e a mermaid:Code ;
-        prov:wasDerivedFrom sh:Parameterizable,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:4244e4ae-3a30-4181-92d1-9ee6a9b2ba03 a mermaid:Code ;
-        prov:wasDerivedFrom sh:oneOrMorePath,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:oneOrMorePath --> rdfs:Resource" .
-
-    doc:45eabd5b-df91-46b2-a328-ab46cff0cae9 a mermaid:Code ;
-        prov:wasDerivedFrom sh:optional,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Parameter -- sh:optional --> xsd:boolean" .
-
-    doc:468c240e-6965-41c0-8566-a732ee7c6c4c a mermaid:Code ;
-        prov:wasDerivedFrom sh:annotationProperty,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationProperty --> rdf:Property" .
-
-    doc:47aa6213-b513-40e2-b3a6-31bd9cdc65d0 a mermaid:Code ;
-        prov:wasDerivedFrom sh:flags,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:flags --> xsd:string" .
-
-    doc:4e1fe698-dda8-4c8d-b95b-c4c04813818b a mermaid:Code ;
-        prov:wasDerivedFrom sh:validator,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:validator --> http://www.w3.org/ns/shacl#Validator" .
-
-    doc:4e8a964d-98c5-4b07-9d9c-94df5898593b a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLRule,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
-""",
-            """http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable))
-""" .
-
-    doc:51361ec6-00ac-4128-a9b8-78ac94c81b1c a mermaid:Code ;
-        prov:wasDerivedFrom sh:sourceConstraintComponent,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraintComponent --> http://www.w3.org/ns/shacl#ConstraintComponent" .
-
-    doc:531b696d-3cbe-45d4-a7f8-08ab00de998d a mermaid:Code ;
-        prov:wasDerivedFrom sh:nodeValidator,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:nodeValidator --> http://www.w3.org/ns/shacl#Validator" .
-
-    doc:55b01e4c-c488-482a-b518-fd254a30a73e a mermaid:Code ;
-        prov:wasDerivedFrom sh:alternativePath,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:alternativePath --> rdf:List" .
-
-    doc:565f471c-0110-416c-8c9f-a23616d8822d a mermaid:Code ;
-        prov:wasDerivedFrom sh:sourceShape,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceShape --> http://www.w3.org/ns/shacl#Shape" .
-
-    doc:56dab81a-52a5-4fa1-a76f-e7473044f143 a mermaid:Code ;
-        prov:wasDerivedFrom sh:deactivated,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:deactivated --> xsd:boolean" .
-
-    doc:58e00bc5-52e5-45d3-bafc-7567110062f1 a mermaid:Code ;
-        prov:wasDerivedFrom sh:NodeKind,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:5a7509d3-982a-474a-a589-78f1f7b5a9bb a mermaid:Code ;
-        prov:wasDerivedFrom sh:maxCount,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:maxCount --> xsd:integer" .
-
-    doc:5c02bad2-ef58-43b4-bf2d-de63e0ec5f89 a mermaid:Code ;
-        prov:wasDerivedFrom sh:pattern,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:pattern --> xsd:string" .
-
-    doc:5cb56b8e-39da-421c-97e8-8032ee2d1353 a mermaid:Code ;
-        prov:wasDerivedFrom sh:minLength,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:minLength --> xsd:integer" .
-
-    doc:5d71a6f2-7efa-454e-8e42-c13fb8ea4c3a a mermaid:Code ;
-        prov:wasDerivedFrom sh:prefix,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:prefix --> xsd:string" .
-
-    doc:60a31b37-7eea-4168-8f2a-d9a111f9dbf8 a mermaid:Code ;
-        prov:wasDerivedFrom sh:path,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:path --> rdfs:Resource" .
-
-    doc:6231048a-30bb-4b18-8ae4-1f56955ddb6a a mermaid:Code ;
-        prov:wasDerivedFrom sh:TargetType,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
-""",
-            """http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
-""" .
-
-    doc:63433af1-885d-4eb4-8d90-d34161241aea a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLExecutable,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:634a962c-0883-4264-8f8e-83732fec0d7d a mermaid:Code ;
-        prov:wasDerivedFrom sh:qualifiedValueShape,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShape --> http://www.w3.org/ns/shacl#Shape" .
-
-    doc:646d0a5d-89fe-49a5-95fc-75d2c108a4b8 a mermaid:Code ;
-        prov:wasDerivedFrom sh:xone,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:xone --> rdf:List" .
-
-    doc:649f5c2a-d4da-4458-aa34-b4c6cdba4d42 a mermaid:Code ;
-        prov:wasDerivedFrom sh:object,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:object --> rdfs:Resource" .
-
-    doc:64b8f5fb-715a-4808-82c3-e5571ed74913 a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSFunction,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
-""",
-            """http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""" .
-
-    doc:66633e67-66d3-4389-bd46-7cb6e12a73ff a mermaid:Code ;
-        prov:wasDerivedFrom sh:predicate,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:predicate --> rdfs:Resource" .
-
-    doc:690ee740-9b6d-4471-9deb-84b5c97df585 a mermaid:Code ;
-        prov:wasDerivedFrom sh:Validator,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Validator((sh:Validator)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:6a4e634c-8ff3-4d6f-869c-ae83727d14d3 a mermaid:Code ;
-        prov:wasDerivedFrom sh:condition,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Rule -- sh:condition --> http://www.w3.org/ns/shacl#Shape" .
-
-    doc:6f9f64d4-69ee-43f2-85b3-bbfde29c51aa a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSTarget,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""",
-            """http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
-""" .
-
-    doc:704312c1-009c-4bd4-a1f4-e2ba858b6480 a mermaid:Code ;
-        prov:wasDerivedFrom sh:labelTemplate,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Parameterizable -- sh:labelTemplate --> rdfs:Resource" .
-
-    doc:714d3b41-4887-44f7-ad3f-272c29d5205f a mermaid:Code ;
-        prov:wasDerivedFrom sh:shapesGraphWellFormed,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:shapesGraphWellFormed --> xsd:boolean" .
-
-    doc:71bacccf-16cc-4bb2-9f58-93c4d076675d a mermaid:Code ;
-        prov:wasDerivedFrom sh:languageIn,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:languageIn --> rdf:List" .
-
-    doc:72903fcb-a2dd-4b4e-a25d-42098fca7b5d a mermaid:Code ;
-        prov:wasDerivedFrom sh:AbstractResult,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:73f7477b-0e2c-4ea3-8fb8-b1e9593c48bc a mermaid:Code ;
-        prov:wasDerivedFrom sh:ValidationReport,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#ValidationReport((sh:ValidationReport)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:745e3e7e-6894-4bdf-86aa-ac8c8f7872fe a mermaid:Code ;
-        prov:wasDerivedFrom sh:maxExclusive,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:maxExclusive --> rdfs:Resource" .
-
-    doc:76767d7f-1cc3-42c7-8de9-cbd031b0189c a mermaid:Code ;
-        prov:wasDerivedFrom sh:minInclusive,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:minInclusive --> rdfs:Resource" .
-
-    doc:7902415b-0858-445e-85ad-99acec830133 a mermaid:Code ;
-        prov:wasDerivedFrom sh:equals,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:equals --> rdf:Property" .
-
-    doc:79778743-3f09-49b7-9118-bdabee90a164 a mermaid:Code ;
-        prov:wasDerivedFrom sh:maxLength,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:maxLength --> xsd:integer" .
-
-    doc:7d77b34c-4fde-47b7-b432-749498ae6cc2 a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLSelectValidator,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
-""",
-            """http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
-""" .
-
-    doc:7e265211-9ba4-4a1c-8500-413b11632eda a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSConstraint,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSConstraint((sh:JSConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""" .
-
-    doc:7e3a18e3-22fb-41d3-98b3-a293ce84472f a mermaid:Code ;
-        prov:wasDerivedFrom sh:expression,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:expression --> rdfs:Resource" .
-
-    doc:7eb9930b-4355-4a51-b52e-74784ceb1fc3 a mermaid:Code ;
-        prov:wasDerivedFrom sh:zeroOrOnePath,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:zeroOrOnePath --> rdfs:Resource" .
-
-    doc:82a34838-d651-450b-8bbb-5f8edba95e29 a mermaid:Code ;
-        prov:wasDerivedFrom sh:ask,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLAskExecutable -- sh:ask --> xsd:string" .
-
-    doc:8571b639-6b85-410c-9410-f7c3aa1c1ef1 a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLAskExecutable,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
-""" .
-
-    doc:87137571-8049-402b-938c-b9d51eb56ae3 a mermaid:Code ;
-        prov:wasDerivedFrom sh:TripleRule,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
-""" .
-
-    doc:8885cbc9-8e77-4a71-be99-b1a2b38774e0 a mermaid:Code ;
-        prov:wasDerivedFrom sh:annotationValue,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationValue --> rdfs:Resource" .
-
-    doc:8cfa8d92-e9f3-4aee-ac69-3108fc2aae49 a mermaid:Code ;
-        prov:wasDerivedFrom sh:construct,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLConstructExecutable -- sh:construct --> xsd:string" .
-
-    doc:8d663e67-16f3-4f06-9004-4d40fdfdfdc6 a mermaid:Code ;
-        prov:wasDerivedFrom sh:ResultAnnotation,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:8e077f8a-0f24-4bd8-8d40-8e9496b1ce19 a mermaid:Code ;
-        prov:wasDerivedFrom sh:group,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:group --> http://www.w3.org/ns/shacl#PropertyGroup" .
-
-    doc:90d3dcb6-feec-463c-b31b-379cb6f8e7ae a mermaid:Code ;
-        prov:wasDerivedFrom sh:select,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLSelectExecutable -- sh:select --> xsd:string" .
-
-    doc:930c1293-7fd2-4706-8ec3-9d17d15af404 a mermaid:Code ;
-        prov:wasDerivedFrom sh:message,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:message --> rdfs:Resource" .
-
-    doc:968203c0-803d-4257-8778-adb5a645a9fa a mermaid:Code ;
-        prov:wasDerivedFrom sh:ValidationResult,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#ValidationResult((sh:ValidationResult)) -- subClassOf --> http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult))
-""" .
-
-    doc:96e3e1fc-d9d7-4c80-b87e-ff66aaeb2c6e a mermaid:Code ;
-        prov:wasDerivedFrom sh:jsLibraryURL,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#JSLibrary -- sh:jsLibraryURL --> xsd:anyURI" .
-
-    doc:981456be-90de-49fc-b464-93861dfc6dfc a mermaid:Code ;
-        prov:wasDerivedFrom sh:namespace,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:namespace --> xsd:anyURI" .
-
-    doc:98349a90-8199-4bfa-a39c-ed028c81a620 a mermaid:Code ;
-        prov:wasDerivedFrom sh:conforms,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ValidationReport -- sh:conforms --> xsd:boolean" .
-
-    doc:9d247132-2789-4582-b174-48f26aff68e3 a mermaid:Code ;
-        prov:wasDerivedFrom sh:propertyValidator,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ConstraintComponent -- sh:propertyValidator --> http://www.w3.org/ns/shacl#Validator" .
-
-    doc:9d557ec7-f422-4344-abc2-1827e3190c40 a mermaid:Code ;
-        prov:wasDerivedFrom sh:prefixes,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLExecutable -- sh:prefixes --> owl:Ontology" .
-
-    doc:a0051130-57ce-461c-afeb-37a3d17dc5ca a mermaid:Code ;
-        prov:wasDerivedFrom sh:intersection,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:intersection --> rdfs:Resource" .
-
-    doc:a029272f-5268-4adb-b5e8-c0999a6cdfb8 a mermaid:Code ;
-        prov:wasDerivedFrom sh:nodeKind,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:nodeKind --> http://www.w3.org/ns/shacl#NodeKind" .
-
-    doc:a519aff6-6d17-4da3-9652-671937f43e03 a mermaid:Code ;
-        prov:wasDerivedFrom sh:and,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:and --> rdf:List" .
-
-    doc:a6fd32f0-2f4e-4c78-b9bf-6d53cc688af1 a mermaid:Code ;
-        prov:wasDerivedFrom sh:suggestedShapesGraph,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "owl:Ontology -- sh:suggestedShapesGraph --> owl:Ontology" .
-
-    doc:a7a0af6e-5ead-4278-b7c3-264bba81892a a mermaid:Code ;
-        prov:wasDerivedFrom sh:annotationVarName,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationVarName --> xsd:string" .
-
-    doc:a99aff76-5488-4d09-8ee7-4f3b1adc2368 a mermaid:Code ;
-        prov:wasDerivedFrom sh:targetNode,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetNode --> rdfs:Resource" .
-
-    doc:b06420ca-a6d3-4207-a081-f6c6d2d05c0c a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSValidator,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""",
-            """http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
-""" .
-
-    doc:b2ecf6bf-5cc2-44b5-9fc4-1aa90c6a193d a mermaid:Code ;
-        prov:wasDerivedFrom sh:disjoint,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:disjoint --> rdf:Property" .
-
-    doc:b468baa6-880f-42f1-806a-6114f245390d a mermaid:Code ;
-        prov:wasDerivedFrom sh:targetSubjectsOf,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetSubjectsOf --> rdf:Property" .
-
-    doc:b4e3faa5-2424-4b19-8ff1-892b5d85eb00 a mermaid:Code ;
-        prov:wasDerivedFrom sh:subject,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#TripleRule -- sh:subject --> rdfs:Resource" .
-
-    doc:b598f9ff-98ca-4cc7-9322-69bb8f82a2a6 a mermaid:Code ;
-        prov:wasDerivedFrom sh:Parameter,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Parameter((sh:Parameter)) -- subClassOf --> http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
-""" .
-
-    doc:bcadff1d-0f13-4ec0-9716-ef29a4e8549d a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLConstructExecutable,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
-""" .
-
-    doc:bef56df1-018a-4393-89c6-6047b28ea64f a mermaid:Code ;
-        prov:wasDerivedFrom sh:resultMessage,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultMessage --> rdfs:Resource" .
-
-    doc:bfe1108c-9dcd-4840-88ca-3533a540332e a mermaid:Code ;
-        prov:wasDerivedFrom sh:rule,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:rule --> http://www.w3.org/ns/shacl#Rule" .
-
-    doc:c268b06d-84af-43ec-893b-68383fa9e52f a mermaid:Code ;
-        prov:wasDerivedFrom sh:class,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:class --> rdfs:Class" .
-
-    doc:c391f84c-c0d4-46f1-860d-4f54a9a5b1e6 a mermaid:Code ;
-        prov:wasDerivedFrom sh:lessThanOrEquals,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:lessThanOrEquals --> rdf:Property" .
-
-    doc:c5057edd-6c06-439a-b4f9-f8d7b0b7ae66 a mermaid:Code ;
-        prov:wasDerivedFrom sh:maxInclusive,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:maxInclusive --> rdfs:Resource" .
-
-    doc:c5714675-c0ec-44de-bc55-f382886f5b75 a mermaid:Code ;
-        prov:wasDerivedFrom sh:value,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:value --> rdfs:Resource" .
-
-    doc:c72f3ec6-b9f6-4013-ac21-f6d79a36feea a mermaid:Code ;
-        prov:wasDerivedFrom sh:zeroOrMorePath,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:zeroOrMorePath --> rdfs:Resource" .
-
-    doc:c7637c4a-195f-400a-99db-a54813a87321 a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSTargetType,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-""",
-            """http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
-""" .
-
-    doc:cc06d373-f509-4387-8677-84cdca57aa2d a mermaid:Code ;
-        prov:wasDerivedFrom sh:closed,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:closed --> xsd:boolean" .
-
-    doc:cdd120bd-f23a-41cf-a574-30bc2a15d630 a mermaid:Code ;
-        prov:wasDerivedFrom sh:Function,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Function((sh:Function)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
-""" .
-
-    doc:ced60d3b-22e1-4c84-ae34-93a159607836 a mermaid:Code ;
-        prov:wasDerivedFrom sh:update,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLUpdateExecutable -- sh:update --> xsd:string" .
-
-    doc:cfce2ddf-a308-403b-9820-c69bf394d12f a mermaid:Code ;
-        prov:wasDerivedFrom sh:jsLibrary,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:jsLibrary --> http://www.w3.org/ns/shacl#JSLibrary" .
-
-    doc:d05b0a2f-1e7e-4d54-bae6-71794fd48172 a mermaid:Code ;
-        prov:wasDerivedFrom sh:hasValue,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:hasValue --> rdfs:Resource" .
-
-    doc:d0d53302-aa2a-4a03-98aa-86c565e21b16 a mermaid:Code ;
-        prov:wasDerivedFrom sh:property,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:property --> http://www.w3.org/ns/shacl#PropertyShape" .
-
-    doc:d1c64264-941b-485c-8206-6b3dbe105d59 a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLConstraint,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLConstraint((sh:SPARQLConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
-""" .
-
-    doc:d35ca051-32c1-44ce-9716-d33451152759 a mermaid:Code ;
-        prov:wasDerivedFrom sh:ignoredProperties,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:ignoredProperties --> rdf:List" .
-
-    doc:d44219e3-d865-43b9-bef8-a8a426e205c3 a mermaid:Code ;
-        prov:wasDerivedFrom sh:js,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:js --> http://www.w3.org/ns/shacl#JSConstraint" .
-
-    doc:d4e68203-af7a-4905-a834-ba8df6bc266e a mermaid:Code ;
-        prov:wasDerivedFrom sh:ConstraintComponent,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
-""" .
-
-    doc:d529e2b0-98b2-4fc2-9c02-d9e0f9ce32b5 a mermaid:Code ;
-        prov:wasDerivedFrom sh:resultSeverity,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:resultSeverity --> http://www.w3.org/ns/shacl#Severity" .
-
-    doc:d69e07ef-d9a4-4401-91cf-8e919784b794 a mermaid:Code ;
-        prov:wasDerivedFrom sh:severity,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:severity --> http://www.w3.org/ns/shacl#Severity" .
-
-    doc:d71f4c25-3685-4de5-8af9-50d0c1463e24 a mermaid:Code ;
-        prov:wasDerivedFrom sh:focusNode,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#AbstractResult -- sh:focusNode --> rdfs:Resource" .
-
-    doc:d76e8404-1f57-4d57-a2cc-108254589739 a mermaid:Code ;
-        prov:wasDerivedFrom sh:datatype,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:datatype --> rdfs:Datatype" .
-
-    doc:d7a632d4-4ca7-469d-bbc1-b0505283458e a mermaid:Code ;
-        prov:wasDerivedFrom sh:uniqueLang,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:uniqueLang --> xsd:boolean" .
-
-    doc:dd85c13d-d294-4047-b47b-0d185dcd271e a mermaid:Code ;
-        prov:wasDerivedFrom sh:shapesGraph,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "owl:Ontology -- sh:shapesGraph --> owl:Ontology" .
-
-    doc:ddf93983-fead-4664-a56a-eba3defa4135 a mermaid:Code ;
-        prov:wasDerivedFrom sh:targetClass,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:targetClass --> rdfs:Class" .
-
-    doc:e43ee8cb-94a3-427e-b490-1f2a01a5efe9 a mermaid:Code ;
+    doc:f00f6646-d3a9-4d14-a708-31e333354dc8 a mermaid:Code ;
         prov:wasDerivedFrom sh:or,
             shp:Serializable_RDF_Property ;
         mermaid:fragment "rdfs:Resource -- sh:or --> rdf:List" .
 
-    doc:e60aebca-43b4-4f05-9e4d-0322715c2319 a mermaid:Code ;
-        prov:wasDerivedFrom sh:sparql,
+    doc:f199ca6c-f0af-4ce6-9c23-c1200ce1593e a mermaid:Code ;
+        prov:wasDerivedFrom sh:not,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:sparql --> http://www.w3.org/ns/shacl#SPARQLConstraint" .
+        mermaid:fragment "rdfs:Resource -- sh:not --> http://www.w3.org/ns/shacl#Shape" .
 
-    doc:e6518549-78e0-4938-a9ec-3bd4e9d2533e a mermaid:Code ;
-        prov:wasDerivedFrom sh:parameter,
+    doc:f24ed139-66ef-454a-ae16-49c0305b1cef a mermaid:Code ;
+        prov:wasDerivedFrom sh:declare,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Parameterizable -- sh:parameter --> http://www.w3.org/ns/shacl#Parameter" .
+        mermaid:fragment "owl:Ontology -- sh:declare --> http://www.w3.org/ns/shacl#PrefixDeclaration" .
 
-    doc:e7132003-bc85-4f74-a66c-4871c5a00499 a mermaid:Code ;
-        prov:wasDerivedFrom sh:description,
+    doc:fa5b57c3-97af-4245-b43b-5d2d837bc1bb a mermaid:Code ;
+        prov:wasDerivedFrom sh:ask,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#PropertyShape -- sh:description --> rdfs:Resource" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#SPARQLAskExecutable -- sh:ask --> xsd:string" .
 
-    doc:e7763936-9961-4425-89a7-ab984ac55889 a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSLibrary,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:ee51ac6c-ae17-42c4-96cc-af24888fd874 a mermaid:Code ;
-        prov:wasDerivedFrom sh:minCount,
+    doc:faac6faa-7a1b-4114-9478-f601ace95c01 a mermaid:Code ;
+        prov:wasDerivedFrom sh:maxCount,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:minCount --> xsd:integer" .
+        mermaid:fragment "rdfs:Resource -- sh:maxCount --> xsd:integer" .
 
-    doc:eea3a225-7d97-4c07-ab53-68c446939e91 a mermaid:Code ;
-        prov:wasDerivedFrom sh:Target,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#Target((sh:Target)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:eed02154-8123-4cc3-ba99-53b757cc4651 a mermaid:Code ;
-        prov:wasDerivedFrom sh:target,
+    doc:ff98795e-afc7-4994-af67-bc6b518897e6 a mermaid:Code ;
+        prov:wasDerivedFrom sh:property,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:target --> http://www.w3.org/ns/shacl#Target" .
-
-    doc:efb1a3c8-b440-42c0-9511-6e744f5f6774 a mermaid:Code ;
-        prov:wasDerivedFrom sh:JSExecutable,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-""" .
-
-    doc:f24f7c55-2cab-49e1-a065-530c14c53f45 a mermaid:Code ;
-        prov:wasDerivedFrom sh:qualifiedValueShapesDisjoint,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedValueShapesDisjoint --> xsd:boolean" .
-
-    doc:f4bd2271-81ef-45c8-8e08-8e5b76eac076 a mermaid:Code ;
-        prov:wasDerivedFrom sh:in,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:in --> rdf:List" .
-
-    doc:f5ffb844-3ec8-47b1-9c5a-e92b541543fa a mermaid:Code ;
-        prov:wasDerivedFrom sh:SPARQLUpdateExecutable,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/shacl#SPARQLUpdateExecutable((sh:SPARQLUpdateExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
-""" .
-
-    doc:fb284372-d44a-4473-b02e-13f2bf33e7e0 a mermaid:Code ;
-        prov:wasDerivedFrom sh:returnType,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/ns/shacl#Function -- sh:returnType --> rdfs:Class" .
-
-    doc:fc873bc7-1a14-43a1-adf9-e8f402cbb1d0 a mermaid:Code ;
-        prov:wasDerivedFrom sh:order,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:order --> rdfs:Resource" .
-
-    doc:fe7c9417-21db-4db1-bbee-0c4b522b6972 a mermaid:Code ;
-        prov:wasDerivedFrom sh:qualifiedMaxCount,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- sh:qualifiedMaxCount --> xsd:integer" .
+        mermaid:fragment "http://www.w3.org/ns/shacl#Shape -- sh:property --> http://www.w3.org/ns/shacl#PropertyShape" .
 
     sh:AndConstraintComponent-and a sh:Parameter ;
         rdfs:isDefinedBy sh: ;
@@ -3871,7 +3875,7 @@ select $this {
 
     sh:NodeKindConstraintComponent-nodeKind a sh:Parameter ;
         rdfs:isDefinedBy sh: ;
-        sh:in _:n802c36125a914f3fbd0e09631a8d17d6b2 ;
+        sh:in _:na7c6bbd178ab46e79a003486d35f2892b2 ;
         sh:maxCount 1 ;
         sh:path sh:nodeKind .
 
@@ -4366,30 +4370,27 @@ select $this {
         rdfs:isDefinedBy sh: ;
         rdfs:range rdfs:Resource .
 
-    <https://example.org/mermaid/id/-260645452958400980> a mermaid:Generation ;
-        mermaid:documentLanguage "en" ;
-        mermaid:documentNamespace "https://example.org/mermaid/id/" .
+    doc1:1213708d-de80-4c5e-a8af-95b91144117a a html:Body ;
+        rdf:_1 doc1:f6a584e2-c880-4103-825a-a5622f738084 .
 
-    doc1:0c314564-db97-4467-bbdc-cc6c0bcbb1fe a html:DocumentType ;
+    doc1:146bac5b-5d3d-4f28-a401-3aea166fd087 a html:DocumentType ;
         html:documentTypeName "html" .
 
-    doc1:1a6c1bc2-ee10-431b-90cc-b20abc8f8045 a html:Div ;
-        rdf:_1 doc1:a7df8770-538c-46f1-b5a8-436ac2f6c71d ;
-        rdf:_2 doc1:22363565-c3f1-42d8-abc2-02fd62d59649 .
-
-    doc1:22363565-c3f1-42d8-abc2-02fd62d59649 a html:Script ;
-        rdf:_1 doc1:84971868-318f-4f40-ab7b-5edece605f1a ;
+    doc1:1f522ea9-21dd-46cd-b65d-97af8914264e a html:Script ;
+        rdf:_1 doc1:313c862e-658e-4c79-a06b-8eaf85f32b16 ;
         html:type "module" .
 
-    doc1:74484bbc-ca0f-4524-95c6-eee0a7307139 a html:Head .
-
-    doc1:84971868-318f-4f40-ab7b-5edece605f1a a html:Text ;
+    doc1:313c862e-658e-4c79-a06b-8eaf85f32b16 a html:Text ;
         html:fragment """
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
 """ .
 
-    doc1:91a65796-ed0e-4682-b24c-2d9c1f06acd3 a html:Text ;
+    doc1:673465636251853738 a mermaid:Generation ;
+        mermaid:documentLanguage "en" ;
+        mermaid:documentNamespace "https://example.org/mermaid/id/" .
+
+    doc1:baa10ef9-7dd3-49fb-93cd-c88fb9ef1650 a html:Text ;
         html:fragment """
 %%{
                   init: {
@@ -4403,87 +4404,25 @@ import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.mi
 
 
 
-http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#Function((sh:Function)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
 
-http://www.w3.org/ns/shacl#Target((sh:Target)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-
-http://www.w3.org/ns/shacl#SPARQLConstraint((sh:SPARQLConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
-
-http://www.w3.org/ns/shacl#ValidationResult((sh:ValidationResult)) -- subClassOf --> http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult))
-
-http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
-
-http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-
-http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
-
-http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-
-http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
-
-http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
-
-http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
-
-http://www.w3.org/ns/shacl#PropertyGroup((sh:PropertyGroup)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#Rule((sh:Rule)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
 
 http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
 
-http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
-
-http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
-
-http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
-
-http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-
-http://www.w3.org/ns/shacl#Validator((sh:Validator)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-
-http://www.w3.org/ns/shacl#JSConstraint((sh:JSConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-
-http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
-
-http://www.w3.org/ns/shacl#SPARQLUpdateExecutable((sh:SPARQLUpdateExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
-
-http://www.w3.org/ns/shacl#Parameter((sh:Parameter)) -- subClassOf --> http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
-
-http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-
-http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
-
-http://www.w3.org/ns/shacl#Function((sh:Function)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
-
-http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-
-http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
-
-http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-
-http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
-
-http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable))
-
-http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
-
-http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
 
 http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
 
 http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
 
-http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
+http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
 
-http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#NodeShape((sh:NodeShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
 
-http://www.w3.org/ns/shacl#Rule((sh:Rule)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
 
-http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
-
-http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
-
-http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-
-http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
+http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
 
 http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
 
@@ -4491,140 +4430,205 @@ http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> htt
 
 http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
 
+http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+
 http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
 
-http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#Parameter((sh:Parameter)) -- subClassOf --> http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
 
-http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
+http://www.w3.org/ns/shacl#ValidationResult((sh:ValidationResult)) -- subClassOf --> http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult))
 
-http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
-
-http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-
-http://www.w3.org/ns/shacl#NodeShape((sh:NodeShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
-
-http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
-
-http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-
-http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- subClassOf --> http://www.w3.org/ns/shacl#Shape((sh:Shape))
+http://www.w3.org/ns/shacl#JSConstraint((sh:JSConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
 
 http://www.w3.org/ns/shacl#ValidationReport((sh:ValidationReport)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
 
+http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+
+http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
+
+http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+
+http://www.w3.org/ns/shacl#PropertyGroup((sh:PropertyGroup)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#Validator((sh:Validator)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+
+http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
+
+http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#Function((sh:Function))
+
+http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+
 http://www.w3.org/ns/shacl#Severity((sh:Severity)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
 
-http://www.w3.org/ns/shacl#ConstraintComponent -- sh:validator --> http://www.w3.org/ns/shacl#Validator
-http://www.w3.org/ns/shacl#Shape -- sh:severity --> http://www.w3.org/ns/shacl#Severity
-rdfs:Resource -- sh:qualifiedMinCount --> xsd:integer
-http://www.w3.org/ns/shacl#AbstractResult -- sh:value --> rdfs:Resource
-rdfs:Resource -- sh:minExclusive --> rdfs:Resource
-rdfs:Resource -- sh:jsLibrary --> http://www.w3.org/ns/shacl#JSLibrary
-http://www.w3.org/ns/shacl#Shape -- sh:target --> http://www.w3.org/ns/shacl#Target
-http://www.w3.org/ns/shacl#Shape -- sh:targetClass --> rdfs:Class
-http://www.w3.org/ns/shacl#Shape -- sh:rule --> http://www.w3.org/ns/shacl#Rule
-rdfs:Resource -- sh:class --> rdfs:Class
-rdfs:Resource -- sh:minCount --> xsd:integer
-rdfs:Resource -- sh:equals --> rdf:Property
+http://www.w3.org/ns/shacl#SPARQLUpdateExecutable((sh:SPARQLUpdateExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+
+http://www.w3.org/ns/shacl#Target((sh:Target)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
+
+http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --> http://www.w3.org/ns/shacl#Validator((sh:Validator))
+
+http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
+
+http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable))
+
+http://www.w3.org/ns/shacl#SPARQLConstraint((sh:SPARQLConstraint)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+
+http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+
+http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+
+http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --> http://www.w3.org/ns/shacl#Target((sh:Target))
+
+http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+
+http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
+
+http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
+
+http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
+
+http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+
+http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+
+http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+
+http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+
+http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --> http://www.w3.org/ns/shacl#Rule((sh:Rule))
+
+http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
 rdfs:Resource -- sh:union --> rdfs:Resource
-rdfs:Resource -- sh:not --> http://www.w3.org/ns/shacl#Shape
-http://www.w3.org/ns/shacl#AbstractResult -- sh:detail --> http://www.w3.org/ns/shacl#AbstractResult
 http://www.w3.org/ns/shacl#AbstractResult -- sh:resultSeverity --> http://www.w3.org/ns/shacl#Severity
-http://www.w3.org/ns/shacl#AbstractResult -- sh:focusNode --> rdfs:Resource
-rdfs:Resource -- sh:nodeKind --> http://www.w3.org/ns/shacl#NodeKind
-http://www.w3.org/ns/shacl#ValidationReport -- sh:conforms --> xsd:boolean
-http://www.w3.org/ns/shacl#PropertyShape -- sh:name --> rdfs:Resource
+rdfs:Resource -- sh:disjoint --> rdf:Property
+rdfs:Resource -- sh:maxExclusive --> rdfs:Resource
+http://www.w3.org/ns/shacl#PropertyShape -- sh:defaultValue --> rdfs:Resource
+rdfs:Resource -- sh:not --> http://www.w3.org/ns/shacl#Shape
+rdfs:Resource -- sh:minCount --> xsd:integer
+http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:namespace --> xsd:anyURI
+owl:Ontology -- sh:declare --> http://www.w3.org/ns/shacl#PrefixDeclaration
+http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:prefix --> xsd:string
+rdfs:Resource -- sh:filterShape --> http://www.w3.org/ns/shacl#Shape
+http://www.w3.org/ns/shacl#AbstractResult -- sh:resultPath --> rdfs:Resource
+rdfs:Resource -- sh:and --> rdf:List
+rdfs:Resource -- sh:languageIn --> rdf:List
+http://www.w3.org/ns/shacl#Shape -- sh:targetObjectsOf --> rdf:Property
+http://www.w3.org/ns/shacl#PropertyShape -- sh:group --> http://www.w3.org/ns/shacl#PropertyGroup
+http://www.w3.org/ns/shacl#JSLibrary -- sh:jsLibraryURL --> xsd:anyURI
+http://www.w3.org/ns/shacl#ConstraintComponent -- sh:nodeValidator --> http://www.w3.org/ns/shacl#Validator
 http://www.w3.org/ns/shacl#AbstractResult -- sh:resultMessage --> rdfs:Resource
-http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationVarName --> xsd:string
+http://www.w3.org/ns/shacl#AbstractResult -- sh:value --> rdfs:Resource
+http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraintComponent --> http://www.w3.org/ns/shacl#ConstraintComponent
 rdfs:Resource -- sh:nodes --> rdfs:Resource
 http://www.w3.org/ns/shacl#SPARQLAskExecutable -- sh:ask --> xsd:string
-rdfs:Resource -- sh:zeroOrOnePath --> rdfs:Resource
-http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:prefix --> xsd:string
-http://www.w3.org/ns/shacl#SPARQLUpdateExecutable -- sh:update --> xsd:string
-http://www.w3.org/ns/shacl#Parameterizable -- sh:labelTemplate --> rdfs:Resource
-rdfs:Resource -- sh:oneOrMorePath --> rdfs:Resource
-http://www.w3.org/ns/shacl#PropertyShape -- sh:defaultValue --> rdfs:Resource
-http://www.w3.org/ns/shacl#PropertyShape -- sh:path --> rdfs:Resource
-rdfs:Resource -- sh:zeroOrMorePath --> rdfs:Resource
-rdfs:Resource -- sh:lessThan --> rdf:Property
-http://www.w3.org/ns/shacl#SPARQLExecutable -- sh:prefixes --> owl:Ontology
-http://www.w3.org/ns/shacl#JSLibrary -- sh:jsLibraryURL --> xsd:anyURI
-rdfs:Resource -- sh:hasValue --> rdfs:Resource
-rdfs:Resource -- sh:order --> rdfs:Resource
-owl:Ontology -- sh:suggestedShapesGraph --> owl:Ontology
-http://www.w3.org/ns/shacl#ValidationReport -- sh:shapesGraphWellFormed --> xsd:boolean
-rdfs:Resource -- sh:message --> rdfs:Resource
-http://www.w3.org/ns/shacl#Shape -- sh:sparql --> http://www.w3.org/ns/shacl#SPARQLConstraint
-rdfs:Resource -- sh:lessThanOrEquals --> rdf:Property
-http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraint --> rdfs:Resource
-rdfs:Resource -- sh:expression --> rdfs:Resource
-rdfs:Resource -- sh:maxCount --> xsd:integer
-http://www.w3.org/ns/shacl#Parameterizable -- sh:parameter --> http://www.w3.org/ns/shacl#Parameter
-rdfs:Resource -- sh:and --> rdf:List
-http://www.w3.org/ns/shacl#SPARQLSelectValidator -- sh:resultAnnotation --> http://www.w3.org/ns/shacl#ResultAnnotation
-http://www.w3.org/ns/shacl#PropertyShape -- sh:group --> http://www.w3.org/ns/shacl#PropertyGroup
-rdfs:Resource -- sh:in --> rdf:List
-http://www.w3.org/ns/shacl#Shape -- sh:targetObjectsOf --> rdf:Property
-rdfs:Resource -- sh:flags --> xsd:string
-owl:Ontology -- sh:entailment --> rdfs:Resource
-rdfs:Resource -- sh:filterShape --> http://www.w3.org/ns/shacl#Shape
-rdfs:Resource -- sh:maxLength --> xsd:integer
-rdfs:Resource -- sh:minInclusive --> rdfs:Resource
-http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationProperty --> rdf:Property
-http://www.w3.org/ns/shacl#ValidationReport -- sh:result --> http://www.w3.org/ns/shacl#ValidationResult
-rdfs:Resource -- sh:or --> rdf:List
-rdfs:Resource -- sh:languageIn --> rdf:List
-rdfs:Resource -- sh:uniqueLang --> xsd:boolean
-owl:Ontology -- sh:shapesGraph --> owl:Ontology
-rdfs:Resource -- sh:intersection --> rdfs:Resource
-rdfs:Resource -- sh:datatype --> rdfs:Datatype
-rdfs:Resource -- sh:qualifiedValueShapesDisjoint --> xsd:boolean
-http://www.w3.org/ns/shacl#TripleRule -- sh:predicate --> rdfs:Resource
-rdfs:Resource -- sh:js --> http://www.w3.org/ns/shacl#JSConstraint
-http://www.w3.org/ns/shacl#SPARQLSelectExecutable -- sh:select --> xsd:string
-http://www.w3.org/ns/shacl#Shape -- sh:targetSubjectsOf --> rdf:Property
-http://www.w3.org/ns/shacl#ConstraintComponent -- sh:nodeValidator --> http://www.w3.org/ns/shacl#Validator
-http://www.w3.org/ns/shacl#TripleRule -- sh:subject --> rdfs:Resource
-http://www.w3.org/ns/shacl#Parameter -- sh:optional --> xsd:boolean
-http://www.w3.org/ns/shacl#ConstraintComponent -- sh:propertyValidator --> http://www.w3.org/ns/shacl#Validator
-http://www.w3.org/ns/shacl#Function -- sh:returnType --> rdfs:Class
-http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceShape --> http://www.w3.org/ns/shacl#Shape
-rdfs:Resource -- sh:xone --> rdf:List
-http://www.w3.org/ns/shacl#Rule -- sh:condition --> http://www.w3.org/ns/shacl#Shape
-rdfs:Resource -- sh:maxExclusive --> rdfs:Resource
-rdfs:Resource -- sh:closed --> xsd:boolean
-http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:namespace --> xsd:anyURI
-http://www.w3.org/ns/shacl#Shape -- sh:property --> http://www.w3.org/ns/shacl#PropertyShape
-http://www.w3.org/ns/shacl#SPARQLConstructExecutable -- sh:construct --> xsd:string
-http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraintComponent --> http://www.w3.org/ns/shacl#ConstraintComponent
-http://www.w3.org/ns/shacl#PropertyShape -- sh:description --> rdfs:Resource
-rdfs:Resource -- sh:qualifiedMaxCount --> xsd:integer
 rdfs:Resource -- sh:minLength --> xsd:integer
-rdfs:Resource -- sh:maxInclusive --> rdfs:Resource
-rdfs:Resource -- sh:deactivated --> xsd:boolean
-http://www.w3.org/ns/shacl#AbstractResult -- sh:resultPath --> rdfs:Resource
-rdfs:Resource -- sh:alternativePath --> rdf:List
-rdfs:Resource -- sh:inversePath --> rdfs:Resource
-rdfs:Resource -- sh:pattern --> xsd:string
-rdfs:Resource -- sh:ignoredProperties --> rdf:List
-rdfs:Resource -- sh:qualifiedValueShape --> http://www.w3.org/ns/shacl#Shape
-owl:Ontology -- sh:declare --> http://www.w3.org/ns/shacl#PrefixDeclaration
-rdfs:Resource -- sh:node --> http://www.w3.org/ns/shacl#NodeShape
-http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationValue --> rdfs:Resource
-rdfs:Resource -- sh:disjoint --> rdf:Property
-http://www.w3.org/ns/shacl#JSExecutable -- sh:jsFunctionName --> xsd:string
 http://www.w3.org/ns/shacl#TripleRule -- sh:object --> rdfs:Resource
-http://www.w3.org/ns/shacl#Shape -- sh:targetNode --> rdfs:Resource""" .
+rdfs:Resource -- sh:intersection --> rdfs:Resource
+http://www.w3.org/ns/shacl#Parameterizable -- sh:labelTemplate --> rdfs:Resource
+http://www.w3.org/ns/shacl#AbstractResult -- sh:focusNode --> rdfs:Resource
+rdfs:Resource -- sh:in --> rdf:List
+http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraint --> rdfs:Resource
+rdfs:Resource -- sh:xone --> rdf:List
+rdfs:Resource -- sh:order --> rdfs:Resource
+rdfs:Resource -- sh:zeroOrMorePath --> rdfs:Resource
+rdfs:Resource -- sh:hasValue --> rdfs:Resource
+http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceShape --> http://www.w3.org/ns/shacl#Shape
+http://www.w3.org/ns/shacl#ConstraintComponent -- sh:validator --> http://www.w3.org/ns/shacl#Validator
+http://www.w3.org/ns/shacl#ValidationReport -- sh:shapesGraphWellFormed --> xsd:boolean
+http://www.w3.org/ns/shacl#Shape -- sh:targetClass --> rdfs:Class
+http://www.w3.org/ns/shacl#ConstraintComponent -- sh:propertyValidator --> http://www.w3.org/ns/shacl#Validator
+http://www.w3.org/ns/shacl#Shape -- sh:targetNode --> rdfs:Resource
+http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationValue --> rdfs:Resource
+rdfs:Resource -- sh:maxInclusive --> rdfs:Resource
+rdfs:Resource -- sh:class --> rdfs:Class
+http://www.w3.org/ns/shacl#TripleRule -- sh:predicate --> rdfs:Resource
+owl:Ontology -- sh:suggestedShapesGraph --> owl:Ontology
+rdfs:Resource -- sh:message --> rdfs:Resource
+http://www.w3.org/ns/shacl#AbstractResult -- sh:detail --> http://www.w3.org/ns/shacl#AbstractResult
+rdfs:Resource -- sh:qualifiedMinCount --> xsd:integer
+rdfs:Resource -- sh:jsLibrary --> http://www.w3.org/ns/shacl#JSLibrary
+rdfs:Resource -- sh:alternativePath --> rdf:List
+http://www.w3.org/ns/shacl#Parameterizable -- sh:parameter --> http://www.w3.org/ns/shacl#Parameter
+rdfs:Resource -- sh:flags --> xsd:string
+rdfs:Resource -- sh:js --> http://www.w3.org/ns/shacl#JSConstraint
+http://www.w3.org/ns/shacl#JSExecutable -- sh:jsFunctionName --> xsd:string
+rdfs:Resource -- sh:lessThanOrEquals --> rdf:Property
+rdfs:Resource -- sh:qualifiedValueShape --> http://www.w3.org/ns/shacl#Shape
+rdfs:Resource -- sh:uniqueLang --> xsd:boolean
+http://www.w3.org/ns/shacl#Shape -- sh:severity --> http://www.w3.org/ns/shacl#Severity
+rdfs:Resource -- sh:or --> rdf:List
+rdfs:Resource -- sh:closed --> xsd:boolean
+rdfs:Resource -- sh:pattern --> xsd:string
+http://www.w3.org/ns/shacl#Shape -- sh:rule --> http://www.w3.org/ns/shacl#Rule
+rdfs:Resource -- sh:minInclusive --> rdfs:Resource
+rdfs:Resource -- sh:node --> http://www.w3.org/ns/shacl#NodeShape
+http://www.w3.org/ns/shacl#Rule -- sh:condition --> http://www.w3.org/ns/shacl#Shape
+rdfs:Resource -- sh:qualifiedValueShapesDisjoint --> xsd:boolean
+owl:Ontology -- sh:entailment --> rdfs:Resource
+rdfs:Resource -- sh:oneOrMorePath --> rdfs:Resource
+rdfs:Resource -- sh:maxCount --> xsd:integer
+rdfs:Resource -- sh:qualifiedMaxCount --> xsd:integer
+rdfs:Resource -- sh:inversePath --> rdfs:Resource
+http://www.w3.org/ns/shacl#ValidationReport -- sh:conforms --> xsd:boolean
+http://www.w3.org/ns/shacl#SPARQLConstructExecutable -- sh:construct --> xsd:string
+http://www.w3.org/ns/shacl#SPARQLExecutable -- sh:prefixes --> owl:Ontology
+http://www.w3.org/ns/shacl#Shape -- sh:property --> http://www.w3.org/ns/shacl#PropertyShape
+rdfs:Resource -- sh:minExclusive --> rdfs:Resource
+http://www.w3.org/ns/shacl#PropertyShape -- sh:path --> rdfs:Resource
+http://www.w3.org/ns/shacl#Shape -- sh:targetSubjectsOf --> rdf:Property
+rdfs:Resource -- sh:nodeKind --> http://www.w3.org/ns/shacl#NodeKind
+http://www.w3.org/ns/shacl#SPARQLSelectValidator -- sh:resultAnnotation --> http://www.w3.org/ns/shacl#ResultAnnotation
+http://www.w3.org/ns/shacl#Shape -- sh:target --> http://www.w3.org/ns/shacl#Target
+http://www.w3.org/ns/shacl#PropertyShape -- sh:description --> rdfs:Resource
+rdfs:Resource -- sh:deactivated --> xsd:boolean
+owl:Ontology -- sh:shapesGraph --> owl:Ontology
+http://www.w3.org/ns/shacl#TripleRule -- sh:subject --> rdfs:Resource
+rdfs:Resource -- sh:lessThan --> rdf:Property
+rdfs:Resource -- sh:equals --> rdf:Property
+http://www.w3.org/ns/shacl#Function -- sh:returnType --> rdfs:Class
+rdfs:Resource -- sh:datatype --> rdfs:Datatype
+http://www.w3.org/ns/shacl#SPARQLSelectExecutable -- sh:select --> xsd:string
+http://www.w3.org/ns/shacl#ValidationReport -- sh:result --> http://www.w3.org/ns/shacl#ValidationResult
+http://www.w3.org/ns/shacl#Parameter -- sh:optional --> xsd:boolean
+http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationVarName --> xsd:string
+http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationProperty --> rdf:Property
+rdfs:Resource -- sh:expression --> rdfs:Resource
+rdfs:Resource -- sh:maxLength --> xsd:integer
+rdfs:Resource -- sh:ignoredProperties --> rdf:List
+rdfs:Resource -- sh:zeroOrOnePath --> rdfs:Resource
+http://www.w3.org/ns/shacl#SPARQLUpdateExecutable -- sh:update --> xsd:string
+http://www.w3.org/ns/shacl#PropertyShape -- sh:name --> rdfs:Resource
+http://www.w3.org/ns/shacl#Shape -- sh:sparql --> http://www.w3.org/ns/shacl#SPARQLConstraint""" .
 
-    doc1:a7df8770-538c-46f1-b5a8-436ac2f6c71d a html:Pre ;
-        rdf:_1 doc1:91a65796-ed0e-4682-b24c-2d9c1f06acd3 ;
+    doc1:bdb66bad-9bb6-49fa-9ac5-9cacf4928cbc a html:Head .
+
+    doc1:e56fcb66-5614-43cc-944e-d8938f2a0370 a html:Pre ;
+        rdf:_1 doc1:baa10ef9-7dd3-49fb-93cd-c88fb9ef1650 ;
         html:class "mermaid" .
 
-    doc1:accc25f0-83bd-4dad-8d0b-ffe59e0e2bff a html:Html ;
-        rdf:_1 doc1:74484bbc-ca0f-4524-95c6-eee0a7307139 ;
-        rdf:_2 doc1:b742984e-976b-4566-8242-4a688d25c266 .
+    doc1:f37552ae-b268-4e9f-b365-784f40af749e a html:Html ;
+        rdf:_1 doc1:bdb66bad-9bb6-49fa-9ac5-9cacf4928cbc ;
+        rdf:_2 doc1:1213708d-de80-4c5e-a8af-95b91144117a .
 
-    doc1:b742984e-976b-4566-8242-4a688d25c266 a html:Body ;
-        rdf:_1 doc1:1a6c1bc2-ee10-431b-90cc-b20abc8f8045 .
+    doc1:f6a584e2-c880-4103-825a-a5622f738084 a html:Div ;
+        rdf:_1 doc1:e56fcb66-5614-43cc-944e-d8938f2a0370 ;
+        rdf:_2 doc1:1f522ea9-21dd-46cd-b65d-97af8914264e .
 
     sh:and a rdf:Property ;
         rdfs:label "and"@en ;
@@ -4851,28 +4855,28 @@ http://www.w3.org/ns/shacl#Shape -- sh:targetNode --> rdfs:Resource""" .
     sh: a owl:Ontology ;
         rdfs:label "W3C Shapes Constraint Language (SHACL) Vocabulary"@en ;
         rdfs:comment "This vocabulary defines terms used in SHACL, the W3C Shapes Constraint Language."@en ;
-        sh:declare _:n802c36125a914f3fbd0e09631a8d17d6b1 ;
+        sh:declare _:na7c6bbd178ab46e79a003486d35f2892b1 ;
         sh:suggestedShapesGraph <http://www.w3.org/ns/shacl-shacl#> .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b1 sh:namespace "http://www.w3.org/ns/shacl#" ;
+    _:na7c6bbd178ab46e79a003486d35f2892b1 sh:namespace "http://www.w3.org/ns/shacl#" ;
         sh:prefix "sh" .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b2 rdf:first sh:BlankNode ;
-        rdf:rest _:n802c36125a914f3fbd0e09631a8d17d6b3 .
+    _:na7c6bbd178ab46e79a003486d35f2892b2 rdf:first sh:BlankNode ;
+        rdf:rest _:na7c6bbd178ab46e79a003486d35f2892b3 .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b3 rdf:first sh:IRI ;
-        rdf:rest _:n802c36125a914f3fbd0e09631a8d17d6b4 .
+    _:na7c6bbd178ab46e79a003486d35f2892b3 rdf:first sh:IRI ;
+        rdf:rest _:na7c6bbd178ab46e79a003486d35f2892b4 .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b4 rdf:first sh:Literal ;
-        rdf:rest _:n802c36125a914f3fbd0e09631a8d17d6b5 .
+    _:na7c6bbd178ab46e79a003486d35f2892b4 rdf:first sh:Literal ;
+        rdf:rest _:na7c6bbd178ab46e79a003486d35f2892b5 .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b5 rdf:first sh:BlankNodeOrIRI ;
-        rdf:rest _:n802c36125a914f3fbd0e09631a8d17d6b6 .
+    _:na7c6bbd178ab46e79a003486d35f2892b5 rdf:first sh:BlankNodeOrIRI ;
+        rdf:rest _:na7c6bbd178ab46e79a003486d35f2892b6 .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b6 rdf:first sh:BlankNodeOrLiteral ;
-        rdf:rest _:n802c36125a914f3fbd0e09631a8d17d6b7 .
+    _:na7c6bbd178ab46e79a003486d35f2892b6 rdf:first sh:BlankNodeOrLiteral ;
+        rdf:rest _:na7c6bbd178ab46e79a003486d35f2892b7 .
 
-    _:n802c36125a914f3fbd0e09631a8d17d6b7 rdf:first sh:IRIOrLiteral ;
+    _:na7c6bbd178ab46e79a003486d35f2892b7 rdf:first sh:IRIOrLiteral ;
         rdf:rest () .
 }
 

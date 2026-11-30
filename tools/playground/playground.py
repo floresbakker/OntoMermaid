@@ -44,7 +44,7 @@ def readStringFromFile(file_path):
 def writeGraph(graph, name):
     graph.serialize(destination=directory_path + "/tools/playground/static/" + name + ".trig", format="trig")
 
-# Get the ReSpec vocabulary and place it in a string
+# Get the vocabularies and place it in a string
 mermaid_vocabulary    = readStringFromFile(directory_path + "/specification/mermaid.trig")
 mermaid_status_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidStatusQuery.rq")
 mermaid_result_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidResultQuery.rq")
@@ -56,7 +56,7 @@ html_result_query     = readStringFromFile(directory_path + "/tools/playground/s
 
 def generateDiagram(mermaid_generator, serializable_graph):
         
-        print ("Executing SHACL - Mermaid-diagram")
+        print ("...executing SHACL - Mermaid-diagram")
         # call PyShacl engine and apply the Mermaid vocabulary to the ontology to be visualized
         shacl_rules(
         data_graph=serializable_graph,
@@ -89,7 +89,7 @@ def generateDiagram(mermaid_generator, serializable_graph):
 
 def generateHTML(shaclgraph, serializable_graph):
         
-        print ("Executing SHACL - HTML-document")
+        print ("...executing SHACL - HTML-document")
         # call PyShacl engine and apply the html vocabulary to the serializable html document
         shacl_rules(
         data_graph=serializable_graph,
@@ -106,19 +106,17 @@ def generateHTML(shaclgraph, serializable_graph):
 
         # Check whether another iteration is needed. If the html root of the document contains a html:fragment statement then the serialisation is considered done.
         for status in statusQuery:
-            if status == False:
-                writeGraph(serializable_graph, 'html')
+            if status == False:              
                 return generateHTML(shaclgraph, serializable_graph)
          
             else:
-                writeGraph(serializable_graph,'html')
                 htmlQuery = serializable_graph.query(html_result_query)
                 for html in htmlQuery:
                     return html.fragment
                 
 @app.route('/runOntoMermaid', methods=['POST'])
 def runOntoMermaid():
-    print("Starting generation of the Mermaid diagram")
+    print("Starting generation of the Mermaid diagram...")
     
     #1 Retrieve content from user
     ontology = request.form['ontology']
@@ -138,7 +136,7 @@ def runOntoMermaid():
     namedIndividuals = request.form.get('namedIndividuals') == 'true'
     
     # Write ontology to file
-    ontology_filepath = directory_path + "/tools/playground/static/ontology.trig"
+    ontology_filepath = directory_path + "/tools/playground/static/ontology.trig"  
     with open(ontology_filepath, 'w', encoding='utf-8') as file:
        file.write(str(ontology))
 
@@ -217,6 +215,8 @@ def runOntoMermaid():
     writeGraph(generationGraph, 'diagram')
     
     src_filepath = url_for('static', filename='diagram.html')
+    
+    print("...Done")
     
     return render_template('index.html', htmlOutput='<iframe src='+ src_filepath + ' class="diagram-frame"></iframe>',
                            ontology=ontology, 

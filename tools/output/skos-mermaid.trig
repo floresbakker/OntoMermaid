@@ -51,7 +51,7 @@ select ?result where {
     function:getPrefixedIRI a sh:SPARQLFunction ;
         rdfs:comment "Gets prefixed IRI from full IRI." ;
         skos:example "Assume an ontology with namespace \"http://example.org/\", prefix \"ex\" and a class \"Person\" as defined by this ontology. The function call will result in \"ex:Person\" for the IRI http://example.org/Person" ;
-        sh:parameter _:n7eda233d89594912a2624f40d62ca608b4 ;
+        sh:parameter _:n7fffddfbdd814fe3bd081bfa1fd44055b4 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -103,7 +103,7 @@ SELECT ?result WHERE {
 
     function:isBlank a sh:SPARQLFunction ;
         rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the SPARQL isBlank() function. However, some triple stores use the 'well-known IRI' concept and then that function does not work well, despite such an IRI originating from a blank node." ;
-        sh:parameter _:n7eda233d89594912a2624f40d62ca608b9 ;
+        sh:parameter _:n7fffddfbdd814fe3bd081bfa1fd44055b9 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:boolean ;
         sh:select """
@@ -346,6 +346,9 @@ construct {
     decl:function sh:namespace "https://mermaid.org/ontomermaid/model/function/"^^xsd:anyURI ;
         sh:prefix "function" .
 
+    decl:gr sh:namespace "http://purl.org/goodrelations/v1#"^^xsd:anyURI ;
+        sh:prefix "gr" .
+
     decl:html sh:namespace "https://www.w3.org/html/model/def/"^^xsd:anyURI ;
         sh:prefix "html" .
 
@@ -400,12 +403,12 @@ construct {
         skos:prefLabel "Mermaid code"@en .
 
     list:IRILike a rdf:List ;
-        rdf:first _:n7eda233d89594912a2624f40d62ca608b5 ;
+        rdf:first _:n7fffddfbdd814fe3bd081bfa1fd44055b5 ;
         rdf:rest list:URILike .
 
     list:URILike a rdf:List ;
-        rdf:first _:n7eda233d89594912a2624f40d62ca608b6 ;
-        rdf:rest _:n7eda233d89594912a2624f40d62ca608b7 .
+        rdf:first _:n7fffddfbdd814fe3bd081bfa1fd44055b6 ;
+        rdf:rest _:n7fffddfbdd814fe3bd081bfa1fd44055b7 .
 
     parameter:IRILike a sh:Parameter ;
         sh:or list:IRILike ;
@@ -2440,6 +2443,7 @@ select $this {
             decl:doc,
             decl:foaf,
             decl:function,
+            decl:gr,
             decl:html,
             decl:mermaid,
             decl:org,
@@ -2458,199 +2462,199 @@ select $this {
             decl:xsd ;
         foaf:homepage "https://www.w3.org/community/mermaid/"^^xsd:anyURI .
 
-    _:n7eda233d89594912a2624f40d62ca608b4 sh:datatype xsd:anyURI ;
+    _:n7fffddfbdd814fe3bd081bfa1fd44055b4 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:n7eda233d89594912a2624f40d62ca608b5 sh:class rdfs:Resource .
+    _:n7fffddfbdd814fe3bd081bfa1fd44055b5 sh:class rdfs:Resource .
 
-    _:n7eda233d89594912a2624f40d62ca608b6 sh:datatype xsd:anyuri .
+    _:n7fffddfbdd814fe3bd081bfa1fd44055b6 sh:datatype xsd:anyuri .
 
-    _:n7eda233d89594912a2624f40d62ca608b7 rdf:first _:n7eda233d89594912a2624f40d62ca608b8 ;
+    _:n7fffddfbdd814fe3bd081bfa1fd44055b7 rdf:first _:n7fffddfbdd814fe3bd081bfa1fd44055b8 ;
         rdf:rest () .
 
-    _:n7eda233d89594912a2624f40d62ca608b8 sh:datatype xsd:string .
+    _:n7fffddfbdd814fe3bd081bfa1fd44055b8 sh:datatype xsd:string .
 
-    _:n7eda233d89594912a2624f40d62ca608b9 sh:datatype xsd:anyURI ;
+    _:n7fffddfbdd814fe3bd081bfa1fd44055b9 sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
         sh:path parameter:IRILike .
 }
 
 {
-    doc1:033e4940-8c3d-4e32-92c7-ebf2a4d4d957 a html:Document ;
-        rdf:_1 doc1:bf0cf7be-dbc6-4a26-ba2c-57b5c64abb9c ;
-        rdf:_2 doc1:9e73ef2a-86d0-4d68-9cf3-fa119066ee26 ;
-        prov:wasDerivedFrom <https://example.org/mermaid/id/-1276849409511424526>,
+    doc1:ed74cf5b-5aa8-43df-8ce0-3626e3068a70 a html:Document ;
+        rdf:_1 doc1:8abf55ae-9cda-4e8a-8315-960d683811db ;
+        rdf:_2 doc1:82cd5032-014a-4bc7-92b7-0a4999304081 ;
+        prov:wasDerivedFrom <https://example.org/mermaid/id/-4437428828725024415>,
             mermaid: .
 
-    doc:14a8b82a-38df-4cc9-bae3-165be3dd9364 a mermaid:Code ;
-        prov:wasDerivedFrom skos:member,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Collection -- skos:member --> n7eda233d89594912a2624f40d62ca608b1" .
-
-    doc:20e281cd-d65e-48de-8306-335b986039e1 a mermaid:Code ;
-        prov:wasDerivedFrom skos:narrowMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:narrowMatch --> rdfs:Resource" .
-
-    doc:25787126-2156-48e4-810f-53fd1d920d00 a mermaid:Code ;
-        prov:wasDerivedFrom _:n7eda233d89594912a2624f40d62ca608b1,
-            shp:Serializable_unionOf ;
-        mermaid:fragment """subgraph n7eda233d89594912a2624f40d62ca608b1[Union C &cup; D]
-n7eda233d89594912a2624f40d62ca608b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n7eda233d89594912a2624f40d62ca608b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
-end
-""" .
-
-    doc:2c0f2c22-0ead-4810-9e44-b2b82d24b886 a mermaid:Code ;
-        prov:wasDerivedFrom skos:editorialNote,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:editorialNote --> rdfs:Resource" .
-
-    doc:2d234418-e8c6-4ca2-ba9a-b850e559dcd7 a mermaid:Code ;
+    doc:063c2bd7-8587-4c1f-af6d-48f7143ac4ca a mermaid:Code ;
         prov:wasDerivedFrom skos:broadMatch,
             shp:Serializable_objectProperty ;
         mermaid:fragment "rdfs:Resource -- skos:broadMatch --> rdfs:Resource" .
 
-    doc:2de00d0b-416e-4864-bc77-7230d8350803 a mermaid:Code ;
-        prov:wasDerivedFrom skos:Concept,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))" .
-
-    doc:376502eb-b0cc-4ee7-b72c-e8fc8ebd913a a mermaid:Code ;
-        prov:wasDerivedFrom skos:narrowerTransitive,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:narrowerTransitive --> rdfs:Resource" .
-
-    doc:457fe8ed-83c0-4653-b675-3a270c187cec a mermaid:Code ;
-        prov:wasDerivedFrom skos:semanticRelation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept" .
-
-    doc:4d2754fb-3ef7-4038-88f2-6e1f5de819cb a mermaid:Code ;
-        prov:wasDerivedFrom skos:note,
+    doc:086257ea-ca77-4aa3-afcf-9db907897731 a mermaid:Code ;
+        prov:wasDerivedFrom skos:editorialNote,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:note --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- skos:editorialNote --> rdfs:Resource" .
 
-    doc:58f615f3-13f2-44aa-9979-f6f67e3b6244 a mermaid:Code ;
-        prov:wasDerivedFrom skos:narrower,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:narrower --> rdfs:Resource" .
-
-    doc:6771f8a6-2d0d-434e-8420-bfe5c033e513 a mermaid:Code ;
-        prov:wasDerivedFrom skos:changeNote,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:changeNote --> rdfs:Resource" .
-
-    doc:71956024-4196-41c9-89c1-8f3e460674d9 a mermaid:Code ;
-        prov:wasDerivedFrom skos:hiddenLabel,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:hiddenLabel --> rdfs:Resource" .
-
-    doc:731ec2d9-07c6-47d6-a436-3f1cd67b3031 a mermaid:Code ;
-        prov:wasDerivedFrom skos:hasTopConcept,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept" .
-
-    doc:7e7b025a-79db-4c84-af70-bf6f71243254 a mermaid:Code ;
-        prov:wasDerivedFrom skos:closeMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:closeMatch --> rdfs:Resource" .
-
-    doc:95998174-e4b8-4dbd-9287-239238c2e4e3 a mermaid:Code ;
-        prov:wasDerivedFrom skos:definition,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:definition --> rdfs:Resource" .
-
-    doc:b2d19fd9-3671-44eb-8b5e-c57ed9593e6d a mermaid:Code ;
+    doc:08ef549f-4a03-4da5-a27e-0c5460213bf2 a mermaid:Code ;
         prov:wasDerivedFrom skos:historyNote,
             shp:Serializable_RDF_Property ;
         mermaid:fragment "rdfs:Resource -- skos:historyNote --> rdfs:Resource" .
 
-    doc:b48116fc-05ae-4712-9bc6-462c105b69cc a mermaid:Code ;
-        prov:wasDerivedFrom skos:mappingRelation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:mappingRelation --> rdfs:Resource" .
-
-    doc:b720d392-f2ac-44d0-8644-4a6ef3db1604 a mermaid:Code ;
-        prov:wasDerivedFrom skos:prefLabel,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:prefLabel --> rdfs:Resource" .
-
-    doc:b736a478-5cc6-4c72-aa23-64771bcaee85 a mermaid:Code ;
-        prov:wasDerivedFrom skos:inScheme,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme" .
-
-    doc:c38dedc8-f19e-4f6f-8c74-dc19c8aec9fd a mermaid:Code ;
-        prov:wasDerivedFrom skos:broader,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:broader --> rdfs:Resource" .
-
-    doc:c443e5f6-8263-42a4-bb0a-0a5189582a0e a mermaid:Code ;
-        prov:wasDerivedFrom skos:notation,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:notation --> rdfs:Resource:::Datatype" .
-
-    doc:ce071da1-3d66-467d-950e-72c63baaf8d6 a mermaid:Code ;
+    doc:0c5e90fc-623e-4f75-8886-91eea077def6 a mermaid:Code ;
         prov:wasDerivedFrom skos:altLabel,
             shp:Serializable_RDF_Property ;
         mermaid:fragment "rdfs:Resource -- skos:altLabel --> rdfs:Resource" .
 
-    doc:cf8f14ab-4fca-47fe-9b1d-1bbc33f22611 a mermaid:Code ;
-        prov:wasDerivedFrom skos:broaderTransitive,
+    doc:0c9c9897-8e5f-4a9d-b5d9-7885bf2a55d8 a mermaid:Code ;
+        prov:wasDerivedFrom skos:broader,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:broaderTransitive --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- skos:broader --> rdfs:Resource" .
 
-    doc:dbfd7fb6-c15d-4047-906e-87811262bc28 a mermaid:Code ;
-        prov:wasDerivedFrom skos:example,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:example --> rdfs:Resource" .
+    doc:171aa3b8-3faa-4b43-b899-5e8fba5f377e a mermaid:Code ;
+        prov:wasDerivedFrom skos:narrowMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:narrowMatch --> rdfs:Resource" .
 
-    doc:dcbddd90-04d0-4113-a730-72ac57c2fd4d a mermaid:Code ;
+    doc:35873bd8-8c8b-47ad-a549-37ff7f955f18 a mermaid:Code ;
         prov:wasDerivedFrom skos:Collection,
             shp:SerializableOwlClass ;
         mermaid:fragment "http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))" .
 
-    doc:de326396-5a6c-432a-956f-c9d89442af86 a mermaid:Code ;
+    doc:48389bad-4d01-41bb-b9a1-1b35ad6211ef a mermaid:Code ;
+        prov:wasDerivedFrom skos:example,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:example --> rdfs:Resource" .
+
+    doc:51e00225-23ac-4da3-826f-94ba01fbf5fe a mermaid:Code ;
+        prov:wasDerivedFrom _:n7fffddfbdd814fe3bd081bfa1fd44055b1,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n7fffddfbdd814fe3bd081bfa1fd44055b1[Union C &cup; D]
+n7fffddfbdd814fe3bd081bfa1fd44055b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n7fffddfbdd814fe3bd081bfa1fd44055b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+end
+""" .
+
+    doc:57ab98e6-af39-47a7-82c8-ec9f33fcbf28 a mermaid:Code ;
+        prov:wasDerivedFrom skos:hasTopConcept,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept" .
+
+    doc:58d93a81-d382-45a7-b5a7-1273460b6fe9 a mermaid:Code ;
+        prov:wasDerivedFrom skos:Concept,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))" .
+
+    doc:5abc6467-9344-4c50-9801-0b3e1d215e96 a mermaid:Code ;
+        prov:wasDerivedFrom skos:exactMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:exactMatch --> rdfs:Resource" .
+
+    doc:67be65c0-222e-4660-ac07-a8b880aa651f a mermaid:Code ;
+        prov:wasDerivedFrom skos:notation,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:notation --> rdfs:Resource:::Datatype" .
+
+    doc:69582cc4-3280-4fa6-a317-0052fa98abe6 a mermaid:Code ;
+        prov:wasDerivedFrom skos:note,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:note --> rdfs:Resource" .
+
+    doc:70a4e012-e108-4926-add7-f7842dc5e5b9 a mermaid:Code ;
+        prov:wasDerivedFrom skos:narrower,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:narrower --> rdfs:Resource" .
+
+    doc:7cbff3b7-d0b7-48ca-88da-2cc3aea01730 a mermaid:Code ;
+        prov:wasDerivedFrom skos:mappingRelation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:mappingRelation --> rdfs:Resource" .
+
+    doc:8643ca55-0336-4807-8c33-915d682a332d a mermaid:Code ;
+        prov:wasDerivedFrom skos:hiddenLabel,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:hiddenLabel --> rdfs:Resource" .
+
+    doc:8886274c-dd0d-4248-ab8a-ce0dcfd29fcd a mermaid:Code ;
+        prov:wasDerivedFrom skos:ConceptScheme,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))" .
+
+    doc:91a0572b-868d-42de-bf24-e761a01c21f8 a mermaid:Code ;
+        prov:wasDerivedFrom skos:broaderTransitive,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:broaderTransitive --> rdfs:Resource" .
+
+    doc:9750742e-485f-4c0a-ab00-91636325d036 a mermaid:Code ;
+        prov:wasDerivedFrom skos:prefLabel,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:prefLabel --> rdfs:Resource" .
+
+    doc:99c6331a-c0cd-4150-b663-8e4ac55fe734 a mermaid:Code ;
+        prov:wasDerivedFrom skos:definition,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:definition --> rdfs:Resource" .
+
+    doc:b8996369-611f-441e-9ba2-3e0806cff74d a mermaid:Code ;
+        prov:wasDerivedFrom skos:memberList,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#OrderedCollection -- skos:memberList --> rdf:List" .
+
+    doc:cafc99c0-a7ee-43c8-8067-da2085a3197b a mermaid:Code ;
+        prov:wasDerivedFrom skos:member,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Collection -- skos:member --> n7fffddfbdd814fe3bd081bfa1fd44055b1" .
+
+    doc:d315a130-87ef-4b73-8887-482cc2f32e02 a mermaid:Code ;
+        prov:wasDerivedFrom skos:topConceptOf,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme" .
+
+    doc:d55cb850-6e81-47ba-9aae-812cbca91993 a mermaid:Code ;
+        prov:wasDerivedFrom skos:inScheme,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme" .
+
+    doc:d591f495-2b45-48a6-ab3a-72e1c0228d06 a mermaid:Code ;
+        prov:wasDerivedFrom skos:semanticRelation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept" .
+
+    doc:e251897a-10e6-47ce-b531-8b2c6d66d72b a mermaid:Code ;
+        prov:wasDerivedFrom skos:changeNote,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:changeNote --> rdfs:Resource" .
+
+    doc:e715cc19-609b-4b7f-9f08-b74d68b9dec0 a mermaid:Code ;
+        prov:wasDerivedFrom skos:relatedMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:relatedMatch --> rdfs:Resource" .
+
+    doc:f266dd7e-6735-401e-8abf-fea0a6996d18 a mermaid:Code ;
+        prov:wasDerivedFrom skos:narrowerTransitive,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:narrowerTransitive --> rdfs:Resource" .
+
+    doc:f27ab2f3-e299-4e3f-8490-362f9c931ce4 a mermaid:Code ;
         prov:wasDerivedFrom skos:OrderedCollection,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
 """ .
 
-    doc:e68d3520-17ed-44b5-9318-2f5f21f5d52f a mermaid:Code ;
-        prov:wasDerivedFrom skos:memberList,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#OrderedCollection -- skos:memberList --> rdf:List" .
-
-    doc:e9fc6bf3-1c6a-4485-9e24-0d1776a1b9dd a mermaid:Code ;
-        prov:wasDerivedFrom skos:related,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:related --> rdfs:Resource" .
-
-    doc:eab3a605-b636-4a56-88c6-870708f232f4 a mermaid:Code ;
-        prov:wasDerivedFrom skos:relatedMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:relatedMatch --> rdfs:Resource" .
-
-    doc:ee0eda10-d933-4597-9965-3c8154148f43 a mermaid:Code ;
+    doc:f991490b-44a2-46c5-9306-4de0dd387b26 a mermaid:Code ;
         prov:wasDerivedFrom skos:scopeNote,
             shp:Serializable_RDF_Property ;
         mermaid:fragment "rdfs:Resource -- skos:scopeNote --> rdfs:Resource" .
 
-    doc:f1b56e7b-87d5-486b-9e63-ad9d8be113ba a mermaid:Code ;
-        prov:wasDerivedFrom skos:ConceptScheme,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))" .
-
-    doc:f2a1a0fa-cecf-41b9-ad17-ba9faf51382d a mermaid:Code ;
-        prov:wasDerivedFrom skos:exactMatch,
+    doc:f99d7003-27e8-428a-be1e-f2a09aa4dbe2 a mermaid:Code ;
+        prov:wasDerivedFrom skos:related,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:exactMatch --> rdfs:Resource" .
+        mermaid:fragment "rdfs:Resource -- skos:related --> rdfs:Resource" .
 
-    doc:fced6af9-790d-4198-b669-8dc090fa774a a mermaid:Code ;
-        prov:wasDerivedFrom skos:topConceptOf,
+    doc:fe0d4215-1e36-4e49-9d01-f454e6d4a5ed a mermaid:Code ;
+        prov:wasDerivedFrom skos:closeMatch,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme" .
+        mermaid:fragment "rdfs:Resource -- skos:closeMatch --> rdfs:Resource" .
 
     skos:altLabel a rdf:Property,
             owl:AnnotationProperty ;
@@ -2721,7 +2725,7 @@ end
         rdfs:label "has member"@en ;
         rdfs:domain skos:Collection ;
         rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:range _:n7eda233d89594912a2624f40d62ca608b1 ;
+        rdfs:range _:n7fffddfbdd814fe3bd081bfa1fd44055b1 ;
         skos:definition "Relates a collection to one of its members."@en .
 
     skos:memberList a rdf:Property,
@@ -2769,11 +2773,41 @@ end
         rdfs:subPropertyOf skos:note ;
         skos:definition "A note that helps to clarify the meaning and/or the use of a concept."@en .
 
-    <https://example.org/mermaid/id/-1276849409511424526> a mermaid:Generation ;
+    <https://example.org/mermaid/id/-4437428828725024415> a mermaid:Generation ;
         mermaid:documentLanguage "en" ;
         mermaid:documentNamespace "https://example.org/mermaid/id/" .
 
-    doc1:2033debc-e108-4f46-b74f-94a9615a59d5 a html:Text ;
+    doc1:180ae8b1-0c53-4823-b05d-66ee5b725dc5 a html:Text ;
+        html:fragment """
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+""" .
+
+    doc1:3486db23-b215-4862-bfd4-38d7e7a9b5c0 a html:Pre ;
+        rdf:_1 doc1:d8179fb2-519f-4261-9dc4-95a9e89dac70 ;
+        html:class "mermaid" .
+
+    doc1:35a4d238-aa76-48cf-acc5-d0117e47ff72 a html:Head .
+
+    doc1:82cd5032-014a-4bc7-92b7-0a4999304081 a html:Html ;
+        rdf:_1 doc1:35a4d238-aa76-48cf-acc5-d0117e47ff72 ;
+        rdf:_2 doc1:8b63da14-c7c9-40e7-8b93-37d2dfa2dc85 .
+
+    doc1:847b77b5-c801-48df-9021-f2ad13b989ef a html:Script ;
+        rdf:_1 doc1:180ae8b1-0c53-4823-b05d-66ee5b725dc5 ;
+        html:type "module" .
+
+    doc1:8abf55ae-9cda-4e8a-8315-960d683811db a html:DocumentType ;
+        html:documentTypeName "html" .
+
+    doc1:8b63da14-c7c9-40e7-8b93-37d2dfa2dc85 a html:Body ;
+        rdf:_1 doc1:d487adb2-3b56-403b-b16d-4e522463e9e6 .
+
+    doc1:d487adb2-3b56-403b-b16d-4e522463e9e6 a html:Div ;
+        rdf:_1 doc1:3486db23-b215-4862-bfd4-38d7e7a9b5c0 ;
+        rdf:_2 doc1:847b77b5-c801-48df-9021-f2ad13b989ef .
+
+    doc1:d8179fb2-519f-4261-9dc4-95a9e89dac70 a html:Text ;
         html:fragment """
 %%{
                   init: {
@@ -2787,73 +2821,43 @@ end
 
 
 
-http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
 http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
+http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
 http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
 http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
 
-subgraph n7eda233d89594912a2624f40d62ca608b1[Union C &cup; D]
-n7eda233d89594912a2624f40d62ca608b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n7eda233d89594912a2624f40d62ca608b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+subgraph n7fffddfbdd814fe3bd081bfa1fd44055b1[Union C &cup; D]
+n7fffddfbdd814fe3bd081bfa1fd44055b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n7fffddfbdd814fe3bd081bfa1fd44055b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
 end
 
-rdfs:Resource -- skos:altLabel --> rdfs:Resource
 rdfs:Resource -- skos:scopeNote --> rdfs:Resource
-rdfs:Resource -- skos:editorialNote --> rdfs:Resource
-rdfs:Resource -- skos:changeNote --> rdfs:Resource
-rdfs:Resource -- skos:hiddenLabel --> rdfs:Resource
-rdfs:Resource -- skos:prefLabel --> rdfs:Resource
-rdfs:Resource -- skos:example --> rdfs:Resource
-rdfs:Resource -- skos:historyNote --> rdfs:Resource
 rdfs:Resource -- skos:note --> rdfs:Resource
+rdfs:Resource -- skos:example --> rdfs:Resource
+rdfs:Resource -- skos:changeNote --> rdfs:Resource
+rdfs:Resource -- skos:prefLabel --> rdfs:Resource
+rdfs:Resource -- skos:historyNote --> rdfs:Resource
+rdfs:Resource -- skos:editorialNote --> rdfs:Resource
 rdfs:Resource -- skos:definition --> rdfs:Resource
+rdfs:Resource -- skos:altLabel --> rdfs:Resource
+rdfs:Resource -- skos:hiddenLabel --> rdfs:Resource
 rdfs:Resource -- skos:notation --> rdfs:Resource:::Datatype
+rdfs:Resource -- skos:narrowerTransitive --> rdfs:Resource
+http://www.w3.org/2004/02/skos/core#Concept -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept
+http://www.w3.org/2004/02/skos/core#ConceptScheme -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept
+http://www.w3.org/2004/02/skos/core#Concept -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme
+rdfs:Resource -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme
 rdfs:Resource -- skos:narrower --> rdfs:Resource
+rdfs:Resource -- skos:relatedMatch --> rdfs:Resource
+rdfs:Resource -- skos:broadMatch --> rdfs:Resource
+rdfs:Resource -- skos:broaderTransitive --> rdfs:Resource
+rdfs:Resource -- skos:broader --> rdfs:Resource
 rdfs:Resource -- skos:narrowMatch --> rdfs:Resource
 rdfs:Resource -- skos:mappingRelation --> rdfs:Resource
 http://www.w3.org/2004/02/skos/core#OrderedCollection -- skos:memberList --> rdf:List
-rdfs:Resource -- skos:broadMatch --> rdfs:Resource
 rdfs:Resource -- skos:closeMatch --> rdfs:Resource
-rdfs:Resource -- skos:relatedMatch --> rdfs:Resource
-rdfs:Resource -- skos:broader --> rdfs:Resource
-rdfs:Resource -- skos:related --> rdfs:Resource
-http://www.w3.org/2004/02/skos/core#Concept -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme
-rdfs:Resource -- skos:narrowerTransitive --> rdfs:Resource
-rdfs:Resource -- skos:broaderTransitive --> rdfs:Resource
 rdfs:Resource -- skos:exactMatch --> rdfs:Resource
-http://www.w3.org/2004/02/skos/core#Concept -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept
-rdfs:Resource -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme
-http://www.w3.org/2004/02/skos/core#Collection -- skos:member --> n7eda233d89594912a2624f40d62ca608b1
-http://www.w3.org/2004/02/skos/core#ConceptScheme -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept""" .
-
-    doc1:3836062c-3af5-4346-8489-44147358ea2e a html:Body ;
-        rdf:_1 doc1:f494fc3b-324f-4de6-a17d-ebc08e43a870 .
-
-    doc1:9212838b-d8b5-4792-9b6a-536f9cffbda7 a html:Text ;
-        html:fragment """
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
-""" .
-
-    doc1:9e73ef2a-86d0-4d68-9cf3-fa119066ee26 a html:Html ;
-        rdf:_1 doc1:eeaf2464-471a-4af3-9138-888832e6263d ;
-        rdf:_2 doc1:3836062c-3af5-4346-8489-44147358ea2e .
-
-    doc1:a8559674-15d9-409e-b573-e2084d295eeb a html:Pre ;
-        rdf:_1 doc1:2033debc-e108-4f46-b74f-94a9615a59d5 ;
-        html:class "mermaid" .
-
-    doc1:bf0cf7be-dbc6-4a26-ba2c-57b5c64abb9c a html:DocumentType ;
-        html:documentTypeName "html" .
-
-    doc1:eeaf2464-471a-4af3-9138-888832e6263d a html:Head .
-
-    doc1:f213000a-b8ce-4116-beca-645b2b2ba270 a html:Script ;
-        rdf:_1 doc1:9212838b-d8b5-4792-9b6a-536f9cffbda7 ;
-        html:type "module" .
-
-    doc1:f494fc3b-324f-4de6-a17d-ebc08e43a870 a html:Div ;
-        rdf:_1 doc1:a8559674-15d9-409e-b573-e2084d295eeb ;
-        rdf:_2 doc1:f213000a-b8ce-4116-beca-645b2b2ba270 .
+http://www.w3.org/2004/02/skos/core#Collection -- skos:member --> n7fffddfbdd814fe3bd081bfa1fd44055b1
+rdfs:Resource -- skos:related --> rdfs:Resource""" .
 
     skos:OrderedCollection a owl:Class ;
         rdfs:label "Ordered Collection"@en ;
@@ -3019,13 +3023,13 @@ import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.mi
         dcterms:title "SKOS Vocabulary"@en ;
         rdfs:seeAlso <http://www.w3.org/TR/skos-reference/> .
 
-    _:n7eda233d89594912a2624f40d62ca608b2 rdf:first skos:Concept ;
-        rdf:rest _:n7eda233d89594912a2624f40d62ca608b3 .
+    _:n7fffddfbdd814fe3bd081bfa1fd44055b2 rdf:first skos:Concept ;
+        rdf:rest _:n7fffddfbdd814fe3bd081bfa1fd44055b3 .
 
-    _:n7eda233d89594912a2624f40d62ca608b3 rdf:first skos:Collection ;
+    _:n7fffddfbdd814fe3bd081bfa1fd44055b3 rdf:first skos:Collection ;
         rdf:rest () .
 
-    _:n7eda233d89594912a2624f40d62ca608b1 a owl:Class ;
-        owl:unionOf _:n7eda233d89594912a2624f40d62ca608b2 .
+    _:n7fffddfbdd814fe3bd081bfa1fd44055b1 a owl:Class ;
+        owl:unionOf _:n7fffddfbdd814fe3bd081bfa1fd44055b2 .
 }
 

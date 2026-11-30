@@ -11,87 +11,87 @@
 
 
 http://www.w3.org/ns/org#Post((org:Post))
-http://www.w3.org/ns/org#Membership((org:Membership))
 http://www.w3.org/ns/org#Site((org:Site))
-subgraph ndf39e706a681410f99b6e30e15c3fd15b21[Restriction ∀ R C]
-ndf39e706a681410f99b6e30e15c3fd15b21thing((thing)) --&gt; ndf39e706a681410f99b6e30e15c3fd15b21http://www.w3.org/ns/org#hasMember[org:hasMember]
+http://www.w3.org/ns/org#Membership((org:Membership))
+subgraph nf5ac6820d1194bff983c543b264ea91cb21[Restriction ∀ R C]
+nf5ac6820d1194bff983c543b264ea91cb21thing((thing)) --&gt; nf5ac6820d1194bff983c543b264ea91cb21http://www.w3.org/ns/org#hasMember[org:hasMember]
 
-ndf39e706a681410f99b6e30e15c3fd15b21http://www.w3.org/ns/org#hasMember[org:hasMember]
- -- only --&gt; ndf39e706a681410f99b6e30e15c3fd15b21http://www.w3.org/ns/org#Organization((org:Organization))
+nf5ac6820d1194bff983c543b264ea91cb21http://www.w3.org/ns/org#hasMember[org:hasMember]
+ -- only --&gt; nf5ac6820d1194bff983c543b264ea91cb21http://www.w3.org/ns/org#Organization((org:Organization))
 
 end
 
-http://www.w3.org/ns/org#OrganizationalCollaboration((org:OrganizationalCollaboration)) -- subClassOf --&gt; http://www.w3.org/ns/org#Organization((org:Organization))
-
-http://www.w3.org/ns/org#Role((org:Role)) -- subClassOf --&gt; http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
-
-http://www.w3.org/ns/org#OrganizationalUnit((org:OrganizationalUnit)) -- subClassOf --&gt; http://www.w3.org/ns/org#Organization((org:Organization))
-
-http://www.w3.org/ns/org#ChangeEvent((org:ChangeEvent)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Activity((prov:Activity))
+http://purl.org/goodrelations/v1#BusinessEntity((gr:BusinessEntity)) -- subClassOf --&gt; http://www.w3.org/ns/org#FormalOrganization((org:FormalOrganization))
 
 http://www.w3.org/ns/org#Organization((org:Organization)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
 
-http://purl.org/goodrelations/v1#BusinessEntity((http://purl.org/goodrelations/v1#BusinessEntity)) -- subClassOf --&gt; http://www.w3.org/ns/org#FormalOrganization((org:FormalOrganization))
+http://www.w3.org/ns/org#OrganizationalCollaboration((org:OrganizationalCollaboration)) -- subClassOf --&gt; http://www.w3.org/ns/org#Organization((org:Organization))
 
 http://www.w3.org/ns/org#FormalOrganization((org:FormalOrganization)) -- subClassOf --&gt; http://www.w3.org/ns/org#Organization((org:Organization))
 
 http://www.w3.org/ns/org#FormalOrganization((org:FormalOrganization)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Organization((foaf:Organization))
 
+http://www.w3.org/ns/org#ChangeEvent((org:ChangeEvent)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Activity((prov:Activity))
+
+http://www.w3.org/ns/org#OrganizationalUnit((org:OrganizationalUnit)) -- subClassOf --&gt; http://www.w3.org/ns/org#Organization((org:Organization))
+
+http://www.w3.org/ns/org#Role((org:Role)) -- subClassOf --&gt; http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
+
+http://www.w3.org/ns/org#OrganizationalCollaboration((org:OrganizationalCollaboration)) -- equivalentTo --&gt; nf5ac6820d1194bff983c543b264ea91cb20((Anonymous class))
+
 http://www.w3.org/ns/org#Organization((org:Organization)) -- equivalentTo --&gt; http://xmlns.com/foaf/0.1/Organization((foaf:Organization))
 
-http://www.w3.org/ns/org#OrganizationalCollaboration((org:OrganizationalCollaboration)) -- equivalentTo --&gt; ndf39e706a681410f99b6e30e15c3fd15b20((Anonymous class))
-
-subgraph ndf39e706a681410f99b6e30e15c3fd15b17[Union C ∪ D]
-ndf39e706a681410f99b6e30e15c3fd15b17http://www.w3.org/ns/org#Membership((org:Membership)) -- or --- ndf39e706a681410f99b6e30e15c3fd15b17http://www.w3.org/ns/org#Post((org:Post))
+subgraph nf5ac6820d1194bff983c543b264ea91cb14[Union C ∪ D]
+nf5ac6820d1194bff983c543b264ea91cb14http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- or --- nf5ac6820d1194bff983c543b264ea91cb14http://www.w3.org/ns/org#Post((org:Post))
 end
 
-subgraph ndf39e706a681410f99b6e30e15c3fd15b14[Union C ∪ D]
-ndf39e706a681410f99b6e30e15c3fd15b14http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- or --- ndf39e706a681410f99b6e30e15c3fd15b14http://www.w3.org/ns/org#Post((org:Post))
+subgraph nf5ac6820d1194bff983c543b264ea91cb17[Union C ∪ D]
+nf5ac6820d1194bff983c543b264ea91cb17http://www.w3.org/ns/org#Membership((org:Membership)) -- or --- nf5ac6820d1194bff983c543b264ea91cb17http://www.w3.org/ns/org#Post((org:Post))
 end
 
-subgraph ndf39e706a681410f99b6e30e15c3fd15b11[Union C ∪ D]
-ndf39e706a681410f99b6e30e15c3fd15b11http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- or --- ndf39e706a681410f99b6e30e15c3fd15b11http://www.w3.org/ns/org#Post((org:Post))
+subgraph nf5ac6820d1194bff983c543b264ea91cb11[Union C ∪ D]
+nf5ac6820d1194bff983c543b264ea91cb11http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- or --- nf5ac6820d1194bff983c543b264ea91cb11http://www.w3.org/ns/org#Post((org:Post))
 end
 
-subgraph ndf39e706a681410f99b6e30e15c3fd15b20[Intersection C ∩ D]
-ndf39e706a681410f99b6e30e15c3fd15b20http://www.w3.org/ns/org#Organization((org:Organization)) -- and --- ndf39e706a681410f99b6e30e15c3fd15b21
+subgraph nf5ac6820d1194bff983c543b264ea91cb20[Intersection C ∩ D]
+nf5ac6820d1194bff983c543b264ea91cb20http://www.w3.org/ns/org#Organization((org:Organization)) -- and --- nf5ac6820d1194bff983c543b264ea91cb21
 end
 
-http://www.w3.org/ns/org#Role -- org:roleProperty --&gt; rdf:Property
 http://www.w3.org/ns/org#Organization -- org:purpose --&gt; rdfs:Resource
-foaf:Person -- org:location --&gt; xsd:string:::Datatype
+http://www.w3.org/ns/org#Role -- org:roleProperty --&gt; rdf:Property
 http://www.w3.org/ns/org#Organization -- org:identifier --&gt; rdfs:Resource:::Datatype
-http://www.w3.org/ns/org#Site -- org:siteOf --&gt; http://www.w3.org/ns/org#Organization
-http://www.w3.org/ns/org#Organization -- org:changedBy --&gt; http://www.w3.org/ns/org#ChangeEvent
-http://www.w3.org/ns/org#Organization -- org:hasSubOrganization --&gt; http://www.w3.org/ns/org#Organization
-foaf:Agent -- org:holds --&gt; http://www.w3.org/ns/org#Post
+foaf:Person -- org:location --&gt; xsd:string:::Datatype
 http://www.w3.org/ns/org#Organization -- org:classification --&gt; skos:Concept
 http://www.w3.org/ns/org#Role -- org:remuneration --&gt; rdfs:Resource
-http://www.w3.org/ns/org#Organization -- org:linkedTo --&gt; http://www.w3.org/ns/org#Organization
-foaf:Agent -- org:headOf --&gt; http://www.w3.org/ns/org#Organization
-http://www.w3.org/ns/org#ChangeEvent -- org:originalOrganization --&gt; http://www.w3.org/ns/org#Organization
 http://www.w3.org/ns/org#OrganizationalUnit -- org:unitOf --&gt; http://www.w3.org/ns/org#FormalOrganization
-http://www.w3.org/ns/org#Organization -- org:transitiveSubOrganizationOf --&gt; http://www.w3.org/ns/org#Organization
-ndf39e706a681410f99b6e30e15c3fd15b11 -- org:reportsTo --&gt; ndf39e706a681410f99b6e30e15c3fd15b14
-http://www.w3.org/ns/org#Site -- org:siteAddress --&gt; rdfs:Resource
-foaf:Agent -- org:hasMembership --&gt; http://www.w3.org/ns/org#Membership
-ndf39e706a681410f99b6e30e15c3fd15b17 -- org:role --&gt; http://www.w3.org/ns/org#Role
-http://www.w3.org/ns/org#Post -- org:postIn --&gt; http://www.w3.org/ns/org#Organization
-foaf:Agent -- org:memberOf --&gt; http://www.w3.org/ns/org#Organization
-http://www.w3.org/ns/org#Membership -- org:member --&gt; foaf:Agent
-foaf:Person -- org:basedAt --&gt; http://www.w3.org/ns/org#Site
-http://www.w3.org/ns/org#Organization -- org:resultedFrom --&gt; http://www.w3.org/ns/org#ChangeEvent
-http://www.w3.org/ns/org#Organization -- org:hasPost --&gt; http://www.w3.org/ns/org#Post
-http://www.w3.org/ns/org#Organization -- org:hasMember --&gt; foaf:Agent
-http://www.w3.org/ns/org#Membership -- org:organization --&gt; http://www.w3.org/ns/org#Organization
-http://www.w3.org/ns/org#Organization -- org:hasSite --&gt; http://www.w3.org/ns/org#Site
-http://www.w3.org/ns/org#Membership -- org:memberDuring --&gt; rdfs:Resource
-http://www.w3.org/ns/org#Post -- org:heldBy --&gt; foaf:Agent
-http://www.w3.org/ns/org#FormalOrganization -- org:hasRegisteredSite --&gt; http://www.w3.org/ns/org#Site
-http://www.w3.org/ns/org#FormalOrganization -- org:hasUnit --&gt; http://www.w3.org/ns/org#OrganizationalUnit
-http://www.w3.org/ns/org#Organization -- org:hasPrimarySite --&gt; http://www.w3.org/ns/org#Site
 http://www.w3.org/ns/org#ChangeEvent -- org:resultingOrganization --&gt; http://www.w3.org/ns/org#Organization
+foaf:Agent -- org:hasMembership --&gt; http://www.w3.org/ns/org#Membership
+http://www.w3.org/ns/org#Organization -- org:linkedTo --&gt; http://www.w3.org/ns/org#Organization
+http://www.w3.org/ns/org#Membership -- org:organization --&gt; http://www.w3.org/ns/org#Organization
+foaf:Agent -- org:memberOf --&gt; http://www.w3.org/ns/org#Organization
+nf5ac6820d1194bff983c543b264ea91cb17 -- org:role --&gt; http://www.w3.org/ns/org#Role
+http://www.w3.org/ns/org#Organization -- org:hasPrimarySite --&gt; http://www.w3.org/ns/org#Site
+http://www.w3.org/ns/org#Organization -- org:resultedFrom --&gt; http://www.w3.org/ns/org#ChangeEvent
+nf5ac6820d1194bff983c543b264ea91cb11 -- org:reportsTo --&gt; nf5ac6820d1194bff983c543b264ea91cb14
+http://www.w3.org/ns/org#Post -- org:heldBy --&gt; foaf:Agent
 http://www.w3.org/ns/org#Organization -- org:subOrganizationOf --&gt; http://www.w3.org/ns/org#Organization
+http://www.w3.org/ns/org#Membership -- org:memberDuring --&gt; rdfs:Resource
+http://www.w3.org/ns/org#Organization -- org:changedBy --&gt; http://www.w3.org/ns/org#ChangeEvent
+http://www.w3.org/ns/org#Membership -- org:member --&gt; foaf:Agent
+http://www.w3.org/ns/org#Post -- org:postIn --&gt; http://www.w3.org/ns/org#Organization
+http://www.w3.org/ns/org#Site -- org:siteAddress --&gt; rdfs:Resource
+http://www.w3.org/ns/org#FormalOrganization -- org:hasRegisteredSite --&gt; http://www.w3.org/ns/org#Site
+http://www.w3.org/ns/org#Site -- org:siteOf --&gt; http://www.w3.org/ns/org#Organization
+http://www.w3.org/ns/org#Organization -- org:hasPost --&gt; http://www.w3.org/ns/org#Post
+http://www.w3.org/ns/org#Organization -- org:transitiveSubOrganizationOf --&gt; http://www.w3.org/ns/org#Organization
+http://www.w3.org/ns/org#FormalOrganization -- org:hasUnit --&gt; http://www.w3.org/ns/org#OrganizationalUnit
+foaf:Agent -- org:holds --&gt; http://www.w3.org/ns/org#Post
+foaf:Agent -- org:headOf --&gt; http://www.w3.org/ns/org#Organization
+http://www.w3.org/ns/org#Organization -- org:hasMember --&gt; foaf:Agent
+http://www.w3.org/ns/org#Organization -- org:hasSite --&gt; http://www.w3.org/ns/org#Site
+http://www.w3.org/ns/org#Organization -- org:hasSubOrganization --&gt; http://www.w3.org/ns/org#Organization
+http://www.w3.org/ns/org#ChangeEvent -- org:originalOrganization --&gt; http://www.w3.org/ns/org#Organization
+foaf:Person -- org:basedAt --&gt; http://www.w3.org/ns/org#Site
 http://www.w3.org/ns/org#Head[org:Head]:::Concept</pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
