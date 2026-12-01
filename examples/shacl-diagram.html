@@ -1,0 +1,226 @@
+<!DOCTYPE html><html><head></head><body><div><pre class=mermaid>%%{
+                  init: {
+                  "flowchart":{
+                  "useMaxWidth": 0
+                  }
+                  }
+                  }%%
+                  graph TB
+                  classDef Datatype fill:#9c6,stroke:#9c6;
+
+
+
+http://www.w3.org/ns/shacl#Function((sh:Function)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+
+http://www.w3.org/ns/shacl#Rule((sh:Rule)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+
+http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Function((sh:Function))
+
+http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+
+http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
+
+http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#NodeShape((sh:NodeShape)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Shape((sh:Shape))
+
+http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Shape((sh:Shape))
+
+http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Rule((sh:Rule))
+
+http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
+
+http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+
+http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Target((sh:Target))
+
+http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+
+http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#Parameter((sh:Parameter)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
+
+http://www.w3.org/ns/shacl#ValidationResult((sh:ValidationResult)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult))
+
+http://www.w3.org/ns/shacl#JSConstraint((sh:JSConstraint)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+
+http://www.w3.org/ns/shacl#ValidationReport((sh:ValidationReport)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+
+http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Validator((sh:Validator))
+
+http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+
+http://www.w3.org/ns/shacl#PropertyGroup((sh:PropertyGroup)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#Validator((sh:Validator)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+
+http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Validator((sh:Validator))
+
+http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Function((sh:Function))
+
+http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+
+http://www.w3.org/ns/shacl#Severity((sh:Severity)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#SPARQLUpdateExecutable((sh:SPARQLUpdateExecutable)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+
+http://www.w3.org/ns/shacl#Target((sh:Target)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
+
+http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Validator((sh:Validator))
+
+http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Rule((sh:Rule))
+
+http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable))
+
+http://www.w3.org/ns/shacl#SPARQLConstraint((sh:SPARQLConstraint)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+
+http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+
+http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+
+http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Target((sh:Target))
+
+http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+
+http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
+
+http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
+
+http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
+
+http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+
+http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+
+http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+
+http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+
+http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Rule((sh:Rule))
+
+http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+
+rdfs:Resource -- sh:union --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#AbstractResult -- sh:resultSeverity --&gt; http://www.w3.org/ns/shacl#Severity
+rdfs:Resource -- sh:disjoint --&gt; rdf:Property
+rdfs:Resource -- sh:maxExclusive --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#PropertyShape -- sh:defaultValue --&gt; rdfs:Resource
+rdfs:Resource -- sh:not --&gt; http://www.w3.org/ns/shacl#Shape
+rdfs:Resource -- sh:minCount --&gt; xsd:integer
+http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:namespace --&gt; xsd:anyURI
+owl:Ontology -- sh:declare --&gt; http://www.w3.org/ns/shacl#PrefixDeclaration
+http://www.w3.org/ns/shacl#PrefixDeclaration -- sh:prefix --&gt; xsd:string
+rdfs:Resource -- sh:filterShape --&gt; http://www.w3.org/ns/shacl#Shape
+http://www.w3.org/ns/shacl#AbstractResult -- sh:resultPath --&gt; rdfs:Resource
+rdfs:Resource -- sh:and --&gt; rdf:List
+rdfs:Resource -- sh:languageIn --&gt; rdf:List
+http://www.w3.org/ns/shacl#Shape -- sh:targetObjectsOf --&gt; rdf:Property
+http://www.w3.org/ns/shacl#PropertyShape -- sh:group --&gt; http://www.w3.org/ns/shacl#PropertyGroup
+http://www.w3.org/ns/shacl#JSLibrary -- sh:jsLibraryURL --&gt; xsd:anyURI
+http://www.w3.org/ns/shacl#ConstraintComponent -- sh:nodeValidator --&gt; http://www.w3.org/ns/shacl#Validator
+http://www.w3.org/ns/shacl#AbstractResult -- sh:resultMessage --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#AbstractResult -- sh:value --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraintComponent --&gt; http://www.w3.org/ns/shacl#ConstraintComponent
+rdfs:Resource -- sh:nodes --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#SPARQLAskExecutable -- sh:ask --&gt; xsd:string
+rdfs:Resource -- sh:minLength --&gt; xsd:integer
+http://www.w3.org/ns/shacl#TripleRule -- sh:object --&gt; rdfs:Resource
+rdfs:Resource -- sh:intersection --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#Parameterizable -- sh:labelTemplate --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#AbstractResult -- sh:focusNode --&gt; rdfs:Resource
+rdfs:Resource -- sh:in --&gt; rdf:List
+http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceConstraint --&gt; rdfs:Resource
+rdfs:Resource -- sh:xone --&gt; rdf:List
+rdfs:Resource -- sh:order --&gt; rdfs:Resource
+rdfs:Resource -- sh:zeroOrMorePath --&gt; rdfs:Resource
+rdfs:Resource -- sh:hasValue --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#AbstractResult -- sh:sourceShape --&gt; http://www.w3.org/ns/shacl#Shape
+http://www.w3.org/ns/shacl#ConstraintComponent -- sh:validator --&gt; http://www.w3.org/ns/shacl#Validator
+http://www.w3.org/ns/shacl#ValidationReport -- sh:shapesGraphWellFormed --&gt; xsd:boolean
+http://www.w3.org/ns/shacl#Shape -- sh:targetClass --&gt; rdfs:Class
+http://www.w3.org/ns/shacl#ConstraintComponent -- sh:propertyValidator --&gt; http://www.w3.org/ns/shacl#Validator
+http://www.w3.org/ns/shacl#Shape -- sh:targetNode --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationValue --&gt; rdfs:Resource
+rdfs:Resource -- sh:maxInclusive --&gt; rdfs:Resource
+rdfs:Resource -- sh:class --&gt; rdfs:Class
+http://www.w3.org/ns/shacl#TripleRule -- sh:predicate --&gt; rdfs:Resource
+owl:Ontology -- sh:suggestedShapesGraph --&gt; owl:Ontology
+rdfs:Resource -- sh:message --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#AbstractResult -- sh:detail --&gt; http://www.w3.org/ns/shacl#AbstractResult
+rdfs:Resource -- sh:qualifiedMinCount --&gt; xsd:integer
+rdfs:Resource -- sh:jsLibrary --&gt; http://www.w3.org/ns/shacl#JSLibrary
+rdfs:Resource -- sh:alternativePath --&gt; rdf:List
+http://www.w3.org/ns/shacl#Parameterizable -- sh:parameter --&gt; http://www.w3.org/ns/shacl#Parameter
+rdfs:Resource -- sh:flags --&gt; xsd:string
+rdfs:Resource -- sh:js --&gt; http://www.w3.org/ns/shacl#JSConstraint
+http://www.w3.org/ns/shacl#JSExecutable -- sh:jsFunctionName --&gt; xsd:string
+rdfs:Resource -- sh:lessThanOrEquals --&gt; rdf:Property
+rdfs:Resource -- sh:qualifiedValueShape --&gt; http://www.w3.org/ns/shacl#Shape
+rdfs:Resource -- sh:uniqueLang --&gt; xsd:boolean
+http://www.w3.org/ns/shacl#Shape -- sh:severity --&gt; http://www.w3.org/ns/shacl#Severity
+rdfs:Resource -- sh:or --&gt; rdf:List
+rdfs:Resource -- sh:closed --&gt; xsd:boolean
+rdfs:Resource -- sh:pattern --&gt; xsd:string
+http://www.w3.org/ns/shacl#Shape -- sh:rule --&gt; http://www.w3.org/ns/shacl#Rule
+rdfs:Resource -- sh:minInclusive --&gt; rdfs:Resource
+rdfs:Resource -- sh:node --&gt; http://www.w3.org/ns/shacl#NodeShape
+http://www.w3.org/ns/shacl#Rule -- sh:condition --&gt; http://www.w3.org/ns/shacl#Shape
+rdfs:Resource -- sh:qualifiedValueShapesDisjoint --&gt; xsd:boolean
+owl:Ontology -- sh:entailment --&gt; rdfs:Resource
+rdfs:Resource -- sh:oneOrMorePath --&gt; rdfs:Resource
+rdfs:Resource -- sh:maxCount --&gt; xsd:integer
+rdfs:Resource -- sh:qualifiedMaxCount --&gt; xsd:integer
+rdfs:Resource -- sh:inversePath --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#ValidationReport -- sh:conforms --&gt; xsd:boolean
+http://www.w3.org/ns/shacl#SPARQLConstructExecutable -- sh:construct --&gt; xsd:string
+http://www.w3.org/ns/shacl#SPARQLExecutable -- sh:prefixes --&gt; owl:Ontology
+http://www.w3.org/ns/shacl#Shape -- sh:property --&gt; http://www.w3.org/ns/shacl#PropertyShape
+rdfs:Resource -- sh:minExclusive --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#PropertyShape -- sh:path --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#Shape -- sh:targetSubjectsOf --&gt; rdf:Property
+rdfs:Resource -- sh:nodeKind --&gt; http://www.w3.org/ns/shacl#NodeKind
+http://www.w3.org/ns/shacl#SPARQLSelectValidator -- sh:resultAnnotation --&gt; http://www.w3.org/ns/shacl#ResultAnnotation
+http://www.w3.org/ns/shacl#Shape -- sh:target --&gt; http://www.w3.org/ns/shacl#Target
+http://www.w3.org/ns/shacl#PropertyShape -- sh:description --&gt; rdfs:Resource
+rdfs:Resource -- sh:deactivated --&gt; xsd:boolean
+owl:Ontology -- sh:shapesGraph --&gt; owl:Ontology
+http://www.w3.org/ns/shacl#TripleRule -- sh:subject --&gt; rdfs:Resource
+rdfs:Resource -- sh:lessThan --&gt; rdf:Property
+rdfs:Resource -- sh:equals --&gt; rdf:Property
+http://www.w3.org/ns/shacl#Function -- sh:returnType --&gt; rdfs:Class
+rdfs:Resource -- sh:datatype --&gt; rdfs:Datatype
+http://www.w3.org/ns/shacl#SPARQLSelectExecutable -- sh:select --&gt; xsd:string
+http://www.w3.org/ns/shacl#ValidationReport -- sh:result --&gt; http://www.w3.org/ns/shacl#ValidationResult
+http://www.w3.org/ns/shacl#Parameter -- sh:optional --&gt; xsd:boolean
+http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationVarName --&gt; xsd:string
+http://www.w3.org/ns/shacl#ResultAnnotation -- sh:annotationProperty --&gt; rdf:Property
+rdfs:Resource -- sh:expression --&gt; rdfs:Resource
+rdfs:Resource -- sh:maxLength --&gt; xsd:integer
+rdfs:Resource -- sh:ignoredProperties --&gt; rdf:List
+rdfs:Resource -- sh:zeroOrOnePath --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#SPARQLUpdateExecutable -- sh:update --&gt; xsd:string
+http://www.w3.org/ns/shacl#PropertyShape -- sh:name --&gt; rdfs:Resource
+http://www.w3.org/ns/shacl#Shape -- sh:sparql --&gt; http://www.w3.org/ns/shacl#SPARQLConstraint</pre><script type=module>
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+</script></div></body></html>

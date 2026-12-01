@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head></head><body><div><pre class=mermaid>%%{
+                  init: {
+                  "flowchart":{
+                  "useMaxWidth": 0
+                  }
+                  }
+                  }%%
+                  graph TB
+                  classDef Datatype fill:#9c6,stroke:#9c6;
+
+
+
+http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+http://xmlns.com/foaf/0.1/LabelProperty((foaf:LabelProperty))
+http://xmlns.com/foaf/0.1/Project((foaf:Project))
+http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
+http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+
+http://xmlns.com/foaf/0.1/OnlineEcommerceAccount((foaf:OnlineEcommerceAccount)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+
+http://xmlns.com/foaf/0.1/Organization((foaf:Organization)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+
+http://xmlns.com/foaf/0.1/OnlineGamingAccount((foaf:OnlineGamingAccount)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --&gt; http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
+
+http://xmlns.com/foaf/0.1/PersonalProfileDocument((foaf:PersonalProfileDocument)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
+
+http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
+
+http://xmlns.com/foaf/0.1/OnlineChatAccount((foaf:OnlineChatAccount)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+
+http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- subClassOf --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- equivalentTo --&gt; http://purl.org/dc/terms/Agent((dct:Agent))
+
+http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- equivalentTo --&gt; http://schema.org/ImageObject((schema:ImageObject))
+
+http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- equivalentTo --&gt; http://schema.org/CreativeWork((schema:CreativeWork))
+
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --&gt; http://schema.org/Person((schema:Person))
+
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --&gt; http://www.w3.org/2000/10/swap/pim/contact#Person((http://www.w3.org/2000/10/swap/pim/contact#Person))
+
+rdfs:Resource -- foaf:membershipClass --&gt; rdfs:Resource
+http://www.w3.org/2002/07/owl#Thing -- foaf:isPrimaryTopicOf --&gt; http://xmlns.com/foaf/0.1/Document
+rdfs:Resource -- foaf:title --&gt; rdfs:Resource:::Datatype
+rdfs:Resource -- foaf:nick --&gt; rdfs:Resource:::Datatype
+http://xmlns.com/foaf/0.1/Person -- foaf:family_name --&gt; rdfs:Literal:::Datatype
+rdfs:Resource -- foaf:givenname --&gt; rdfs:Resource:::Datatype
+http://xmlns.com/foaf/0.1/Agent -- foaf:icqChatID --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/OnlineAccount -- foaf:accountName --&gt; rdfs:Literal:::Datatype
+rdfs:Resource -- foaf:dnaChecksum --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Agent -- foaf:age --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Agent -- foaf:birthday --&gt; rdfs:Literal:::Datatype
+http://www.w3.org/2002/07/owl#Thing -- foaf:name --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Agent -- foaf:yahooChatID --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Person -- foaf:lastName --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Person -- foaf:plan --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Document -- foaf:sha1 --&gt; rdfs:Resource:::Datatype
+http://xmlns.com/foaf/0.1/Agent -- foaf:msnChatID --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Agent -- foaf:aimChatID --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Agent -- foaf:status --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Agent -- foaf:jabberID --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Person -- foaf:surname --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Agent -- foaf:gender --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Agent -- foaf:skypeID --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Person -- foaf:firstName --&gt; rdfs:Literal:::Datatype
+rdfs:Resource -- foaf:givenName --&gt; rdfs:Resource:::Datatype
+http://xmlns.com/foaf/0.1/Person -- foaf:familyName --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Agent -- foaf:mbox_sha1sum --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Person -- foaf:geekcode --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Person -- foaf:myersBriggs --&gt; rdfs:Literal:::Datatype
+http://xmlns.com/foaf/0.1/Person -- foaf:schoolHomepage --&gt; http://xmlns.com/foaf/0.1/Document
+http://www.w3.org/2004/02/skos/core#Concept -- foaf:focus --&gt; http://www.w3.org/2002/07/owl#Thing
+http://www.w3.org/2002/07/owl#Thing -- foaf:homepage --&gt; http://xmlns.com/foaf/0.1/Document
+http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing -- foaf:based_near --&gt; http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing
+http://xmlns.com/foaf/0.1/Document -- foaf:topic --&gt; http://www.w3.org/2002/07/owl#Thing
+http://www.w3.org/2002/07/owl#Thing -- foaf:logo --&gt; http://www.w3.org/2002/07/owl#Thing
+http://www.w3.org/2002/07/owl#Thing -- foaf:maker --&gt; http://xmlns.com/foaf/0.1/Agent
+http://xmlns.com/foaf/0.1/Person -- foaf:knows --&gt; http://xmlns.com/foaf/0.1/Person
+http://xmlns.com/foaf/0.1/Agent -- foaf:tipjar --&gt; http://xmlns.com/foaf/0.1/Document
+http://xmlns.com/foaf/0.1/Person -- foaf:pastProject --&gt; http://www.w3.org/2002/07/owl#Thing
+http://xmlns.com/foaf/0.1/Image -- foaf:thumbnail --&gt; http://xmlns.com/foaf/0.1/Image
+http://www.w3.org/2002/07/owl#Thing -- foaf:fundedBy --&gt; http://www.w3.org/2002/07/owl#Thing
+http://www.w3.org/2002/07/owl#Thing -- foaf:page --&gt; http://xmlns.com/foaf/0.1/Document
+http://xmlns.com/foaf/0.1/Agent -- foaf:openid --&gt; http://xmlns.com/foaf/0.1/Document
+http://xmlns.com/foaf/0.1/OnlineAccount -- foaf:accountServiceHomepage --&gt; http://xmlns.com/foaf/0.1/Document
+http://xmlns.com/foaf/0.1/Person -- foaf:currentProject --&gt; http://www.w3.org/2002/07/owl#Thing
+http://xmlns.com/foaf/0.1/Person -- foaf:workInfoHomepage --&gt; http://xmlns.com/foaf/0.1/Document
+rdfs:Resource -- foaf:phone --&gt; rdfs:Resource
+http://www.w3.org/2002/07/owl#Thing -- foaf:depiction --&gt; http://xmlns.com/foaf/0.1/Image
+http://xmlns.com/foaf/0.1/Agent -- foaf:weblog --&gt; http://xmlns.com/foaf/0.1/Document
+http://xmlns.com/foaf/0.1/Agent -- foaf:topic_interest --&gt; http://www.w3.org/2002/07/owl#Thing
+http://xmlns.com/foaf/0.1/Group -- foaf:member --&gt; http://xmlns.com/foaf/0.1/Agent
+http://xmlns.com/foaf/0.1/Agent -- foaf:interest --&gt; http://xmlns.com/foaf/0.1/Document
+http://www.w3.org/2002/07/owl#Thing -- foaf:theme --&gt; http://www.w3.org/2002/07/owl#Thing
+http://xmlns.com/foaf/0.1/Document -- foaf:primaryTopic --&gt; http://www.w3.org/2002/07/owl#Thing
+http://xmlns.com/foaf/0.1/Image -- foaf:depicts --&gt; http://www.w3.org/2002/07/owl#Thing
+http://xmlns.com/foaf/0.1/Person -- foaf:workplaceHomepage --&gt; http://xmlns.com/foaf/0.1/Document
+http://xmlns.com/foaf/0.1/Agent -- foaf:account --&gt; http://xmlns.com/foaf/0.1/OnlineAccount
+http://xmlns.com/foaf/0.1/Person -- foaf:publications --&gt; http://xmlns.com/foaf/0.1/Document
+http://xmlns.com/foaf/0.1/Person -- foaf:img --&gt; http://xmlns.com/foaf/0.1/Image
+http://xmlns.com/foaf/0.1/Agent -- foaf:holdsAccount --&gt; http://xmlns.com/foaf/0.1/OnlineAccount
+http://xmlns.com/foaf/0.1/Agent -- foaf:mbox --&gt; http://www.w3.org/2002/07/owl#Thing
+http://xmlns.com/foaf/0.1/Agent -- foaf:made --&gt; http://www.w3.org/2002/07/owl#Thing</pre><script type=module>
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+</script></div></body></html>
