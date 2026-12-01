@@ -240,9 +240,23 @@
                             <label for="ontologyInput">Ontology</label><br>
                             <textarea id="ontologyInput" name="ontology" rows="5" cols="50">{{ontology}}</textarea><br>
                         </div>
-                        <div class="column">
-                            <label for="documentNamespaceInput">Document Namespace</label><br>
-                            <textarea id="documentNamespaceInput" name="documentNamespace" rows="1" cols="30">https://example.org/doc/</textarea><br>
+                    <div class="column">
+                        <label for="documentNamespaceInput">Document Namespace</label><br>
+                        <textarea id="documentNamespaceInput" name="documentNamespace" rows="1" cols="30">https://example.org/doc/</textarea><br>
+
+                        <label for="visualizedObjectInput">Visualized object</label><br>
+                        <select id="visualizedObjectInput" name="visualizedObject">
+                            <option value="ontology">Ontology</option>
+                            <option value="individual">Individual</option>
+                            <option value="concept">Concept</option>
+                            <1--
+                            <option value="shape">Shape</option>
+                            -->
+                        </select><br>
+
+                        <div id="graphField" style="display: none;">
+                            <label for="graphInput">Graph</label><br>
+                            <textarea id="graphInput" name="graph" rows="1" cols="30"></textarea><br>
                         </div>
                     </div>
                     <button type="submit">Generate Mermaid Diagram</button>
@@ -271,5 +285,11 @@
         </div>
     </div>
 </div>
+<script>
+    document.getElementById('visualizedObjectInput').addEventListener('change', function() {
+        document.getElementById('graphField').style.display =
+            this.value === 'individual' ? 'block' : 'none';
+    });
+</script>
 </body>
 </html>

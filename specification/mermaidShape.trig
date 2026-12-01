@@ -1,0 +1,645 @@
+prefix dcm:         <http://purl.org/dc/dcmitype/>
+prefix dct:         <http://purl.org/dc/terms/>
+prefix foaf:        <http://xmlns.com/foaf/0.1/>
+prefix html:        <https://www.w3.org/html/model/def/>
+prefix owl:         <http://www.w3.org/2002/07/owl#>
+prefix prov:        <http://www.w3.org/ns/prov#>
+prefix rdf:         <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfa:        <http://www.w3.org/ns/rdfa#>
+prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:          <http://www.w3.org/ns/shacl#>
+prefix skos:        <http://www.w3.org/2004/02/skos/core#>
+prefix status:      <http://purl.org/adms/status/>
+prefix vann:        <http://purl.org/vocab/vann/>
+prefix void:        <http://rdfs.org/ns/void#>
+prefix xsd:         <http://www.w3.org/2001/XMLSchema#>
+
+prefix doc:         <https://mermaid.org/ontomermaid/doc/id/>
+prefix decl:        <https://mermaid.org/ontomermaid/model/decl/>
+prefix function:    <https://mermaid.org/ontomermaid/model/function/>
+prefix graph:       <https://mermaid.org/ontomermaid/model/graph/>
+prefix list:        <https://mermaid.org/ontomermaid/model/list/>
+prefix mermaid:     <https://mermaid.org/ontomermaid/model/def/>
+prefix parameter:   <https://mermaid.org/ontomermaid/model/parameter/>
+prefix rule:        <https://mermaid.org/ontomermaid/model/rule/>
+prefix shp:         <https://mermaid.org/ontomermaid/model/shp/>
+prefix standard:    <https://mermaid.org/ontomermaid/id/standard/>
+prefix target:      <https://mermaid.org/ontomermaid/model/target/>
+
+mermaid: {
+  mermaid:
+    a
+      owl:Ontology,
+      void:Dataset;
+    dct:conformsTo 'https://mermaid.js.org/'^^xsd:anyURI;
+    dct:created '2023-07-19'^^xsd:date;
+    dct:creator
+      'Flores Bakker',
+      'Wouter Beek';
+    dct:description '''The OntoMermaid Vocabulary models OWL constructs into Mermaid. Mermaid itself is a JavaScript-based diagramming and charting tool that uses Markdown-inspired text definitions and a renderer to create and modify complex diagrams. The main purpose of Mermaid is to help documentation catch up with development. This ontology defines the elements and relationships used within Mermaid diagrams, allowing for a standardized way to describe and interact with Mermaid diagrams in the context of the Semantic Web.'''@en;
+    dct:abstract '''The OntoMermaid Vocabulary models OWL constructs into Mermaid. Mermaid itself is a JavaScript-based diagramming and charting tool that uses Markdown-inspired text definitions and a renderer to create and modify complex diagrams. The main purpose of Mermaid is to help documentation catch up with development. This ontology defines the elements and relationships used within Mermaid diagrams, allowing for a standardized way to describe and interact with Mermaid diagrams in the context of the Semantic Web.'''@en;
+    dct:language 'iso639-1:en';
+    dct:license 'http://creativecommons.org/licenses/by/4.0'^^xsd:anyURI;
+    dct:publisher <https://www.w3.org/community/mermaid/>;
+    dct:source <https://github.com/floresbakker/mermaid/>;
+    dct:subject 'Mermaid'@en;
+    dct:title 'OntoMermaid Vocabulary'@en;
+    foaf:homepage 'https://www.w3.org/community/mermaid/'^^xsd:anyURI;
+    owl:imports
+      dct:,
+      owl:,
+      prov:,
+      rdf:,
+      rdfs:,
+      sh:,
+      skos:;
+    sh:declare
+      decl:dcm,
+      decl:dct,
+      decl:doc,
+      decl:foaf,
+      decl:gr,
+      decl:function,
+      decl:html,
+      decl:mermaid,
+      decl:org,
+      decl:owl,
+      decl:prov,
+      decl:rdf,
+      decl:rdfs,
+      decl:rule,
+      decl:schema,
+      decl:sh,
+      decl:shp,
+      decl:skos,
+      decl:status,
+      decl:vann,
+      decl:void,
+      decl:xsd;            
+    owl:versionInfo '0.1.0';
+    owl:versionIRI <https://github.com/floresbakker/mermaid/tree/main>;
+    vann:preferredNamespacePrefix 'mermaid';
+    vann:preferredNamespaceUri 'https://mermaid.org/ontomermaid/model/def/'^^xsd:anyURI;
+    void:subSet graph:model;
+    void:uriRegexPattern '^https://mermaid.org/ontomermaid/model/def/';
+    void:uriSpace 'https://mermaid.org/ontomermaid/model/def/'^^xsd:anyURI.
+
+  decl:dcm
+    sh:prefix "dcm";
+    sh:namespace "http://purl.org/dc/dcmitype/"^^xsd:anyURI.
+
+  decl:dct
+    sh:prefix "dct";
+    sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI.
+
+  decl:doc
+    sh:prefix "doc";
+    sh:namespace "https://mermaid.org/ontomermaid/doc/id/"^^xsd:anyURI.
+    
+  decl:foaf
+    sh:prefix "foaf";
+    sh:namespace "http://xmlns.com/foaf/0.1/"^^xsd:anyURI.
+    
+  decl:function
+    sh:prefix "function";
+    sh:namespace "https://mermaid.org/ontomermaid/model/function/"^^xsd:anyURI.    
+  
+  decl:gr
+    sh:prefix "gr";
+    sh:namespace "http://purl.org/goodrelations/v1#"^^xsd:anyURI.  
+  
+  decl:html
+    sh:prefix "html";
+    sh:namespace "https://www.w3.org/html/model/def/"^^xsd:anyURI.
+
+  decl:mermaid
+    sh:prefix "mermaid";
+    sh:namespace "https://mermaid.org/ontomermaid/model/def/"^^xsd:anyURI.
+
+  decl:org
+    sh:prefix "org";
+    sh:namespace "http://www.w3.org/ns/org#"^^xsd:anyURI.
+
+  decl:owl
+    sh:prefix "owl";
+    sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI.
+    
+  decl:prov
+    sh:prefix "prov";
+    sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI.
+
+  decl:rdf
+    sh:prefix "rdf";
+    sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI.
+
+  decl:rdfs
+    sh:prefix "rdfs";
+    sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI.
+    
+  decl:rule
+    sh:prefix "rule";
+    sh:namespace "https://mermaid.org/ontomermaid/model/rule/"^^xsd:anyURI.
+
+  decl:schema
+    sh:prefix "schema";
+    sh:namespace "http://schema.org/"^^xsd:anyURI.
+
+  decl:shp
+    sh:prefix "shp";
+    sh:namespace "https://mermaid.org/ontomermaid/model/shp/"^^xsd:anyURI.
+
+  decl:sh
+    sh:prefix "sh";
+    sh:namespace "http://www.w3.org/ns/shacl#"^^xsd:anyURI.
+
+  decl:skos
+    sh:prefix "skos";
+    sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI.
+    
+  decl:status
+    sh:prefix "status";
+    sh:namespace "http://purl.org/adms/status/"^^xsd:anyURI.    
+
+  decl:vann
+    sh:prefix "vann";
+    sh:namespace "http://purl.org/vocab/vann/"^^xsd:anyURI.
+
+  decl:void
+    sh:prefix "void";
+    sh:namespace "http://rdfs.org/ns/void#"^^xsd:anyURI.
+    
+  decl:xsd
+    sh:prefix "xsd";
+    sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI.
+
+  standard:mermaid
+    a dct:Standard;
+    dct:created '2023-07-19'^^xsd:date;
+    dct:source 'https://mermaid.js.org/'^^xsd:anyURI;
+    skos:prefLabel 'Mermaid diagram language'@en.
+
+### Mermaid classes and properties
+
+mermaid:Diagram
+    a owl:Class;
+    skos:definition 'A mermaid Diagram of an ontology.'@en;
+    skos:prefLabel 'Mermaid-diagram'@en;
+    rdfs:isDefinedBy mermaid:.
+
+mermaid:Code
+    a owl:Class;
+    skos:definition 'A mermaid fragment for a component of an ontology.'@en;
+    skos:prefLabel 'Mermaid-code'@en;
+    rdfs:isDefinedBy mermaid:.
+    
+mermaid:fragment
+    a owl:DatatypeProperty;
+    rdfs:domain mermaid:Code;
+    rdfs:range xsd:string;
+    skos:definition 'Property that contains a fragment of mermaid code.'@en;
+    skos:prefLabel 'fragment'@en;
+    rdfs:isDefinedBy mermaid:.    
+
+### HTML-document containing a Mermaid-diagram
+
+shp:Document
+    a sh:NodeShape;
+    sh:description 'A document with a Mermaid diagram.'@en;
+    sh:name 'A document with a Mermaid diagram'@en;
+    sh:rule rule:Document;
+    sh:target target:Document;
+    rdfs:isDefinedBy mermaid:.
+
+  target:Document
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+  $this a mermaid:Diagram.
+  
+  filter not exists {
+  []
+    rdf:type html:Document;
+    prov:wasDerivedFrom $this.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+    
+rule:Document
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'A rule that creates a HTML-document containing a Mermaid-diagram for an ontology or part of an ontology.'@en;
+    skos:prefLabel 'HTML-document with Mermaid-diagram serialisation rule'@en;
+    sh:construct '''
+
+CONSTRUCT {
+
+# Construct the entire HTML document containing the Mermaid diagram
+
+?doc
+  rdf:type html:Document;
+  prov:wasDerivedFrom $this, mermaid: ;
+  dct:isVersionOf $this;
+  rdf:_1 ?docType ;
+  rdf:_2 ?root .
+
+?docType 
+  rdf:type html:DocumentType;
+  html:documentTypeName 'html'.
+  
+?root 
+  rdf:type html:Html; 
+  rdf:_1 ?head;
+  rdf:_2 ?body.
+
+?head
+  rdf:type html:Head.
+  
+?body
+  rdf:type html:Body;
+  rdf:_1 ?div.
+  
+?div
+  rdf:type html:Div;
+  rdf:_1 ?pre;
+  rdf:_2 ?script.
+  
+?pre
+  rdf:type html:Pre;
+  html:class "mermaid";
+  rdf:_1 ?preText.
+
+?preText
+  rdf:type html:Text;
+  html:fragment ?mermaidFragment.
+
+?script 
+  rdf:type html:Script;
+  html:type "module";
+  rdf:_1 ?scriptText.
+
+?scriptText
+  rdf:type html:Text;
+  html:fragment """
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+""".
+  
+} where {
+
+$this 
+  a mermaid:Diagram;
+  prov:wasDerivedFrom ?generation;
+  mermaid:fragment ?mermaidFragment.
+
+?generation
+  a mermaid:Generation;
+  mermaid:documentNamespace ?namespace.
+ 
+bind(iri(concat(str(?namespace), struuid())) as ?doc)
+bind(iri(concat(str(?namespace), struuid())) as ?docType)
+bind(iri(concat(str(?namespace), struuid())) as ?root)
+bind(iri(concat(str(?namespace), struuid())) as ?head)
+bind(iri(concat(str(?namespace), struuid())) as ?body)
+bind(iri(concat(str(?namespace), struuid())) as ?div)
+bind(iri(concat(str(?namespace), struuid())) as ?pre)
+bind(iri(concat(str(?namespace), struuid())) as ?script)
+bind(iri(concat(str(?namespace), struuid())) as ?preText)
+bind(iri(concat(str(?namespace), struuid())) as ?scriptText)
+
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+shp:DiagramMember
+    a sh:NodeShape;
+    sh:description 'A Mermaid diagram with members.'@en;
+    sh:name 'A Mermaid diagram with members'@en;
+    sh:rule rule:DiagramMember;
+    sh:target target:DiagramMember;
+    rdfs:isDefinedBy mermaid:.
+
+  target:DiagramMember
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+  $this a mermaid:Diagram.
+  
+  filter not exists {
+    $this ?member ?node.
+    filter(strstarts(str(?member), concat(str(rdf:), '_')))  
+  
+ ?node a mermaid:Node.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+rule:DiagramMember
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'A rule that connects a Mermaid diagram for an ontology with the underlying snippets of Mermaid-code.'@en;
+    skos:prefLabel 'Mermaid diagram member rule'@en;
+    sh:construct '''
+
+CONSTRUCT {
+
+# Connect the snippets of Mermaid-code with the Mermaid-diagram
+
+$this ?member ?node.
+  
+}
+
+where {
+
+ # Get order of mermaid snippets
+ {select ?node ((count(?prevIndex)) as ?indexMember)
+   where{
+    ?node mermaid:fragment ?index.
+    optional {           
+              ?prevNode mermaid:fragment ?prevIndex.
+              filter(?prevIndex < ?index)
+             } 
+     } group by ?node
+ }
+
+bind(iri(concat(str(rdf:), "_", str(?indexMember+1))) as ?member)    
+
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+### Mermaid diagram
+
+  shp:Diagram
+    a sh:NodeShape;
+    sh:description 'A Mermaid diagram.'@en;
+    sh:name 'Mermaid diagram'@en;
+    sh:rule rule:Diagram;
+    sh:target target:Diagram;
+    rdfs:isDefinedBy mermaid:.
+
+  target:Diagram
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+  $this a mermaid:Generation.
+  
+  filter not exists {
+  []
+    rdf:type mermaid:Diagram;
+    prov:wasDerivedFrom $this.
+  }
+  
+  filter not exists
+  {     
+    ?subject ?predicate ?object.
+      
+    filter not exists {
+      ?node
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom ?modelComponent.
+    }
+    
+    filter not exists {
+      ?subject rdfs:isDefinedBy mermaid:   
+    }
+    
+    filter not exists {
+      ?object rdfs:isDefinedBy mermaid:   
+    }
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+rule:Diagram
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'A rule that creates a Mermaid diagram for an ontology or part of an ontology.'@en;
+    skos:prefLabel 'Mermaid diagram language serialisation rule'@en;
+    sh:construct '''
+
+CONSTRUCT {
+
+# Construct the Mermaid diagram
+
+?diagram
+  rdf:type mermaid:Diagram;
+  prov:wasDerivedFrom $this, mermaid: ;
+  mermaid:fragment ?mermaidFragment.
+  
+}
+
+where {
+
+$this mermaid:documentNamespace ?namespace.
+
+# Get the Mermaid-snippets from all underlying nodes
+ {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
+  ?node mermaid:fragment ?mermaidNodeFragment.
+  
+   {select ?node
+   where{
+    ?node mermaid:fragment ?mermaidNodeFragment.
+    optional {           
+              ?prevNode mermaid:fragment ?prevFragment.
+              filter(?prevFragment < ?mermaidNodeFragment)
+             } 
+     } group by ?node
+ }
+ }
+ } 
+ 
+bind("""
+graph TB
+classDef Datatype fill:#9c6,stroke:#9c6;
+
+""" as ?mermaidPreFragment)
+
+bind(concat(?mermaidPreFragment, "\\n", ?mermaidContentFragment) as ?mermaidFragment)
+bind(iri(concat(str(rdf:), "_", str(?indexMember+1))) as ?member)    
+bind(iri(concat(str(?namespace), struuid())) as ?diagram)
+
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+
+### Individual
+
+ shp:SerializableIndividual
+    a sh:NodeShape;
+    sh:rule rule:SerializeIndividual;
+    sh:target target:SerializableIndividual;
+    skos:prefLabel 'Serializable individual shape'@en.
+
+  target:SerializableIndividual
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;    
+    sh:select '''
+
+select $this {
+  # Any OWL or RDFS class that is not further expressed in class expression
+  
+  $this ?p []
+    
+  # The individual must not have an Mermaid diagram language string yet
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this, shp:SerializableIndividual.
+  }
+}
+  '''.
+
+  rule:SerializeIndividual
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'A rule that creates a Mermaid diagram language label and definition for an individual.'@en;
+    skos:prefLabel 'Mermaid diagram language serialisation rule for an individual.'@en;
+    sh:construct '''
+    
+construct {
+
+  # create the Mermaid diagram language for the individual to be serialized.
+  ?node 
+         rdf:type mermaid:Code;
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this, shp:SerializableIndividual.
+  
+} where {
+
+  $this ?p ?o.
+  
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(if(isBlank($this), "Anonymous", function:getPrefixedIRI($this)) as ?subjectLabel)
+  bind(function:getPrefixedIRI(?p)) as ?predicateLabel)  
+  bind(if(isBlank(?o), "Anonymous", function:getPrefixedIRI(?o)) as ?objectLabel)
+  bind(concat(str($this), "((",?subjectLabel, ")) -- ", ?predicateLabel " --> ", str(?object), "((", ?objectLabel, "))\\n") as ?mermaidLabel)
+}
+'''.
+
+function:getPrefixedIRI
+    a sh:SPARQLFunction ;
+    sh:prefixes mermaid:;
+    rdfs:comment "Gets prefixed IRI from full IRI." ;
+    skos:example '''Assume an ontology with namespace "http://example.org/", prefix "ex" and a class "Person" as defined by this ontology. The function call will result in "ex:Person" for the IRI http://example.org/Person''';
+    sh:parameter [
+        sh:path function:IRI ;
+        sh:datatype xsd:anyURI ;
+        sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+    ] ;
+    sh:returnType xsd:string ;
+    sh:select """
+
+SELECT ?result WHERE {
+
+  # Establish the default full IRI of the resource, e.g. ex:Person would lead to http://example.org/Person.
+  bind(str($IRI) as ?fullIRI)
+
+  # Establish possible namespaces through SHACL declarations
+  optional
+  {
+    ?ontology sh:declare ?namespaceDeclaration.
+    ?namespaceDeclaration sh:namespace ?namespace;
+              # e.g. "http://example.org/"
+              sh:prefix ?prefix.       # e.g. "ex"
+    filter(strstarts(?fullIRI, str(?namespace))) # e.g. "http://example.org/"
+  }
+  
+  # Establish possible namespaces through VANN declarations
+  optional
+  {
+    ?ontology vann:preferredNamespaceUri ?namespace;
+              # e.g. "http://example.org/"
+              vann:preferredNamespacePrefix ?prefix.  # e.g. "ex"
+    filter(strstarts(?fullIRI, str(?namespace))) # e.g. "http://example.org/"
+  }
+
+  # Establish possible namespaces through the Mermaid ontology (generic ontologies like OWL, RDF, et cetera)
+  optional 
+    {
+    mermaid: sh:declare ?namespaceDeclaration.
+    ?namespaceDeclaration sh:namespace ?namespace;
+              # e.g. "http://example.org/"
+              sh:prefix ?prefix.       # e.g. "ex"
+    filter(strstarts(?fullIRI, str(?namespace))) # e.g. "http://example.org/"
+  }
+
+  # Establish the local name
+  bind(strafter(?fullIRI, str(?namespace)) as ?localName)
+
+  # Establish the prefixed IRI if prefix and localName exist, e.g. "ex:Person" or None
+  bind(concat(str(?prefix),":",?localName) as ?prefixedIRI)
+
+  # Establish result, either a prefixed IRI or the full IRI, e.g. "ex:Person" or "http://example.org/Person"
+  bind(coalesce(?prefixedIRI, ?fullIRI) as ?result)
+}
+""" .
+
+function:getNodeIRI
+    a sh:SPARQLFunction ;
+    sh:prefixes mermaid:;
+    rdfs:comment "Returns a document node IRI." ;
+    sh:returnType xsd:anyURI;
+    sh:select """
+
+select ?result where {
+
+  bind(iri(concat(str(doc:), struuid())) as ?result)
+}
+""" .
+
+parameter:IRILike
+    a sh:Parameter;
+    sh:or list:IRILike;
+    sh:order 1;
+    sh:path parameter:IRI.
+      
+list:IRILike rdf:type rdf:List;
+             rdf:first  [sh:class rdfs:Resource];
+             rdf:rest list:URILike.
+
+list:URILike rdf:type rdf:List;
+             rdf:first [sh:datatype xsd:anyuri];
+             rdf:rest  [rdf:first [sh:datatype xsd:string];
+                        rdf:rest rdf:nil].
+
+function:isBlank
+    a sh:SPARQLFunction ;
+    sh:prefixes mermaid:;   
+    rdfs:comment 'Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the native SPARQL isBlank() function. However, some triple stores use the "well-known IRI" concept to replace blank nodes and then that function would return "IRI" for a blank node. This leads to misprocessing of an ontology. This function therefore checks whether a resource is a blank node, a well-known IRI or a proper IRI.' ;
+    skos:editorialNote "This function temporarily cannot be used in RDFLib/PyShacl due to bug https://github.com/RDFLib/pySHACL/issues/344. When this bug is solved, mermaid: can make use of this function again. For the time being, all references in mermaid: to function:isBlank() are replaced by native SPARQL isBlank() references.";
+   
+    sh:parameter [
+        sh:path parameter:IRILike ;
+        sh:datatype xsd:anyURI ;
+        sh:description "An IRI-like pattern." ;
+    ] ;
+    sh:returnType xsd:boolean ;
+    sh:select """
+
+select ?result
+
+{
+# Logic:
+#   If the resource is a blank node, return true;
+#   Else if it is not a blank node, but a well-known IRI then return true;
+#   Else return false as the resource must be a real IRI.
+
+bind(if(isBlank($IRILike), true, contains(str($IRILike), '/.well-known/genid/')) as ?result)
+}
+
+""" .
+
+}

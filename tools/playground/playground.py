@@ -45,7 +45,18 @@ def writeGraph(graph, name):
     graph.serialize(destination=directory_path + "/tools/playground/static/" + name + ".trig", format="trig")
 
 # Get the vocabularies and place it in a string
-mermaid_vocabulary    = readStringFromFile(directory_path + "/specification/mermaid.trig")
+mermaid_ontology      = readStringFromFile(directory_path + "/specification/mermaidOntology.trig")
+mermaid_individual    = readStringFromFile(directory_path + "/specification/mermaidIndividual.trig")
+mermaid_concept       = readStringFromFile(directory_path + "/specification/mermaidConcept.trig")
+mermaid_shape         = readStringFromFile(directory_path + "/specification/mermaidShape.trig")
+
+mermaid_vocabularies = {
+    'ontology':   mermaid_ontology,
+    'individual': mermaid_individual,
+    'concept':    mermaid_concept,
+    'shape':      mermaid_shape    
+    }
+    
 mermaid_status_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidStatusQuery.rq")
 mermaid_result_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidResultQuery.rq")
 ontology_query        = readStringFromFile(directory_path + "/tools/playground/static/ontologyQuery.rq")
@@ -121,6 +132,8 @@ def runOntoMermaid():
     #1 Retrieve content from user
     ontology = request.form['ontology']
     documentNamespace = request.form['documentNamespace']
+    visualizedObject = request.form.get('visualizedObject')
+    graph = request.form.get('graph')
     
     #2 Retrieve which components of the ontology need to be specified in the document
     conceptSchemes = request.form.get('conceptSchemes') == 'true'
@@ -152,6 +165,7 @@ def runOntoMermaid():
     #1 Add content from user
     generationGraph.add((doc[generation_iri], RDF.type, mermaid.Generation))
     generationGraph.add((doc[generation_iri], mermaid.documentNamespace, Literal(documentNamespace)))  
+    generationGraph.add((doc[generation_iri], mermaid.graph, URIRef(graph)))  
       
     #2 Establish which components of the ontology need to be specified in the document
     if conceptSchemes:
@@ -187,6 +201,8 @@ def runOntoMermaid():
     if namedIndividuals:
         generationGraph.add((doc[generation_iri], mermaid.include, Literal("namedindividuals")))
 
+
+    mermaid_vocabulary = mermaid_vocabularies.get(visualizedObject)
     # Let us establish which ontology needs to be documented in ReSpec
     try:
        generationGraph.parse(data=ontology+ '\n\n' + mermaid_vocabulary , format="trig")
