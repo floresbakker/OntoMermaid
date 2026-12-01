@@ -180,10 +180,16 @@ mermaid: {
 
 ### Mermaid classes and properties
 
+mermaid:Diagram
+    a owl:Class;
+    skos:definition 'A mermaid Diagram of an ontology.'@en;
+    skos:prefLabel 'Mermaid-diagram'@en;
+    rdfs:isDefinedBy mermaid:.
+
 mermaid:Code
     a owl:Class;
     skos:definition 'A mermaid fragment for a component of an ontology.'@en;
-    skos:prefLabel 'Mermaid code'@en;
+    skos:prefLabel 'Mermaid-code'@en;
     rdfs:isDefinedBy mermaid:.
     
 mermaid:fragment
@@ -193,6 +199,179 @@ mermaid:fragment
     skos:definition 'Property that contains a fragment of mermaid code.'@en;
     skos:prefLabel 'fragment'@en;
     rdfs:isDefinedBy mermaid:.    
+
+### HTML-document containing a Mermaid-diagram
+
+shp:Document
+    a sh:NodeShape;
+    sh:description 'A document with a Mermaid diagram.'@en;
+    sh:name 'A document with a Mermaid diagram'@en;
+    sh:rule rule:Document;
+    sh:target target:Document;
+    rdfs:isDefinedBy mermaid:.
+
+  target:Document
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+  $this a mermaid:Diagram.
+  
+  filter not exists {
+  []
+    rdf:type html:Document;
+    prov:wasDerivedFrom $this.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+    
+rule:Document
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'A rule that creates a HTML-document containing a Mermaid-diagram for an ontology or part of an ontology.'@en;
+    skos:prefLabel 'HTML-document with Mermaid-diagram serialisation rule'@en;
+    sh:construct '''
+
+CONSTRUCT {
+
+# Construct the entire HTML document containing the Mermaid diagram
+
+?doc
+  rdf:type html:Document;
+  prov:wasDerivedFrom $this, mermaid: ;
+  dct:isVersionOf $this;
+  rdf:_1 ?docType ;
+  rdf:_2 ?root .
+
+?docType 
+  rdf:type html:DocumentType;
+  html:documentTypeName 'html'.
+  
+?root 
+  rdf:type html:Html; 
+  rdf:_1 ?head;
+  rdf:_2 ?body.
+
+?head
+  rdf:type html:Head.
+  
+?body
+  rdf:type html:Body;
+  rdf:_1 ?div.
+  
+?div
+  rdf:type html:Div;
+  rdf:_1 ?pre;
+  rdf:_2 ?script.
+  
+?pre
+  rdf:type html:Pre;
+  html:class "mermaid";
+  rdf:_1 ?preText.
+
+?preText
+  rdf:type html:Text;
+  html:fragment ?mermaidFragment.
+
+?script 
+  rdf:type html:Script;
+  html:type "module";
+  rdf:_1 ?scriptText.
+
+?scriptText
+  rdf:type html:Text;
+  html:fragment """
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+""".
+  
+} where {
+
+$this 
+  a mermaid:Diagram;
+  prov:wasDerivedFrom ?generation;
+  mermaid:fragment ?mermaidFragment.
+
+?generation
+  a mermaid:Generation;
+  mermaid:documentNamespace ?namespace.
+ 
+bind(iri(concat(str(?namespace), struuid())) as ?doc)
+bind(iri(concat(str(?namespace), struuid())) as ?docType)
+bind(iri(concat(str(?namespace), struuid())) as ?root)
+bind(iri(concat(str(?namespace), struuid())) as ?head)
+bind(iri(concat(str(?namespace), struuid())) as ?body)
+bind(iri(concat(str(?namespace), struuid())) as ?div)
+bind(iri(concat(str(?namespace), struuid())) as ?pre)
+bind(iri(concat(str(?namespace), struuid())) as ?script)
+bind(iri(concat(str(?namespace), struuid())) as ?preText)
+bind(iri(concat(str(?namespace), struuid())) as ?scriptText)
+
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+shp:DiagramMember
+    a sh:NodeShape;
+    sh:description 'A Mermaid diagram with members.'@en;
+    sh:name 'A Mermaid diagram with members'@en;
+    sh:rule rule:DiagramMember;
+    sh:target target:DiagramMember;
+    rdfs:isDefinedBy mermaid:.
+
+  target:DiagramMember
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+  $this a mermaid:Diagram.
+  
+  filter not exists {
+    $this ?member ?node.
+    filter(strstarts(str(?member), concat(str(rdf:), '_')))  
+  
+ ?node a mermaid:Node.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+rule:DiagramMember
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'A rule that connects a Mermaid diagram for an ontology with the underlying snippets of Mermaid-code.'@en;
+    skos:prefLabel 'Mermaid diagram member rule'@en;
+    sh:construct '''
+
+CONSTRUCT {
+
+# Connect the snippets of Mermaid-code with the Mermaid-diagram
+
+$this ?member ?node.
+  
+}
+
+where {
+
+ # Get order of mermaid snippets
+ {select ?node ((count(?prevIndex)) as ?indexMember)
+   where{
+    ?node mermaid:fragment ?index.
+    optional {           
+              ?prevNode mermaid:fragment ?prevIndex.
+              filter(?prevIndex < ?index)
+             } 
+     } group by ?node
+ }
+
+bind(iri(concat(str(rdf:), "_", str(?indexMember+1))) as ?member)    
+
+}
+''';
+    rdfs:isDefinedBy mermaid:.
 
 ### Mermaid diagram
 
@@ -214,7 +393,7 @@ select $this {
   
   filter not exists {
   []
-    rdf:type html:Document;
+    rdf:type mermaid:Diagram;
     prov:wasDerivedFrom $this.
   }
   
@@ -355,60 +534,20 @@ rule:Diagram
 
 CONSTRUCT {
 
-# Construct the entire HTML document containing the Mermaid diagram
+# Construct the Mermaid diagram
 
-?doc
-  rdf:type html:Document;
+?diagram
+  rdf:type mermaid:Diagram;
   prov:wasDerivedFrom $this, mermaid: ;
-  rdf:_1 ?docType ;
-  rdf:_2 ?root .
-
-?docType 
-  rdf:type html:DocumentType;
-  html:documentTypeName 'html'.
+  mermaid:fragment ?mermaidFragment.
   
-?root 
-  rdf:type html:Html; 
-  rdf:_1 ?head;
-  rdf:_2 ?body.
+}
 
-?head
-  rdf:type html:Head.
-  
-?body
-  rdf:type html:Body;
-  rdf:_1 ?div.
-  
-?div
-  rdf:type html:Div;
-  rdf:_1 ?pre;
-  rdf:_2 ?script.
-  
-?pre
-  rdf:type html:Pre;
-  html:class "mermaid";
-  rdf:_1 ?preText.
-
-?preText
-  rdf:type html:Text;
-  html:fragment ?mermaidFragment.
-
-?script 
-  rdf:type html:Script;
-  html:type "module";
-  rdf:_1 ?scriptText.
-
-?scriptText
-  rdf:type html:Text;
-  html:fragment """
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
-""".
-  
-} where {
+where {
 
 $this mermaid:documentNamespace ?namespace.
 
+# Get the Mermaid-snippets from all underlying nodes
  {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
   ?node mermaid:fragment ?mermaidNodeFragment.
   
@@ -425,31 +564,14 @@ $this mermaid:documentNamespace ?namespace.
  } 
  
 bind("""
-%%{
-                  init: {
-                  "flowchart":{
-                  "useMaxWidth": 0
-                  }
-                  }
-                  }%%
-                  graph TB
-                  classDef Datatype fill:#9c6,stroke:#9c6;
-
+graph TB
+classDef Datatype fill:#9c6,stroke:#9c6;
 
 """ as ?mermaidPreFragment)
 
 bind(concat(?mermaidPreFragment, "\\n", ?mermaidContentFragment) as ?mermaidFragment)
-  
-bind(iri(concat(str(?namespace), struuid())) as ?doc)
-bind(iri(concat(str(?namespace), struuid())) as ?docType)
-bind(iri(concat(str(?namespace), struuid())) as ?root)
-bind(iri(concat(str(?namespace), struuid())) as ?head)
-bind(iri(concat(str(?namespace), struuid())) as ?body)
-bind(iri(concat(str(?namespace), struuid())) as ?div)
-bind(iri(concat(str(?namespace), struuid())) as ?pre)
-bind(iri(concat(str(?namespace), struuid())) as ?script)
-bind(iri(concat(str(?namespace), struuid())) as ?preText)
-bind(iri(concat(str(?namespace), struuid())) as ?scriptText)
+bind(iri(concat(str(rdf:), "_", str(?indexMember+1))) as ?member)    
+bind(iri(concat(str(?namespace), struuid())) as ?diagram)
 
 }
 ''';

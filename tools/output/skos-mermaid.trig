@@ -23,6 +23,632 @@
 @prefix void: <http://rdfs.org/ns/void#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+{
+    doc1:b274220a-e0d2-4012-a123-e51c4e81266d a html:Document ;
+        dcterms:isVersionOf doc1:9321b483-ff1a-4136-827e-5c8e37a2baff ;
+        rdf:_1 doc1:dd6302f5-0cdd-44db-b65d-862bffd94365 ;
+        rdf:_2 doc1:5237355b-7a0b-4557-94ee-22f137be4f00 ;
+        prov:wasDerivedFrom doc1:9321b483-ff1a-4136-827e-5c8e37a2baff,
+            mermaid: .
+
+    skos:altLabel a rdf:Property,
+            owl:AnnotationProperty ;
+        rdfs:label "alternative label"@en ;
+        rdfs:comment "The range of skos:altLabel is the class of RDF plain literals."@en,
+            "skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties."@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf rdfs:label ;
+        skos:definition "An alternative lexical label for a resource."@en ;
+        skos:example "Acronyms, abbreviations, spelling variants, and irregular plural/singular forms may be included among the alternative labels for a concept. Mis-spelled terms are normally included as hidden labels (see skos:hiddenLabel)."@en .
+
+    skos:changeNote a rdf:Property,
+            owl:AnnotationProperty ;
+        rdfs:label "change note"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:note ;
+        skos:definition "A note about a modification to a concept."@en .
+
+    skos:definition a rdf:Property,
+            owl:AnnotationProperty ;
+        rdfs:label "definition"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:note ;
+        skos:definition "A statement or formal explanation of the meaning of a concept."@en .
+
+    skos:editorialNote a rdf:Property,
+            owl:AnnotationProperty ;
+        rdfs:label "editorial note"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:note ;
+        skos:definition "A note for an editor, translator or maintainer of the vocabulary."@en .
+
+    skos:exactMatch a rdf:Property,
+            owl:ObjectProperty,
+            owl:SymmetricProperty,
+            owl:TransitiveProperty ;
+        rdfs:label "has exact match"@en ;
+        rdfs:comment "skos:exactMatch is disjoint with each of the properties skos:broadMatch and skos:relatedMatch."@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:closeMatch ;
+        skos:definition "skos:exactMatch is used to link two concepts, indicating a high degree of confidence that the concepts can be used interchangeably across a wide range of information retrieval applications. skos:exactMatch is a transitive property, and is a sub-property of skos:closeMatch."@en .
+
+    skos:example a rdf:Property,
+            owl:AnnotationProperty ;
+        rdfs:label "example"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:note ;
+        skos:definition "An example of the use of a concept."@en .
+
+    skos:hiddenLabel a rdf:Property,
+            owl:AnnotationProperty ;
+        rdfs:label "hidden label"@en ;
+        rdfs:comment "The range of skos:hiddenLabel is the class of RDF plain literals."@en,
+            "skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties."@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf rdfs:label ;
+        skos:definition "A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations."@en .
+
+    skos:historyNote a rdf:Property,
+            owl:AnnotationProperty ;
+        rdfs:label "history note"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:note ;
+        skos:definition "A note about the past state/use/meaning of a concept."@en .
+
+    skos:member a rdf:Property,
+            owl:ObjectProperty ;
+        rdfs:label "has member"@en ;
+        rdfs:domain skos:Collection ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:range _:n0881c79e4e3047aa9216cf0c37874a92b1 ;
+        skos:definition "Relates a collection to one of its members."@en .
+
+    skos:memberList a rdf:Property,
+            owl:FunctionalProperty,
+            owl:ObjectProperty ;
+        rdfs:label "has member list"@en ;
+        rdfs:comment """For any resource, every item in the list given as the value of the
+      skos:memberList property is also a value of the skos:member property."""@en ;
+        rdfs:domain skos:OrderedCollection ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:range rdf:List ;
+        skos:definition "Relates an ordered collection to the RDF list containing its members."@en .
+
+    skos:notation a rdf:Property,
+            owl:DatatypeProperty ;
+        rdfs:label "notation"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        skos:definition "A notation, also known as classification code, is a string of characters such as \"T58.5\" or \"303.4833\" used to uniquely identify a concept within the scope of a given concept scheme."@en ;
+        skos:scopeNote "By convention, skos:notation is used with a typed literal in the object position of the triple."@en .
+
+    skos:prefLabel a rdf:Property,
+            owl:AnnotationProperty ;
+        rdfs:label "preferred label"@en ;
+        rdfs:comment "A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag."@en,
+            "The range of skos:prefLabel is the class of RDF plain literals."@en,
+            """skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise
+      disjoint properties."""@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf rdfs:label ;
+        skos:definition "The preferred lexical label for a resource, in a given language."@en .
+
+    skos:relatedMatch a rdf:Property,
+            owl:ObjectProperty,
+            owl:SymmetricProperty ;
+        rdfs:label "has related match"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:mappingRelation,
+            skos:related ;
+        skos:definition "skos:relatedMatch is used to state an associative mapping link between two conceptual resources in different concept schemes."@en .
+
+    skos:scopeNote a rdf:Property,
+            owl:AnnotationProperty ;
+        rdfs:label "scope note"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:note ;
+        skos:definition "A note that helps to clarify the meaning and/or the use of a concept."@en .
+
+    doc1:10c49162-9668-47c5-a425-626cedd96cb0 a html:Script ;
+        rdf:_1 doc1:9d064ece-958f-4846-8a7e-f51dc8ec1fbf ;
+        html:type "module" .
+
+    doc1:30b5eb36-75b7-4473-97d4-f9cf86dda421 a html:Body ;
+        rdf:_1 doc1:f4e46dfe-1619-4acb-bf67-f125f3be0855 .
+
+    doc1:3147824078803415682 a mermaid:Generation ;
+        mermaid:documentLanguage "en" ;
+        mermaid:documentNamespace "https://example.org/mermaid/id/" .
+
+    doc1:5237355b-7a0b-4557-94ee-22f137be4f00 a html:Html ;
+        rdf:_1 doc1:5c7e2ec1-f554-480d-8d0c-6ecbdc7bc0da ;
+        rdf:_2 doc1:30b5eb36-75b7-4473-97d4-f9cf86dda421 .
+
+    doc1:5c7e2ec1-f554-480d-8d0c-6ecbdc7bc0da a html:Head .
+
+    doc1:9d064ece-958f-4846-8a7e-f51dc8ec1fbf a html:Text ;
+        html:fragment """
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+""" .
+
+    doc1:db81a588-30a1-4178-83e3-d0921b60d5e9 a html:Text ;
+        html:fragment """
+graph TB
+classDef Datatype fill:#9c6,stroke:#9c6;
+
+
+http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
+http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
+http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+
+subgraph n0881c79e4e3047aa9216cf0c37874a92b1[Union C &cup; D]
+n0881c79e4e3047aa9216cf0c37874a92b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n0881c79e4e3047aa9216cf0c37874a92b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+end
+
+rdfs:Resource -- skos:hiddenLabel --> rdfs:Resource
+rdfs:Resource -- skos:altLabel --> rdfs:Resource
+rdfs:Resource -- skos:example --> rdfs:Resource
+rdfs:Resource -- skos:prefLabel --> rdfs:Resource
+rdfs:Resource -- skos:historyNote --> rdfs:Resource
+rdfs:Resource -- skos:editorialNote --> rdfs:Resource
+rdfs:Resource -- skos:definition --> rdfs:Resource
+rdfs:Resource -- skos:note --> rdfs:Resource
+rdfs:Resource -- skos:changeNote --> rdfs:Resource
+rdfs:Resource -- skos:scopeNote --> rdfs:Resource
+rdfs:Resource -- skos:notation --> rdfs:Resource:::Datatype
+rdfs:Resource -- skos:broaderTransitive --> rdfs:Resource
+rdfs:Resource -- skos:narrower --> rdfs:Resource
+rdfs:Resource -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme
+http://www.w3.org/2004/02/skos/core#Concept -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept
+rdfs:Resource -- skos:related --> rdfs:Resource
+http://www.w3.org/2004/02/skos/core#ConceptScheme -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept
+http://www.w3.org/2004/02/skos/core#OrderedCollection -- skos:memberList --> rdf:List
+rdfs:Resource -- skos:narrowerTransitive --> rdfs:Resource
+http://www.w3.org/2004/02/skos/core#Collection -- skos:member --> n0881c79e4e3047aa9216cf0c37874a92b1
+rdfs:Resource -- skos:exactMatch --> rdfs:Resource
+rdfs:Resource -- skos:relatedMatch --> rdfs:Resource
+rdfs:Resource -- skos:broader --> rdfs:Resource
+rdfs:Resource -- skos:broadMatch --> rdfs:Resource
+http://www.w3.org/2004/02/skos/core#Concept -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme
+rdfs:Resource -- skos:narrowMatch --> rdfs:Resource
+rdfs:Resource -- skos:mappingRelation --> rdfs:Resource
+rdfs:Resource -- skos:closeMatch --> rdfs:Resource""" .
+
+    doc1:dd6302f5-0cdd-44db-b65d-862bffd94365 a html:DocumentType ;
+        html:documentTypeName "html" .
+
+    doc1:e0fd56b3-ea62-4c5e-a14b-4f268947d051 a html:Pre ;
+        rdf:_1 doc1:db81a588-30a1-4178-83e3-d0921b60d5e9 ;
+        html:class "mermaid" .
+
+    doc1:f4e46dfe-1619-4acb-bf67-f125f3be0855 a html:Div ;
+        rdf:_1 doc1:e0fd56b3-ea62-4c5e-a14b-4f268947d051 ;
+        rdf:_2 doc1:10c49162-9668-47c5-a425-626cedd96cb0 .
+
+    doc:05d26bfa-07b8-489b-9f0f-2160cf3cb275 a mermaid:Code ;
+        prov:wasDerivedFrom skos:hasTopConcept,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept" .
+
+    doc:07c32b27-b8fc-44f2-bc92-e89cadf99fdd a mermaid:Code ;
+        prov:wasDerivedFrom skos:historyNote,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:historyNote --> rdfs:Resource" .
+
+    doc:167fa661-fa36-4120-890b-25459bb59bd4 a mermaid:Code ;
+        prov:wasDerivedFrom skos:note,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:note --> rdfs:Resource" .
+
+    doc:194bffa4-67ec-4e65-bcb6-602d520958aa a mermaid:Code ;
+        prov:wasDerivedFrom skos:Concept,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))" .
+
+    doc:1984ea3c-3dd5-4414-8eac-b16fe26b6cab a mermaid:Code ;
+        prov:wasDerivedFrom skos:broader,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:broader --> rdfs:Resource" .
+
+    doc:2fee9593-b8b3-4d20-8c01-ce4ee11cf9d1 a mermaid:Code ;
+        prov:wasDerivedFrom skos:related,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:related --> rdfs:Resource" .
+
+    doc:370fdaac-5f95-48e6-9823-49d665683f24 a mermaid:Code ;
+        prov:wasDerivedFrom skos:notation,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:notation --> rdfs:Resource:::Datatype" .
+
+    doc:56a37fd3-10b4-4254-bb3f-caf51502cf15 a mermaid:Code ;
+        prov:wasDerivedFrom skos:OrderedCollection,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+""" .
+
+    doc:663c27d6-d458-4176-9b74-7eefe363824d a mermaid:Code ;
+        prov:wasDerivedFrom skos:editorialNote,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:editorialNote --> rdfs:Resource" .
+
+    doc:6800eaab-44ce-4380-b0fc-7b52c56f3909 a mermaid:Code ;
+        prov:wasDerivedFrom skos:inScheme,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme" .
+
+    doc:6a9d009f-fd96-4b5f-9f41-1334332c9bed a mermaid:Code ;
+        prov:wasDerivedFrom skos:broaderTransitive,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:broaderTransitive --> rdfs:Resource" .
+
+    doc:6e010da7-f42c-4452-9e3e-9991dd5226f9 a mermaid:Code ;
+        prov:wasDerivedFrom skos:ConceptScheme,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))" .
+
+    doc:728e522d-43ae-442a-8226-200f06606af8 a mermaid:Code ;
+        prov:wasDerivedFrom skos:exactMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:exactMatch --> rdfs:Resource" .
+
+    doc:7c489f79-62fb-4b88-90f8-64f8ccdfc86b a mermaid:Code ;
+        prov:wasDerivedFrom skos:example,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:example --> rdfs:Resource" .
+
+    doc:8e663751-29ff-4786-8d48-011790b82959 a mermaid:Code ;
+        prov:wasDerivedFrom skos:narrowMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:narrowMatch --> rdfs:Resource" .
+
+    doc:91804199-527c-4304-9333-d6c4837f4474 a mermaid:Code ;
+        prov:wasDerivedFrom skos:hiddenLabel,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:hiddenLabel --> rdfs:Resource" .
+
+    doc:91ff4f16-1f63-4ad9-a55f-494d4ad3956f a mermaid:Code ;
+        prov:wasDerivedFrom skos:relatedMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:relatedMatch --> rdfs:Resource" .
+
+    doc:94cec1e2-d0ba-4372-a151-deaf5fd6b75b a mermaid:Code ;
+        prov:wasDerivedFrom skos:prefLabel,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:prefLabel --> rdfs:Resource" .
+
+    doc:95995cac-b337-44b8-99c1-0740eeacb7bd a mermaid:Code ;
+        prov:wasDerivedFrom skos:broadMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:broadMatch --> rdfs:Resource" .
+
+    doc:97193263-48f2-441e-bc85-3266a2ab7afb a mermaid:Code ;
+        prov:wasDerivedFrom skos:narrower,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:narrower --> rdfs:Resource" .
+
+    doc:a258b36b-afb8-4d74-b926-786ba0de09b5 a mermaid:Code ;
+        prov:wasDerivedFrom skos:memberList,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#OrderedCollection -- skos:memberList --> rdf:List" .
+
+    doc:ac7d2ff2-92cf-42e0-8d80-4e61679c31e2 a mermaid:Code ;
+        prov:wasDerivedFrom skos:changeNote,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:changeNote --> rdfs:Resource" .
+
+    doc:af517e63-90a2-49c8-851f-2a38946f8458 a mermaid:Code ;
+        prov:wasDerivedFrom skos:Collection,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))" .
+
+    doc:b30f0770-36f6-4ec2-9462-239b26bcbdf4 a mermaid:Code ;
+        prov:wasDerivedFrom skos:definition,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:definition --> rdfs:Resource" .
+
+    doc:b40bee89-a0ba-4920-be7b-2c1b5a95ac48 a mermaid:Code ;
+        prov:wasDerivedFrom skos:topConceptOf,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme" .
+
+    doc:b4adad02-4081-4e62-854e-055bc45f0f18 a mermaid:Code ;
+        prov:wasDerivedFrom skos:scopeNote,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:scopeNote --> rdfs:Resource" .
+
+    doc:b621755f-9ea8-4ce8-9d41-889c1c7763f1 a mermaid:Code ;
+        prov:wasDerivedFrom skos:narrowerTransitive,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:narrowerTransitive --> rdfs:Resource" .
+
+    doc:b723abcb-365c-447f-9ad0-67a8fa812495 a mermaid:Code ;
+        prov:wasDerivedFrom skos:member,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Collection -- skos:member --> n0881c79e4e3047aa9216cf0c37874a92b1" .
+
+    doc:c077ae76-0859-4c78-bd69-87fba8072fab a mermaid:Code ;
+        prov:wasDerivedFrom skos:semanticRelation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept" .
+
+    doc:ca79d233-456c-4c3f-88f0-1fd7632b6a1f a mermaid:Code ;
+        prov:wasDerivedFrom skos:closeMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:closeMatch --> rdfs:Resource" .
+
+    doc:da960c7d-a29c-40a0-9486-95109debe8f5 a mermaid:Code ;
+        prov:wasDerivedFrom skos:mappingRelation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "rdfs:Resource -- skos:mappingRelation --> rdfs:Resource" .
+
+    doc:dd5251db-0a04-48af-b3b3-330b5e469d1c a mermaid:Code ;
+        prov:wasDerivedFrom _:n0881c79e4e3047aa9216cf0c37874a92b1,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n0881c79e4e3047aa9216cf0c37874a92b1[Union C &cup; D]
+n0881c79e4e3047aa9216cf0c37874a92b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n0881c79e4e3047aa9216cf0c37874a92b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+end
+""" .
+
+    doc:e675da7f-5528-4318-8aa0-30788fca1021 a mermaid:Code ;
+        prov:wasDerivedFrom skos:altLabel,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "rdfs:Resource -- skos:altLabel --> rdfs:Resource" .
+
+    skos:OrderedCollection a owl:Class ;
+        rdfs:label "Ordered Collection"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subClassOf skos:Collection ;
+        skos:definition "An ordered collection of concepts, where both the grouping and the ordering are meaningful."@en ;
+        skos:scopeNote "Ordered collections can be used where you would like a set of concepts to be displayed in a specific order, and optionally under a 'node label'."@en .
+
+    skos:broadMatch a rdf:Property,
+            owl:ObjectProperty ;
+        rdfs:label "has broader match"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:broader,
+            skos:mappingRelation ;
+        owl:inverseOf skos:narrowMatch ;
+        skos:definition "skos:broadMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes."@en .
+
+    skos:closeMatch a rdf:Property,
+            owl:ObjectProperty,
+            owl:SymmetricProperty ;
+        rdfs:label "has close match"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:mappingRelation ;
+        skos:definition "skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of \"compound errors\" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property."@en .
+
+    skos:hasTopConcept a rdf:Property,
+            owl:ObjectProperty ;
+        rdfs:label "has top concept"@en ;
+        rdfs:domain skos:ConceptScheme ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:range skos:Concept ;
+        owl:inverseOf skos:topConceptOf ;
+        skos:definition "Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies."@en .
+
+    skos:inScheme a rdf:Property,
+            owl:ObjectProperty ;
+        rdfs:label "is in scheme"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:range skos:ConceptScheme ;
+        skos:definition "Relates a resource (for example a concept) to a concept scheme in which it is included."@en ;
+        skos:scopeNote "A concept may be a member of more than one concept scheme."@en .
+
+    skos:narrowMatch a rdf:Property,
+            owl:ObjectProperty ;
+        rdfs:label "has narrower match"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:mappingRelation,
+            skos:narrower ;
+        owl:inverseOf skos:broadMatch ;
+        skos:definition "skos:narrowMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes."@en .
+
+    skos:related a rdf:Property,
+            owl:ObjectProperty,
+            owl:SymmetricProperty ;
+        rdfs:label "has related"@en ;
+        rdfs:comment "skos:related is disjoint with skos:broaderTransitive"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:semanticRelation ;
+        skos:definition "Relates a concept to a concept with which there is an associative semantic relationship."@en .
+
+    skos:topConceptOf a rdf:Property,
+            owl:ObjectProperty ;
+        rdfs:label "is top concept in scheme"@en ;
+        rdfs:domain skos:Concept ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:range skos:ConceptScheme ;
+        rdfs:subPropertyOf skos:inScheme ;
+        owl:inverseOf skos:hasTopConcept ;
+        skos:definition "Relates a concept to the concept scheme that it is a top level concept of."@en .
+
+    skos:broader a rdf:Property,
+            owl:ObjectProperty ;
+        rdfs:label "has broader"@en ;
+        rdfs:comment "Broader concepts are typically rendered as parents in a concept hierarchy (tree)."@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:broaderTransitive ;
+        owl:inverseOf skos:narrower ;
+        skos:definition "Relates a concept to a concept that is more general in meaning."@en ;
+        skos:scopeNote "By convention, skos:broader is only used to assert an immediate (i.e. direct) hierarchical link between two conceptual resources."@en .
+
+    skos:broaderTransitive a rdf:Property,
+            owl:ObjectProperty,
+            owl:TransitiveProperty ;
+        rdfs:label "has broader transitive"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:semanticRelation ;
+        owl:inverseOf skos:narrowerTransitive ;
+        skos:definition "skos:broaderTransitive is a transitive superproperty of skos:broader." ;
+        skos:scopeNote "By convention, skos:broaderTransitive is not used to make assertions. Rather, the properties can be used to draw inferences about the transitive closure of the hierarchical relation, which is useful e.g. when implementing a simple query expansion algorithm in a search application."@en .
+
+    skos:narrower a rdf:Property,
+            owl:ObjectProperty ;
+        rdfs:label "has narrower"@en ;
+        rdfs:comment "Narrower concepts are typically rendered as children in a concept hierarchy (tree)."@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:narrowerTransitive ;
+        owl:inverseOf skos:broader ;
+        skos:definition "Relates a concept to a concept that is more specific in meaning."@en ;
+        skos:scopeNote "By convention, skos:broader is only used to assert an immediate (i.e. direct) hierarchical link between two conceptual resources."@en .
+
+    skos:narrowerTransitive a rdf:Property,
+            owl:ObjectProperty,
+            owl:TransitiveProperty ;
+        rdfs:label "has narrower transitive"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:semanticRelation ;
+        owl:inverseOf skos:broaderTransitive ;
+        skos:definition "skos:narrowerTransitive is a transitive superproperty of skos:narrower." ;
+        skos:scopeNote "By convention, skos:narrowerTransitive is not used to make assertions. Rather, the properties can be used to draw inferences about the transitive closure of the hierarchical relation, which is useful e.g. when implementing a simple query expansion algorithm in a search application."@en .
+
+    doc1:9321b483-ff1a-4136-827e-5c8e37a2baff a mermaid:Diagram ;
+        rdf:_1 doc1:9321b483-ff1a-4136-827e-5c8e37a2baff ;
+        rdf:_10 doc:56a37fd3-10b4-4254-bb3f-caf51502cf15 ;
+        rdf:_11 doc:e675da7f-5528-4318-8aa0-30788fca1021 ;
+        rdf:_12 doc:95995cac-b337-44b8-99c1-0740eeacb7bd ;
+        rdf:_13 doc:1984ea3c-3dd5-4414-8eac-b16fe26b6cab ;
+        rdf:_14 doc:6a9d009f-fd96-4b5f-9f41-1334332c9bed ;
+        rdf:_15 doc:ac7d2ff2-92cf-42e0-8d80-4e61679c31e2 ;
+        rdf:_16 doc:ca79d233-456c-4c3f-88f0-1fd7632b6a1f ;
+        rdf:_17 doc:b30f0770-36f6-4ec2-9462-239b26bcbdf4 ;
+        rdf:_18 doc:663c27d6-d458-4176-9b74-7eefe363824d ;
+        rdf:_19 doc:728e522d-43ae-442a-8226-200f06606af8 ;
+        rdf:_2 doc:b723abcb-365c-447f-9ad0-67a8fa812495 ;
+        rdf:_20 doc:7c489f79-62fb-4b88-90f8-64f8ccdfc86b ;
+        rdf:_21 doc:91804199-527c-4304-9333-d6c4837f4474 ;
+        rdf:_22 doc:07c32b27-b8fc-44f2-bc92-e89cadf99fdd ;
+        rdf:_23 doc:6800eaab-44ce-4380-b0fc-7b52c56f3909 ;
+        rdf:_24 doc:da960c7d-a29c-40a0-9486-95109debe8f5 ;
+        rdf:_25 doc:8e663751-29ff-4786-8d48-011790b82959 ;
+        rdf:_26 doc:97193263-48f2-441e-bc85-3266a2ab7afb ;
+        rdf:_27 doc:b621755f-9ea8-4ce8-9d41-889c1c7763f1 ;
+        rdf:_28 doc:370fdaac-5f95-48e6-9823-49d665683f24 ;
+        rdf:_29 doc:167fa661-fa36-4120-890b-25459bb59bd4 ;
+        rdf:_3 doc:af517e63-90a2-49c8-851f-2a38946f8458 ;
+        rdf:_30 doc:94cec1e2-d0ba-4372-a151-deaf5fd6b75b ;
+        rdf:_31 doc:2fee9593-b8b3-4d20-8c01-ce4ee11cf9d1 ;
+        rdf:_32 doc:91ff4f16-1f63-4ad9-a55f-494d4ad3956f ;
+        rdf:_33 doc:b4adad02-4081-4e62-854e-055bc45f0f18 ;
+        rdf:_34 doc:dd5251db-0a04-48af-b3b3-330b5e469d1c ;
+        rdf:_4 doc:c077ae76-0859-4c78-bd69-87fba8072fab ;
+        rdf:_5 doc:b40bee89-a0ba-4920-be7b-2c1b5a95ac48 ;
+        rdf:_6 doc:194bffa4-67ec-4e65-bcb6-602d520958aa ;
+        rdf:_7 doc:05d26bfa-07b8-489b-9f0f-2160cf3cb275 ;
+        rdf:_8 doc:6e010da7-f42c-4452-9e3e-9991dd5226f9 ;
+        rdf:_9 doc:a258b36b-afb8-4d74-b926-786ba0de09b5 ;
+        prov:wasDerivedFrom doc1:3147824078803415682,
+            mermaid: ;
+        mermaid:fragment """
+graph TB
+classDef Datatype fill:#9c6,stroke:#9c6;
+
+
+http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
+http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
+http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+
+subgraph n0881c79e4e3047aa9216cf0c37874a92b1[Union C &cup; D]
+n0881c79e4e3047aa9216cf0c37874a92b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n0881c79e4e3047aa9216cf0c37874a92b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+end
+
+rdfs:Resource -- skos:hiddenLabel --> rdfs:Resource
+rdfs:Resource -- skos:altLabel --> rdfs:Resource
+rdfs:Resource -- skos:example --> rdfs:Resource
+rdfs:Resource -- skos:prefLabel --> rdfs:Resource
+rdfs:Resource -- skos:historyNote --> rdfs:Resource
+rdfs:Resource -- skos:editorialNote --> rdfs:Resource
+rdfs:Resource -- skos:definition --> rdfs:Resource
+rdfs:Resource -- skos:note --> rdfs:Resource
+rdfs:Resource -- skos:changeNote --> rdfs:Resource
+rdfs:Resource -- skos:scopeNote --> rdfs:Resource
+rdfs:Resource -- skos:notation --> rdfs:Resource:::Datatype
+rdfs:Resource -- skos:broaderTransitive --> rdfs:Resource
+rdfs:Resource -- skos:narrower --> rdfs:Resource
+rdfs:Resource -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme
+http://www.w3.org/2004/02/skos/core#Concept -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept
+rdfs:Resource -- skos:related --> rdfs:Resource
+http://www.w3.org/2004/02/skos/core#ConceptScheme -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept
+http://www.w3.org/2004/02/skos/core#OrderedCollection -- skos:memberList --> rdf:List
+rdfs:Resource -- skos:narrowerTransitive --> rdfs:Resource
+http://www.w3.org/2004/02/skos/core#Collection -- skos:member --> n0881c79e4e3047aa9216cf0c37874a92b1
+rdfs:Resource -- skos:exactMatch --> rdfs:Resource
+rdfs:Resource -- skos:relatedMatch --> rdfs:Resource
+rdfs:Resource -- skos:broader --> rdfs:Resource
+rdfs:Resource -- skos:broadMatch --> rdfs:Resource
+http://www.w3.org/2004/02/skos/core#Concept -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme
+rdfs:Resource -- skos:narrowMatch --> rdfs:Resource
+rdfs:Resource -- skos:mappingRelation --> rdfs:Resource
+rdfs:Resource -- skos:closeMatch --> rdfs:Resource""" .
+
+    skos:Collection a owl:Class ;
+        rdfs:label "Collection"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        owl:disjointWith skos:Concept,
+            skos:ConceptScheme ;
+        skos:definition "A meaningful collection of concepts."@en ;
+        skos:scopeNote "Labelled collections can be used where you would like a set of concepts to be displayed under a 'node label' in the hierarchy."@en .
+
+    skos:mappingRelation a rdf:Property,
+            owl:ObjectProperty ;
+        rdfs:label "is in mapping relation with"@en ;
+        rdfs:comment "These concept mapping relations mirror semantic relations, and the data model defined below is similar (with the exception of skos:exactMatch) to the data model defined for semantic relations. A distinct vocabulary is provided for concept mapping relations, to provide a convenient way to differentiate links within a concept scheme from links between concept schemes. However, this pattern of usage is not a formal requirement of the SKOS data model, and relies on informal definitions of best practice."@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:subPropertyOf skos:semanticRelation ;
+        skos:definition "Relates two concepts coming, by convention, from different schemes, and that have comparable meanings"@en .
+
+    skos:semanticRelation a rdf:Property,
+            owl:ObjectProperty ;
+        rdfs:label "is in semantic relation with"@en ;
+        rdfs:domain skos:Concept ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        rdfs:range skos:Concept ;
+        skos:definition "Links a concept to a concept related by meaning."@en ;
+        skos:scopeNote "This property should not be used directly, but as a super-property for all properties denoting a relationship of meaning between concepts."@en .
+
+    skos:ConceptScheme a owl:Class ;
+        rdfs:label "Concept Scheme"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        owl:disjointWith skos:Concept ;
+        skos:definition "A set of concepts, optionally including statements about semantic relationships between those concepts."@en ;
+        skos:example "Thesauri, classification schemes, subject heading lists, taxonomies, 'folksonomies', and other types of controlled vocabulary are all examples of concept schemes. Concept schemes are also embedded in glossaries and terminologies."@en ;
+        skos:scopeNote "A concept scheme may be defined to include concepts from different sources."@en .
+
+    skos:note a rdf:Property,
+            owl:AnnotationProperty ;
+        rdfs:label "note"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        skos:definition "A general note, for any purpose."@en ;
+        skos:scopeNote "This property may be used directly, or as a super-property for more specific note types."@en .
+
+    skos:Concept a owl:Class ;
+        rdfs:label "Concept"@en ;
+        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+        skos:definition "An idea or notion; a unit of thought."@en .
+
+    <http://www.w3.org/2004/02/skos/core> a owl:Ontology ;
+        dcterms:contributor "Dave Beckett",
+            "Nikki Rogers",
+            "Participants in W3C's Semantic Web Deployment Working Group." ;
+        dcterms:creator "Alistair Miles",
+            "Sean Bechhofer" ;
+        dcterms:description "An RDF vocabulary for describing the basic structure and content of concept schemes such as thesauri, classification schemes, subject heading lists, taxonomies, 'folksonomies', other types of controlled vocabulary, and also concept schemes embedded in glossaries and terminologies."@en ;
+        dcterms:title "SKOS Vocabulary"@en ;
+        rdfs:seeAlso <http://www.w3.org/TR/skos-reference/> .
+
+    _:n0881c79e4e3047aa9216cf0c37874a92b2 rdf:first skos:Concept ;
+        rdf:rest _:n0881c79e4e3047aa9216cf0c37874a92b3 .
+
+    _:n0881c79e4e3047aa9216cf0c37874a92b3 rdf:first skos:Collection ;
+        rdf:rest () .
+
+    _:n0881c79e4e3047aa9216cf0c37874a92b1 a owl:Class ;
+        owl:unionOf _:n0881c79e4e3047aa9216cf0c37874a92b2 .
+}
+
 mermaid: {
     standard:mermaid a dcterms:Standard ;
         dcterms:created "2023-07-19"^^xsd:date ;
@@ -51,7 +677,7 @@ select ?result where {
     function:getPrefixedIRI a sh:SPARQLFunction ;
         rdfs:comment "Gets prefixed IRI from full IRI." ;
         skos:example "Assume an ontology with namespace \"http://example.org/\", prefix \"ex\" and a class \"Person\" as defined by this ontology. The function call will result in \"ex:Person\" for the IRI http://example.org/Person" ;
-        sh:parameter _:n7fffddfbdd814fe3bd081bfa1fd44055b4 ;
+        sh:parameter _:n0881c79e4e3047aa9216cf0c37874a92b4 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -102,8 +728,9 @@ SELECT ?result WHERE {
 """ .
 
     function:isBlank a sh:SPARQLFunction ;
-        rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the SPARQL isBlank() function. However, some triple stores use the 'well-known IRI' concept and then that function does not work well, despite such an IRI originating from a blank node." ;
-        sh:parameter _:n7fffddfbdd814fe3bd081bfa1fd44055b9 ;
+        rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the native SPARQL isBlank() function. However, some triple stores use the \"well-known IRI\" concept to replace blank nodes and then that function would return \"IRI\" for a blank node. This leads to misprocessing of an ontology. This function therefore checks whether a resource is a blank node, a well-known IRI or a proper IRI." ;
+        skos:editorialNote "This function temporarily cannot be used in RDFLib/PyShacl due to bug https://github.com/RDFLib/pySHACL/issues/344. When this bug is solved, mermaid: can make use of this function again. For the time being, all references in mermaid: to function:isBlank() are replaced by native SPARQL isBlank() references." ;
+        sh:parameter _:n0881c79e4e3047aa9216cf0c37874a92b9 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:boolean ;
         sh:select """
@@ -111,10 +738,10 @@ SELECT ?result WHERE {
 select ?result
 
 {
-# Pseudo-logic:
-# If the resource is a blank node, return true;
-# Else if it is not a blank node, but a well-known IRI then return true;
-# Else return false as the resource must be a real IRI.
+# Logic:
+#   If the resource is a blank node, return true;
+#   Else if it is not a blank node, but a well-known IRI then return true;
+#   Else return false as the resource must be a real IRI.
 
 bind(if(isBlank($IRILike), true, contains(str($IRILike), '/.well-known/genid/')) as ?result)
 }
@@ -178,15 +805,24 @@ construct {
         sh:rule rule:Diagram ;
         sh:target target:Diagram .
 
+    shp:DiagramMember a sh:NodeShape ;
+        rdfs:isDefinedBy mermaid: ;
+        sh:description "A Mermaid diagram with members."@en ;
+        sh:name "A Mermaid diagram with members"@en ;
+        sh:rule rule:DiagramMember ;
+        sh:target target:DiagramMember .
+
+    shp:Document a sh:NodeShape ;
+        rdfs:isDefinedBy mermaid: ;
+        sh:description "A document with a Mermaid diagram."@en ;
+        sh:name "A document with a Mermaid diagram"@en ;
+        sh:rule rule:Document ;
+        sh:target target:Document .
+
     shp:SerializableConcept a sh:NodeShape ;
         skos:prefLabel "Serializable SKOS Concept shape"@en ;
         sh:rule rule:SerializeConcept ;
         sh:targetClass skos:Concept .
-
-    shp:SerializableOwlClass a sh:NodeShape ;
-        skos:prefLabel "Serializable owl class shape"@en ;
-        sh:rule rule:SerializeOwlClass ;
-        sh:target target:SerializableOwlClass .
 
     shp:SerializableOwlDisjointClass a sh:NodeShape ;
         skos:prefLabel "Serializable owl:AllDisjointClasses shape"@en ;
@@ -253,11 +889,6 @@ construct {
         sh:rule rule:Serialize_Datatype ;
         sh:target target:Serializable_Datatype .
 
-    shp:Serializable_RDF_Property a sh:NodeShape ;
-        skos:prefLabel "Serializable rdf:Property shape"@en ;
-        sh:rule rule:Serialize_RDF_Property ;
-        sh:target target:Serialize_RDF_Property .
-
     shp:Serializable_complementOf a sh:NodeShape ;
         skos:prefLabel "Serializable owl:complementOf shape"@en ;
         sh:rule rule:Serialize_complementOf ;
@@ -267,11 +898,6 @@ construct {
         skos:prefLabel "Serializable owl:complementOf Datatype shape"@en ;
         sh:rule rule:Serialize_complementOf_Datatype ;
         sh:target target:Serializable_complementOf_Datatype .
-
-    shp:Serializable_datatypeProperty a sh:NodeShape ;
-        skos:prefLabel "Serializable owl:DatatypeProperty shape"@en ;
-        sh:rule rule:Serialize_datatypeProperty ;
-        sh:target target:Serialize_datatypeProperty .
 
     shp:Serializable_equivalentClass a sh:NodeShape ;
         skos:prefLabel "Serializable owl:equivalentClass shape"@en ;
@@ -297,11 +923,6 @@ construct {
         sh:rule rule:Serialize_inverseOf ;
         sh:target target:Serialize_inverseOf .
 
-    shp:Serializable_objectProperty a sh:NodeShape ;
-        skos:prefLabel "Serializable owl:ObjectProperty shape"@en ;
-        sh:rule rule:Serialize_objectProperty ;
-        sh:target target:Serialize_objectProperty .
-
     shp:Serializable_oneOf a sh:NodeShape ;
         skos:prefLabel "Serializable owl:oneOf shape"@en ;
         sh:rule rule:Serialize_oneOf ;
@@ -312,19 +933,9 @@ construct {
         sh:rule rule:Serialize_oneOf_Datatype ;
         sh:target target:Serializable_oneOf_Datatype .
 
-    shp:Serializable_subClassOf a sh:NodeShape ;
-        skos:prefLabel "Serializable rdfs:subClassOf shape"@en ;
-        sh:rule rule:Serialize_subClassOf ;
-        sh:target target:Serializable_subClassOf .
-
     shp:Serializable_subPropertyOf a sh:NodeShape ;
         skos:prefLabel "Serializable owl:DatatypeProperty shape with a rdfs:subPropertyOf relation."@en ;
         sh:target target:Serialize_subPropertyOf .
-
-    shp:Serializable_unionOf a sh:NodeShape ;
-        skos:prefLabel "Serializable owl:unionOf shape"@en ;
-        sh:rule rule:Serialize_unionOf ;
-        sh:target target:Serializable_unionOf .
 
     shp:Serializable_unionOf_Datatype a sh:NodeShape ;
         skos:prefLabel "Serializable owl:unionOf Datatype shape"@en ;
@@ -397,18 +1008,18 @@ construct {
     decl:xsd sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
         sh:prefix "xsd" .
 
-    mermaid:Code a owl:Class ;
+    mermaid:Diagram a owl:Class ;
         rdfs:isDefinedBy mermaid: ;
-        skos:definition "A mermaid fragment for a component of an ontology."@en ;
-        skos:prefLabel "Mermaid code"@en .
+        skos:definition "A mermaid Diagram of an ontology."@en ;
+        skos:prefLabel "Mermaid-diagram"@en .
 
     list:IRILike a rdf:List ;
-        rdf:first _:n7fffddfbdd814fe3bd081bfa1fd44055b5 ;
+        rdf:first _:n0881c79e4e3047aa9216cf0c37874a92b5 ;
         rdf:rest list:URILike .
 
     list:URILike a rdf:List ;
-        rdf:first _:n7fffddfbdd814fe3bd081bfa1fd44055b6 ;
-        rdf:rest _:n7fffddfbdd814fe3bd081bfa1fd44055b7 .
+        rdf:first _:n0881c79e4e3047aa9216cf0c37874a92b6 ;
+        rdf:rest _:n0881c79e4e3047aa9216cf0c37874a92b7 .
 
     parameter:IRILike a sh:Parameter ;
         sh:or list:IRILike ;
@@ -423,11 +1034,96 @@ construct {
 
 CONSTRUCT {
 
+# Construct the Mermaid diagram
+
+?diagram
+  rdf:type mermaid:Diagram;
+  prov:wasDerivedFrom $this, mermaid: ;
+  mermaid:fragment ?mermaidFragment.
+  
+}
+
+where {
+
+$this mermaid:documentNamespace ?namespace.
+
+# Get the Mermaid-snippets from all underlying nodes
+ {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
+  ?node mermaid:fragment ?mermaidNodeFragment.
+  
+   {select ?node
+   where{
+    ?node mermaid:fragment ?mermaidNodeFragment.
+    optional {           
+              ?prevNode mermaid:fragment ?prevFragment.
+              filter(?prevFragment < ?mermaidNodeFragment)
+             } 
+     } group by ?node
+ }
+ }
+ } 
+ 
+bind(\"\"\"
+graph TB
+classDef Datatype fill:#9c6,stroke:#9c6;
+
+\"\"\" as ?mermaidPreFragment)
+
+bind(concat(?mermaidPreFragment, "\\n", ?mermaidContentFragment) as ?mermaidFragment)
+bind(iri(concat(str(rdf:), "_", str(?indexMember+1))) as ?member)    
+bind(iri(concat(str(?namespace), struuid())) as ?diagram)
+
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:DiagramMember a sh:SPARQLRule ;
+        rdfs:comment "A rule that connects a Mermaid diagram for an ontology with the underlying snippets of Mermaid-code."@en ;
+        rdfs:isDefinedBy mermaid: ;
+        skos:prefLabel "Mermaid diagram member rule"@en ;
+        sh:construct """
+
+CONSTRUCT {
+
+# Connect the snippets of Mermaid-code with the Mermaid-diagram
+
+$this ?member ?node.
+  
+}
+
+where {
+
+ # Get order of mermaid snippets
+ {select ?node ((count(?prevIndex)) as ?indexMember)
+   where{
+    ?node mermaid:fragment ?index.
+    optional {           
+              ?prevNode mermaid:fragment ?prevIndex.
+              filter(?prevIndex < ?index)
+             } 
+     } group by ?node
+ }
+
+bind(iri(concat(str(rdf:), "_", str(?indexMember+1))) as ?member)    
+
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:Document a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a HTML-document containing a Mermaid-diagram for an ontology or part of an ontology."@en ;
+        rdfs:isDefinedBy mermaid: ;
+        skos:prefLabel "HTML-document with Mermaid-diagram serialisation rule"@en ;
+        sh:construct """
+
+CONSTRUCT {
+
 # Construct the entire HTML document containing the Mermaid diagram
 
 ?doc
   rdf:type html:Document;
   prov:wasDerivedFrom $this, mermaid: ;
+  dct:isVersionOf $this;
   rdf:_1 ?docType ;
   rdf:_2 ?root .
 
@@ -475,39 +1171,15 @@ import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.mi
   
 } where {
 
-$this mermaid:documentNamespace ?namespace.
+$this 
+  a mermaid:Diagram;
+  prov:wasDerivedFrom ?generation;
+  mermaid:fragment ?mermaidFragment.
 
- {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
-  ?node mermaid:fragment ?mermaidNodeFragment.
-  
-   {select ?node
-   where{
-    ?node mermaid:fragment ?mermaidNodeFragment.
-    optional {           
-              ?prevNode mermaid:fragment ?prevFragment.
-              filter(?prevFragment < ?mermaidNodeFragment)
-             } 
-     } group by ?node
- }
- }
- } 
+?generation
+  a mermaid:Generation;
+  mermaid:documentNamespace ?namespace.
  
-bind(\"\"\"
-%%{
-                  init: {
-                  "flowchart":{
-                  "useMaxWidth": 0
-                  }
-                  }
-                  }%%
-                  graph TB
-                  classDef Datatype fill:#9c6,stroke:#9c6;
-
-
-\"\"\" as ?mermaidPreFragment)
-
-bind(concat(?mermaidPreFragment, "\\n", ?mermaidContentFragment) as ?mermaidFragment)
-  
 bind(iri(concat(str(?namespace), struuid())) as ?doc)
 bind(iri(concat(str(?namespace), struuid())) as ?docType)
 bind(iri(concat(str(?namespace), struuid())) as ?root)
@@ -1599,6 +2271,21 @@ construct {
 """ ;
         sh:prefixes mermaid: .
 
+    shp:Serializable_datatypeProperty a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:DatatypeProperty shape"@en ;
+        sh:rule rule:Serialize_datatypeProperty ;
+        sh:target target:Serialize_datatypeProperty .
+
+    shp:Serializable_subClassOf a sh:NodeShape ;
+        skos:prefLabel "Serializable rdfs:subClassOf shape"@en ;
+        sh:rule rule:Serialize_subClassOf ;
+        sh:target target:Serializable_subClassOf .
+
+    shp:Serializable_unionOf a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:unionOf shape"@en ;
+        sh:rule rule:Serialize_unionOf ;
+        sh:target target:Serializable_unionOf .
+
     target:Diagram a sh:SPARQLTarget ;
         rdfs:isDefinedBy mermaid: ;
         sh:prefixes mermaid: ;
@@ -1609,7 +2296,7 @@ select $this {
   
   filter not exists {
   []
-    rdf:type html:Document;
+    rdf:type mermaid:Diagram;
     prov:wasDerivedFrom $this.
   }
   
@@ -1736,6 +2423,39 @@ select $this {
     filter not exists {
     ?modelComponent rdfs:isDefinedBy mermaid:   
     }
+  }
+}
+""" .
+
+    target:DiagramMember a sh:SPARQLTarget ;
+        rdfs:isDefinedBy mermaid: ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+  $this a mermaid:Diagram.
+  
+  filter not exists {
+    $this ?member ?node.
+    filter(strstarts(str(?member), concat(str(rdf:), '_')))  
+  
+ ?node a mermaid:Node.
+  }
+}
+""" .
+
+    target:Document a sh:SPARQLTarget ;
+        rdfs:isDefinedBy mermaid: ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+  $this a mermaid:Diagram.
+  
+  filter not exists {
+  []
+    rdf:type html:Document;
+    prov:wasDerivedFrom $this.
   }
 }
 """ .
@@ -2410,6 +3130,26 @@ select $this {
 }
 """ .
 
+    shp:SerializableOwlClass a sh:NodeShape ;
+        skos:prefLabel "Serializable owl class shape"@en ;
+        sh:rule rule:SerializeOwlClass ;
+        sh:target target:SerializableOwlClass .
+
+    shp:Serializable_RDF_Property a sh:NodeShape ;
+        skos:prefLabel "Serializable rdf:Property shape"@en ;
+        sh:rule rule:Serialize_RDF_Property ;
+        sh:target target:Serialize_RDF_Property .
+
+    shp:Serializable_objectProperty a sh:NodeShape ;
+        skos:prefLabel "Serializable owl:ObjectProperty shape"@en ;
+        sh:rule rule:Serialize_objectProperty ;
+        sh:target target:Serialize_objectProperty .
+
+    mermaid:Code a owl:Class ;
+        rdfs:isDefinedBy mermaid: ;
+        skos:definition "A mermaid fragment for a component of an ontology."@en ;
+        skos:prefLabel "Mermaid-code"@en .
+
     mermaid: a void:Dataset,
             owl:Ontology ;
         dcterms:abstract "The OntoMermaid Vocabulary models OWL constructs into Mermaid. Mermaid itself is a JavaScript-based diagramming and charting tool that uses Markdown-inspired text definitions and a renderer to create and modify complex diagrams. The main purpose of Mermaid is to help documentation catch up with development. This ontology defines the elements and relationships used within Mermaid diagrams, allowing for a standardized way to describe and interact with Mermaid diagrams in the context of the Semantic Web."@en ;
@@ -2462,574 +3202,21 @@ select $this {
             decl:xsd ;
         foaf:homepage "https://www.w3.org/community/mermaid/"^^xsd:anyURI .
 
-    _:n7fffddfbdd814fe3bd081bfa1fd44055b4 sh:datatype xsd:anyURI ;
+    _:n0881c79e4e3047aa9216cf0c37874a92b4 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:n7fffddfbdd814fe3bd081bfa1fd44055b5 sh:class rdfs:Resource .
+    _:n0881c79e4e3047aa9216cf0c37874a92b5 sh:class rdfs:Resource .
 
-    _:n7fffddfbdd814fe3bd081bfa1fd44055b6 sh:datatype xsd:anyuri .
+    _:n0881c79e4e3047aa9216cf0c37874a92b6 sh:datatype xsd:anyuri .
 
-    _:n7fffddfbdd814fe3bd081bfa1fd44055b7 rdf:first _:n7fffddfbdd814fe3bd081bfa1fd44055b8 ;
+    _:n0881c79e4e3047aa9216cf0c37874a92b7 rdf:first _:n0881c79e4e3047aa9216cf0c37874a92b8 ;
         rdf:rest () .
 
-    _:n7fffddfbdd814fe3bd081bfa1fd44055b8 sh:datatype xsd:string .
+    _:n0881c79e4e3047aa9216cf0c37874a92b8 sh:datatype xsd:string .
 
-    _:n7fffddfbdd814fe3bd081bfa1fd44055b9 sh:datatype xsd:anyURI ;
+    _:n0881c79e4e3047aa9216cf0c37874a92b9 sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
         sh:path parameter:IRILike .
-}
-
-{
-    doc1:ed74cf5b-5aa8-43df-8ce0-3626e3068a70 a html:Document ;
-        rdf:_1 doc1:8abf55ae-9cda-4e8a-8315-960d683811db ;
-        rdf:_2 doc1:82cd5032-014a-4bc7-92b7-0a4999304081 ;
-        prov:wasDerivedFrom <https://example.org/mermaid/id/-4437428828725024415>,
-            mermaid: .
-
-    doc:063c2bd7-8587-4c1f-af6d-48f7143ac4ca a mermaid:Code ;
-        prov:wasDerivedFrom skos:broadMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:broadMatch --> rdfs:Resource" .
-
-    doc:086257ea-ca77-4aa3-afcf-9db907897731 a mermaid:Code ;
-        prov:wasDerivedFrom skos:editorialNote,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:editorialNote --> rdfs:Resource" .
-
-    doc:08ef549f-4a03-4da5-a27e-0c5460213bf2 a mermaid:Code ;
-        prov:wasDerivedFrom skos:historyNote,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:historyNote --> rdfs:Resource" .
-
-    doc:0c5e90fc-623e-4f75-8886-91eea077def6 a mermaid:Code ;
-        prov:wasDerivedFrom skos:altLabel,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:altLabel --> rdfs:Resource" .
-
-    doc:0c9c9897-8e5f-4a9d-b5d9-7885bf2a55d8 a mermaid:Code ;
-        prov:wasDerivedFrom skos:broader,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:broader --> rdfs:Resource" .
-
-    doc:171aa3b8-3faa-4b43-b899-5e8fba5f377e a mermaid:Code ;
-        prov:wasDerivedFrom skos:narrowMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:narrowMatch --> rdfs:Resource" .
-
-    doc:35873bd8-8c8b-47ad-a549-37ff7f955f18 a mermaid:Code ;
-        prov:wasDerivedFrom skos:Collection,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))" .
-
-    doc:48389bad-4d01-41bb-b9a1-1b35ad6211ef a mermaid:Code ;
-        prov:wasDerivedFrom skos:example,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:example --> rdfs:Resource" .
-
-    doc:51e00225-23ac-4da3-826f-94ba01fbf5fe a mermaid:Code ;
-        prov:wasDerivedFrom _:n7fffddfbdd814fe3bd081bfa1fd44055b1,
-            shp:Serializable_unionOf ;
-        mermaid:fragment """subgraph n7fffddfbdd814fe3bd081bfa1fd44055b1[Union C &cup; D]
-n7fffddfbdd814fe3bd081bfa1fd44055b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n7fffddfbdd814fe3bd081bfa1fd44055b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
-end
-""" .
-
-    doc:57ab98e6-af39-47a7-82c8-ec9f33fcbf28 a mermaid:Code ;
-        prov:wasDerivedFrom skos:hasTopConcept,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept" .
-
-    doc:58d93a81-d382-45a7-b5a7-1273460b6fe9 a mermaid:Code ;
-        prov:wasDerivedFrom skos:Concept,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))" .
-
-    doc:5abc6467-9344-4c50-9801-0b3e1d215e96 a mermaid:Code ;
-        prov:wasDerivedFrom skos:exactMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:exactMatch --> rdfs:Resource" .
-
-    doc:67be65c0-222e-4660-ac07-a8b880aa651f a mermaid:Code ;
-        prov:wasDerivedFrom skos:notation,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:notation --> rdfs:Resource:::Datatype" .
-
-    doc:69582cc4-3280-4fa6-a317-0052fa98abe6 a mermaid:Code ;
-        prov:wasDerivedFrom skos:note,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:note --> rdfs:Resource" .
-
-    doc:70a4e012-e108-4926-add7-f7842dc5e5b9 a mermaid:Code ;
-        prov:wasDerivedFrom skos:narrower,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:narrower --> rdfs:Resource" .
-
-    doc:7cbff3b7-d0b7-48ca-88da-2cc3aea01730 a mermaid:Code ;
-        prov:wasDerivedFrom skos:mappingRelation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:mappingRelation --> rdfs:Resource" .
-
-    doc:8643ca55-0336-4807-8c33-915d682a332d a mermaid:Code ;
-        prov:wasDerivedFrom skos:hiddenLabel,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:hiddenLabel --> rdfs:Resource" .
-
-    doc:8886274c-dd0d-4248-ab8a-ce0dcfd29fcd a mermaid:Code ;
-        prov:wasDerivedFrom skos:ConceptScheme,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))" .
-
-    doc:91a0572b-868d-42de-bf24-e761a01c21f8 a mermaid:Code ;
-        prov:wasDerivedFrom skos:broaderTransitive,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:broaderTransitive --> rdfs:Resource" .
-
-    doc:9750742e-485f-4c0a-ab00-91636325d036 a mermaid:Code ;
-        prov:wasDerivedFrom skos:prefLabel,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:prefLabel --> rdfs:Resource" .
-
-    doc:99c6331a-c0cd-4150-b663-8e4ac55fe734 a mermaid:Code ;
-        prov:wasDerivedFrom skos:definition,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:definition --> rdfs:Resource" .
-
-    doc:b8996369-611f-441e-9ba2-3e0806cff74d a mermaid:Code ;
-        prov:wasDerivedFrom skos:memberList,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#OrderedCollection -- skos:memberList --> rdf:List" .
-
-    doc:cafc99c0-a7ee-43c8-8067-da2085a3197b a mermaid:Code ;
-        prov:wasDerivedFrom skos:member,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Collection -- skos:member --> n7fffddfbdd814fe3bd081bfa1fd44055b1" .
-
-    doc:d315a130-87ef-4b73-8887-482cc2f32e02 a mermaid:Code ;
-        prov:wasDerivedFrom skos:topConceptOf,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme" .
-
-    doc:d55cb850-6e81-47ba-9aae-812cbca91993 a mermaid:Code ;
-        prov:wasDerivedFrom skos:inScheme,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme" .
-
-    doc:d591f495-2b45-48a6-ab3a-72e1c0228d06 a mermaid:Code ;
-        prov:wasDerivedFrom skos:semanticRelation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept" .
-
-    doc:e251897a-10e6-47ce-b531-8b2c6d66d72b a mermaid:Code ;
-        prov:wasDerivedFrom skos:changeNote,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:changeNote --> rdfs:Resource" .
-
-    doc:e715cc19-609b-4b7f-9f08-b74d68b9dec0 a mermaid:Code ;
-        prov:wasDerivedFrom skos:relatedMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:relatedMatch --> rdfs:Resource" .
-
-    doc:f266dd7e-6735-401e-8abf-fea0a6996d18 a mermaid:Code ;
-        prov:wasDerivedFrom skos:narrowerTransitive,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:narrowerTransitive --> rdfs:Resource" .
-
-    doc:f27ab2f3-e299-4e3f-8490-362f9c931ce4 a mermaid:Code ;
-        prov:wasDerivedFrom skos:OrderedCollection,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
-""" .
-
-    doc:f991490b-44a2-46c5-9306-4de0dd387b26 a mermaid:Code ;
-        prov:wasDerivedFrom skos:scopeNote,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- skos:scopeNote --> rdfs:Resource" .
-
-    doc:f99d7003-27e8-428a-be1e-f2a09aa4dbe2 a mermaid:Code ;
-        prov:wasDerivedFrom skos:related,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:related --> rdfs:Resource" .
-
-    doc:fe0d4215-1e36-4e49-9d01-f454e6d4a5ed a mermaid:Code ;
-        prov:wasDerivedFrom skos:closeMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- skos:closeMatch --> rdfs:Resource" .
-
-    skos:altLabel a rdf:Property,
-            owl:AnnotationProperty ;
-        rdfs:label "alternative label"@en ;
-        rdfs:comment "The range of skos:altLabel is the class of RDF plain literals."@en,
-            "skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties."@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf rdfs:label ;
-        skos:definition "An alternative lexical label for a resource."@en ;
-        skos:example "Acronyms, abbreviations, spelling variants, and irregular plural/singular forms may be included among the alternative labels for a concept. Mis-spelled terms are normally included as hidden labels (see skos:hiddenLabel)."@en .
-
-    skos:changeNote a rdf:Property,
-            owl:AnnotationProperty ;
-        rdfs:label "change note"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:note ;
-        skos:definition "A note about a modification to a concept."@en .
-
-    skos:definition a rdf:Property,
-            owl:AnnotationProperty ;
-        rdfs:label "definition"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:note ;
-        skos:definition "A statement or formal explanation of the meaning of a concept."@en .
-
-    skos:editorialNote a rdf:Property,
-            owl:AnnotationProperty ;
-        rdfs:label "editorial note"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:note ;
-        skos:definition "A note for an editor, translator or maintainer of the vocabulary."@en .
-
-    skos:exactMatch a rdf:Property,
-            owl:ObjectProperty,
-            owl:SymmetricProperty,
-            owl:TransitiveProperty ;
-        rdfs:label "has exact match"@en ;
-        rdfs:comment "skos:exactMatch is disjoint with each of the properties skos:broadMatch and skos:relatedMatch."@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:closeMatch ;
-        skos:definition "skos:exactMatch is used to link two concepts, indicating a high degree of confidence that the concepts can be used interchangeably across a wide range of information retrieval applications. skos:exactMatch is a transitive property, and is a sub-property of skos:closeMatch."@en .
-
-    skos:example a rdf:Property,
-            owl:AnnotationProperty ;
-        rdfs:label "example"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:note ;
-        skos:definition "An example of the use of a concept."@en .
-
-    skos:hiddenLabel a rdf:Property,
-            owl:AnnotationProperty ;
-        rdfs:label "hidden label"@en ;
-        rdfs:comment "The range of skos:hiddenLabel is the class of RDF plain literals."@en,
-            "skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties."@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf rdfs:label ;
-        skos:definition "A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations."@en .
-
-    skos:historyNote a rdf:Property,
-            owl:AnnotationProperty ;
-        rdfs:label "history note"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:note ;
-        skos:definition "A note about the past state/use/meaning of a concept."@en .
-
-    skos:member a rdf:Property,
-            owl:ObjectProperty ;
-        rdfs:label "has member"@en ;
-        rdfs:domain skos:Collection ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:range _:n7fffddfbdd814fe3bd081bfa1fd44055b1 ;
-        skos:definition "Relates a collection to one of its members."@en .
-
-    skos:memberList a rdf:Property,
-            owl:FunctionalProperty,
-            owl:ObjectProperty ;
-        rdfs:label "has member list"@en ;
-        rdfs:comment """For any resource, every item in the list given as the value of the
-      skos:memberList property is also a value of the skos:member property."""@en ;
-        rdfs:domain skos:OrderedCollection ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:range rdf:List ;
-        skos:definition "Relates an ordered collection to the RDF list containing its members."@en .
-
-    skos:notation a rdf:Property,
-            owl:DatatypeProperty ;
-        rdfs:label "notation"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        skos:definition "A notation, also known as classification code, is a string of characters such as \"T58.5\" or \"303.4833\" used to uniquely identify a concept within the scope of a given concept scheme."@en ;
-        skos:scopeNote "By convention, skos:notation is used with a typed literal in the object position of the triple."@en .
-
-    skos:prefLabel a rdf:Property,
-            owl:AnnotationProperty ;
-        rdfs:label "preferred label"@en ;
-        rdfs:comment "A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag."@en,
-            "The range of skos:prefLabel is the class of RDF plain literals."@en,
-            """skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise
-      disjoint properties."""@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf rdfs:label ;
-        skos:definition "The preferred lexical label for a resource, in a given language."@en .
-
-    skos:relatedMatch a rdf:Property,
-            owl:ObjectProperty,
-            owl:SymmetricProperty ;
-        rdfs:label "has related match"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:mappingRelation,
-            skos:related ;
-        skos:definition "skos:relatedMatch is used to state an associative mapping link between two conceptual resources in different concept schemes."@en .
-
-    skos:scopeNote a rdf:Property,
-            owl:AnnotationProperty ;
-        rdfs:label "scope note"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:note ;
-        skos:definition "A note that helps to clarify the meaning and/or the use of a concept."@en .
-
-    <https://example.org/mermaid/id/-4437428828725024415> a mermaid:Generation ;
-        mermaid:documentLanguage "en" ;
-        mermaid:documentNamespace "https://example.org/mermaid/id/" .
-
-    doc1:180ae8b1-0c53-4823-b05d-66ee5b725dc5 a html:Text ;
-        html:fragment """
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
-""" .
-
-    doc1:3486db23-b215-4862-bfd4-38d7e7a9b5c0 a html:Pre ;
-        rdf:_1 doc1:d8179fb2-519f-4261-9dc4-95a9e89dac70 ;
-        html:class "mermaid" .
-
-    doc1:35a4d238-aa76-48cf-acc5-d0117e47ff72 a html:Head .
-
-    doc1:82cd5032-014a-4bc7-92b7-0a4999304081 a html:Html ;
-        rdf:_1 doc1:35a4d238-aa76-48cf-acc5-d0117e47ff72 ;
-        rdf:_2 doc1:8b63da14-c7c9-40e7-8b93-37d2dfa2dc85 .
-
-    doc1:847b77b5-c801-48df-9021-f2ad13b989ef a html:Script ;
-        rdf:_1 doc1:180ae8b1-0c53-4823-b05d-66ee5b725dc5 ;
-        html:type "module" .
-
-    doc1:8abf55ae-9cda-4e8a-8315-960d683811db a html:DocumentType ;
-        html:documentTypeName "html" .
-
-    doc1:8b63da14-c7c9-40e7-8b93-37d2dfa2dc85 a html:Body ;
-        rdf:_1 doc1:d487adb2-3b56-403b-b16d-4e522463e9e6 .
-
-    doc1:d487adb2-3b56-403b-b16d-4e522463e9e6 a html:Div ;
-        rdf:_1 doc1:3486db23-b215-4862-bfd4-38d7e7a9b5c0 ;
-        rdf:_2 doc1:847b77b5-c801-48df-9021-f2ad13b989ef .
-
-    doc1:d8179fb2-519f-4261-9dc4-95a9e89dac70 a html:Text ;
-        html:fragment """
-%%{
-                  init: {
-                  "flowchart":{
-                  "useMaxWidth": 0
-                  }
-                  }
-                  }%%
-                  graph TB
-                  classDef Datatype fill:#9c6,stroke:#9c6;
-
-
-
-http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
-http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
-http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
-http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
-
-subgraph n7fffddfbdd814fe3bd081bfa1fd44055b1[Union C &cup; D]
-n7fffddfbdd814fe3bd081bfa1fd44055b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n7fffddfbdd814fe3bd081bfa1fd44055b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
-end
-
-rdfs:Resource -- skos:scopeNote --> rdfs:Resource
-rdfs:Resource -- skos:note --> rdfs:Resource
-rdfs:Resource -- skos:example --> rdfs:Resource
-rdfs:Resource -- skos:changeNote --> rdfs:Resource
-rdfs:Resource -- skos:prefLabel --> rdfs:Resource
-rdfs:Resource -- skos:historyNote --> rdfs:Resource
-rdfs:Resource -- skos:editorialNote --> rdfs:Resource
-rdfs:Resource -- skos:definition --> rdfs:Resource
-rdfs:Resource -- skos:altLabel --> rdfs:Resource
-rdfs:Resource -- skos:hiddenLabel --> rdfs:Resource
-rdfs:Resource -- skos:notation --> rdfs:Resource:::Datatype
-rdfs:Resource -- skos:narrowerTransitive --> rdfs:Resource
-http://www.w3.org/2004/02/skos/core#Concept -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept
-http://www.w3.org/2004/02/skos/core#ConceptScheme -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept
-http://www.w3.org/2004/02/skos/core#Concept -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme
-rdfs:Resource -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme
-rdfs:Resource -- skos:narrower --> rdfs:Resource
-rdfs:Resource -- skos:relatedMatch --> rdfs:Resource
-rdfs:Resource -- skos:broadMatch --> rdfs:Resource
-rdfs:Resource -- skos:broaderTransitive --> rdfs:Resource
-rdfs:Resource -- skos:broader --> rdfs:Resource
-rdfs:Resource -- skos:narrowMatch --> rdfs:Resource
-rdfs:Resource -- skos:mappingRelation --> rdfs:Resource
-http://www.w3.org/2004/02/skos/core#OrderedCollection -- skos:memberList --> rdf:List
-rdfs:Resource -- skos:closeMatch --> rdfs:Resource
-rdfs:Resource -- skos:exactMatch --> rdfs:Resource
-http://www.w3.org/2004/02/skos/core#Collection -- skos:member --> n7fffddfbdd814fe3bd081bfa1fd44055b1
-rdfs:Resource -- skos:related --> rdfs:Resource""" .
-
-    skos:OrderedCollection a owl:Class ;
-        rdfs:label "Ordered Collection"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subClassOf skos:Collection ;
-        skos:definition "An ordered collection of concepts, where both the grouping and the ordering are meaningful."@en ;
-        skos:scopeNote "Ordered collections can be used where you would like a set of concepts to be displayed in a specific order, and optionally under a 'node label'."@en .
-
-    skos:broadMatch a rdf:Property,
-            owl:ObjectProperty ;
-        rdfs:label "has broader match"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:broader,
-            skos:mappingRelation ;
-        owl:inverseOf skos:narrowMatch ;
-        skos:definition "skos:broadMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes."@en .
-
-    skos:closeMatch a rdf:Property,
-            owl:ObjectProperty,
-            owl:SymmetricProperty ;
-        rdfs:label "has close match"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:mappingRelation ;
-        skos:definition "skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of \"compound errors\" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property."@en .
-
-    skos:hasTopConcept a rdf:Property,
-            owl:ObjectProperty ;
-        rdfs:label "has top concept"@en ;
-        rdfs:domain skos:ConceptScheme ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:range skos:Concept ;
-        owl:inverseOf skos:topConceptOf ;
-        skos:definition "Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies."@en .
-
-    skos:inScheme a rdf:Property,
-            owl:ObjectProperty ;
-        rdfs:label "is in scheme"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:range skos:ConceptScheme ;
-        skos:definition "Relates a resource (for example a concept) to a concept scheme in which it is included."@en ;
-        skos:scopeNote "A concept may be a member of more than one concept scheme."@en .
-
-    skos:narrowMatch a rdf:Property,
-            owl:ObjectProperty ;
-        rdfs:label "has narrower match"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:mappingRelation,
-            skos:narrower ;
-        owl:inverseOf skos:broadMatch ;
-        skos:definition "skos:narrowMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes."@en .
-
-    skos:related a rdf:Property,
-            owl:ObjectProperty,
-            owl:SymmetricProperty ;
-        rdfs:label "has related"@en ;
-        rdfs:comment "skos:related is disjoint with skos:broaderTransitive"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:semanticRelation ;
-        skos:definition "Relates a concept to a concept with which there is an associative semantic relationship."@en .
-
-    skos:topConceptOf a rdf:Property,
-            owl:ObjectProperty ;
-        rdfs:label "is top concept in scheme"@en ;
-        rdfs:domain skos:Concept ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:range skos:ConceptScheme ;
-        rdfs:subPropertyOf skos:inScheme ;
-        owl:inverseOf skos:hasTopConcept ;
-        skos:definition "Relates a concept to the concept scheme that it is a top level concept of."@en .
-
-    skos:broader a rdf:Property,
-            owl:ObjectProperty ;
-        rdfs:label "has broader"@en ;
-        rdfs:comment "Broader concepts are typically rendered as parents in a concept hierarchy (tree)."@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:broaderTransitive ;
-        owl:inverseOf skos:narrower ;
-        skos:definition "Relates a concept to a concept that is more general in meaning."@en ;
-        skos:scopeNote "By convention, skos:broader is only used to assert an immediate (i.e. direct) hierarchical link between two conceptual resources."@en .
-
-    skos:broaderTransitive a rdf:Property,
-            owl:ObjectProperty,
-            owl:TransitiveProperty ;
-        rdfs:label "has broader transitive"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:semanticRelation ;
-        owl:inverseOf skos:narrowerTransitive ;
-        skos:definition "skos:broaderTransitive is a transitive superproperty of skos:broader." ;
-        skos:scopeNote "By convention, skos:broaderTransitive is not used to make assertions. Rather, the properties can be used to draw inferences about the transitive closure of the hierarchical relation, which is useful e.g. when implementing a simple query expansion algorithm in a search application."@en .
-
-    skos:narrower a rdf:Property,
-            owl:ObjectProperty ;
-        rdfs:label "has narrower"@en ;
-        rdfs:comment "Narrower concepts are typically rendered as children in a concept hierarchy (tree)."@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:narrowerTransitive ;
-        owl:inverseOf skos:broader ;
-        skos:definition "Relates a concept to a concept that is more specific in meaning."@en ;
-        skos:scopeNote "By convention, skos:broader is only used to assert an immediate (i.e. direct) hierarchical link between two conceptual resources."@en .
-
-    skos:narrowerTransitive a rdf:Property,
-            owl:ObjectProperty,
-            owl:TransitiveProperty ;
-        rdfs:label "has narrower transitive"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:semanticRelation ;
-        owl:inverseOf skos:broaderTransitive ;
-        skos:definition "skos:narrowerTransitive is a transitive superproperty of skos:narrower." ;
-        skos:scopeNote "By convention, skos:narrowerTransitive is not used to make assertions. Rather, the properties can be used to draw inferences about the transitive closure of the hierarchical relation, which is useful e.g. when implementing a simple query expansion algorithm in a search application."@en .
-
-    skos:Collection a owl:Class ;
-        rdfs:label "Collection"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        owl:disjointWith skos:Concept,
-            skos:ConceptScheme ;
-        skos:definition "A meaningful collection of concepts."@en ;
-        skos:scopeNote "Labelled collections can be used where you would like a set of concepts to be displayed under a 'node label' in the hierarchy."@en .
-
-    skos:mappingRelation a rdf:Property,
-            owl:ObjectProperty ;
-        rdfs:label "is in mapping relation with"@en ;
-        rdfs:comment "These concept mapping relations mirror semantic relations, and the data model defined below is similar (with the exception of skos:exactMatch) to the data model defined for semantic relations. A distinct vocabulary is provided for concept mapping relations, to provide a convenient way to differentiate links within a concept scheme from links between concept schemes. However, this pattern of usage is not a formal requirement of the SKOS data model, and relies on informal definitions of best practice."@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:subPropertyOf skos:semanticRelation ;
-        skos:definition "Relates two concepts coming, by convention, from different schemes, and that have comparable meanings"@en .
-
-    skos:semanticRelation a rdf:Property,
-            owl:ObjectProperty ;
-        rdfs:label "is in semantic relation with"@en ;
-        rdfs:domain skos:Concept ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:range skos:Concept ;
-        skos:definition "Links a concept to a concept related by meaning."@en ;
-        skos:scopeNote "This property should not be used directly, but as a super-property for all properties denoting a relationship of meaning between concepts."@en .
-
-    skos:ConceptScheme a owl:Class ;
-        rdfs:label "Concept Scheme"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        owl:disjointWith skos:Concept ;
-        skos:definition "A set of concepts, optionally including statements about semantic relationships between those concepts."@en ;
-        skos:example "Thesauri, classification schemes, subject heading lists, taxonomies, 'folksonomies', and other types of controlled vocabulary are all examples of concept schemes. Concept schemes are also embedded in glossaries and terminologies."@en ;
-        skos:scopeNote "A concept scheme may be defined to include concepts from different sources."@en .
-
-    skos:note a rdf:Property,
-            owl:AnnotationProperty ;
-        rdfs:label "note"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        skos:definition "A general note, for any purpose."@en ;
-        skos:scopeNote "This property may be used directly, or as a super-property for more specific note types."@en .
-
-    skos:Concept a owl:Class ;
-        rdfs:label "Concept"@en ;
-        rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        skos:definition "An idea or notion; a unit of thought."@en .
-
-    <http://www.w3.org/2004/02/skos/core> a owl:Ontology ;
-        dcterms:contributor "Dave Beckett",
-            "Nikki Rogers",
-            "Participants in W3C's Semantic Web Deployment Working Group." ;
-        dcterms:creator "Alistair Miles",
-            "Sean Bechhofer" ;
-        dcterms:description "An RDF vocabulary for describing the basic structure and content of concept schemes such as thesauri, classification schemes, subject heading lists, taxonomies, 'folksonomies', other types of controlled vocabulary, and also concept schemes embedded in glossaries and terminologies."@en ;
-        dcterms:title "SKOS Vocabulary"@en ;
-        rdfs:seeAlso <http://www.w3.org/TR/skos-reference/> .
-
-    _:n7fffddfbdd814fe3bd081bfa1fd44055b2 rdf:first skos:Concept ;
-        rdf:rest _:n7fffddfbdd814fe3bd081bfa1fd44055b3 .
-
-    _:n7fffddfbdd814fe3bd081bfa1fd44055b3 rdf:first skos:Collection ;
-        rdf:rest () .
-
-    _:n7fffddfbdd814fe3bd081bfa1fd44055b1 a owl:Class ;
-        owl:unionOf _:n7fffddfbdd814fe3bd081bfa1fd44055b2 .
 }
 
