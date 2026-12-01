@@ -2596,7 +2596,8 @@ list:URILike rdf:type rdf:List;
 function:isBlank
     a sh:SPARQLFunction ;
     sh:prefixes mermaid:;   
-    rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the SPARQL isBlank() function. However, some triple stores use the 'well-known IRI' concept and then that function does not work well, despite such an IRI originating from a blank node." ;
+    rdfs:comment 'Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the native SPARQL isBlank() function. However, some triple stores use the "well-known IRI" concept to replace blank nodes and then that function would return "IRI" for a blank node. This leads to misprocessing of an ontology. This function therefore checks whether a resource is a blank node, a well-known IRI or a proper IRI.' ;
+    skos:editorialNote "This function temporarily cannot be used in RDFLib/PyShacl due to bug https://github.com/RDFLib/pySHACL/issues/344. When this bug is solved, mermaid: can make use of this function again. For the time being, all references in mermaid: to function:isBlank() are replaced by native SPARQL isBlank() references.";
    
     sh:parameter [
         sh:path parameter:IRILike ;
@@ -2609,10 +2610,10 @@ function:isBlank
 select ?result
 
 {
-# Pseudo-logic:
-# If the resource is a blank node, return true;
-# Else if it is not a blank node, but a well-known IRI then return true;
-# Else return false as the resource must be a real IRI.
+# Logic:
+#   If the resource is a blank node, return true;
+#   Else if it is not a blank node, but a well-known IRI then return true;
+#   Else return false as the resource must be a real IRI.
 
 bind(if(isBlank($IRILike), true, contains(str($IRILike), '/.well-known/genid/')) as ?result)
 }
