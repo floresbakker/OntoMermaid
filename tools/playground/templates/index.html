@@ -246,18 +246,30 @@
 
                         <label for="visualizedObjectInput">Visualized object</label><br>
                         <select id="visualizedObjectInput" name="visualizedObject">
-                            <option value="ontology">Ontology</option>
-                            <option value="individual">Individual</option>
-                            <option value="concept">Concept</option>
-                            <1--
+                            <option value="ontology">ontology</option>
+                            <option value="individual">graph</option>
+                            <option value="concept">concept</option>
+                            <!--
                             <option value="shape">Shape</option>
                             -->
                         </select><br>
-
                         <div id="graphField" style="display: none;">
-                            <label for="graphInput">Graph</label><br>
+                            <label for="graphInput">Graph (IRI)</label><br>
                             <textarea id="graphInput" name="graph" rows="1" cols="30"></textarea><br>
                         </div>
+                        <label for="notationTypeInput">Notation type</label><br>
+                        <select id="notationTypeInput" name="notationType">
+                            <option value="full IRI">full IRI</option>
+                            <option value="prefixed IRI">prefixed IRI</option>
+                            <option value="label">label</option>
+                        </select><br>  
+                        <div id="languageInput" style="display: none;">
+                        <label for="languageInput">Language</label><br>
+                        <select id="languageInput" name="language">
+                            <option value="en">English</option>
+                            <option value="nl">Dutch</option>
+                        </select><br>                          
+                      </div>
                     </div>
                     <button type="submit">Generate Mermaid Diagram</button>
                 </form>
@@ -290,6 +302,11 @@
         document.getElementById('graphField').style.display =
             this.value === 'individual' ? 'block' : 'none';
     });
+    
+    document.getElementById('notationTypeInput').addEventListener('change', function() {
+        document.getElementById('languageInput').style.display =
+            this.value === 'label' ? 'block' : 'none';
+    });    
 </script>
 </body>
 </html>

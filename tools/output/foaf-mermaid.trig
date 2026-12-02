@@ -152,26 +152,22 @@
 
     wot:src_assurance a owl:AnnotationProperty .
 
-    doc1:6f723fe0-b8f5-4c13-8d5b-69e0af8cdfac a html:Document ;
-        dcterms:isVersionOf doc1:ef9dcc21-ed90-44a1-8612-45a4fb8633f5 ;
-        rdf:_1 doc1:c5cf337d-f348-4de9-bdc4-707b887b8616 ;
-        rdf:_2 doc1:0488fef6-64f0-477e-ae91-68fe46d94a8b ;
-        prov:wasDerivedFrom doc1:ef9dcc21-ed90-44a1-8612-45a4fb8633f5,
+    doc1:c7f9327e-3620-4ae8-9158-160acca0935b a html:Document ;
+        dcterms:isVersionOf doc1:d827483b-ea06-4957-b19e-816ec5b7e7a7 ;
+        rdf:_1 doc1:f61f89be-c263-4a19-9351-dd2c83dc6d0a ;
+        rdf:_2 doc1:3ab1424e-142b-4ebb-ab8a-0122f2598fe4 ;
+        prov:wasDerivedFrom doc1:d827483b-ea06-4957-b19e-816ec5b7e7a7,
             mermaid: .
 
-    doc:13739bd4-cb45-4687-9d0c-2e9d6be8a5a9 a mermaid:Code ;
+    doc:84e29fe6-1446-49d1-b2a7-e7c21d3c9384 a mermaid:Code ;
+        dcterms:type "class" ;
         prov:wasDerivedFrom foaf:Agent,
             shp:Serializable_equivalentClass ;
         mermaid:fragment """http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- equivalentTo --> http://purl.org/dc/terms/Agent((dct:Agent))
 """ .
 
-    doc:4f7d9880-fb3a-4948-96cf-ca208afe6e93 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:Document,
-            shp:Serializable_equivalentClass ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- equivalentTo --> http://schema.org/CreativeWork((schema:CreativeWork))
-""" .
-
-    doc:aed443ba-d033-435e-871e-fb80863fc118 a mermaid:Code ;
+    doc:cc7cc826-1c60-44f9-8aa0-781245bcbf44 a mermaid:Code ;
+        dcterms:type "class" ;
         prov:wasDerivedFrom foaf:Person,
             shp:Serializable_equivalentClass ;
         mermaid:fragment """http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://schema.org/Person((schema:Person))
@@ -179,10 +175,18 @@
             """http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://www.w3.org/2000/10/swap/pim/contact#Person((http://www.w3.org/2000/10/swap/pim/contact#Person))
 """ .
 
-    doc:bea5842c-25ca-4ea4-bbb4-3f8cbff7f495 a mermaid:Code ;
+    doc:db941112-403d-4af3-a942-40ec8a80c1f8 a mermaid:Code ;
+        dcterms:type "class" ;
         prov:wasDerivedFrom foaf:Image,
             shp:Serializable_equivalentClass ;
         mermaid:fragment """http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- equivalentTo --> http://schema.org/ImageObject((schema:ImageObject))
+""" .
+
+    doc:e7820e86-c3dd-469b-b391-ac5df391333f a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:Document,
+            shp:Serializable_equivalentClass ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- equivalentTo --> http://schema.org/CreativeWork((schema:CreativeWork))
 """ .
 
     foaf:account a rdf:Property,
@@ -676,370 +680,170 @@
         rdfs:subPropertyOf foaf:nick ;
         ns0:term_status "testing" .
 
-    <https://example.org/mermaid/id/-5727060389487090743> a mermaid:Generation ;
-        mermaid:documentLanguage "en" ;
-        mermaid:documentNamespace "https://example.org/mermaid/id/" .
+    doc1:3210499390669601080 a mermaid:Generation ;
+        mermaid:documentNamespace "https://example.org/mermaid/id/" ;
+        mermaid:include "class",
+            "concept",
+            "conceptscheme",
+            "datatype",
+            "datatype property",
+            "equivalent property",
+            "named individual",
+            "nodeshape",
+            "object property",
+            "rdf property",
+            "subproperty" ;
+        mermaid:language "en" ;
+        mermaid:notationType "prefixed IRI" .
 
-    doc1:0488fef6-64f0-477e-ae91-68fe46d94a8b a html:Html ;
-        rdf:_1 doc1:57b9fa2a-c797-492c-b2df-6d042037e45c ;
-        rdf:_2 doc1:ed9b669e-2257-46b9-986b-67d32b216e07 .
+    doc1:3ab1424e-142b-4ebb-ab8a-0122f2598fe4 a html:Html ;
+        rdf:_1 doc1:ff765493-5cb8-4b5b-8671-e897e2259e34 ;
+        rdf:_2 doc1:6a12b843-9c9f-4881-bc59-dd32b3981650 .
 
-    doc1:57b9fa2a-c797-492c-b2df-6d042037e45c a html:Head .
+    doc1:6a12b843-9c9f-4881-bc59-dd32b3981650 a html:Body ;
+        rdf:_1 doc1:cf3ea460-1744-4802-b025-1590bf50e3b9 .
 
-    doc1:ae2eb0bb-00ce-4de7-b7ab-4134824922ee a html:Div ;
-        rdf:_1 doc1:fb12f8d5-a32b-48e2-a211-a7a64ea77a20 ;
-        rdf:_2 doc1:c1d842f5-c9ad-42ad-82da-0570611cae6a .
-
-    doc1:b9e8444d-88f8-4c3e-8a78-ab9d3d17831e a html:Text ;
+    doc1:6edeb105-c1ef-4e3f-82c9-1817d4a0e82a a html:Text ;
         html:fragment """
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
 """ .
 
-    doc1:c1d842f5-c9ad-42ad-82da-0570611cae6a a html:Script ;
-        rdf:_1 doc1:b9e8444d-88f8-4c3e-8a78-ab9d3d17831e ;
+    doc1:cf3ea460-1744-4802-b025-1590bf50e3b9 a html:Div ;
+        rdf:_1 doc1:ff632262-ae1f-4039-80cb-e8a65202c3db ;
+        rdf:_2 doc1:de255d7b-15e4-4011-a8a1-9525f8989ba9 .
+
+    doc1:de255d7b-15e4-4011-a8a1-9525f8989ba9 a html:Script ;
+        rdf:_1 doc1:6edeb105-c1ef-4e3f-82c9-1817d4a0e82a ;
         html:type "module" .
 
-    doc1:c5cf337d-f348-4de9-bdc4-707b887b8616 a html:DocumentType ;
-        html:documentTypeName "html" .
-
-    doc1:ed9b669e-2257-46b9-986b-67d32b216e07 a html:Body ;
-        rdf:_1 doc1:ae2eb0bb-00ce-4de7-b7ab-4134824922ee .
-
-    doc1:f03f28b0-3f01-42a2-8b02-b0e119a8932e a html:Text ;
+    doc1:ec07b890-fc77-4f88-83e8-48a8a214fc52 a html:Text ;
         html:fragment """
+%%{
+                  init: {
+                  "flowchart":{
+                  "useMaxWidth": 0
+                  }
+                  }
+}%%
 graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
-http://xmlns.com/foaf/0.1/Project((foaf:Project))
-http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
 http://xmlns.com/foaf/0.1/LabelProperty((foaf:LabelProperty))
-http://xmlns.com/foaf/0.1/OnlineGamingAccount((foaf:OnlineGamingAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
+http://xmlns.com/foaf/0.1/Project((foaf:Project))
+http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+http://xmlns.com/foaf/0.1/OnlineChatAccount((foaf:OnlineChatAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
 
 http://xmlns.com/foaf/0.1/OnlineEcommerceAccount((foaf:OnlineEcommerceAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
 
-http://xmlns.com/foaf/0.1/OnlineChatAccount((foaf:OnlineChatAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+http://xmlns.com/foaf/0.1/OnlineGamingAccount((foaf:OnlineGamingAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
 
 http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
 
-http://xmlns.com/foaf/0.1/Organization((foaf:Organization)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
-
-http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- subClassOf --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-
-http://xmlns.com/foaf/0.1/PersonalProfileDocument((foaf:PersonalProfileDocument)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
-
-http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
 
 http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
 
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+
+http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- subClassOf --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+
+http://xmlns.com/foaf/0.1/Organization((foaf:Organization)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+
+http://xmlns.com/foaf/0.1/PersonalProfileDocument((foaf:PersonalProfileDocument)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
 
 http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://schema.org/Person((schema:Person))
 
 http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://www.w3.org/2000/10/swap/pim/contact#Person((http://www.w3.org/2000/10/swap/pim/contact#Person))
 
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- equivalentTo --> http://purl.org/dc/terms/Agent((dct:Agent))
-
 http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- equivalentTo --> http://schema.org/ImageObject((schema:ImageObject))
 
 http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- equivalentTo --> http://schema.org/CreativeWork((schema:CreativeWork))
 
-rdfs:Resource -- foaf:membershipClass --> rdfs:Resource
-http://www.w3.org/2002/07/owl#Thing -- foaf:isPrimaryTopicOf --> http://xmlns.com/foaf/0.1/Document
-rdfs:Resource -- foaf:nick --> rdfs:Resource:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:geekcode --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:family_name --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:firstName --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/OnlineAccount -- foaf:accountName --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:status --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:birthday --> rdfs:Literal:::Datatype
-rdfs:Resource -- foaf:givenname --> rdfs:Resource:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:icqChatID --> rdfs:Literal:::Datatype
-rdfs:Resource -- foaf:title --> rdfs:Resource:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:msnChatID --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:aimChatID --> rdfs:Literal:::Datatype
-rdfs:Resource -- foaf:dnaChecksum --> rdfs:Literal:::Datatype
-http://www.w3.org/2002/07/owl#Thing -- foaf:name --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:jabberID --> rdfs:Literal:::Datatype
-rdfs:Resource -- foaf:givenName --> rdfs:Resource:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:myersBriggs --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:familyName --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:gender --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Document -- foaf:sha1 --> rdfs:Resource:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:yahooChatID --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:mbox_sha1sum --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:age --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:lastName --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:plan --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:skypeID --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:surname --> rdfs:Literal:::Datatype
-http://www.w3.org/2002/07/owl#Thing -- foaf:homepage --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Agent -- foaf:openid --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Group -- foaf:member --> http://xmlns.com/foaf/0.1/Agent
-http://xmlns.com/foaf/0.1/Image -- foaf:depicts --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Agent -- foaf:account --> http://xmlns.com/foaf/0.1/OnlineAccount
-http://xmlns.com/foaf/0.1/Person -- foaf:workplaceHomepage --> http://xmlns.com/foaf/0.1/Document
-http://www.w3.org/2002/07/owl#Thing -- foaf:page --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Person -- foaf:schoolHomepage --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Agent -- foaf:mbox --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Person -- foaf:publications --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Agent -- foaf:interest --> http://xmlns.com/foaf/0.1/Document
-http://www.w3.org/2004/02/skos/core#Concept -- foaf:focus --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Agent -- foaf:made --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Image -- foaf:thumbnail --> http://xmlns.com/foaf/0.1/Image
-http://www.w3.org/2002/07/owl#Thing -- foaf:theme --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Person -- foaf:pastProject --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Person -- foaf:img --> http://xmlns.com/foaf/0.1/Image
-http://xmlns.com/foaf/0.1/Agent -- foaf:holdsAccount --> http://xmlns.com/foaf/0.1/OnlineAccount
-http://xmlns.com/foaf/0.1/Agent -- foaf:tipjar --> http://xmlns.com/foaf/0.1/Document
-http://www.w3.org/2002/07/owl#Thing -- foaf:depiction --> http://xmlns.com/foaf/0.1/Image
-http://xmlns.com/foaf/0.1/Person -- foaf:knows --> http://xmlns.com/foaf/0.1/Person
-http://xmlns.com/foaf/0.1/OnlineAccount -- foaf:accountServiceHomepage --> http://xmlns.com/foaf/0.1/Document
-http://www.w3.org/2002/07/owl#Thing -- foaf:maker --> http://xmlns.com/foaf/0.1/Agent
-http://www.w3.org/2002/07/owl#Thing -- foaf:logo --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Person -- foaf:currentProject --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Document -- foaf:primaryTopic --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Agent -- foaf:topic_interest --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Agent -- foaf:weblog --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Person -- foaf:workInfoHomepage --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Document -- foaf:topic --> http://www.w3.org/2002/07/owl#Thing
-http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing -- foaf:based_near --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing
-http://www.w3.org/2002/07/owl#Thing -- foaf:fundedBy --> http://www.w3.org/2002/07/owl#Thing
-rdfs:Resource -- foaf:phone --> rdfs:Resource""" .
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- equivalentTo --> http://purl.org/dc/terms/Agent((dct:Agent))
 
-    doc1:fb12f8d5-a32b-48e2-a211-a7a64ea77a20 a html:Pre ;
-        rdf:_1 doc1:f03f28b0-3f01-42a2-8b02-b0e119a8932e ;
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:maker --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- foaf:thumbnail --> http://xmlns.com/foaf/0.1/Image((foaf:Image))
+http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- foaf:depicts --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/phonedomain(( )) -- foaf:phone --> http://xmlns.com/foaf/0.1/phonerange(( ))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:workInfoHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:page --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:pastProject --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:openid --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing)) -- foaf:based_near --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:schoolHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:currentProject --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:knows --> http://xmlns.com/foaf/0.1/Person((foaf:Person))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:topic_interest --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:homepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:fundedBy --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:primaryTopic --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:account --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:publications --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:made --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:tipjar --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:interest --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- foaf:accountServiceHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- foaf:focus --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:img --> http://xmlns.com/foaf/0.1/Image((foaf:Image))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:holdsAccount --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:theme --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:weblog --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:workplaceHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:logo --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- foaf:member --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:depiction --> http://xmlns.com/foaf/0.1/Image((foaf:Image))
+http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:topic --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:mbox --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:name --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:msnChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:surname --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:familyName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:myersBriggs --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:age --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:sha1 --> http://xmlns.com/foaf/0.1/sha1range(( ))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:family_name --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:birthday --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:jabberID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:lastName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/dnaChecksumdomain(( )) -- foaf:dnaChecksum --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:icqChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:geekcode --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/givenNamedomain(( )) -- foaf:givenName --> http://xmlns.com/foaf/0.1/givenNamerange(( ))
+http://xmlns.com/foaf/0.1/titledomain(( )) -- foaf:title --> http://xmlns.com/foaf/0.1/titlerange(( ))
+http://xmlns.com/foaf/0.1/givennamedomain(( )) -- foaf:givenname --> http://xmlns.com/foaf/0.1/givennamerange(( ))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:skypeID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:plan --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:mbox_sha1sum --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:yahooChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:status --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:firstName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/nickdomain(( )) -- foaf:nick --> http://xmlns.com/foaf/0.1/nickrange(( ))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:aimChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:gender --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- foaf:accountName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:isPrimaryTopicOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/membershipClassdomain(( )) -- foaf:membershipClass --> http://xmlns.com/foaf/0.1/membershipClassrange(( ))""" .
+
+    doc1:f61f89be-c263-4a19-9351-dd2c83dc6d0a a html:DocumentType ;
+        html:documentTypeName "html" .
+
+    doc1:ff632262-ae1f-4039-80cb-e8a65202c3db a html:Pre ;
+        rdf:_1 doc1:ec07b890-fc77-4f88-83e8-48a8a214fc52 ;
         html:class "mermaid" .
 
-    doc:022f1cce-1b03-412d-997d-a3579c0e7e0e a mermaid:Code ;
-        prov:wasDerivedFrom foaf:publications,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:publications --> http://xmlns.com/foaf/0.1/Document" .
+    doc1:ff765493-5cb8-4b5b-8671-e897e2259e34 a html:Head .
 
-    doc:0368f98a-1b47-4442-a033-29423604c83b a mermaid:Code ;
-        prov:wasDerivedFrom foaf:lastName,
+    doc:01513587-5a6c-4860-bd12-b8be2c739cf2 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:aimChatID,
             shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:lastName --> rdfs:Literal:::Datatype" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:aimChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
 
-    doc:039c163d-a6b8-4d8d-9b14-0277b12d8ee2 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:icqChatID,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:icqChatID --> rdfs:Literal:::Datatype" .
-
-    doc:050c555b-4cd0-4479-9bf3-4e6e552a184e a mermaid:Code ;
-        prov:wasDerivedFrom foaf:myersBriggs,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:myersBriggs --> rdfs:Literal:::Datatype" .
-
-    doc:05d0a6e5-b7b7-401a-98f1-27363dca803e a mermaid:Code ;
-        prov:wasDerivedFrom foaf:based_near,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing -- foaf:based_near --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing" .
-
-    doc:069c890d-ca86-4d19-850a-a79cde565ba7 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:accountName,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/OnlineAccount -- foaf:accountName --> rdfs:Literal:::Datatype" .
-
-    doc:06f35443-2590-4b4a-a867-9b38ac6b28d3 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:givenName,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "rdfs:Resource -- foaf:givenName --> rdfs:Resource:::Datatype" .
-
-    doc:0824a560-95f6-4a01-8d77-ad6f633c40d4 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:topic_interest,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:topic_interest --> http://www.w3.org/2002/07/owl#Thing" .
-
-    doc:08e77997-4108-46f5-86be-9c8e1eb4d656 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:Agent,
-            shp:Serializable_equivalentClass ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- equivalentTo --> http://purl.org/dc/terms/Agent((dct:Agent))
-""" .
-
-    doc:0d11babb-5af8-4526-b8b0-ad42bf92f5d2 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:workplaceHomepage,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:workplaceHomepage --> http://xmlns.com/foaf/0.1/Document" .
-
-    doc:0dd1a9de-db71-4328-8f7b-a10767963747 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:focus,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept -- foaf:focus --> http://www.w3.org/2002/07/owl#Thing" .
-
-    doc:133d81ea-dd45-4b85-9d8b-655b0a39cf42 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:depicts,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Image -- foaf:depicts --> http://www.w3.org/2002/07/owl#Thing" .
-
-    doc:14b9d837-6ac8-413a-a001-8f94052f43e8 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:Organization,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Organization((foaf:Organization)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
-""" .
-
-    doc:1574d584-348c-4d99-a009-632b99069c58 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:firstName,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:firstName --> rdfs:Literal:::Datatype" .
-
-    doc:1aeb744f-6205-4b11-88e9-521263a7b178 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:Document,
-            shp:Serializable_equivalentClass ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- equivalentTo --> http://schema.org/CreativeWork((schema:CreativeWork))
-""" .
-
-    doc:1c0d0424-5fea-4b8a-8e5e-eb947b6f99c1 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:OnlineGamingAccount,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineGamingAccount((foaf:OnlineGamingAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
-""" .
-
-    doc:1c8ceb8d-9b0c-4e2e-aa6e-83c266de44ed a mermaid:Code ;
-        prov:wasDerivedFrom foaf:family_name,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:family_name --> rdfs:Literal:::Datatype" .
-
-    doc:23020e3d-650c-43e6-8e4c-8758b97cdd6e a mermaid:Code ;
-        prov:wasDerivedFrom foaf:currentProject,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:currentProject --> http://www.w3.org/2002/07/owl#Thing" .
-
-    doc:250e6182-5d0e-41b2-982d-af36f1bc626d a mermaid:Code ;
-        prov:wasDerivedFrom foaf:sha1,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Document -- foaf:sha1 --> rdfs:Resource:::Datatype" .
-
-    doc:292ca3f2-6de6-403b-ab8a-a95a38120ebb a mermaid:Code ;
-        prov:wasDerivedFrom foaf:OnlineEcommerceAccount,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineEcommerceAccount((foaf:OnlineEcommerceAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
-""" .
-
-    doc:2b56c3ab-d405-4cd4-a0dc-b7ed17723446 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:plan,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:plan --> rdfs:Literal:::Datatype" .
-
-    doc:2f1c6a5a-422a-47dc-8dca-ddefc52cc64d a mermaid:Code ;
-        prov:wasDerivedFrom foaf:status,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:status --> rdfs:Literal:::Datatype" .
-
-    doc:31a0b96a-1412-41bd-9329-499e98c7919a a mermaid:Code ;
-        prov:wasDerivedFrom foaf:Group,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
-""" .
-
-    doc:357ecf95-db90-4cad-82b7-28c1f11d3823 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:homepage,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- foaf:homepage --> http://xmlns.com/foaf/0.1/Document" .
-
-    doc:37cced64-8a07-4827-8710-1c0ffb4d5512 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:age,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:age --> rdfs:Literal:::Datatype" .
-
-    doc:38ab5a65-9a14-48f9-85f2-d7af886b7ebf a mermaid:Code ;
-        prov:wasDerivedFrom foaf:name,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- foaf:name --> rdfs:Literal:::Datatype" .
-
-    doc:3ce0e4ce-61b0-492a-a852-b03c0cb86a26 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:schoolHomepage,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:schoolHomepage --> http://xmlns.com/foaf/0.1/Document" .
-
-    doc:3d22e894-1893-4e00-8141-7d90755b0c71 a mermaid:Code ;
-        prov:wasDerivedFrom geo1:SpatialThing,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))" .
-
-    doc:44872522-2fe6-4202-8693-9b7e9f67bf86 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:openid,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:openid --> http://xmlns.com/foaf/0.1/Document" .
-
-    doc:44c573dc-f143-454b-a658-c42d1aa2ab8f a mermaid:Code ;
-        prov:wasDerivedFrom foaf:pastProject,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:pastProject --> http://www.w3.org/2002/07/owl#Thing" .
-
-    doc:451b40ce-cee2-40a0-a407-43596e88aab6 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:primaryTopic,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Document -- foaf:primaryTopic --> http://www.w3.org/2002/07/owl#Thing" .
-
-    doc:4872de58-317b-4184-94fc-5c3bccbf1021 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:dnaChecksum,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "rdfs:Resource -- foaf:dnaChecksum --> rdfs:Literal:::Datatype" .
-
-    doc:52aab7f9-0879-4f56-ab7b-bdc7e19f777c a mermaid:Code ;
-        prov:wasDerivedFrom foaf:theme,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- foaf:theme --> http://www.w3.org/2002/07/owl#Thing" .
-
-    doc:547185cd-90ac-453f-abe5-0da30e3e02bd a mermaid:Code ;
-        prov:wasDerivedFrom foaf:fundedBy,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- foaf:fundedBy --> http://www.w3.org/2002/07/owl#Thing" .
-
-    doc:55f5f86c-dbc3-4b4d-a106-3f3f58993dd0 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:yahooChatID,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:yahooChatID --> rdfs:Literal:::Datatype" .
-
-    doc:56517cd8-6489-4fbd-8d18-7283bf290b9d a mermaid:Code ;
-        prov:wasDerivedFrom foaf:workInfoHomepage,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:workInfoHomepage --> http://xmlns.com/foaf/0.1/Document" .
-
-    doc:5c9383f4-4246-4dc1-b122-910350b6df91 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:Document,
-            shp:Serializable_equivalentClass ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- equivalentTo --> http://schema.org/CreativeWork((schema:CreativeWork))
-""" .
-
-    doc:5f7cbc43-f1b5-4864-80e8-c9551f7fdd9f a mermaid:Code ;
-        prov:wasDerivedFrom foaf:gender,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:gender --> rdfs:Literal:::Datatype" .
-
-    doc:6044a5b7-1fce-41e1-a291-06d7d408ccc4 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:img,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:img --> http://xmlns.com/foaf/0.1/Image" .
-
-    doc:6db07c67-1114-4e0a-ab41-607f0371fa25 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:knows,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:knows --> http://xmlns.com/foaf/0.1/Person" .
-
-    doc:7145263a-3fc2-4c1c-bef4-058caefd59cd a mermaid:Code ;
-        prov:wasDerivedFrom foaf:Person,
-            shp:Serializable_equivalentClass ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://schema.org/Person((schema:Person))
-""",
-            """http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://www.w3.org/2000/10/swap/pim/contact#Person((http://www.w3.org/2000/10/swap/pim/contact#Person))
-""" .
-
-    doc:726cc34f-69c8-41c5-8f9e-4cdcdc85c02a a mermaid:Code ;
-        prov:wasDerivedFrom foaf:page,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- foaf:page --> http://xmlns.com/foaf/0.1/Document" .
-
-    doc:754e0e9b-c445-44e7-a4b2-98a73d78ed91 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:Image,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
-""" .
-
-    doc:78889efe-a42a-4ee2-a5cb-b62289d22a09 a mermaid:Code ;
+    doc:0239eb15-1370-43e8-8026-8d0d63f3cc7b a mermaid:Code ;
+        dcterms:type "class" ;
         prov:wasDerivedFrom foaf:Person,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
@@ -1047,104 +851,267 @@ rdfs:Resource -- foaf:phone --> rdfs:Resource""" .
             """http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
 """ .
 
-    doc:7e2c7114-59fc-4c5f-820e-82c23286b110 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:accountServiceHomepage,
+    doc:05ef5079-a9d6-459d-9e3d-78f22772f964 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:page,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/OnlineAccount -- foaf:accountServiceHomepage --> http://xmlns.com/foaf/0.1/Document" .
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:page --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
 
-    doc:86b88ca0-654a-4897-a673-a1d89db8ece5 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:depiction,
+    doc:0826a4de-5ccb-4f5d-816d-97a02bd5d470 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:account,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- foaf:depiction --> http://xmlns.com/foaf/0.1/Image" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:account --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))" .
 
-    doc:8a655211-4817-4dcc-b389-93c7fc264cbf a mermaid:Code ;
-        prov:wasDerivedFrom foaf:weblog,
+    doc:0ada9bba-9e87-4954-a590-0ac353b54e3a a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:Image,
+            shp:Serializable_equivalentClass ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- equivalentTo --> http://schema.org/ImageObject((schema:ImageObject))
+""" .
+
+    doc:0ce1b74e-2acc-4b73-81c8-9f97f40c2fa0 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:workplaceHomepage,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:weblog --> http://xmlns.com/foaf/0.1/Document" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:workplaceHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
 
-    doc:8d22a06a-13e3-4f4e-917a-bd294d4c2239 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:mbox,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:mbox --> http://www.w3.org/2002/07/owl#Thing" .
-
-    doc:8e116987-007f-42ef-9834-23a9fe2a6ea7 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:Project,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Project((foaf:Project))" .
-
-    doc:8eefbd67-5005-4beb-9844-96aaa30bf887 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:thumbnail,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Image -- foaf:thumbnail --> http://xmlns.com/foaf/0.1/Image" .
-
-    doc:92f2ae54-8cf2-481d-9fef-308a16c91600 a mermaid:Code ;
+    doc:1c42becd-7477-4a8c-a0e7-4475efde3ec6 a mermaid:Code ;
+        dcterms:type "class" ;
         prov:wasDerivedFrom foaf:PersonalProfileDocument,
             shp:Serializable_subClassOf ;
         mermaid:fragment """http://xmlns.com/foaf/0.1/PersonalProfileDocument((foaf:PersonalProfileDocument)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
 """ .
 
-    doc:966486c6-cf32-4db6-a208-1e5a8a542139 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:membershipClass,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "rdfs:Resource -- foaf:membershipClass --> rdfs:Resource" .
-
-    doc:98bf2271-05e0-4306-9713-df88d37b28f9 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:maker,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- foaf:maker --> http://xmlns.com/foaf/0.1/Agent" .
-
-    doc:9b1f1376-5b48-4e77-9995-0addb43b172b a mermaid:Code ;
-        prov:wasDerivedFrom foaf:account,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:account --> http://xmlns.com/foaf/0.1/OnlineAccount" .
-
-    doc:9d431666-bf85-4750-8ab3-a44924c2218e a mermaid:Code ;
-        prov:wasDerivedFrom foaf:tipjar,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:tipjar --> http://xmlns.com/foaf/0.1/Document" .
-
-    doc:9e67165a-f07f-405b-bbf3-3b7f1cfd21fb a mermaid:Code ;
-        prov:wasDerivedFrom foaf:title,
+    doc:1c79088b-6663-4167-a4d4-0d62fa0fa634 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:icqChatID,
             shp:Serializable_datatypeProperty ;
-        mermaid:fragment "rdfs:Resource -- foaf:title --> rdfs:Resource:::Datatype" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:icqChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
 
-    doc:a55aba36-9b86-4b93-857e-56f73c01e42f a mermaid:Code ;
-        prov:wasDerivedFrom foaf:geekcode,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:geekcode --> rdfs:Literal:::Datatype" .
-
-    doc:a819e6e7-3d10-45e1-9f6a-97eb04f0d80e a mermaid:Code ;
-        prov:wasDerivedFrom foaf:member,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Group -- foaf:member --> http://xmlns.com/foaf/0.1/Agent" .
-
-    doc:acdcabd4-9b6d-41f9-9e6b-2e0039f77fec a mermaid:Code ;
-        prov:wasDerivedFrom foaf:OnlineChatAccount,
+    doc:1d3eaa80-6cc1-47ef-af18-a19253bc3754 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:Group,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineChatAccount((foaf:OnlineChatAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
 """ .
 
-    doc:ad83e419-2da5-4300-8649-dc02136a6a58 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:interest,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:interest --> http://xmlns.com/foaf/0.1/Document" .
+    doc:1e849fcb-3f87-4dd3-95b1-11940e1f9d8d a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:Project,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Project((foaf:Project))" .
 
-    doc:b0c1e007-8873-4b33-b552-3affa2fe8f8b a mermaid:Code ;
-        prov:wasDerivedFrom foaf:holdsAccount,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:holdsAccount --> http://xmlns.com/foaf/0.1/OnlineAccount" .
+    doc:22a5a610-1c16-42b0-8d84-3fd164141d92 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:Document,
+            shp:Serializable_equivalentClass ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- equivalentTo --> http://schema.org/CreativeWork((schema:CreativeWork))
+""" .
 
-    doc:b310db18-a0b5-410f-9d53-d009bca0de6d a mermaid:Code ;
+    doc:23a2e9fb-d007-4c63-afab-a5dbde0bbd8e a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:depiction,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:depiction --> http://xmlns.com/foaf/0.1/Image((foaf:Image))" .
+
+    doc:2550d281-778a-48d8-b899-a727d3fac701 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:firstName,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:firstName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:2f3ed4c8-e2eb-4f82-b699-923298d6267b a mermaid:Code ;
+        dcterms:type "datatype property" ;
         prov:wasDerivedFrom foaf:surname,
             shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:surname --> rdfs:Literal:::Datatype" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:surname --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
 
-    doc:b38a8a40-f0c6-4768-a546-4baead266a41 a mermaid:Code ;
+    doc:35898f39-7df4-4c3f-b96c-259259538b68 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:OnlineGamingAccount,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineGamingAccount((foaf:OnlineGamingAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+""" .
+
+    doc:35c0ec40-3712-4ff3-ab95-cbdfaccbb923 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:lastName,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:lastName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:372379d6-e8ba-4fe3-95fb-f3b4221442dd a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:jabberID,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:jabberID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:374c43b1-3904-460b-90d9-0137223734be a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:givenName,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/givenNamedomain(( )) -- foaf:givenName --> http://xmlns.com/foaf/0.1/givenNamerange(( ))" .
+
+    doc:38bcd183-13b6-4f1d-9f3c-5ca473ee3038 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:based_near,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing)) -- foaf:based_near --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))" .
+
+    doc:3b4cf550-3ed8-4184-b042-8b4981c585fd a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:currentProject,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:currentProject --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
+
+    doc:3cbf3ec1-d01a-4aee-b26a-132119f5d565 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:OnlineAccount,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- subClassOf --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+""" .
+
+    doc:3d441dc4-e3a9-48e1-a8c4-dbf5f6e673f8 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:thumbnail,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- foaf:thumbnail --> http://xmlns.com/foaf/0.1/Image((foaf:Image))" .
+
+    doc:4075df58-444e-45ae-b0e5-ccbd04038e53 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:theme,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:theme --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
+
+    doc:4444a131-5e76-4e85-8b6f-f3a848909ac0 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:focus,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- foaf:focus --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
+
+    doc:49e651c1-6220-4415-8299-d243dcbd819b a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:schoolHomepage,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:schoolHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
+
+    doc:530e3341-35c2-4d93-85f3-9e3817d49de7 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:maker,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:maker --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))" .
+
+    doc:5b7b2d1e-c558-4f4e-a853-b0b629bf160e a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:img,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:img --> http://xmlns.com/foaf/0.1/Image((foaf:Image))" .
+
+    doc:66685f01-6b90-480d-a3f2-3d2899703656 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:tipjar,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:tipjar --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
+
+    doc:67a69603-9e0d-4cf3-ab3f-45a5f304b5f2 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:status,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:status --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:67c36217-b8d2-4631-aaef-4a4d3030ca73 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:family_name,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:family_name --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:6932acc0-94f3-4848-83ab-fa2a190936cf a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:geekcode,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:geekcode --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:6c17ff64-5a5a-4bec-a5bb-cb89cdd444b1 a mermaid:Code ;
+        dcterms:type "datatype property" ;
         prov:wasDerivedFrom foaf:skypeID,
             shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:skypeID --> rdfs:Literal:::Datatype" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:skypeID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
 
-    doc:bf535a8c-ddd2-4cbb-8517-8ce35dd6cf3e a mermaid:Code ;
+    doc:6c321fce-f418-4abb-8cf0-79ced64c28f4 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:Organization,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Organization((foaf:Organization)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+""" .
+
+    doc:73148cc6-077a-45c6-b2eb-6cafba070810 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:birthday,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:birthday --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:742b3266-d9c0-4264-ab5f-6e11d1408891 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:topic_interest,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:topic_interest --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
+
+    doc:79e3724d-c67b-472b-a5ea-487bf9574954 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:givenname,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/givennamedomain(( )) -- foaf:givenname --> http://xmlns.com/foaf/0.1/givennamerange(( ))" .
+
+    doc:7a7f135b-0285-4dbf-9051-c73fbbfeca29 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:gender,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:gender --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:7bb70366-5666-4e0e-ab37-afd28d48003a a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:name,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:name --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:81a849eb-2731-4b6b-b0aa-ff4b5544ba53 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:LabelProperty,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/LabelProperty((foaf:LabelProperty))" .
+
+    doc:861b81bb-4c27-4f1e-a6a3-8e0119ba94d2 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom rdfs:Class,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))" .
+
+    doc:867cb3dd-f7ad-40a1-88af-a83a52bd2da5 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:publications,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:publications --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
+
+    doc:867d4e6c-caf2-4971-90fb-225ffbc912c0 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:holdsAccount,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:holdsAccount --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))" .
+
+    doc:8aeefa91-24d2-4df1-9c4a-c46c2a8ae1a5 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:homepage,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:homepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
+
+    doc:8ba09417-7990-427b-9526-9ddd081251b5 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom geo1:SpatialThing,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))" .
+
+    doc:8df1291d-a86f-47e5-8465-5db543781dc2 a mermaid:Code ;
+        dcterms:type "class" ;
         prov:wasDerivedFrom foaf:Person,
             shp:Serializable_equivalentClass ;
         mermaid:fragment """http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://schema.org/Person((schema:Person))
@@ -1152,104 +1119,243 @@ rdfs:Resource -- foaf:phone --> rdfs:Resource""" .
             """http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://www.w3.org/2000/10/swap/pim/contact#Person((http://www.w3.org/2000/10/swap/pim/contact#Person))
 """ .
 
-    doc:c07320a8-6bb9-4a57-939b-5f1eaadba74a a mermaid:Code ;
-        prov:wasDerivedFrom foaf:phone,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "rdfs:Resource -- foaf:phone --> rdfs:Resource" .
-
-    doc:c1159e97-6dc3-48a2-8468-c830a47e02cd a mermaid:Code ;
-        prov:wasDerivedFrom foaf:OnlineAccount,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- subClassOf --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-""" .
-
-    doc:c649595b-3f58-4e68-899a-790580399eac a mermaid:Code ;
-        prov:wasDerivedFrom foaf:Image,
-            shp:Serializable_equivalentClass ;
-        mermaid:fragment """http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- equivalentTo --> http://schema.org/ImageObject((schema:ImageObject))
-""" .
-
-    doc:caf69fd9-e1ef-47f9-b4f4-0f47bf3b6d8c a mermaid:Code ;
-        prov:wasDerivedFrom foaf:logo,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- foaf:logo --> http://www.w3.org/2002/07/owl#Thing" .
-
-    doc:cc58623a-8406-4d46-adc5-b8ccc3c730d6 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:LabelProperty,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/LabelProperty((foaf:LabelProperty))" .
-
-    doc:d30a273f-f35f-46c7-88c4-c443210e1fb1 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:givenname,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "rdfs:Resource -- foaf:givenname --> rdfs:Resource:::Datatype" .
-
-    doc:d4d394bd-10ee-4904-9729-1d5c7c2fb1d0 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:isPrimaryTopicOf,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing -- foaf:isPrimaryTopicOf --> http://xmlns.com/foaf/0.1/Document" .
-
-    doc:dd30f7a5-14ba-40be-ae93-4025ccbdcffe a mermaid:Code ;
+    doc:8efcb7f9-e60b-46db-bb48-1d99248e5251 a mermaid:Code ;
+        dcterms:type "class" ;
         prov:wasDerivedFrom foaf:Agent,
             shp:Serializable_equivalentClass ;
         mermaid:fragment """http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- equivalentTo --> http://purl.org/dc/terms/Agent((dct:Agent))
 """ .
 
-    doc:e2941fb7-2d21-4a93-84f3-169961ba74bb a mermaid:Code ;
-        prov:wasDerivedFrom foaf:jabberID,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:jabberID --> rdfs:Literal:::Datatype" .
+    doc:8f1c0686-56f5-464b-8676-821f6af1b9d8 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:OnlineChatAccount,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineChatAccount((foaf:OnlineChatAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+""" .
 
-    doc:e5e6553a-9526-4fa7-8015-5cdb4a0d08eb a mermaid:Code ;
+    doc:8f3cba32-09a4-48a7-a069-1ac3d85a52a3 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:phone,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/phonedomain(( )) -- foaf:phone --> http://xmlns.com/foaf/0.1/phonerange(( ))" .
+
+    doc:8f909bea-e4f0-4af9-95c0-a2ae928e5a0c a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:Document,
+            shp:Serializable_equivalentClass ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- equivalentTo --> http://schema.org/CreativeWork((schema:CreativeWork))
+""" .
+
+    doc:94bbb615-5c7d-4ec3-9635-6d8b074e9ff5 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom foaf:membershipClass,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/membershipClassdomain(( )) -- foaf:membershipClass --> http://xmlns.com/foaf/0.1/membershipClassrange(( ))" .
+
+    doc:956a8084-a95b-4e44-b531-d9b062ff3801 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:fundedBy,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:fundedBy --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
+
+    doc:967217ce-3f98-43e4-8cfa-019ba3cbe566 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:weblog,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:weblog --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
+
+    doc:9997fc37-2896-4bb0-9d6d-ca48eae4e46d a mermaid:Code ;
+        dcterms:type "object property" ;
         prov:wasDerivedFrom foaf:made,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:made --> http://www.w3.org/2002/07/owl#Thing" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:made --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
 
-    doc:ecf1da82-7a82-487b-bc22-eb87e9acb5e0 a mermaid:Code ;
+    doc:a36b1c4d-4061-4657-90e2-c50e43b873a1 a mermaid:Code ;
+        dcterms:type "datatype property" ;
         prov:wasDerivedFrom foaf:mbox_sha1sum,
             shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:mbox_sha1sum --> rdfs:Literal:::Datatype" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:mbox_sha1sum --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
 
-    doc:eec7548f-12e4-4ba8-96c5-e5b252f1d1d7 a mermaid:Code ;
-        prov:wasDerivedFrom rdfs:Class,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))" .
+    doc:a4338f0d-c893-4803-a4ce-0439cac3860c a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:title,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/titledomain(( )) -- foaf:title --> http://xmlns.com/foaf/0.1/titlerange(( ))" .
 
-    doc:f14432c8-c65a-426a-bc65-20224cb721eb a mermaid:Code ;
+    doc:a528c48b-e81e-4949-b6f9-3070ca447b44 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:OnlineEcommerceAccount,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/OnlineEcommerceAccount((foaf:OnlineEcommerceAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+""" .
+
+    doc:a774580d-320a-4273-965c-d75c11c000af a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:mbox,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:mbox --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
+
+    doc:b08f2822-94dd-4604-a531-297494db25d2 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:primaryTopic,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:primaryTopic --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
+
+    doc:c0036a9a-b9ce-4340-9778-331fe7f4479d a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:Agent,
+            shp:Serializable_equivalentClass ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- equivalentTo --> http://purl.org/dc/terms/Agent((dct:Agent))
+""" .
+
+    doc:c066e548-8808-41cb-9f05-a3ff6e6709e4 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:workInfoHomepage,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:workInfoHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
+
+    doc:c191e7ce-1ebf-4dfc-8bc5-9f5d5bae2af7 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:depicts,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- foaf:depicts --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
+
+    doc:c2ddb5a9-2b94-4441-a537-358eb461f489 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:age,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:age --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:c4846bbb-1cb7-4fd1-9d44-0da6b8d4bbc9 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:sha1,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:sha1 --> http://xmlns.com/foaf/0.1/sha1range(( ))" .
+
+    doc:c6bc1159-7e78-4c98-976a-d1a78b291ffa a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:openid,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:openid --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
+
+    doc:c82f3411-925f-4d3d-b7c1-b5e331c08ed8 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:yahooChatID,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:yahooChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:c885bbc3-f1dc-4dca-a154-4e2bfff4d3a7 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:pastProject,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:pastProject --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
+
+    doc:ca207fc8-e413-4168-9236-7a04f613a50a a mermaid:Code ;
+        dcterms:type "datatype property" ;
         prov:wasDerivedFrom foaf:familyName,
             shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Person -- foaf:familyName --> rdfs:Literal:::Datatype" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:familyName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
 
-    doc:f2a780c7-e7b5-4ea3-a098-02adfafa8946 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:msnChatID,
+    doc:ccdf3693-d6e5-4dc7-9559-4be32bcdcc12 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:myersBriggs,
             shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:msnChatID --> rdfs:Literal:::Datatype" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:myersBriggs --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
 
-    doc:f6adc812-c241-42e2-9912-d9f94a6c3255 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:topic,
+    doc:ce329338-3f81-46f4-94cc-235649679d9a a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:logo,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Document -- foaf:topic --> http://www.w3.org/2002/07/owl#Thing" .
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:logo --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
 
-    doc:f880f6ba-65cc-4cec-9368-dfb5f90ff202 a mermaid:Code ;
+    doc:cedffacd-3a18-4371-97bd-5d9e81d07c33 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom foaf:isPrimaryTopicOf,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:isPrimaryTopicOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
+
+    doc:cf20e5b2-9358-40c0-92b5-f842868306ab a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:accountServiceHomepage,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- foaf:accountServiceHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
+
+    doc:d2167829-750b-42c7-8821-304d31fb0ad8 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:Image,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+""" .
+
+    doc:d439fe25-4666-4129-a4ca-eedd67e39a35 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:member,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- foaf:member --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))" .
+
+    doc:d4edf4a5-0787-4107-837e-5e49b228e420 a mermaid:Code ;
+        dcterms:type "class" ;
         prov:wasDerivedFrom foaf:Image,
             shp:Serializable_equivalentClass ;
         mermaid:fragment """http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- equivalentTo --> http://schema.org/ImageObject((schema:ImageObject))
 """ .
 
-    doc:f9d12960-cd02-4e2f-9ee0-ef64fad5c682 a mermaid:Code ;
-        prov:wasDerivedFrom foaf:birthday,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:birthday --> rdfs:Literal:::Datatype" .
+    doc:da64ca8c-1045-42e1-a945-37c183b898b3 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:topic,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:topic --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
 
-    doc:fc578023-3b16-41ad-9f6f-3716cf50b51f a mermaid:Code ;
-        prov:wasDerivedFrom foaf:aimChatID,
+    doc:db2386c3-b0c7-4218-8536-12f418201905 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:plan,
             shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent -- foaf:aimChatID --> rdfs:Literal:::Datatype" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:plan --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
 
-    doc:fd246843-ce0c-42e4-bf66-b0b672774dda a mermaid:Code ;
+    doc:e4ccad13-adb6-4f82-8290-663e64ea4f5d a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:msnChatID,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:msnChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:e63cd125-82c1-46f5-a261-f3e19cf23b29 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom foaf:Person,
+            shp:Serializable_equivalentClass ;
+        mermaid:fragment """http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://schema.org/Person((schema:Person))
+""",
+            """http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://www.w3.org/2000/10/swap/pim/contact#Person((http://www.w3.org/2000/10/swap/pim/contact#Person))
+""" .
+
+    doc:e8c06810-1042-471e-b47d-86411a07beb9 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:interest,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:interest --> http://xmlns.com/foaf/0.1/Document((foaf:Document))" .
+
+    doc:ed59f8f6-9b6b-46f9-a92e-2842624a6dab a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:dnaChecksum,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/dnaChecksumdomain(( )) -- foaf:dnaChecksum --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
+
+    doc:edb6fdde-dac7-4c02-9c70-21c89f23dfff a mermaid:Code ;
+        dcterms:type "datatype property" ;
         prov:wasDerivedFrom foaf:nick,
             shp:Serializable_datatypeProperty ;
-        mermaid:fragment "rdfs:Resource -- foaf:nick --> rdfs:Resource:::Datatype" .
+        mermaid:fragment "http://xmlns.com/foaf/0.1/nickdomain(( )) -- foaf:nick --> http://xmlns.com/foaf/0.1/nickrange(( ))" .
+
+    doc:f2a3e385-483a-4817-ac06-5d3938f88378 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom foaf:knows,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:knows --> http://xmlns.com/foaf/0.1/Person((foaf:Person))" .
+
+    doc:f4b28815-3a00-4eb6-be98-c7249db13417 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom foaf:accountName,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- foaf:accountName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype" .
 
     skos:Concept rdfs:label "Concept" .
 
@@ -1315,194 +1421,201 @@ rdfs:Resource -- foaf:phone --> rdfs:Resource""" .
         owl:inverseOf foaf:depicts ;
         ns0:term_status "testing" .
 
-    doc1:ef9dcc21-ed90-44a1-8612-45a4fb8633f5 a mermaid:Diagram ;
-        rdf:_1 doc1:ef9dcc21-ed90-44a1-8612-45a4fb8633f5 ;
-        rdf:_10 doc:726cc34f-69c8-41c5-8f9e-4cdcdc85c02a ;
-        rdf:_11 doc:52aab7f9-0879-4f56-ab7b-bdc7e19f777c ;
-        rdf:_12 doc:05d0a6e5-b7b7-401a-98f1-27363dca803e ;
-        rdf:_13 doc:3d22e894-1893-4e00-8141-7d90755b0c71 ;
-        rdf:_14 doc:0dd1a9de-db71-4328-8f7b-a10767963747 ;
-        rdf:_147 doc:7145263a-3fc2-4c1c-bef4-058caefd59cd,
-            doc:bf535a8c-ddd2-4cbb-8517-8ce35dd6cf3e ;
-        rdf:_15 doc:9b1f1376-5b48-4e77-9995-0addb43b172b ;
-        rdf:_154 doc:78889efe-a42a-4ee2-a5cb-b62289d22a09 ;
-        rdf:_16 doc:37cced64-8a07-4827-8710-1c0ffb4d5512 ;
-        rdf:_17 doc:fc578023-3b16-41ad-9f6f-3716cf50b51f ;
-        rdf:_18 doc:f9d12960-cd02-4e2f-9ee0-ef64fad5c682 ;
-        rdf:_19 doc:5f7cbc43-f1b5-4864-80e8-c9551f7fdd9f ;
-        rdf:_2 doc:eec7548f-12e4-4ba8-96c5-e5b252f1d1d7 ;
-        rdf:_20 doc:b0c1e007-8873-4b33-b552-3affa2fe8f8b ;
-        rdf:_21 doc:039c163d-a6b8-4d8d-9b14-0277b12d8ee2 ;
-        rdf:_22 doc:ad83e419-2da5-4300-8649-dc02136a6a58 ;
-        rdf:_23 doc:e2941fb7-2d21-4a93-84f3-169961ba74bb ;
-        rdf:_24 doc:e5e6553a-9526-4fa7-8015-5cdb4a0d08eb ;
-        rdf:_25 doc:8d22a06a-13e3-4f4e-917a-bd294d4c2239 ;
-        rdf:_26 doc:ecf1da82-7a82-487b-bc22-eb87e9acb5e0 ;
-        rdf:_27 doc:f2a780c7-e7b5-4ea3-a098-02adfafa8946 ;
-        rdf:_28 doc:44872522-2fe6-4202-8693-9b7e9f67bf86 ;
-        rdf:_29 doc:b38a8a40-f0c6-4768-a546-4baead266a41 ;
-        rdf:_3 doc:86b88ca0-654a-4897-a673-a1d89db8ece5 ;
-        rdf:_30 doc:2f1c6a5a-422a-47dc-8dca-ddefc52cc64d ;
-        rdf:_31 doc:9d431666-bf85-4750-8ab3-a44924c2218e ;
-        rdf:_32 doc:0824a560-95f6-4a01-8d77-ad6f633c40d4 ;
-        rdf:_33 doc:8a655211-4817-4dcc-b389-93c7fc264cbf ;
-        rdf:_34 doc:55f5f86c-dbc3-4b4d-a106-3f3f58993dd0 ;
-        rdf:_35 doc:08e77997-4108-46f5-86be-9c8e1eb4d656,
-            doc:dd30f7a5-14ba-40be-ae93-4025ccbdcffe ;
-        rdf:_37 doc:451b40ce-cee2-40a0-a407-43596e88aab6 ;
-        rdf:_38 doc:250e6182-5d0e-41b2-982d-af36f1bc626d ;
-        rdf:_39 doc:f6adc812-c241-42e2-9912-d9f94a6c3255 ;
-        rdf:_4 doc:547185cd-90ac-453f-abe5-0da30e3e02bd ;
-        rdf:_40 doc:1aeb744f-6205-4b11-88e9-521263a7b178,
-            doc:5c9383f4-4246-4dc1-b122-910350b6df91 ;
-        rdf:_42 doc:a819e6e7-3d10-45e1-9f6a-97eb04f0d80e ;
-        rdf:_43 doc:31a0b96a-1412-41bd-9329-499e98c7919a ;
-        rdf:_44 doc:133d81ea-dd45-4b85-9d8b-655b0a39cf42 ;
-        rdf:_45 doc:8eefbd67-5005-4beb-9844-96aaa30bf887 ;
-        rdf:_46 doc:c649595b-3f58-4e68-899a-790580399eac,
-            doc:f880f6ba-65cc-4cec-9368-dfb5f90ff202 ;
-        rdf:_48 doc:754e0e9b-c445-44e7-a4b2-98a73d78ed91 ;
-        rdf:_49 doc:cc58623a-8406-4d46-adc5-b8ccc3c730d6 ;
-        rdf:_5 doc:357ecf95-db90-4cad-82b7-28c1f11d3823 ;
-        rdf:_50 doc:069c890d-ca86-4d19-850a-a79cde565ba7 ;
-        rdf:_51 doc:7e2c7114-59fc-4c5f-820e-82c23286b110 ;
-        rdf:_52 doc:c1159e97-6dc3-48a2-8468-c830a47e02cd ;
-        rdf:_53 doc:acdcabd4-9b6d-41f9-9e6b-2e0039f77fec ;
-        rdf:_54 doc:292ca3f2-6de6-403b-ab8a-a95a38120ebb ;
-        rdf:_55 doc:1c0d0424-5fea-4b8a-8e5e-eb947b6f99c1 ;
-        rdf:_56 doc:14b9d837-6ac8-413a-a001-8f94052f43e8 ;
-        rdf:_57 doc:23020e3d-650c-43e6-8e4c-8758b97cdd6e ;
-        rdf:_58 doc:f14432c8-c65a-426a-bc65-20224cb721eb ;
-        rdf:_59 doc:1c8ceb8d-9b0c-4e2e-aa6e-83c266de44ed ;
-        rdf:_6 doc:d4d394bd-10ee-4904-9729-1d5c7c2fb1d0 ;
-        rdf:_60 doc:1574d584-348c-4d99-a009-632b99069c58 ;
-        rdf:_61 doc:a55aba36-9b86-4b93-857e-56f73c01e42f ;
-        rdf:_62 doc:6044a5b7-1fce-41e1-a291-06d7d408ccc4 ;
-        rdf:_63 doc:6db07c67-1114-4e0a-ab41-607f0371fa25 ;
-        rdf:_64 doc:0368f98a-1b47-4442-a033-29423604c83b ;
-        rdf:_65 doc:050c555b-4cd0-4479-9bf3-4e6e552a184e ;
-        rdf:_66 doc:44c573dc-f143-454b-a658-c42d1aa2ab8f ;
-        rdf:_67 doc:2b56c3ab-d405-4cd4-a0dc-b7ed17723446 ;
-        rdf:_68 doc:022f1cce-1b03-412d-997d-a3579c0e7e0e ;
-        rdf:_69 doc:3ce0e4ce-61b0-492a-a852-b03c0cb86a26 ;
-        rdf:_7 doc:caf69fd9-e1ef-47f9-b4f4-0f47bf3b6d8c ;
-        rdf:_70 doc:b310db18-a0b5-410f-9d53-d009bca0de6d ;
-        rdf:_71 doc:56517cd8-6489-4fbd-8d18-7283bf290b9d ;
-        rdf:_72 doc:0d11babb-5af8-4526-b8b0-ad42bf92f5d2 ;
-        rdf:_79 doc:92f2ae54-8cf2-481d-9fef-308a16c91600 ;
-        rdf:_8 doc:98bf2271-05e0-4306-9713-df88d37b28f9 ;
-        rdf:_80 doc:8e116987-007f-42ef-9834-23a9fe2a6ea7 ;
-        rdf:_81 doc:4872de58-317b-4184-94fc-5c3bccbf1021 ;
-        rdf:_82 doc:06f35443-2590-4b4a-a867-9b38ac6b28d3 ;
-        rdf:_83 doc:d30a273f-f35f-46c7-88c4-c443210e1fb1 ;
-        rdf:_84 doc:966486c6-cf32-4db6-a208-1e5a8a542139 ;
-        rdf:_85 doc:fd246843-ce0c-42e4-bf66-b0b672774dda ;
-        rdf:_86 doc:c07320a8-6bb9-4a57-939b-5f1eaadba74a ;
-        rdf:_87 doc:9e67165a-f07f-405b-bbf3-3b7f1cfd21fb ;
-        rdf:_9 doc:38ab5a65-9a14-48f9-85f2-d7af886b7ebf ;
-        prov:wasDerivedFrom <https://example.org/mermaid/id/-5727060389487090743>,
+    doc1:d827483b-ea06-4957-b19e-816ec5b7e7a7 a mermaid:Diagram ;
+        rdf:_1 doc1:d827483b-ea06-4957-b19e-816ec5b7e7a7 ;
+        rdf:_10 doc:05ef5079-a9d6-459d-9e3d-78f22772f964 ;
+        rdf:_11 doc:4075df58-444e-45ae-b0e5-ccbd04038e53 ;
+        rdf:_115 doc:8df1291d-a86f-47e5-8465-5db543781dc2,
+            doc:e63cd125-82c1-46f5-a261-f3e19cf23b29 ;
+        rdf:_12 doc:8ba09417-7990-427b-9526-9ddd081251b5 ;
+        rdf:_13 doc:38bcd183-13b6-4f1d-9f3c-5ca473ee3038 ;
+        rdf:_14 doc:4444a131-5e76-4e85-8b6f-f3a848909ac0 ;
+        rdf:_15 doc:8efcb7f9-e60b-46db-bb48-1d99248e5251,
+            doc:c0036a9a-b9ce-4340-9778-331fe7f4479d ;
+        rdf:_154 doc:0239eb15-1370-43e8-8026-8d0d63f3cc7b ;
+        rdf:_17 doc:0826a4de-5ccb-4f5d-816d-97a02bd5d470 ;
+        rdf:_18 doc:c2ddb5a9-2b94-4441-a537-358eb461f489 ;
+        rdf:_19 doc:01513587-5a6c-4860-bd12-b8be2c739cf2 ;
+        rdf:_2 doc:861b81bb-4c27-4f1e-a6a3-8e0119ba94d2 ;
+        rdf:_20 doc:73148cc6-077a-45c6-b2eb-6cafba070810 ;
+        rdf:_21 doc:7a7f135b-0285-4dbf-9051-c73fbbfeca29 ;
+        rdf:_22 doc:867d4e6c-caf2-4971-90fb-225ffbc912c0 ;
+        rdf:_23 doc:1c79088b-6663-4167-a4d4-0d62fa0fa634 ;
+        rdf:_24 doc:e8c06810-1042-471e-b47d-86411a07beb9 ;
+        rdf:_25 doc:372379d6-e8ba-4fe3-95fb-f3b4221442dd ;
+        rdf:_26 doc:9997fc37-2896-4bb0-9d6d-ca48eae4e46d ;
+        rdf:_27 doc:a774580d-320a-4273-965c-d75c11c000af ;
+        rdf:_28 doc:a36b1c4d-4061-4657-90e2-c50e43b873a1 ;
+        rdf:_29 doc:e4ccad13-adb6-4f82-8290-663e64ea4f5d ;
+        rdf:_3 doc:23a2e9fb-d007-4c63-afab-a5dbde0bbd8e ;
+        rdf:_30 doc:c6bc1159-7e78-4c98-976a-d1a78b291ffa ;
+        rdf:_31 doc:6c17ff64-5a5a-4bec-a5bb-cb89cdd444b1 ;
+        rdf:_32 doc:67a69603-9e0d-4cf3-ab3f-45a5f304b5f2 ;
+        rdf:_33 doc:66685f01-6b90-480d-a3f2-3d2899703656 ;
+        rdf:_34 doc:742b3266-d9c0-4264-ab5f-6e11d1408891 ;
+        rdf:_35 doc:967217ce-3f98-43e4-8cfa-019ba3cbe566 ;
+        rdf:_36 doc:c82f3411-925f-4d3d-b7c1-b5e331c08ed8 ;
+        rdf:_37 doc:22a5a610-1c16-42b0-8d84-3fd164141d92,
+            doc:8f909bea-e4f0-4af9-95c0-a2ae928e5a0c ;
+        rdf:_39 doc:b08f2822-94dd-4604-a531-297494db25d2 ;
+        rdf:_4 doc:956a8084-a95b-4e44-b531-d9b062ff3801 ;
+        rdf:_40 doc:c4846bbb-1cb7-4fd1-9d44-0da6b8d4bbc9 ;
+        rdf:_41 doc:da64ca8c-1045-42e1-a945-37c183b898b3 ;
+        rdf:_42 doc:d439fe25-4666-4129-a4ca-eedd67e39a35 ;
+        rdf:_43 doc:1d3eaa80-6cc1-47ef-af18-a19253bc3754 ;
+        rdf:_44 doc:0ada9bba-9e87-4954-a590-0ac353b54e3a,
+            doc:d4edf4a5-0787-4107-837e-5e49b228e420 ;
+        rdf:_46 doc:c191e7ce-1ebf-4dfc-8bc5-9f5d5bae2af7 ;
+        rdf:_47 doc:3d441dc4-e3a9-48e1-a8c4-dbf5f6e673f8 ;
+        rdf:_48 doc:d2167829-750b-42c7-8821-304d31fb0ad8 ;
+        rdf:_49 doc:81a849eb-2731-4b6b-b0aa-ff4b5544ba53 ;
+        rdf:_5 doc:8aeefa91-24d2-4df1-9c4a-c46c2a8ae1a5 ;
+        rdf:_50 doc:f4b28815-3a00-4eb6-be98-c7249db13417 ;
+        rdf:_51 doc:cf20e5b2-9358-40c0-92b5-f842868306ab ;
+        rdf:_52 doc:3cbf3ec1-d01a-4aee-b26a-132119f5d565 ;
+        rdf:_53 doc:8f1c0686-56f5-464b-8676-821f6af1b9d8 ;
+        rdf:_54 doc:a528c48b-e81e-4949-b6f9-3070ca447b44 ;
+        rdf:_55 doc:35898f39-7df4-4c3f-b96c-259259538b68 ;
+        rdf:_56 doc:6c321fce-f418-4abb-8cf0-79ced64c28f4 ;
+        rdf:_6 doc:cedffacd-3a18-4371-97bd-5d9e81d07c33 ;
+        rdf:_61 doc:3b4cf550-3ed8-4184-b042-8b4981c585fd ;
+        rdf:_62 doc:ca207fc8-e413-4168-9236-7a04f613a50a ;
+        rdf:_63 doc:67c36217-b8d2-4631-aaef-4a4d3030ca73 ;
+        rdf:_64 doc:2550d281-778a-48d8-b899-a727d3fac701 ;
+        rdf:_65 doc:6932acc0-94f3-4848-83ab-fa2a190936cf ;
+        rdf:_66 doc:5b7b2d1e-c558-4f4e-a853-b0b629bf160e ;
+        rdf:_67 doc:f2a3e385-483a-4817-ac06-5d3938f88378 ;
+        rdf:_68 doc:35c0ec40-3712-4ff3-ab95-cbdfaccbb923 ;
+        rdf:_69 doc:ccdf3693-d6e5-4dc7-9559-4be32bcdcc12 ;
+        rdf:_7 doc:ce329338-3f81-46f4-94cc-235649679d9a ;
+        rdf:_70 doc:c885bbc3-f1dc-4dca-a154-4e2bfff4d3a7 ;
+        rdf:_71 doc:db2386c3-b0c7-4218-8536-12f418201905 ;
+        rdf:_72 doc:867cb3dd-f7ad-40a1-88af-a83a52bd2da5 ;
+        rdf:_73 doc:49e651c1-6220-4415-8299-d243dcbd819b ;
+        rdf:_74 doc:2f3ed4c8-e2eb-4f82-b699-923298d6267b ;
+        rdf:_75 doc:c066e548-8808-41cb-9f05-a3ff6e6709e4 ;
+        rdf:_76 doc:0ce1b74e-2acc-4b73-81c8-9f97f40c2fa0 ;
+        rdf:_79 doc:1c42becd-7477-4a8c-a0e7-4475efde3ec6 ;
+        rdf:_8 doc:530e3341-35c2-4d93-85f3-9e3817d49de7 ;
+        rdf:_80 doc:1e849fcb-3f87-4dd3-95b1-11940e1f9d8d ;
+        rdf:_81 doc:ed59f8f6-9b6b-46f9-a92e-2842624a6dab ;
+        rdf:_82 doc:374c43b1-3904-460b-90d9-0137223734be ;
+        rdf:_83 doc:79e3724d-c67b-472b-a5ea-487bf9574954 ;
+        rdf:_84 doc:94bbb615-5c7d-4ec3-9635-6d8b074e9ff5 ;
+        rdf:_85 doc:edb6fdde-dac7-4c02-9c70-21c89f23dfff ;
+        rdf:_86 doc:8f3cba32-09a4-48a7-a069-1ac3d85a52a3 ;
+        rdf:_87 doc:a4338f0d-c893-4803-a4ce-0439cac3860c ;
+        rdf:_9 doc:7bb70366-5666-4e0e-ab37-afd28d48003a ;
+        prov:wasDerivedFrom doc1:3210499390669601080,
             mermaid: ;
         mermaid:fragment """
+%%{
+                  init: {
+                  "flowchart":{
+                  "useMaxWidth": 0
+                  }
+                  }
+}%%
 graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
-http://xmlns.com/foaf/0.1/Project((foaf:Project))
-http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
 http://xmlns.com/foaf/0.1/LabelProperty((foaf:LabelProperty))
-http://xmlns.com/foaf/0.1/OnlineGamingAccount((foaf:OnlineGamingAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
+http://xmlns.com/foaf/0.1/Project((foaf:Project))
+http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+http://xmlns.com/foaf/0.1/OnlineChatAccount((foaf:OnlineChatAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
 
 http://xmlns.com/foaf/0.1/OnlineEcommerceAccount((foaf:OnlineEcommerceAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
 
-http://xmlns.com/foaf/0.1/OnlineChatAccount((foaf:OnlineChatAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+http://xmlns.com/foaf/0.1/OnlineGamingAccount((foaf:OnlineGamingAccount)) -- subClassOf --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
 
 http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
 
-http://xmlns.com/foaf/0.1/Organization((foaf:Organization)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
-
-http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- subClassOf --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-
-http://xmlns.com/foaf/0.1/PersonalProfileDocument((foaf:PersonalProfileDocument)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
-
-http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
 
 http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
 
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+
+http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- subClassOf --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+
+http://xmlns.com/foaf/0.1/Organization((foaf:Organization)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+
+http://xmlns.com/foaf/0.1/PersonalProfileDocument((foaf:PersonalProfileDocument)) -- subClassOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
 
 http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://schema.org/Person((schema:Person))
 
 http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --> http://www.w3.org/2000/10/swap/pim/contact#Person((http://www.w3.org/2000/10/swap/pim/contact#Person))
 
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- equivalentTo --> http://purl.org/dc/terms/Agent((dct:Agent))
-
 http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- equivalentTo --> http://schema.org/ImageObject((schema:ImageObject))
 
 http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- equivalentTo --> http://schema.org/CreativeWork((schema:CreativeWork))
 
-rdfs:Resource -- foaf:membershipClass --> rdfs:Resource
-http://www.w3.org/2002/07/owl#Thing -- foaf:isPrimaryTopicOf --> http://xmlns.com/foaf/0.1/Document
-rdfs:Resource -- foaf:nick --> rdfs:Resource:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:geekcode --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:family_name --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:firstName --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/OnlineAccount -- foaf:accountName --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:status --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:birthday --> rdfs:Literal:::Datatype
-rdfs:Resource -- foaf:givenname --> rdfs:Resource:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:icqChatID --> rdfs:Literal:::Datatype
-rdfs:Resource -- foaf:title --> rdfs:Resource:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:msnChatID --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:aimChatID --> rdfs:Literal:::Datatype
-rdfs:Resource -- foaf:dnaChecksum --> rdfs:Literal:::Datatype
-http://www.w3.org/2002/07/owl#Thing -- foaf:name --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:jabberID --> rdfs:Literal:::Datatype
-rdfs:Resource -- foaf:givenName --> rdfs:Resource:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:myersBriggs --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:familyName --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:gender --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Document -- foaf:sha1 --> rdfs:Resource:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:yahooChatID --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:mbox_sha1sum --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:age --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:lastName --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:plan --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Agent -- foaf:skypeID --> rdfs:Literal:::Datatype
-http://xmlns.com/foaf/0.1/Person -- foaf:surname --> rdfs:Literal:::Datatype
-http://www.w3.org/2002/07/owl#Thing -- foaf:homepage --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Agent -- foaf:openid --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Group -- foaf:member --> http://xmlns.com/foaf/0.1/Agent
-http://xmlns.com/foaf/0.1/Image -- foaf:depicts --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Agent -- foaf:account --> http://xmlns.com/foaf/0.1/OnlineAccount
-http://xmlns.com/foaf/0.1/Person -- foaf:workplaceHomepage --> http://xmlns.com/foaf/0.1/Document
-http://www.w3.org/2002/07/owl#Thing -- foaf:page --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Person -- foaf:schoolHomepage --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Agent -- foaf:mbox --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Person -- foaf:publications --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Agent -- foaf:interest --> http://xmlns.com/foaf/0.1/Document
-http://www.w3.org/2004/02/skos/core#Concept -- foaf:focus --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Agent -- foaf:made --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Image -- foaf:thumbnail --> http://xmlns.com/foaf/0.1/Image
-http://www.w3.org/2002/07/owl#Thing -- foaf:theme --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Person -- foaf:pastProject --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Person -- foaf:img --> http://xmlns.com/foaf/0.1/Image
-http://xmlns.com/foaf/0.1/Agent -- foaf:holdsAccount --> http://xmlns.com/foaf/0.1/OnlineAccount
-http://xmlns.com/foaf/0.1/Agent -- foaf:tipjar --> http://xmlns.com/foaf/0.1/Document
-http://www.w3.org/2002/07/owl#Thing -- foaf:depiction --> http://xmlns.com/foaf/0.1/Image
-http://xmlns.com/foaf/0.1/Person -- foaf:knows --> http://xmlns.com/foaf/0.1/Person
-http://xmlns.com/foaf/0.1/OnlineAccount -- foaf:accountServiceHomepage --> http://xmlns.com/foaf/0.1/Document
-http://www.w3.org/2002/07/owl#Thing -- foaf:maker --> http://xmlns.com/foaf/0.1/Agent
-http://www.w3.org/2002/07/owl#Thing -- foaf:logo --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Person -- foaf:currentProject --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Document -- foaf:primaryTopic --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Agent -- foaf:topic_interest --> http://www.w3.org/2002/07/owl#Thing
-http://xmlns.com/foaf/0.1/Agent -- foaf:weblog --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Person -- foaf:workInfoHomepage --> http://xmlns.com/foaf/0.1/Document
-http://xmlns.com/foaf/0.1/Document -- foaf:topic --> http://www.w3.org/2002/07/owl#Thing
-http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing -- foaf:based_near --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing
-http://www.w3.org/2002/07/owl#Thing -- foaf:fundedBy --> http://www.w3.org/2002/07/owl#Thing
-rdfs:Resource -- foaf:phone --> rdfs:Resource""" .
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- equivalentTo --> http://purl.org/dc/terms/Agent((dct:Agent))
+
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:maker --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- foaf:thumbnail --> http://xmlns.com/foaf/0.1/Image((foaf:Image))
+http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- foaf:depicts --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/phonedomain(( )) -- foaf:phone --> http://xmlns.com/foaf/0.1/phonerange(( ))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:workInfoHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:page --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:pastProject --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:openid --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing)) -- foaf:based_near --> http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:schoolHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:currentProject --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:knows --> http://xmlns.com/foaf/0.1/Person((foaf:Person))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:topic_interest --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:homepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:fundedBy --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:primaryTopic --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:account --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:publications --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:made --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:tipjar --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:interest --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- foaf:accountServiceHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- foaf:focus --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:img --> http://xmlns.com/foaf/0.1/Image((foaf:Image))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:holdsAccount --> http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:theme --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:weblog --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:workplaceHomepage --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:logo --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- foaf:member --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:depiction --> http://xmlns.com/foaf/0.1/Image((foaf:Image))
+http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:topic --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:mbox --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:name --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:msnChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:surname --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:familyName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:myersBriggs --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:age --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:sha1 --> http://xmlns.com/foaf/0.1/sha1range(( ))
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:family_name --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:birthday --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:jabberID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:lastName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/dnaChecksumdomain(( )) -- foaf:dnaChecksum --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:icqChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:geekcode --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/givenNamedomain(( )) -- foaf:givenName --> http://xmlns.com/foaf/0.1/givenNamerange(( ))
+http://xmlns.com/foaf/0.1/titledomain(( )) -- foaf:title --> http://xmlns.com/foaf/0.1/titlerange(( ))
+http://xmlns.com/foaf/0.1/givennamedomain(( )) -- foaf:givenname --> http://xmlns.com/foaf/0.1/givennamerange(( ))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:skypeID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:plan --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:mbox_sha1sum --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:yahooChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:status --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:firstName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/nickdomain(( )) -- foaf:nick --> http://xmlns.com/foaf/0.1/nickrange(( ))
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:aimChatID --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:gender --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- foaf:accountName --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
+http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:isPrimaryTopicOf --> http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/membershipClassdomain(( )) -- foaf:membershipClass --> http://xmlns.com/foaf/0.1/membershipClassrange(( ))""" .
 
     geo1:SpatialThing a owl:Class ;
         rdfs:label "Spatial Thing" .
@@ -1557,6 +1670,56 @@ mermaid: {
         skos:definition "Property that contains a fragment of mermaid code."@en ;
         skos:prefLabel "fragment"@en .
 
+    function:escapeHTML a sh:SPARQLFunction ;
+        rdfs:comment "Escapes HTML characters in the input string." ;
+        sh:parameter _:nee2d3a0b48734c3ea59911bd1e0f03f5b5 ;
+        sh:prefixes mermaid: ;
+        sh:returnType xsd:string ;
+        sh:select """
+       SELECT ?result WHERE {
+       BIND(replace(
+                    replace(
+                        replace(
+                            replace(
+                                replace(
+                                    $input,
+                                    '&', '&amp;'),
+                                '<', '&lt;'),
+                            '>', '&gt;'),
+                        '"', '&quot;'),
+                    "'", '&apos;')
+                AS ?result).
+        }
+        """ .
+
+    function:getLabel a sh:SPARQLFunction ;
+        rdfs:comment "Gets a label for a RDF resource." ;
+        sh:parameter _:nee2d3a0b48734c3ea59911bd1e0f03f5b3,
+            _:nee2d3a0b48734c3ea59911bd1e0f03f5b4 ;
+        sh:prefixes mermaid: ;
+        sh:returnType xsd:string ;
+        sh:select """
+    
+  SELECT ?result WHERE {
+  
+  # Establish default value
+  BIND(STRLANG(REPLACE(STR($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
+  
+  # Establish preferred label
+  OPTIONAL
+  {$resource skos:prefLabel ?preferredLabel.
+  FILTER (LANG(?preferredLabel) = $someLanguage)}
+  
+  # Establish alternative label
+  OPTIONAL 
+  {$resource rdfs:label ?alternativeLabel.
+  FILTER (LANG(?alternativeLabel) = $someLanguage)}
+      
+  # Establish clean label
+  BIND(concat('"',function:escapeHTML(COALESCE(?preferredLabel, ?alternativeLabel, ?implicitLabel)),'"') as ?result)
+}
+""" .
+
     function:getNodeIRI a sh:SPARQLFunction ;
         rdfs:comment "Returns a document node IRI." ;
         sh:prefixes mermaid: ;
@@ -1569,16 +1732,39 @@ select ?result where {
 }
 """ .
 
-    function:getPrefixedIRI a sh:SPARQLFunction ;
-        rdfs:comment "Gets prefixed IRI from full IRI." ;
-        skos:example "Assume an ontology with namespace \"http://example.org/\", prefix \"ex\" and a class \"Person\" as defined by this ontology. The function call will result in \"ex:Person\" for the IRI http://example.org/Person" ;
-        sh:parameter _:na0624b92a5734c16b5ee9e2bd7263916b1 ;
+    function:getNotation a sh:SPARQLFunction ;
+        rdfs:comment "Gets the preferred notation for a IRI." ;
+        sh:parameter _:nee2d3a0b48734c3ea59911bd1e0f03f5b1 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
 
 SELECT ?result WHERE {
+  
+  ?generation rdf:type mermaid:Generation;
+              mermaid:notationType ?notationType.
+  optional {
+  ?generation mermaid:language ?language.
+  }
+              
+  bind(if(?notationType = 'full IRI', str($IRI),
+       if(?notationType = 'prefixed IRI', function:getPrefixedIRI($IRI),
+       if(?notationType = 'label', function:getLabel($IRI, ?language),
+       str($IRI)))) as ?result)
 
+}
+""" .
+
+    function:getPrefixedIRI a sh:SPARQLFunction ;
+        rdfs:comment "Gets prefixed IRI from full IRI." ;
+        skos:example "Assume an ontology with namespace \"http://example.org/\", prefix \"ex\" and a class \"Person\" as defined by this ontology. The function call will result in \"ex:Person\" for the IRI http://example.org/Person" ;
+        sh:parameter _:nee2d3a0b48734c3ea59911bd1e0f03f5b2 ;
+        sh:prefixes mermaid: ;
+        sh:returnType xsd:string ;
+        sh:select """
+
+SELECT ?result WHERE {
+  
   # Establish the default full IRI of the resource, e.g. ex:Person would lead to http://example.org/Person.
   bind(str($IRI) as ?fullIRI)
 
@@ -1625,7 +1811,7 @@ SELECT ?result WHERE {
     function:isBlank a sh:SPARQLFunction ;
         rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the native SPARQL isBlank() function. However, some triple stores use the \"well-known IRI\" concept to replace blank nodes and then that function would return \"IRI\" for a blank node. This leads to misprocessing of an ontology. This function therefore checks whether a resource is a blank node, a well-known IRI or a proper IRI." ;
         skos:editorialNote "This function temporarily cannot be used in RDFLib/PyShacl due to bug https://github.com/RDFLib/pySHACL/issues/344. When this bug is solved, mermaid: can make use of this function again. For the time being, all references in mermaid: to function:isBlank() are replaced by native SPARQL isBlank() references." ;
-        sh:parameter _:na0624b92a5734c16b5ee9e2bd7263916b6 ;
+        sh:parameter _:nee2d3a0b48734c3ea59911bd1e0f03f5b10 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:boolean ;
         sh:select """
@@ -1654,15 +1840,16 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "equivalent property";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_equivalentProperty.
   
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  $this owl:equivalentProperty ?superProperty.
+  $this owl:equivalentProperty ?equivalentProperty.
   
-  BIND(CONCAT(STR($this), " -- equivalentProperty --> ", STR(?superProperty)) as ?mermaidLabel)
+  BIND(CONCAT(STR($this), " -- equivalentProperty --> ", STR(?equivalentProperty)) as ?mermaidLabel)
    
 }  
 """ ;
@@ -1679,6 +1866,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "subproperty";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,	shp:Serializable_subPropertyOf.
   
@@ -1718,6 +1906,11 @@ construct {
         skos:prefLabel "Serializable SKOS Concept shape"@en ;
         sh:rule rule:SerializeConcept ;
         sh:targetClass skos:Concept .
+
+    shp:SerializableIndividual a sh:NodeShape ;
+        skos:prefLabel "Serializable individual shape"@en ;
+        sh:rule rule:SerializeIndividual ;
+        sh:target target:SerializableIndividual .
 
     shp:SerializableOwlDisjointClass a sh:NodeShape ;
         skos:prefLabel "Serializable owl:AllDisjointClasses shape"@en ;
@@ -1809,7 +2002,7 @@ construct {
         sh:target target:Serializable_intersectionOf_Datatype .
 
     shp:Serializable_inverseOf a sh:NodeShape ;
-        skos:prefLabel "Serializable owl:DatatypeProperty shape with an owl:inverseOf relation."@en ;
+        skos:prefLabel "Serializable owl:ObjectProperty shape with an owl:inverseOf relation."@en ;
         sh:rule rule:Serialize_inverseOf ;
         sh:target target:Serialize_inverseOf .
 
@@ -1909,12 +2102,12 @@ construct {
         skos:prefLabel "Mermaid-diagram"@en .
 
     list:IRILike a rdf:List ;
-        rdf:first _:na0624b92a5734c16b5ee9e2bd7263916b2 ;
+        rdf:first _:nee2d3a0b48734c3ea59911bd1e0f03f5b6 ;
         rdf:rest list:URILike .
 
     list:URILike a rdf:List ;
-        rdf:first _:na0624b92a5734c16b5ee9e2bd7263916b3 ;
-        rdf:rest _:na0624b92a5734c16b5ee9e2bd7263916b4 .
+        rdf:first _:nee2d3a0b48734c3ea59911bd1e0f03f5b7 ;
+        rdf:rest _:nee2d3a0b48734c3ea59911bd1e0f03f5b8 .
 
     parameter:IRILike a sh:Parameter ;
         sh:or list:IRILike ;
@@ -1942,10 +2135,14 @@ where {
 
 $this mermaid:documentNamespace ?namespace.
 
-# Get the Mermaid-snippets from all underlying nodes
- {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
-  ?node mermaid:fragment ?mermaidNodeFragment.
+# Get the Mermaid-snippets from all underlying nodes as one Mermaid-fragment
+ {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) 
+  where {
+  ?node mermaid:fragment ?mermaidNodeFragment;
+        dct:type ?includedType.
+  $this mermaid:include ?includedType.
   
+   # Establish order of nodes  
    {select ?node
    where{
     ?node mermaid:fragment ?mermaidNodeFragment.
@@ -1954,11 +2151,18 @@ $this mermaid:documentNamespace ?namespace.
               filter(?prevFragment < ?mermaidNodeFragment)
              } 
      } group by ?node
- }
- }
+   }
+  }
  } 
  
 bind(\"\"\"
+%%{
+                  init: {
+                  "flowchart":{
+                  "useMaxWidth": 0
+                  }
+                  }
+}%%
 graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
@@ -2101,6 +2305,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "concept";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this, shp:SerializableConcept.
          
@@ -2108,19 +2313,50 @@ construct {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
   
-  {BIND(CONCAT(STR($this),"[",function:getPrefixedIRI($this), "]:::Concept") as ?mermaidLabel)}
+  {BIND(CONCAT(STR($this),"[",function:getNotation($this), "]:::Concept") as ?mermaidLabel)}
     
   UNION
   {$this ?someProperty ?someConcept.
   ?someConcept rdf:type skos:Concept.  
-  BIND(function:getPrefixedIRI(?someProperty) as ?propertyLabel)  
+  BIND(function:getNotation(?someProperty) as ?propertyLabel)  
   BIND(CONCAT(STR($this), " -- ", ?propertyLabel," --> ", STR(?someConcept)) as ?mermaidLabel)}
   
   UNION
   {$this ?someProperty ?someConceptScheme.
   ?someConceptScheme rdf:type skos:ConceptScheme.     
-  BIND(function:getPrefixedIRI(?someProperty) as ?propertyLabel)
+  BIND(function:getNotation(?someProperty) as ?propertyLabel)
   BIND(CONCAT(STR($this), " -- ", ?propertyLabel," --> ", STR(?someConceptScheme)) as ?mermaidLabel)}
+}
+""" ;
+        sh:prefixes mermaid: .
+
+    rule:SerializeIndividual a sh:SPARQLRule ;
+        rdfs:comment "A rule that creates a Mermaid diagram language label and definition for an individual."@en ;
+        skos:prefLabel "Mermaid diagram language serialisation rule for an individual."@en ;
+        sh:construct """
+    
+construct {
+
+  # create the Mermaid diagram language for the individual to be serialized.
+  ?node 
+         rdf:type mermaid:Code;
+         dct:type "named individual";
+         mermaid:fragment ?mermaidLabel;
+         prov:wasDerivedFrom $this, shp:SerializableIndividual.
+  
+} where {
+
+  $this 
+    a ?class;
+    rdfs:isDefinedBy ?ontology.
+  ?ontology a owl:Ontology.
+  ?class rdfs:isDefinedBy ?someOntology.
+  filter (?someOntology not in (owl:, rdfs:))
+  
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(str($this),"((",function:getNotation($this), "))") as ?individualLabel)
+  bind(if(isBlank(?class), "Anonymous class", function:getNotation(?class)) as ?classLabel)
+  bind(concat(?individualLabel, " -- instanceOf --> ", str(?class), "((", ?classLabel, "))\\n") as ?mermaidLabel)
 }
 """ ;
         sh:prefixes mermaid: .
@@ -2135,12 +2371,13 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this, shp:SerializableOwlClass.
   
 } where {
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(if(isBlank($this),str($this),concat(str($this),"((",function:getPrefixedIRI($this), "))")) as ?mermaidLabel)
+  bind(if(isBlank($this),str($this),concat(str($this),"((",function:getNotation($this), "))")) as ?mermaidLabel)
 }
 """ ;
         sh:prefixes mermaid: .
@@ -2156,6 +2393,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlDisjointClass.
 
@@ -2165,12 +2403,12 @@ construct {
   {select (group_concat(str(?mermaidClass);separator='\\n') as ?mermaidDefinition) where {
            $this owl:members/rdf:rest*/rdf:first ?someClass.
 		   
-		  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
+		  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass), "))")) as ?mermaidClass)
 		  
     }		   
   }
   
-  BIND(IF(isBlank($this),"DisjointClasses",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this),"DisjointClasses",function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[DisjointClasses]\\n", ?mermaidDefinition, "\\nend\\n"),
                           CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Disjoint]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)  
@@ -2189,6 +2427,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_AllValuesFrom.
 
@@ -2199,8 +2438,8 @@ construct {
         owl:onProperty ?someProperty.
 		
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someClass), str(?someClass), function:getPrefixedIRI(?someClass)) as ?mermaidLabelClass)
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), str(?someClass), function:getNotation(?someClass)) as ?mermaidLabelClass)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someClass)   ,CONCAT(?mermaidLabelClass   , "\\n"),CONCAT(str($this),str(?someClass)   , "((", ?mermaidLabelClass,   "))\\n")) as ?mermaidClass)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
@@ -2208,7 +2447,7 @@ construct {
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- only --> ", ?mermaidClass) as ?mermaidDefinition)
    
   # Establish label and identifier for the outer OWL logic
-  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
@@ -2230,6 +2469,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_Datatype.
 
@@ -2264,12 +2504,12 @@ construct {
              BIND(xsd:pattern as ?property)}             
 	
     # Establish the inner OWL logic	   
-	BIND(CONCAT(STR($this), STR(?someRestriction),'thing((thing)) --> ', STR($this), STR(?someRestriction),function:getPrefixedIRI(?property), '\\n', STR($this), STR(?someRestriction),function:getPrefixedIRI(?property), '[',function:getPrefixedIRI(?property), '] --> ', STR($this), STR(?someRestriction), '(("',?restriction, '")):::Datatype') as ?mermaidDatatype)
+	BIND(CONCAT(STR($this), STR(?someRestriction),'thing((thing)) --> ', STR($this), STR(?someRestriction),function:getNotation(?property), '\\n', STR($this), STR(?someRestriction),function:getNotation(?property), '[',function:getNotation(?property), '] --> ', STR($this), STR(?someRestriction), '(("',?restriction, '")):::Datatype') as ?mermaidDatatype)
     }		   
   }
   
   # Establish the label & identifier for the outer OWL logic
-  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
@@ -2290,6 +2530,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_SomeValuesFrom.
 
@@ -2300,8 +2541,8 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someClass), str(?someClass), function:getPrefixedIRI(?someClass)) as ?mermaidLabelClass)
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), str(?someClass), function:getNotation(?someClass)) as ?mermaidLabelClass)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someClass)   ,CONCAT(?mermaidLabelClass   , "\\n"),CONCAT(str($this),str(?someClass)   , "((", ?mermaidLabelClass,   "))\\n")) as ?mermaidClass)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
@@ -2309,7 +2550,7 @@ construct {
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- some --> ", ?mermaidClass) as ?mermaidDefinition)
    
   # Establish label and identifier for the outer OWL logic
-  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
@@ -2329,6 +2570,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_cardinality.
 
@@ -2339,14 +2581,14 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- exactly --> ", str(?n)) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic 
-  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic  
@@ -2368,6 +2610,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_hasValue.
 
@@ -2378,8 +2621,8 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someIndividual), str(?someIndividual),function:getPrefixedIRI(?someIndividual)) as ?mermaidLabelIndividual)
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someIndividual), str(?someIndividual),function:getNotation(?someIndividual)) as ?mermaidLabelIndividual)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someIndividual),CONCAT(?mermaidLabelIndividual, "\\n"),CONCAT(str($this),str(?someIndividual), "((", ?mermaidLabelIndividual,"))\\n")) as ?mermaidIndividual)
   BIND(IF(isBlank(?someProperty)  ,CONCAT(?mermaidLabelProperty,   "\\n"),CONCAT(str($this),str(?someProperty),   "[",  ?mermaidLabelProperty  ,"]\\n"))  as ?mermaidProperty)
 
@@ -2387,7 +2630,7 @@ construct {
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- value --> ", ?mermaidIndividual) as ?mermaidDefinition)
     
   # Establish label and identifier for the outer OWL logic
-  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
@@ -2407,6 +2650,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxCardinality.
 
@@ -2417,14 +2661,14 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- max --> ", str(?n)) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic  
-  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic  
@@ -2445,6 +2689,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxQualifiedCardinality.
 
@@ -2456,15 +2701,15 @@ construct {
 		owl:onClass ?someClass.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), "Anonymous class", function:getNotation(?someClass)) as ?qualifyingClassLabel)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
 
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- max ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic    
-  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
 
   # Establish the outer OWL logic   
@@ -2485,6 +2730,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_minCardinality.
 
@@ -2495,14 +2741,14 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- min --> ", str(?n)) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic  
-  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic  
@@ -2523,6 +2769,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_minQualifiedCardinality.
 
@@ -2536,15 +2783,15 @@ construct {
 		owl:onClass ?someClass.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), "Anonymous class", function:getNotation(?someClass)) as ?qualifyingClassLabel)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
 
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- min ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic    
-  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic    
@@ -2565,6 +2812,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_qualifiedCardinality.
 
@@ -2576,15 +2824,15 @@ construct {
 		owl:onClass ?someClass.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(isBlank(?someClass), "Anonymous class", function:getPrefixedIRI(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), "Anonymous class", function:getNotation(?someClass)) as ?qualifyingClassLabel)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
 
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- exactly ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic    
-  BIND(IF(isBlank($this), ?unboundDummy, function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic    
@@ -2606,13 +2854,14 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "conceptscheme";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableScheme.
          
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  BIND(CONCAT(STR($this),"[",function:getPrefixedIRI($this), "]:::Scheme") as ?mermaidLabel)
+  BIND(CONCAT(STR($this),"[",function:getNotation($this), "]:::Scheme") as ?mermaidLabel)
 }
 """ ;
         sh:prefixes mermaid: .
@@ -2627,6 +2876,7 @@ construct {
   # create the Mermaid diagram language for the datatype to be serialized.
   ?node 
          rdf:type mermaid:Code;
+         dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_Datatype.
 
@@ -2635,7 +2885,7 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this rdf:type rdfs:Datatype.
     
-  BIND(IF(isBlank($this),STR($this),CONCAT(STR($this),"[",function:getPrefixedIRI($this), "]:::Datatype")) as ?mermaidLabel)
+  BIND(IF(isBlank($this),STR($this),CONCAT(STR($this),"[",function:getNotation($this), "]:::Datatype")) as ?mermaidLabel)
 
 } """ ;
         sh:prefixes mermaid: .
@@ -2651,51 +2901,32 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "rdf property";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_RDF_Property.
         
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  BIND(function:getPrefixedIRI($this) as ?propertyLabel)
+  bind(function:getNotation($this) as ?propertyLabel)
 
-  # Domain
-  OPTIONAL
-   {$this rdfs:domain ?domainExternalClass.
-    filter not exists {
-     ?domainExternalClass ?predicate []
-    }
-   bind(if(isBlank(?domainExternalClass), ?domainExternalClass, function:getPrefixedIRI(?domainExternalClass)) as ?domainClass)
+  # Domain   
+  optional
+   {$this rdfs:domain ?domain.
+   bind(if(isBlank(?domain), ?domain, function:getNotation(?domain)) as ?domainClass)
    }
-   
-  OPTIONAL
-   {$this rdfs:domain ?domainClass.
-    filter exists {
-     ?domainClass ?predicate []
-    }
-   }
-  BIND(COALESCE(STR(?domainClass), "rdfs:Resource") as ?mermaidDomain)
+  bind(coalesce(str(?domainClass), "rdfs:Resource") as ?mermaidDomain)
 
-  # Range 
-  OPTIONAL
-   {$this rdfs:range ?rangeExternalClass.
-    filter not exists {
-     ?rangeExternalClass ?predicate []
-    }
-   bind(if(isBlank(?rangeExternalClass), ?rangeExternalClass, function:getPrefixedIRI(?rangeExternalClass)) as ?rangeClass)
+  # Range   
+  optional
+   {$this rdfs:range ?range.
+   bind(if(isBlank(?range), ?range, function:getNotation(?range)) as ?rangeClass)
    }
-   
-  OPTIONAL
-   {$this rdfs:range ?rangeClass.
-    filter exists {
-     ?rangeClass ?predicate []
-    }
-   }
-   
-  BIND(COALESCE(STR(?rangeClass), "rdfs:Resource") as ?mermaidRange)
-    
+  bind(coalesce(str(?rangeClass), "rdfs:Resource") as ?mermaidRange)
+
   # Establish the label of the property to be serialized.
-  BIND(CONCAT(STR(?mermaidDomain)," -- ",?propertyLabel," --> ", ?mermaidRange) as ?mermaidLabel)
+  bind(concat(if(!bound(?domain), concat(str($this), "domain(( ))"), concat(str(?domain),"((",?mermaidDomain,"))"))," -- ",?propertyLabel," --> ",
+              if(!bound(?range),  concat(str($this), "range(( ))"),  concat(str(?range) ,"((",?mermaidRange,"))")) ) as ?mermaidLabel) 
 }    
 """ ;
         sh:prefixes mermaid: .
@@ -2711,6 +2942,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_complementOf.
         
@@ -2719,8 +2951,8 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this owl:complementOf ?someClass.
 		   
-  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidDefinition)
-  BIND(IF(isBlank($this),"Negation &not; C",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass), "))")) as ?mermaidDefinition)
+  BIND(IF(isBlank($this),"Negation &not; C",function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Negation &not; C]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, " [Negation &not; C]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
@@ -2739,6 +2971,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_complementOf_Datatype.
         
@@ -2748,8 +2981,8 @@ construct {
   
   $this owl:datatypeComplementOf ?someDatatype.
 		   
-  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), ")):::Datatype")) as ?mermaidDefinition)
-  BIND(IF(isBlank($this),"Negation &not; C",function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getNotation(?someDatatype), ")):::Datatype")) as ?mermaidDefinition)
+  BIND(IF(isBlank($this),"Negation &not; C",function:getNotation($this)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Negation &not; C]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, " [Negation &not; C]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
@@ -2768,53 +3001,33 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "datatype property";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_datatypeProperty.
         
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)  
-  BIND(function:getPrefixedIRI($this) as ?propertyLabel)
+  bind(function:getNotation($this) as ?propertyLabel)
   
-  # Domain
-  OPTIONAL
-   {$this rdfs:domain ?domainExternalClass.
-    filter not exists {
-     ?domainExternalClass ?predicate []
-    }
-   bind(if(isBlank(?domainExternalClass), ?domainExternalClass, function:getPrefixedIRI(?domainExternalClass)) as ?domainClass)
+  # Domain   
+  optional
+   {$this rdfs:domain ?domain.
+   bind(if(isBlank(?domain), ?domain, function:getNotation(?domain)) as ?domainClass)
    }
-   
-  OPTIONAL
-   {$this rdfs:domain ?domainClass.
-    filter exists {
-     ?domainClass ?predicate []
-    }
-   }
-  BIND(COALESCE(STR(?domainClass), "rdfs:Resource") as ?mermaidDomain)
-  
-  # Range 
+  bind(coalesce(str(?domainClass), "rdfs:Resource") as ?mermaidDomain)
 
-  OPTIONAL
-   {$this rdfs:range ?rangeExternalDatatype.
-    filter not exists {
-     ?rangeExternalDatatype ?predicate []
-    }
-   bind(if(isBlank(?rangeExternalDatatype), ?rangeExternalDatatype, function:getPrefixedIRI(?rangeExternalDatatype)) as ?rangeDatatype)
+  # Range   
+  optional
+   {$this rdfs:range ?range.
+   bind(if(isBlank(?range), ?range, function:getNotation(?range)) as ?rangeDatatype)
    }
-   
-  OPTIONAL
-   {$this rdfs:range ?rangeDatatype.
-    filter exists {
-     ?rangeDatatype ?predicate []
-    }
-   }
-  
-  BIND(COALESCE(STR(?rangeDatatype), "rdfs:Resource") as ?mermaidRange)  
+  bind(coalesce(str(?rangeDatatype), "rdfs:Resource") as ?mermaidRange)
   
   # Establish the label of the property to be serialized.
-  BIND(CONCAT(STR(?mermaidDomain)," -- ",?propertyLabel," --> ", ?mermaidRange,":::Datatype") as ?mermaidLabel)
-}  
+  bind(concat(if(!bound(?domain), concat(str($this), "domain(( ))"), concat(str(?domain),"((",?mermaidDomain,"))"))," -- ",?propertyLabel," --> ",
+              if(!bound(?range), concat(str($this),  "range(( ))") , concat(str(?range) ,"((",?mermaidRange,"))",":::Datatype")) ) as ?mermaidLabel)
+}
 """ ;
         sh:prefixes mermaid: .
 
@@ -2828,6 +3041,7 @@ construct {
   # create the Mermaid diagram language for the class to be serialized.
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_equivalentClass.
 
@@ -2836,8 +3050,8 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this owl:equivalentClass ?superClass.
     
-  BIND(IF(isBlank($this), "Anonymous class", function:getPrefixedIRI($this)) as ?classLabel)
-  BIND(IF(isBlank(?superClass), "Anonymous class", function:getPrefixedIRI(?superClass)) as ?superClassLabel)
+  BIND(IF(isBlank($this), "Anonymous class", function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank(?superClass), "Anonymous class", function:getNotation(?superClass)) as ?superClassLabel)
   
   BIND(CONCAT(STR($this), "((",?classLabel,")) -- equivalentTo --> ", str(?superClass), "((", ?superClassLabel, "))\\n") as ?mermaidLabel)
 
@@ -2856,6 +3070,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_intersectionOf.
         
@@ -2865,12 +3080,12 @@ construct {
   {select (group_concat(str(?mermaidClass);separator=' -- and --- ') as ?mermaidDefinition) where {
            $this owl:intersectionOf/rdf:rest*/rdf:first ?someClass.
 		   
-		  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
+		  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass), "))")) as ?mermaidClass)
 		  
     }		   
   }
   
-  BIND(IF(isBlank($this),"Intersection &cap;",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this),"Intersection &cap;",function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Intersection C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n"),
                           CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Intersection C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
@@ -2890,6 +3105,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_intersectionOf_Datatype.
         
@@ -2900,12 +3116,12 @@ construct {
   {select (group_concat(str(?mermaidDatatype);separator=' -- and --- ') as ?mermaidDefinition) where {
            $this owl:intersectionOf/rdf:rest*/rdf:first ?someDatatype.
 		   
-		  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
+		  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getNotation(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
 		  
     }		   
   }
   
-  BIND(IF(isBlank($this),"Intersection &cap;",function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(IF(isBlank($this),"Intersection &cap;",function:getNotation($this)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Intersection C &cap; D]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                           CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Intersection C &cap; D]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
@@ -2925,6 +3141,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "object property";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_inverseOf.
   
@@ -2934,7 +3151,7 @@ construct {
   $this owl:inverseOf ?someProperty.
   
   
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getPrefixedIRI(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
   BIND(CONCAT("subgraph ", STR($this), "[inverseOf]", "\\n",STR($this), ?mermaidLabelProperty,"[",?mermaidLabelProperty, "]\\nend\\n") as ?mermaidLabel)
    
 }  
@@ -2952,51 +3169,32 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "object property";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_objectProperty.
         
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  BIND(function:getPrefixedIRI($this) as ?propertyLabel)
+  bind(function:getNotation($this) as ?propertyLabel)
   
-  # Domain
-  OPTIONAL
-   {$this rdfs:domain ?domainExternalClass.
-    filter not exists {
-     ?domainExternalClass ?predicate []
-    }
-  bind(if(isBlank(?domainExternalClass), ?domainExternalClass, function:getPrefixedIRI(?domainExternalClass)) as ?domainClass)
+  # Domain   
+  optional
+   {$this rdfs:domain ?domain.
+   bind(if(isBlank(?domain), ?domain, function:getNotation(?domain)) as ?domainClass)
    }
-   
-  OPTIONAL
-   {$this rdfs:domain ?domainClass.
-    filter exists {
-     ?domainClass ?predicate []
-    }
-   }
-  BIND(COALESCE(STR(?domainClass), "rdfs:Resource") as ?mermaidDomain)
+  bind(coalesce(str(?domainClass), "rdfs:Resource") as ?mermaidDomain)
 
-  # Range 
-  OPTIONAL
-   {$this rdfs:range ?rangeExternalClass.
-    filter not exists {
-     ?rangeExternalClass ?predicate []
-    }
-   bind(if(isBlank(?rangeExternalClass), ?rangeExternalClass, function:getPrefixedIRI(?rangeExternalClass)) as ?rangeClass)
+  # Range   
+  optional
+   {$this rdfs:range ?range.
+   bind(if(isBlank(?range), ?range, function:getNotation(?range)) as ?rangeClass)
    }
-   
-  OPTIONAL
-   {$this rdfs:range ?rangeClass.
-    filter exists {
-     ?rangeClass ?predicate []
-    }
-   }
-   
-  BIND(COALESCE(STR(?rangeClass), "rdfs:Resource") as ?mermaidRange)
+  bind(coalesce(str(?rangeClass), "rdfs:Resource") as ?mermaidRange)
   
   # Establish the label of the property to be serialized.
-  BIND(CONCAT(STR(?mermaidDomain)," -- ",?propertyLabel," --> ", ?mermaidRange) as ?mermaidLabel)
+  bind(concat(if(!bound(?domain), concat(str($this), "domain(( ))"), concat(str(?domain),"((",?mermaidDomain,"))"))," -- ",?propertyLabel," --> ",
+              if(!bound(?range),  concat(str($this), "range(( ))"), concat(str(?range) ,"((",?mermaidRange, "))")) ) as ?mermaidLabel) 
 }    
 """ ;
         sh:prefixes mermaid: .
@@ -3012,6 +3210,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_oneOf.
         
@@ -3022,13 +3221,13 @@ construct {
   {select (group_concat(str(?mermaidIndividual);separator='\\n') as ?mermaidDefinition) where {
            $this owl:oneOf/rdf:rest*/rdf:first ?someIndividual.
 		   
-          BIND(function:getPrefixedIRI(?someIndividual) as ?mermaidLabelIndividual)
+          BIND(function:getNotation(?someIndividual) as ?mermaidLabelIndividual)
 		  BIND(CONCAT(STR($this), STR(?someIndividual),"((",?mermaidLabelIndividual, "))") as ?mermaidIndividual)
 		  
     }	   
   }
   
-  BIND(IF(isBlank($this),"Enumeration x &cap; y",function:getPrefixedIRI($this)) as ?classLabel)  
+  BIND(IF(isBlank($this),"Enumeration x &cap; y",function:getNotation($this)) as ?classLabel)  
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
@@ -3047,6 +3246,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_oneOf_Datatype.
         
@@ -3057,13 +3257,13 @@ construct {
   {select (group_concat(str(?mermaidLiteral);separator='\\n') as ?mermaidDefinition) where {
            $this owl:oneOf/rdf:rest*/rdf:first ?someLiteral.
 		   
-          BIND(function:getPrefixedIRI(?someLiteral) as ?mermaidLabelLiteral)
+          BIND(function:getNotation(?someLiteral) as ?mermaidLabelLiteral)
 		  BIND(CONCAT(STR($this), STR(?someLiteral),"((",?mermaidLabelLiteral, ")):::Datatype") as ?mermaidLiteral)
 		  
     }	   
   }
   
-  BIND(IF(isBlank($this),"Enumeration x &cap; y",function:getPrefixedIRI($this)) as ?datatypeLabel)  
+  BIND(IF(isBlank($this),"Enumeration x &cap; y",function:getNotation($this)) as ?datatypeLabel)  
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Enumeration x &cap; y]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
@@ -3081,6 +3281,7 @@ construct {
   # create the Mermaid diagram language for the class to be serialized.
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_subClassOf.
 
@@ -3089,8 +3290,8 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this rdfs:subClassOf ?superClass.
     
-  BIND(IF(isBlank($this), "Anonymous class", function:getPrefixedIRI($this)) as ?classLabel)
-  BIND(IF(isBlank(?superClass), "Anonymous class", function:getPrefixedIRI(?superClass)) as ?superClassLabel)
+  BIND(IF(isBlank($this), "Anonymous class", function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank(?superClass), "Anonymous class", function:getNotation(?superClass)) as ?superClassLabel)
   
   BIND(CONCAT(STR($this), "((",?classLabel,")) -- subClassOf --> ", str(?superClass), "((", ?superClassLabel, "))\\n") as ?mermaidLabel)
 
@@ -3108,6 +3309,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_unionOf.
         
@@ -3117,12 +3319,12 @@ construct {
   {select (group_concat(str(?mermaidClass);separator=' -- or --- ') as ?mermaidDefinition) where {
            $this owl:unionOf/rdf:rest*/rdf:first ?someClass.
 		   
-          BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getPrefixedIRI(?someClass), "))")) as ?mermaidClass)
+          BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass), "))")) as ?mermaidClass)
     }
   }
    
 
-  BIND(IF(isBlank($this),"Union &cup;",function:getPrefixedIRI($this)) as ?classLabel)
+  BIND(IF(isBlank($this),"Union &cup;",function:getNotation($this)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Union C &cup; D]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Union C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
@@ -3142,6 +3344,7 @@ construct {
   
   ?node 
          rdf:type mermaid:Code;
+         dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_unionOf_Datatype.
         
@@ -3152,12 +3355,12 @@ construct {
   {select (group_concat(str(?mermaidDatatype);separator=' -- or --- ') as ?mermaidDefinition) where {
            $this owl:unionOf/rdf:rest*/rdf:first ?someDatatype.
 		   
-		  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getPrefixedIRI(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
+		  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getNotation(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
     }
   }
    
 
-  BIND(IF(isBlank($this),"Union &cup;",function:getPrefixedIRI($this)) as ?datatypeLabel)
+  BIND(IF(isBlank($this),"Union &cup;",function:getNotation($this)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Union C &cup; D]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"[", ?datatypeLabel, "] -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Union C &cap; D]\\n", ?mermaidDefinition,"\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
@@ -3174,125 +3377,97 @@ construct {
 select $this {
   $this a mermaid:Generation.
   
+  # The diagram is yet to be generated. 
   filter not exists {
   []
     rdf:type mermaid:Diagram;
     prov:wasDerivedFrom $this.
   }
   
+  # The diagram is ready to be generated.
   filter not exists
-  { 
-    {
-      select ?modelComponent where {
-        {
-          ?modelComponent a owl:Class.
-            filter not exists {
-              [] owl:annotatedTarget ?modelComponent.
-              filter(isBlank(?modelComponent))
-              }
-  
-            filter not exists {
-              [] owl:annotatedSource ?modelComponent.
-              filter(isBlank(?modelComponent))
-              }
-        }
-        union
-        {
-          ?modelComponent a rdfs:Class.
-        }
-        union
-        {
-          ?modelComponent rdfs:subClassOf []
-        }
-        union
-        {
-          ?modelComponent owl:equivalentClass []
-        }
-        union
-        {
-          ?modelComponent owl:unionOf []
-            filter not exists {
-              [] owl:annotatedTarget ?modelComponent.
-              filter(isBlank(?modelComponent))
-              }
-  
-            filter not exists {
-              [] owl:annotatedSource ?modelComponent.
-              filter(isBlank(?modelComponent))
-              }
-        }
-        union
-        {
-          ?modelComponent owl:intersectionOf []
-        }
-        union
-        {
-          ?modelComponent owl:complementOf []
-        }
-        union
-        {
-          ?modelComponent owl:oneOf []
-        }
-        union
-        {
-          ?modelComponent owl:allValuesFrom []
-        }
-        union
-        {
-          ?modelComponent owl:someValuesFrom []
-        }
-        union
-        {
-          ?modelComponent owl:hasValue []
-        }
-        union
-        {
-          ?modelComponent owl:cardinality []
-        }
-        union
-        {
-          ?modelComponent owl:maxCardinality []
-        }
-        union
-        {
-          ?modelComponent owl:minCardinality []
-        }
-        union
-        {
-          ?modelComponent rdf:type rdf:Property
-        }
-        union
-        {
-          ?modelComponent rdf:type owl:DatatypeProperty.
-        }
-        union
-        {
-          ?modelComponent rdf:type owl:ObjectProperty.
-        }
-        union
-        {
-          ?modelComponent rdfs:subPropertyOf []
-          filter not exists {
-            ?modelComponent rdf:type owl:AnnotationProperty
-          }.
-          filter not exists {
-            ?modelComponent rdf:type owl:InverseFunctionalProperty
-          }
-          filter not exists {
-            ?modelComponent rdf:type owl:FunctionalProperty
-          }
-        }
-        union
-        {
-          ?modelComponent owl:equivalentProperty [].
-        }
-        union
-        {
-          ?modelComponent owl:inverseOf [].
-        }
-      }
+  {    
+   {
+     ?modelComponent a owl:Class.       
     }
+    union
+    {
+      ?modelComponent a rdfs:Class.
+    }
+    union
+    {
+      ?modelComponent rdfs:subClassOf []
+    }
+    union
+    {
+      ?modelComponent owl:equivalentClass []
+    }
+    union
+    {
+      ?modelComponent owl:unionOf []          
+    }
+    union
+    {
+      ?modelComponent owl:intersectionOf []
+    }
+    union
+    {
+      ?modelComponent owl:complementOf []
+    }
+    union
+    {
+      ?modelComponent owl:oneOf []
+    }
+    union
+    {
+      ?modelComponent owl:allValuesFrom []
+    }
+    union
+    {
+      ?modelComponent owl:someValuesFrom []
+    }
+    union
+    {
+      ?modelComponent owl:hasValue []
+    }
+    union
+    {
+      ?modelComponent owl:cardinality []
+    }
+    union
+    {
+      ?modelComponent owl:maxCardinality []
+    }
+    union
+    {
+      ?modelComponent owl:minCardinality []
+    }
+    union
+    {
+      ?modelComponent rdf:type rdf:Property
+    }
+    union
+    {
+      ?modelComponent rdf:type owl:DatatypeProperty.
+    }
+    union
+    {
+      ?modelComponent rdf:type owl:ObjectProperty.
+    }
+    union
+    {
+      ?modelComponent rdfs:subPropertyOf []
+    }
+    union
+    {
+      ?modelComponent owl:equivalentProperty [].
+    }
+    union
+    {
+      ?modelComponent owl:inverseOf [].
+    }  
 
+    # We can only generate the diagram if every component of the ontology is processed
     filter not exists {
       ?node
         rdf:type mermaid:Code;
@@ -3300,9 +3475,37 @@ select $this {
         prov:wasDerivedFrom ?modelComponent.
     }
     
+    # Mermaid artefacts should not be visualized
     filter not exists {
-    ?modelComponent rdfs:isDefinedBy mermaid:   
+      ?modelComponent rdfs:isDefinedBy mermaid:   
     }
+    
+    # Annotation artefacts should not be visualized
+    filter not exists {
+      [] owl:annotatedTarget ?modelComponent.
+      filter(isBlank(?modelComponent))
+    }
+
+    # Annotation artefacts should not be visualized  
+    filter not exists {
+      [] owl:annotatedSource ?modelComponent.
+      filter(isBlank(?modelComponent))
+    }
+
+    # Annotation artefacts should not be visualized   
+    filter not exists {
+      ?modelComponent rdf:type owl:AnnotationProperty.
+    }
+    
+    # Still to model into OntoMermaid (WIP)
+    filter not exists {
+      ?modelComponent rdf:type owl:InverseFunctionalProperty.
+    }
+    
+    # Still to model into OntoMermaid (WIP)    
+    filter not exists {
+      ?modelComponent rdf:type owl:FunctionalProperty.
+    }            
   }
 }
 """ .
@@ -3339,6 +3542,29 @@ select $this {
   }
 }
 """ .
+
+    target:SerializableIndividual a sh:SPARQLTarget ;
+        sh:prefixes mermaid: ;
+        sh:select """
+
+select $this {
+  # Any OWL or RDFS class that is not further expressed in class expression
+  
+  {$this a ?class;
+         rdfs:isDefinedBy ?ontology.
+  ?class rdfs:isDefinedBy ?ontology.
+  }
+    
+  # The individual must not have an Mermaid diagram language string yet
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Code;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this, shp:SerializableIndividual.
+  }
+}
+  """ .
 
     target:SerializableOwlClass a sh:SPARQLTarget ;
         sh:prefixes mermaid: ;
@@ -4097,21 +4323,37 @@ select $this {
         skos:definition "A mermaid fragment for a component of an ontology."@en ;
         skos:prefLabel "Mermaid-code"@en .
 
-    _:na0624b92a5734c16b5ee9e2bd7263916b1 sh:datatype xsd:anyURI ;
+    _:nee2d3a0b48734c3ea59911bd1e0f03f5b1 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:na0624b92a5734c16b5ee9e2bd7263916b2 sh:class rdfs:Resource .
-
-    _:na0624b92a5734c16b5ee9e2bd7263916b3 sh:datatype xsd:anyuri .
-
-    _:na0624b92a5734c16b5ee9e2bd7263916b4 rdf:first _:na0624b92a5734c16b5ee9e2bd7263916b5 ;
-        rdf:rest () .
-
-    _:na0624b92a5734c16b5ee9e2bd7263916b5 sh:datatype xsd:string .
-
-    _:na0624b92a5734c16b5ee9e2bd7263916b6 sh:datatype xsd:anyURI ;
+    _:nee2d3a0b48734c3ea59911bd1e0f03f5b10 sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
         sh:path parameter:IRILike .
+
+    _:nee2d3a0b48734c3ea59911bd1e0f03f5b2 sh:datatype xsd:anyURI ;
+        sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:path function:IRI .
+
+    _:nee2d3a0b48734c3ea59911bd1e0f03f5b3 sh:datatype xsd:anyURI ;
+        sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:path function:resource .
+
+    _:nee2d3a0b48734c3ea59911bd1e0f03f5b4 sh:datatype xsd:string ;
+        sh:description "The language tag of a RDF resource as defined in an ontology." ;
+        sh:path function:someLanguage .
+
+    _:nee2d3a0b48734c3ea59911bd1e0f03f5b5 sh:datatype xsd:string ;
+        sh:description "The input string to escape HTML characters from." ;
+        sh:path function:input .
+
+    _:nee2d3a0b48734c3ea59911bd1e0f03f5b6 sh:class rdfs:Resource .
+
+    _:nee2d3a0b48734c3ea59911bd1e0f03f5b7 sh:datatype xsd:anyuri .
+
+    _:nee2d3a0b48734c3ea59911bd1e0f03f5b8 rdf:first _:nee2d3a0b48734c3ea59911bd1e0f03f5b9 ;
+        rdf:rest () .
+
+    _:nee2d3a0b48734c3ea59911bd1e0f03f5b9 sh:datatype xsd:string .
 }
 

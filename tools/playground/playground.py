@@ -46,17 +46,17 @@ def writeGraph(graph, name):
 
 # Get the vocabularies and place it in a string
 mermaid_ontology      = readStringFromFile(directory_path + "/specification/mermaidOntology.trig")
-mermaid_individual    = readStringFromFile(directory_path + "/specification/mermaidIndividual.trig")
+mermaid_graph         = readStringFromFile(directory_path + "/specification/mermaidGraph.trig")
 mermaid_concept       = readStringFromFile(directory_path + "/specification/mermaidConcept.trig")
 mermaid_shape         = readStringFromFile(directory_path + "/specification/mermaidShape.trig")
 
 mermaid_vocabularies = {
     'ontology':   mermaid_ontology,
-    'individual': mermaid_individual,
-    'concept':    mermaid_concept,
-    'shape':      mermaid_shape    
+    'graph'   :   mermaid_graph,
+    'concept' :   mermaid_concept,
+    'shape'   :   mermaid_shape    
     }
-    
+  
 mermaid_status_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidStatusQuery.rq")
 mermaid_result_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidResultQuery.rq")
 ontology_query        = readStringFromFile(directory_path + "/tools/playground/static/ontologyQuery.rq")
@@ -134,6 +134,8 @@ def runOntoMermaid():
     documentNamespace = request.form['documentNamespace']
     visualizedObject = request.form.get('visualizedObject')
     graph = request.form.get('graph')
+    notationType = request.form.get('notationType')
+    language = request.form.get('language')
     
     #2 Retrieve which components of the ontology need to be specified in the document
     conceptSchemes = request.form.get('conceptSchemes') == 'true'
@@ -166,40 +168,42 @@ def runOntoMermaid():
     generationGraph.add((doc[generation_iri], RDF.type, mermaid.Generation))
     generationGraph.add((doc[generation_iri], mermaid.documentNamespace, Literal(documentNamespace)))  
     generationGraph.add((doc[generation_iri], mermaid.graph, URIRef(graph)))  
+    generationGraph.add((doc[generation_iri], mermaid.notationType, Literal(notationType)))      
+    generationGraph.add((doc[generation_iri], mermaid.language, Literal(language)))      
       
     #2 Establish which components of the ontology need to be specified in the document
     if conceptSchemes:
-        generationGraph.add((doc[generation_iri], mermaid.include, Literal("conceptschemes")))
+        generationGraph.add((doc[generation_iri], mermaid.include, Literal("conceptscheme")))
     
     if concepts:
-        generationGraph.add((doc[generation_iri], mermaid.include, Literal("concepts")))
+        generationGraph.add((doc[generation_iri], mermaid.include, Literal("concept")))
     
     if classes:
-        generationGraph.add((doc[generation_iri], mermaid.include, Literal("classes")))
+        generationGraph.add((doc[generation_iri], mermaid.include, Literal("class")))
     
     if objectProperties:
-        generationGraph.add((doc[generation_iri], mermaid.include, Literal("objectproperties")))
+        generationGraph.add((doc[generation_iri], mermaid.include, Literal("object property")))
     
     if datatypeProperties:
-        generationGraph.add((doc[generation_iri], mermaid.include, Literal("datatypeproperties")))
+        generationGraph.add((doc[generation_iri], mermaid.include, Literal("datatype property")))
     
     if rdfProperties:
-        generationGraph.add((doc[generation_iri], mermaid.include, Literal("rdfproperties")))
+        generationGraph.add((doc[generation_iri], mermaid.include, Literal("rdf property")))
         
     if subProperties:
-        generationGraph.add((doc[generation_iri], mermaid.include, Literal("subproperties")))
+        generationGraph.add((doc[generation_iri], mermaid.include, Literal("subproperty")))
 
     if equivalentProperties:
-        generationGraph.add((doc[generation_iri], mermaid.include, Literal("equivalentproperties")))        
+        generationGraph.add((doc[generation_iri], mermaid.include, Literal("equivalent property")))        
     
     if datatypes:
-        generationGraph.add((doc[generation_iri], mermaid.include, Literal("datatypes")))
+        generationGraph.add((doc[generation_iri], mermaid.include, Literal("datatype")))
         
     if nodeshapes:
-        generationGraph.add((doc[generation_iri], mermaid.include, Literal("nodeshapes")))
+        generationGraph.add((doc[generation_iri], mermaid.include, Literal("nodeshape")))
     
     if namedIndividuals:
-        generationGraph.add((doc[generation_iri], mermaid.include, Literal("namedindividuals")))
+        generationGraph.add((doc[generation_iri], mermaid.include, Literal("named individual")))
 
 
     mermaid_vocabulary = mermaid_vocabularies.get(visualizedObject)

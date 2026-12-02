@@ -1,44 +1,51 @@
-<!DOCTYPE html><html><head></head><body><div><pre class=mermaid>graph TB
+<!DOCTYPE html><html><head></head><body><div><pre class=mermaid>%%{
+                  init: {
+                  "flowchart":{
+                  "useMaxWidth": 0
+                  }
+                  }
+}%%
+graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
+http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
 http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
 http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
-http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
 http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- subClassOf --&gt; http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
 
-subgraph n0881c79e4e3047aa9216cf0c37874a92b1[Union C ∪ D]
-n0881c79e4e3047aa9216cf0c37874a92b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n0881c79e4e3047aa9216cf0c37874a92b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+subgraph n062ecaecd4f448cf83f8e6d7dbc8c465b1[Union C ∪ D]
+n062ecaecd4f448cf83f8e6d7dbc8c465b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n062ecaecd4f448cf83f8e6d7dbc8c465b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
 end
 
-rdfs:Resource -- skos:hiddenLabel --&gt; rdfs:Resource
-rdfs:Resource -- skos:altLabel --&gt; rdfs:Resource
-rdfs:Resource -- skos:example --&gt; rdfs:Resource
-rdfs:Resource -- skos:prefLabel --&gt; rdfs:Resource
-rdfs:Resource -- skos:historyNote --&gt; rdfs:Resource
-rdfs:Resource -- skos:editorialNote --&gt; rdfs:Resource
-rdfs:Resource -- skos:definition --&gt; rdfs:Resource
-rdfs:Resource -- skos:note --&gt; rdfs:Resource
-rdfs:Resource -- skos:changeNote --&gt; rdfs:Resource
-rdfs:Resource -- skos:scopeNote --&gt; rdfs:Resource
-rdfs:Resource -- skos:notation --&gt; rdfs:Resource:::Datatype
-rdfs:Resource -- skos:broaderTransitive --&gt; rdfs:Resource
-rdfs:Resource -- skos:narrower --&gt; rdfs:Resource
-rdfs:Resource -- skos:inScheme --&gt; http://www.w3.org/2004/02/skos/core#ConceptScheme
-http://www.w3.org/2004/02/skos/core#Concept -- skos:semanticRelation --&gt; http://www.w3.org/2004/02/skos/core#Concept
-rdfs:Resource -- skos:related --&gt; rdfs:Resource
-http://www.w3.org/2004/02/skos/core#ConceptScheme -- skos:hasTopConcept --&gt; http://www.w3.org/2004/02/skos/core#Concept
-http://www.w3.org/2004/02/skos/core#OrderedCollection -- skos:memberList --&gt; rdf:List
-rdfs:Resource -- skos:narrowerTransitive --&gt; rdfs:Resource
-http://www.w3.org/2004/02/skos/core#Collection -- skos:member --&gt; n0881c79e4e3047aa9216cf0c37874a92b1
-rdfs:Resource -- skos:exactMatch --&gt; rdfs:Resource
-rdfs:Resource -- skos:relatedMatch --&gt; rdfs:Resource
-rdfs:Resource -- skos:broader --&gt; rdfs:Resource
-rdfs:Resource -- skos:broadMatch --&gt; rdfs:Resource
-http://www.w3.org/2004/02/skos/core#Concept -- skos:topConceptOf --&gt; http://www.w3.org/2004/02/skos/core#ConceptScheme
-rdfs:Resource -- skos:narrowMatch --&gt; rdfs:Resource
-rdfs:Resource -- skos:mappingRelation --&gt; rdfs:Resource
-rdfs:Resource -- skos:closeMatch --&gt; rdfs:Resource</pre><script type=module>
+http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- skos:memberList --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List((rdf:List))
+http://www.w3.org/2004/02/skos/core#broaderTransitivedomain(( )) -- skos:broaderTransitive --&gt; http://www.w3.org/2004/02/skos/core#broaderTransitiverange(( ))
+http://www.w3.org/2004/02/skos/core#mappingRelationdomain(( )) -- skos:mappingRelation --&gt; http://www.w3.org/2004/02/skos/core#mappingRelationrange(( ))
+http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- skos:topConceptOf --&gt; http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
+http://www.w3.org/2004/02/skos/core#Collection((skos:Collection)) -- skos:member --&gt; n062ecaecd4f448cf83f8e6d7dbc8c465b1((n062ecaecd4f448cf83f8e6d7dbc8c465b1))
+http://www.w3.org/2004/02/skos/core#narrowMatchdomain(( )) -- skos:narrowMatch --&gt; http://www.w3.org/2004/02/skos/core#narrowMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#relatedMatchdomain(( )) -- skos:relatedMatch --&gt; http://www.w3.org/2004/02/skos/core#relatedMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#narrowerTransitivedomain(( )) -- skos:narrowerTransitive --&gt; http://www.w3.org/2004/02/skos/core#narrowerTransitiverange(( ))
+http://www.w3.org/2004/02/skos/core#exactMatchdomain(( )) -- skos:exactMatch --&gt; http://www.w3.org/2004/02/skos/core#exactMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- skos:semanticRelation --&gt; http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
+http://www.w3.org/2004/02/skos/core#inSchemedomain(( )) -- skos:inScheme --&gt; http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
+http://www.w3.org/2004/02/skos/core#broadMatchdomain(( )) -- skos:broadMatch --&gt; http://www.w3.org/2004/02/skos/core#broadMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme)) -- skos:hasTopConcept --&gt; http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
+http://www.w3.org/2004/02/skos/core#relateddomain(( )) -- skos:related --&gt; http://www.w3.org/2004/02/skos/core#relatedrange(( ))
+http://www.w3.org/2004/02/skos/core#broaderdomain(( )) -- skos:broader --&gt; http://www.w3.org/2004/02/skos/core#broaderrange(( ))
+http://www.w3.org/2004/02/skos/core#narrowerdomain(( )) -- skos:narrower --&gt; http://www.w3.org/2004/02/skos/core#narrowerrange(( ))
+http://www.w3.org/2004/02/skos/core#closeMatchdomain(( )) -- skos:closeMatch --&gt; http://www.w3.org/2004/02/skos/core#closeMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#notationdomain(( )) -- skos:notation --&gt; http://www.w3.org/2004/02/skos/core#notationrange(( ))
+http://www.w3.org/2004/02/skos/core#scopeNotedomain(( )) -- skos:scopeNote --&gt; http://www.w3.org/2004/02/skos/core#scopeNoterange(( ))
+http://www.w3.org/2004/02/skos/core#hiddenLabeldomain(( )) -- skos:hiddenLabel --&gt; http://www.w3.org/2004/02/skos/core#hiddenLabelrange(( ))
+http://www.w3.org/2004/02/skos/core#editorialNotedomain(( )) -- skos:editorialNote --&gt; http://www.w3.org/2004/02/skos/core#editorialNoterange(( ))
+http://www.w3.org/2004/02/skos/core#notedomain(( )) -- skos:note --&gt; http://www.w3.org/2004/02/skos/core#noterange(( ))
+http://www.w3.org/2004/02/skos/core#altLabeldomain(( )) -- skos:altLabel --&gt; http://www.w3.org/2004/02/skos/core#altLabelrange(( ))
+http://www.w3.org/2004/02/skos/core#historyNotedomain(( )) -- skos:historyNote --&gt; http://www.w3.org/2004/02/skos/core#historyNoterange(( ))
+http://www.w3.org/2004/02/skos/core#definitiondomain(( )) -- skos:definition --&gt; http://www.w3.org/2004/02/skos/core#definitionrange(( ))
+http://www.w3.org/2004/02/skos/core#changeNotedomain(( )) -- skos:changeNote --&gt; http://www.w3.org/2004/02/skos/core#changeNoterange(( ))
+http://www.w3.org/2004/02/skos/core#exampledomain(( )) -- skos:example --&gt; http://www.w3.org/2004/02/skos/core#examplerange(( ))
+http://www.w3.org/2004/02/skos/core#prefLabeldomain(( )) -- skos:prefLabel --&gt; http://www.w3.org/2004/02/skos/core#prefLabelrange(( ))</pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
 </script></div></body></html>

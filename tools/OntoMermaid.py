@@ -52,7 +52,20 @@ def readStringFromFile(file_path):
             file_content = file.read()
     return file_content
 
-mermaid_vocabulary    = readStringFromFile(directory_path + "/specification/mermaid.trig")
+# Get the vocabularies and place it in a string
+mermaid_ontology      = readStringFromFile(directory_path + "/specification/mermaidOntology.trig")
+mermaid_graph         = readStringFromFile(directory_path + "/specification/mermaidGraph.trig")
+mermaid_concept       = readStringFromFile(directory_path + "/specification/mermaidConcept.trig")
+mermaid_shape         = readStringFromFile(directory_path + "/specification/mermaidShape.trig")
+
+mermaid_vocabularies = {
+    'ontology':   mermaid_ontology,
+    'graph'   :   mermaid_graph,
+    'concept' :   mermaid_concept,
+    'shape'   :   mermaid_shape    
+    }
+
+mermaid_vocabulary    = mermaid_ontology
 mermaid_status_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidStatusQuery.rq")
 mermaid_result_query  = readStringFromFile(directory_path + "/tools/playground/static/mermaidResultQuery.rq")
 ontology_query        = readStringFromFile(directory_path + "/tools/playground/static/ontologyQuery.rq")
@@ -62,7 +75,9 @@ html_status_query     = readStringFromFile(directory_path + "/tools/playground/s
 html_result_query     = readStringFromFile(directory_path + "/tools/playground/static/htmlResultQuery.rq")
 
 documentNamespace = "https://example.org/mermaid/id/"
-documentLanguage = 'en'
+documentLanguage = 'en' # or 'nl'
+notationType = "prefixed IRI" #  Choose from "full IRI", "prefixed IRI" or "label" .
+# graph = "https://example.org/mermaid/graph/" # When you want to visualize a graph, then add the graph IRI.
 doc = Namespace(documentNamespace)
 
 # Function to write a graph to a file
@@ -141,15 +156,29 @@ for filename in os.listdir(directory_path+"/tools/input"):
         # Join the manchester syntax and the ontology to be transformed into one big string.
         serializable_graph_string = ontology_graph +'\n\n' + mermaid_vocabulary
         
-        # Create a graph of the string consisting of the manchester syntax and the ontology to be transformed 
+        # Create a graph of the string consisting of the mermaid syntax, the ontology to be visualized and some metadata that guides the process.
 
         serializable_graph.parse(data=serializable_graph_string , format="trig")
         serializable_graph.bind("mermaid", mermaid)
         serializable_graph.bind("doc", doc)          
         generation_iri = str(hash(str(datetime.datetime.now())))      
         serializable_graph.add((doc[generation_iri], RDF.type, mermaid.Generation))
-        serializable_graph.add((doc[generation_iri], mermaid.documentLanguage, Literal(documentLanguage)))        
-        serializable_graph.add((doc[generation_iri], mermaid.documentNamespace, Literal(documentNamespace)))        
+        serializable_graph.add((doc[generation_iri], mermaid.language, Literal(documentLanguage)))        
+        serializable_graph.add((doc[generation_iri], mermaid.documentNamespace, Literal(documentNamespace))) 
+        serializable_graph.add((doc[generation_iri], mermaid.notationType, Literal(notationType)))      
+#       serializable_graph.add((doc[generation_iri], mermaid.graph, URIRef(graph)))  
+        # Establish which components of the ontology need to be specified in the document
+        serializable_graph.add((doc[generation_iri], mermaid.include, Literal("conceptscheme")))
+        serializable_graph.add((doc[generation_iri], mermaid.include, Literal("concept")))
+        serializable_graph.add((doc[generation_iri], mermaid.include, Literal("class")))
+        serializable_graph.add((doc[generation_iri], mermaid.include, Literal("object property")))
+        serializable_graph.add((doc[generation_iri], mermaid.include, Literal("datatype property")))
+        serializable_graph.add((doc[generation_iri], mermaid.include, Literal("rdf property")))
+        serializable_graph.add((doc[generation_iri], mermaid.include, Literal("subproperty")))
+        serializable_graph.add((doc[generation_iri], mermaid.include, Literal("equivalent property")))        
+        serializable_graph.add((doc[generation_iri], mermaid.include, Literal("datatype")))
+        serializable_graph.add((doc[generation_iri], mermaid.include, Literal("nodeshape")))
+        serializable_graph.add((doc[generation_iri], mermaid.include, Literal("named individual")))
         
         # Inform user
         print ('\nStarting to generate a Mermaid-diagram for the ontology as contained in file ',filename, '...')
