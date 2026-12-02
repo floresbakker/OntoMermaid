@@ -9,7 +9,34 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-https://example.org/status#Status(("Status"))</pre><script type=module>
+http://example.org/shape/nameShape((http://example.org/shape/nameShape)) -- sh:path --&gt; http://example.org/shape/name((http://example.org/shape/name))
+
+http://example.org/shape/nameShape((http://example.org/shape/nameShape)) -- sh:minCount --&gt; https://example.org/doc/http://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b((1))
+
+http://example.org/shape/ageShape((http://example.org/shape/ageShape)) -- sh:minInclusive --&gt; https://example.org/doc/http://www.w3.org/ns/shacl#minInclusivecfcd208495d565ef66e7dff9f98764da((0))
+
+http://example.org/shape/nameShape((http://example.org/shape/nameShape)) -- rdf:type --&gt; http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
+
+http://example.org/shape/PersonShape((http://example.org/shape/PersonShape)) -- sh:targetClass --&gt; http://example.org/shape/Person((http://example.org/shape/Person))
+
+http://example.org/shape/PersonShape((http://example.org/shape/PersonShape)) -- rdf:type --&gt; http://www.w3.org/ns/shacl#NodeShape((sh:NodeShape))
+
+http://example.org/shape/PersonShape((http://example.org/shape/PersonShape)) -- sh:property --&gt; http://example.org/shape/nameShape((http://example.org/shape/nameShape))
+
+http://example.org/shape/nameShape((http://example.org/shape/nameShape)) -- sh:maxCount --&gt; https://example.org/doc/http://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b((1))
+
+http://example.org/shape/ageShape((http://example.org/shape/ageShape)) -- sh:maxInclusive --&gt; https://example.org/doc/http://www.w3.org/ns/shacl#maxInclusive7ef605fc8dba5425d6965fbd4c8fbe1f((150))
+
+http://example.org/shape/ageShape((http://example.org/shape/ageShape)) -- sh:path --&gt; http://example.org/shape/age((http://example.org/shape/age))
+
+http://example.org/shape/ageShape((http://example.org/shape/ageShape)) -- sh:datatype --&gt; http://www.w3.org/2001/XMLSchema#integer((xsd:integer))
+
+http://example.org/shape/nameShape((http://example.org/shape/nameShape)) -- sh:datatype --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string))
+
+http://example.org/shape/ageShape((http://example.org/shape/ageShape)) -- rdf:type --&gt; http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
+
+http://example.org/shape/PersonShape((http://example.org/shape/PersonShape)) -- sh:property --&gt; http://example.org/shape/ageShape((http://example.org/shape/ageShape))
+</pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999, maxTextSize : 99999999 });
 </script></div></body></html>

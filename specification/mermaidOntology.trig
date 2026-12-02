@@ -186,7 +186,7 @@ mermaid:Diagram
     skos:prefLabel 'Mermaid-diagram'@en;
     rdfs:isDefinedBy mermaid:.
 
-mermaid:Code
+mermaid:Fragment
     a owl:Class;
     skos:definition 'A mermaid fragment for a component of an ontology.'@en;
     skos:prefLabel 'Mermaid-code'@en;
@@ -194,7 +194,7 @@ mermaid:Code
     
 mermaid:fragment
     a owl:DatatypeProperty;
-    rdfs:domain mermaid:Code;
+    rdfs:domain mermaid:Fragment;
     rdfs:range xsd:string;
     skos:definition 'Property that contains a fragment of mermaid code.'@en;
     skos:prefLabel 'fragment'@en;
@@ -284,7 +284,7 @@ CONSTRUCT {
   rdf:type html:Text;
   html:fragment """
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999, maxEdges: 99999999 });
 """.
   
 } where {
@@ -484,7 +484,7 @@ select $this {
     # We can only generate the diagram if every component of the ontology is processed
     filter not exists {
       ?node
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom ?modelComponent.
     }
@@ -632,7 +632,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this, shp:SerializableOwlClass.
   }
@@ -655,7 +655,7 @@ construct {
 
   # create the Mermaid diagram language for the OWL class to be serialized.
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this, shp:SerializableOwlClass.
@@ -689,7 +689,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_AllValuesFrom.
   }
@@ -708,7 +708,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_AllValuesFrom.
@@ -761,7 +761,7 @@ select $this {
 		
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_SomeValuesFrom.
   }
@@ -780,7 +780,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_SomeValuesFrom.
@@ -831,7 +831,7 @@ select $this {
 
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_hasValue.
   }
@@ -850,7 +850,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_hasValue.
@@ -900,7 +900,7 @@ select $this {
    
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_cardinality.
   }
@@ -919,7 +919,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_cardinality.
@@ -969,7 +969,7 @@ select $this {
    
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxCardinality.
   }
@@ -988,7 +988,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxCardinality.
@@ -1037,7 +1037,7 @@ select $this {
    
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_minCardinality.
   }
@@ -1056,7 +1056,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_minCardinality.
@@ -1105,7 +1105,7 @@ select $this {
    
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this, shp:SerializableOwlRestriction_qualifiedCardinality.
   }
@@ -1124,7 +1124,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_qualifiedCardinality.
@@ -1176,7 +1176,7 @@ select $this {
    
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxQualifiedCardinality.
   }
@@ -1195,7 +1195,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_maxQualifiedCardinality.
@@ -1246,7 +1246,7 @@ select $this {
    
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_minQualifiedCardinality.
   }
@@ -1265,7 +1265,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_minQualifiedCardinality.
@@ -1317,7 +1317,7 @@ select $this {
    
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_subClassOf.
   }
@@ -1335,7 +1335,7 @@ construct {
 
   # create the Mermaid diagram language for the class to be serialized.
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_subClassOf.
@@ -1371,7 +1371,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this, shp:Serializable_equivalentClass.
   }
@@ -1405,7 +1405,7 @@ construct {
 
   # create the Mermaid diagram language for the class to be serialized.
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_equivalentClass.
@@ -1442,7 +1442,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_unionOf.
   }
@@ -1477,7 +1477,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_unionOf.
@@ -1520,7 +1520,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_intersectionOf.
   }
@@ -1544,7 +1544,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_intersectionOf.
@@ -1587,7 +1587,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_oneOf.
   }
@@ -1611,7 +1611,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_oneOf.
@@ -1655,7 +1655,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_complementOf.
   }
@@ -1674,7 +1674,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_complementOf.
@@ -1712,7 +1712,7 @@ select $this {
 		
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableOwlDisjointClass.
   }
@@ -1731,7 +1731,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "class";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlDisjointClass.
@@ -1782,7 +1782,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_RDF_Property.
   }
@@ -1801,7 +1801,7 @@ construct {
   # create the Mermaid diagram language for the OWL property to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "rdf property";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_RDF_Property.
@@ -1849,7 +1849,7 @@ select $this {
   $this rdf:type owl:DatatypeProperty.
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_datatypeProperty.
   }
@@ -1873,7 +1873,7 @@ construct {
   # create the Mermaid diagram language for the OWL property to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "datatype property";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_datatypeProperty.
@@ -1921,7 +1921,7 @@ select $this {
   $this rdf:type owl:ObjectProperty.
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_objectProperty.
   }
@@ -1940,7 +1940,7 @@ construct {
   # create the Mermaid diagram language for the OWL property to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "object property";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_objectProperty.
@@ -1988,7 +1988,7 @@ select $this {
   $this rdfs:subPropertyOf ?someProperty.
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_subPropertyOf.
   }
@@ -2007,7 +2007,7 @@ construct {
   # create the Mermaid diagram language for the OWL property to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "subproperty";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,	shp:Serializable_subPropertyOf.
@@ -2040,7 +2040,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_equivalentProperty.
   }
@@ -2059,7 +2059,7 @@ construct {
   # create the Mermaid diagram language for the OWL property to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "equivalent property";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_equivalentProperty.
@@ -2093,7 +2093,7 @@ select $this {
   filter(isBlank($this))
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_inverseOf.
   }
@@ -2112,7 +2112,7 @@ construct {
   # create the Mermaid diagram language for the OWL property to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "object property";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_inverseOf.
@@ -2149,7 +2149,7 @@ select $this {
    
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_Datatype.
   }
@@ -2183,7 +2183,7 @@ construct {
 
   # create the Mermaid diagram language for the datatype to be serialized.
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_Datatype.
@@ -2217,7 +2217,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_unionOf_Datatype.
   }
@@ -2236,7 +2236,7 @@ construct {
   # create the Mermaid diagram language for the OWL datatype to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_unionOf_Datatype.
@@ -2281,7 +2281,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_intersectionOf_Datatype.
   }
@@ -2300,7 +2300,7 @@ construct {
   # create the Mermaid diagram language for the OWL datatype to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_intersectionOf_Datatype.
@@ -2345,7 +2345,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_oneOf_Datatype.
   }
@@ -2364,7 +2364,7 @@ construct {
   # create the Mermaid diagram language for the OWL datatype to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_oneOf_Datatype.
@@ -2408,7 +2408,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:Serializable_complementOf_Datatype.
   }
@@ -2427,7 +2427,7 @@ construct {
   # create the Mermaid diagram language for the OWL datatype to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:Serializable_complementOf_Datatype.
@@ -2467,7 +2467,7 @@ select $this {
    
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_Datatype.
   }
@@ -2486,7 +2486,7 @@ construct {
   # create the Mermaid diagram language for the OWL datatype to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "datatype";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableOwlRestriction_Datatype.
@@ -2554,7 +2554,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "conceptscheme";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this,shp:SerializableScheme.
@@ -2585,7 +2585,7 @@ construct {
   # create the Mermaid diagram language for the OWL class to be serialized.
   
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "concept";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this, shp:SerializableConcept.
@@ -2635,7 +2635,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this, shp:SerializableIndividual.
   }
@@ -2653,7 +2653,7 @@ construct {
 
   # create the Mermaid diagram language for the individual to be serialized.
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          dct:type "named individual";
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this, shp:SerializableIndividual.

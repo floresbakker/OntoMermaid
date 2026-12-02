@@ -186,7 +186,7 @@ mermaid:Diagram
     skos:prefLabel 'Mermaid-diagram'@en;
     rdfs:isDefinedBy mermaid:.
 
-mermaid:Code
+mermaid:Fragment
     a owl:Class;
     skos:definition 'A mermaid fragment for a component of an ontology.'@en;
     skos:prefLabel 'Mermaid-code'@en;
@@ -194,7 +194,7 @@ mermaid:Code
     
 mermaid:fragment
     a owl:DatatypeProperty;
-    rdfs:domain mermaid:Code;
+    rdfs:domain mermaid:Fragment;
     rdfs:range xsd:string;
     skos:definition 'Property that contains a fragment of mermaid code.'@en;
     skos:prefLabel 'fragment'@en;
@@ -284,7 +284,7 @@ CONSTRUCT {
   rdf:type html:Text;
   html:fragment """
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999, maxTextSize : 99999999 });
 """.
   
 } where {
@@ -403,7 +403,7 @@ select $this {
       
     filter not exists {
       ?node
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom ?modelComponent.
     }
@@ -502,7 +502,7 @@ select $this {
   
   filter not exists {
   ?node 
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this, shp:SerializableIndividual.
   }
@@ -520,7 +520,7 @@ construct {
 
   # create the Mermaid diagram language for the individual to be serialized.
   ?node 
-         rdf:type mermaid:Code;
+         rdf:type mermaid:Fragment;
          mermaid:fragment ?mermaidLabel;
          prov:wasDerivedFrom $this, shp:SerializableIndividual.
   

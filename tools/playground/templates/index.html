@@ -438,7 +438,7 @@
                         <label for="visualizedObjectInput">Visualized object</label><br>
                         <select id="visualizedObjectInput" name="visualizedObject">
                             <option value="ontology">ontology</option>
-                            <option value="individual">graph</option>
+                            <option value="graph">graph</option>
                             <option value="concept">concept</option>
                             <!--
                             <option value="shape">Shape</option>
@@ -491,7 +491,7 @@
 <script>
     document.getElementById('visualizedObjectInput').addEventListener('change', function() {
         document.getElementById('graphField').style.display =
-            this.value === 'individual' ? 'block' : 'none';
+            this.value === 'graph' ? 'block' : 'none';
     });
     
     document.getElementById('notationTypeInput').addEventListener('change', function() {

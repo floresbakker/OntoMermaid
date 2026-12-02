@@ -208,8 +208,27 @@ def runOntoMermaid():
 
     mermaid_vocabulary = mermaid_vocabularies.get(visualizedObject)
     # Let us establish which ontology needs to be documented in ReSpec
+    print("Parsing the mermaid vocabulary...")
     try:
-       generationGraph.parse(data=ontology+ '\n\n' + mermaid_vocabulary , format="trig")
+       generationGraph.parse(data=mermaid_vocabulary , format="trig")
+    
+    except Exception as e:
+        error_message = str(e)
+        return render_template('index.html', 
+                               ontology=ontology, 
+                               conceptSchemes = conceptSchemes,
+                               concepts = concepts,
+                               classes = classes,
+                               objectProperties = objectProperties,
+                               datatypeProperties = datatypeProperties,
+                               rdfProperties = rdfProperties,
+                               nodeshapes = nodeshapes,
+                               namedIndividuals = namedIndividuals,
+                               status='Error: Unable to parse Mermaid - {}'.format(error_message))
+    
+    print("Parsing the ontology...")
+    try:
+       generationGraph.parse(data=ontology , format="trig")
        
     except Exception as e:
         error_message = str(e)
@@ -223,7 +242,7 @@ def runOntoMermaid():
                                rdfProperties = rdfProperties,
                                nodeshapes = nodeshapes,
                                namedIndividuals = namedIndividuals,
-                               status='Error: Unable to parse the ontology {}'.format(error_message))
+                               status='Error: Unable to parse the ontology - {}'.format(error_message))
 
     # Establishing ontology to be visualised
     ontologyQuery = generationGraph.query(ontology_query) 

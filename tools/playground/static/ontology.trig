@@ -1,44 +1,26 @@
-@prefix :   <https://example.org/status#> .
-@prefix ex: <https://example.org/status#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix vann:        <http://purl.org/vocab/vann/>.
-@prefix xsd:         <http://www.w3.org/2001/XMLSchema#>.
+prefix sh:          <http://www.w3.org/ns/shacl#>
+prefix ex:          <http://example.org/shape/>
+prefix xsd:         <http://www.w3.org/2001/XMLSchema#>
 
-:someOntology
-    a owl:Ontology ;
-    rdfs:label "Status ontology"@en ;
-    vann:preferredNamespacePrefix 'ex';
-    vann:preferredNamespaceUri 'https://example.org/status#'.
+ex: {
+ex:PersonShape
+    a sh:NodeShape;
+    sh:targetClass ex:Person;
+    sh:property ex:nameShape;
+    sh:property ex:ageShape.
 
-# Classes
+ex:nameShape
+    a sh:PropertyShape;
+    sh:path ex:name;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:datatype xsd:string.
 
-:Status
-    a owl:Class ;
-    rdfs:isDefinedBy :someOntology ;
-    skos:prefLabel "Status"@en .
+ex:ageShape
+    a sh:PropertyShape;
+    sh:path ex:age;
+    sh:minInclusive 0;
+    sh:maxInclusive 150;
+    sh:datatype xsd:integer.
 
-:link
-   a owl:ObjectProperty;
-   rdfs:isDefinedBy :someOntology ;
-   rdfs:domain :Status;
-   rdfs:range :Status.
-   
-# Individuals
-
-:inProgress
-    a :Status ;
-    rdfs:isDefinedBy :someOntology ;
-    skos:prefLabel "In progress"@en .
-
-:completed
-    a :Status ;
-    rdfs:isDefinedBy :someOntology ;
-    skos:prefLabel "Completed"@en .
-
-:pending
-    a :Status ;
-    rdfs:isDefinedBy :someOntology ;
-    skos:prefLabel "Pending"@en .
+}
