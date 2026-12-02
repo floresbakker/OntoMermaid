@@ -6,158 +6,349 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OntoMermaid</title>
     <style>
-        /* Style for the container holding form and output box */
-        .container {
-            display: flex;
-            margin-bottom: 20px; /* Adjust as needed */
+
+        :root {
+            --page: #f4f7f6;
+            --surface: #ffffff;
+            --surface-soft: #f7faf8;
+            --text: #20312b;
+            --muted: #718078;
+            --border: #dce6e0;
+            --accent: #237a57;
+            --accent-dark: #195d42;
+            --accent-soft: #e8f3ed;
+            --shadow: 0 8px 24px rgba(27, 55, 42, 0.06);
+            --radius: 16px;
         }
 
-    /* Style for status field */
-    .status {
-        text-align: right;
-        margin-top: 10px;
-        color: #4CAF50; /* Green color for status */
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    /* Style for form */
-    .form {
-        flex: 1;
-        margin-right: 10px; /* Adjust as needed */
-    }
+        body {
+            margin: 0;
+            padding: 24px 28px;
+            background: var(--page);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+        }
 
-    .output-box {
-      flex: 1;
-      border: 1px solid #ccc;
-      padding: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      resize: both;
-      min-height: 400px;     /* set a good initial height */
-      min-width: 400px;      /* prevent narrow squeeze */
-      position: relative;
-    }
+        h1 {
+            width: 100%;
+            margin: 0 auto 26px;
+            padding: 0 0 18px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            font-size: clamp(26px, 3vw, 34px);
+            font-weight: 700;
+            letter-spacing: -0.8px;
+        }
 
-    .output-container {
-      flex: 1;
-      display: flex;
-      overflow: hidden;
-    }
+        .status {
+            width: 100%;
+            margin: -12px auto 18px;
+            color: var(--accent);
+            text-align: right;
+            font-size: 14px;
+            font-weight: 600;
+        }
 
-    .output-container iframe {
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      min-height: 400px;     /* ensures iframe starts at a visible size */
-      border: none;
-      display: block;
-    }
+        .mermaidContainer {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 22px;
+            width: 100%;
+            margin: 0 auto;
+            align-items: stretch;
+            min-height: calc(100vh - 145px);
+        }
 
-    /* Style for download buttons */
-    .download-button {
-        width: 100%; /* Make buttons equally wide */
-        margin-bottom: 10px; /* Add margin between buttons */
-        background-color: #4CAF50; /* Green background */
-        color: white;
-        padding: 10px;
-        border: none;
-        cursor: pointer;
-        border-radius: 5px;
-        text-align: center;
-        text-decoration: none;
-        display: inline-block;
-        font-size: 16px;
-    }
+        .input-section,
+        .output-section {
+            min-width: 0;
+        }
 
-    .download-button:hover {
-        background-color: #45a049; /* Darker green when hovering */
-    }
-
-    /* Style for the input/output sections */
-    .input-section, .output-section {
-        flex: 1;
-    }
-
-    /* Adjust spacing between sections */
-    .container > div {
-        margin-right: 10px;
-    }
-
-    /* Style for the bold text */
-    .section-title {
-        font-weight: bold;
-        margin-bottom: 5px;
-        color: #4CAF50; /* Green color for titles */
-    }
-
-    /* Style for the h1 */
-    h1 {
-        font-family: 'Arial', sans-serif;
-        color: #4CAF50; /* Green color for titles */
-        border-bottom: 2px solid #4CAF50; /* Green border under title */
-        padding-bottom: 10px;
-        margin-bottom: 20px;
-    }
-
-    /* Style for textareas */
-    textarea {
-        width: calc(100% - 20px); /* Adjust textarea width */
-        padding: 10px;
-        border-radius: 5px;
-        border: 1px solid #ccc;
-        box-sizing: border-box;
-        margin-bottom: 10px;
-    }
-
-    /* Style for submit button */
-    button[type="submit"] {
-        background-color: #4CAF50; /* Green background */
-        color: white;
-        padding: 10px 20px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        font-size: 16px;
-    }
-
-    button[type="submit"]:hover {
-        background-color: #45a049; /* Darker green when hovering */
-    }
-
-    /* Two-column layout for upper table body */
-    .upper-table {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        margin-bottom: 20px; /* Adjust as needed */
-    }
-
-    /* Two-column layout for lower table body */
-    .lower-table {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-    }
-
-    /* Column styling */
-    .column {
-        flex-basis: calc(50% - 10px); /* Adjust column width */
-    }
-
-    /* Media query for responsiveness */
-    @media (max-width: 768px) {
-        .container {
+        .input-section,
+        .output-section {
+            display: flex;
             flex-direction: column;
         }
+
+        .input-section .form,
+        .output-section .output-box {
+            flex: 1;
+        }
+
+
+        .form,
+        .output-box {
+            min-width: 0;
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            margin: 0 0 18px;
+            color: var(--text);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
         .upper-table,
         .lower-table {
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
         }
+
         .column {
-            flex-basis: 100%;
+            min-width: 0;
+            flex-basis: auto;
         }
-}
-</style>
+
+        .column > div:first-child {
+            min-height: 24px;
+        }
+
+        .column table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .column table tr {
+            border-bottom: 1px solid #edf1ee;
+        }
+
+        .column table tr:last-child {
+            border-bottom: 0;
+        }
+
+        .column table td {
+            padding: 7px 4px;
+            vertical-align: middle;
+        }
+
+        .column table td:last-child {
+            width: 34px;
+            text-align: right;
+        }
+
+        label,
+        .column i {
+            color: #43544b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        textarea,
+        select {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            margin: 6px 0 14px;
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            background: #fff;
+            color: var(--text);
+            font: inherit;
+            font-size: 13px;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        textarea {
+            min-height: 42px;
+            resize: vertical;
+        }
+
+        #ontologyInput {
+            min-height: 230px;
+            font-family: Consolas, Monaco, monospace;
+            line-height: 1.55;
+        }
+
+        textarea:focus,
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(35, 122, 87, 0.12);
+        }
+
+        button[type="submit"],
+        .download-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--accent);
+            color: #fff;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.18s ease;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            margin-top: 2px;
+        }
+
+        button[type="submit"]:hover,
+        .download-button:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px);
+        }
+
+        .output-box {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 190px);
+            overflow: auto;
+            resize: vertical;
+        }
+
+        .output-container {
+            display: flex;
+            flex: 1;
+            min-height: calc(100vh - 270px);
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface-soft);
+        }
+
+        .output-container iframe {
+            display: block;
+            flex: 1;
+            width: 100%;
+            min-height: calc(100vh - 270px);
+            border: 0;
+        }
+
+        .mermaid {
+            display: flex;
+            flex: 1;
+            min-height: calc(100vh - 270px);
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            background: var(--surface-soft);
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .output-section > div:last-child {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .output-section > div:last-child a {
+            display: block;
+            min-width: 0;
+            text-decoration: none;
+        }
+
+        .download-button {
+            width: 100%;
+            margin: 0;
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+        }
+
+        .download-button:hover {
+            background: #d8ebdf;
+            color: var(--accent-dark);
+        }
+
+        @media (max-width: 980px) {
+            .mermaidContainer {
+                min-height: 0;
+            }
+
+            .input-section .form,
+            .output-section .output-box {
+                flex: initial;
+            }
+
+            body {
+                padding: 24px;
+            }
+
+            .mermaidContainer {
+                grid-template-columns: 1fr;
+            }
+
+            .output-box {
+                min-height: 460px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+
+            h1 {
+                margin-bottom: 20px;
+            }
+
+            .form,
+            .output-box {
+                padding: 18px;
+                border-radius: 13px;
+            }
+
+            .upper-table,
+            .lower-table {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .column > div:first-child {
+                min-height: 0;
+            }
+
+            .output-section > div:last-child {
+                grid-template-columns: 1fr;
+            }
+
+            .output-box {
+                min-height: 400px;
+                resize: vertical;
+            }
+
+            .output-container,
+            .output-container iframe,
+            .mermaid {
+                min-height: 320px;
+            }
+        }
+
+    </style>
 
 </head>
 <body>
