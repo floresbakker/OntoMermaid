@@ -2,7 +2,7 @@
 
 A family of RDF-based vocabularies to express OWL ontologies, SKOS concepts, and graphs of RDF triples into Mermaid diagram language. Simply input your OWL ontology, SKOS concepts and graphs and let the SHACL-based OntoMermaid generate a HTML document with a visual depiction of your input.
 
-![overview](/Overview.JPG)
+![overview](/Overview.jpg)
 
 # Status
 
