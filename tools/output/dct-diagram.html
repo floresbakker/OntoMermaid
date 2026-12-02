@@ -9,104 +9,104 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://purl.org/dc/terms/MethodOfAccrual((dct:MethodOfAccrual))
-http://purl.org/dc/terms/Standard((dct:Standard))
-http://purl.org/dc/terms/BibliographicResource((dct:BibliographicResource))
-http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
-http://purl.org/dc/terms/RightsStatement((dct:RightsStatement))
-http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
-http://purl.org/dc/terms/ProvenanceStatement((dct:ProvenanceStatement))
-http://purl.org/dc/terms/Policy((dct:Policy))
-http://purl.org/dc/terms/PhysicalResource((dct:PhysicalResource))
-http://purl.org/dc/terms/LinguisticSystem((dct:LinguisticSystem))
-http://purl.org/dc/terms/Frequency((dct:Frequency))
-http://purl.org/dc/terms/MethodOfInstruction((dct:MethodOfInstruction))
-http://purl.org/dc/terms/Agent((dct:Agent))
-http://purl.org/dc/terms/Location((dct:Location)) -- subClassOf --&gt; http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/MethodOfInstruction(("Method of Instruction"))
+http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
+http://purl.org/dc/terms/LinguisticSystem(("Linguistic System"))
+http://purl.org/dc/terms/MediaTypeOrExtent(("Media Type or Extent"))
+http://purl.org/dc/terms/ProvenanceStatement(("Provenance Statement"))
+http://purl.org/dc/terms/Policy(("Policy"))
+http://purl.org/dc/terms/MethodOfAccrual(("Method of Accrual"))
+http://purl.org/dc/terms/PhysicalResource(("Physical Resource"))
+http://purl.org/dc/terms/RightsStatement(("Rights Statement"))
+http://purl.org/dc/terms/Agent(("Agent"))
+http://purl.org/dc/terms/Frequency(("Frequency"))
+http://purl.org/dc/terms/BibliographicResource(("Bibliographic Resource"))
+http://purl.org/dc/terms/Standard(("Standard"))
+http://purl.org/dc/terms/SizeOrDuration(("Size or Duration")) -- subClassOf --&gt; http://purl.org/dc/terms/MediaTypeOrExtent(("Media Type or Extent"))
 
-http://purl.org/dc/terms/PeriodOfTime((dct:PeriodOfTime)) -- subClassOf --&gt; http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/MediaType(("Media Type")) -- subClassOf --&gt; http://purl.org/dc/terms/MediaTypeOrExtent(("Media Type or Extent"))
 
-http://purl.org/dc/terms/SizeOrDuration((dct:SizeOrDuration)) -- subClassOf --&gt; http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
+http://purl.org/dc/terms/Jurisdiction(("Jurisdiction")) -- subClassOf --&gt; http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
 
-http://purl.org/dc/terms/AgentClass((dct:AgentClass)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+http://purl.org/dc/terms/PhysicalMedium(("Physical Medium")) -- subClassOf --&gt; http://purl.org/dc/terms/MediaType(("Media Type"))
 
-http://purl.org/dc/terms/LicenseDocument((dct:LicenseDocument)) -- subClassOf --&gt; http://purl.org/dc/terms/RightsStatement((dct:RightsStatement))
+http://purl.org/dc/terms/PeriodOfTime(("Period of Time")) -- subClassOf --&gt; http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
 
-http://purl.org/dc/terms/FileFormat((dct:FileFormat)) -- subClassOf --&gt; http://purl.org/dc/terms/MediaType((dct:MediaType))
+http://purl.org/dc/terms/AgentClass(("Agent Class")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Class(("Class"))
 
-http://purl.org/dc/terms/MediaType((dct:MediaType)) -- subClassOf --&gt; http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
+http://purl.org/dc/terms/LicenseDocument(("License Document")) -- subClassOf --&gt; http://purl.org/dc/terms/RightsStatement(("Rights Statement"))
 
-http://purl.org/dc/terms/PhysicalMedium((dct:PhysicalMedium)) -- subClassOf --&gt; http://purl.org/dc/terms/MediaType((dct:MediaType))
+http://purl.org/dc/terms/Location(("Location")) -- subClassOf --&gt; http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
 
-http://purl.org/dc/terms/Jurisdiction((dct:Jurisdiction)) -- subClassOf --&gt; http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/FileFormat(("File Format")) -- subClassOf --&gt; http://purl.org/dc/terms/MediaType(("Media Type"))
 
-http://purl.org/dc/terms/issueddomain(( )) -- dct:issued --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/formatdomain(( )) -- dct:format --&gt; http://purl.org/dc/terms/formatrange(( ))
-http://purl.org/dc/terms/isReplacedBydomain(( )) -- dct:isReplacedBy --&gt; http://purl.org/dc/terms/isReplacedByrange(( ))
-http://purl.org/dc/terms/tableOfContentsdomain(( )) -- dct:tableOfContents --&gt; http://purl.org/dc/terms/tableOfContentsrange(( ))
-http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualPeriodicity --&gt; http://purl.org/dc/terms/accrualPeriodicityrange(( ))
-http://purl.org/dc/terms/educationLeveldomain(( )) -- dct:educationLevel --&gt; http://purl.org/dc/terms/educationLevelrange(( ))
-http://purl.org/dc/terms/typedomain(( )) -- dct:type --&gt; http://purl.org/dc/terms/typerange(( ))
-http://purl.org/dc/terms/dateAccepteddomain(( )) -- dct:dateAccepted --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualMethod --&gt; http://purl.org/dc/terms/accrualMethodrange(( ))
-http://purl.org/dc/terms/isFormatOfdomain(( )) -- dct:isFormatOf --&gt; http://purl.org/dc/terms/isFormatOfrange(( ))
-http://purl.org/dc/terms/mediatordomain(( )) -- dct:mediator --&gt; http://purl.org/dc/terms/mediatorrange(( ))
-http://purl.org/dc/terms/mediumdomain(( )) -- dct:medium --&gt; http://purl.org/dc/terms/mediumrange(( ))
-http://purl.org/dc/terms/alternativedomain(( )) -- dct:alternative --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/titledomain(( )) -- dct:title --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/dateCopyrighteddomain(( )) -- dct:dateCopyrighted --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/referencesdomain(( )) -- dct:references --&gt; http://purl.org/dc/terms/referencesrange(( ))
-http://purl.org/dc/terms/hasVersiondomain(( )) -- dct:hasVersion --&gt; http://purl.org/dc/terms/hasVersionrange(( ))
-http://purl.org/dc/terms/identifierdomain(( )) -- dct:identifier --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/accessRightsdomain(( )) -- dct:accessRights --&gt; http://purl.org/dc/terms/accessRightsrange(( ))
-http://purl.org/dc/terms/hasFormatdomain(( )) -- dct:hasFormat --&gt; http://purl.org/dc/terms/hasFormatrange(( ))
-http://purl.org/dc/terms/subjectdomain(( )) -- dct:subject --&gt; http://purl.org/dc/terms/subjectrange(( ))
-http://purl.org/dc/terms/descriptiondomain(( )) -- dct:description --&gt; http://purl.org/dc/terms/descriptionrange(( ))
-http://purl.org/dc/terms/validdomain(( )) -- dct:valid --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/modifieddomain(( )) -- dct:modified --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/rightsdomain(( )) -- dct:rights --&gt; http://purl.org/dc/terms/rightsrange(( ))
-http://purl.org/dc/terms/relationdomain(( )) -- dct:relation --&gt; http://purl.org/dc/terms/relationrange(( ))
-http://purl.org/dc/terms/replacesdomain(( )) -- dct:replaces --&gt; http://purl.org/dc/terms/replacesrange(( ))
-http://purl.org/dc/terms/languagedomain(( )) -- dct:language --&gt; http://purl.org/dc/terms/languagerange(( ))
-http://purl.org/dc/terms/availabledomain(( )) -- dct:available --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/instructionalMethoddomain(( )) -- dct:instructionalMethod --&gt; http://purl.org/dc/terms/instructionalMethodrange(( ))
-http://purl.org/dc/terms/audiencedomain(( )) -- dct:audience --&gt; http://purl.org/dc/terms/audiencerange(( ))
-http://purl.org/dc/terms/conformsTodomain(( )) -- dct:conformsTo --&gt; http://purl.org/dc/terms/conformsTorange(( ))
-http://purl.org/dc/terms/publisherdomain(( )) -- dct:publisher --&gt; http://purl.org/dc/terms/publisherrange(( ))
-http://purl.org/dc/terms/extentdomain(( )) -- dct:extent --&gt; http://purl.org/dc/terms/extentrange(( ))
-http://purl.org/dc/terms/provenancedomain(( )) -- dct:provenance --&gt; http://purl.org/dc/terms/provenancerange(( ))
-http://purl.org/dc/terms/contributordomain(( )) -- dct:contributor --&gt; http://purl.org/dc/terms/contributorrange(( ))
-http://purl.org/dc/terms/creatordomain(( )) -- dct:creator --&gt; http://purl.org/dc/terms/creatorrange(( ))
-http://purl.org/dc/terms/dateSubmitteddomain(( )) -- dct:dateSubmitted --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/spatialdomain(( )) -- dct:spatial --&gt; http://purl.org/dc/terms/spatialrange(( ))
-http://purl.org/dc/terms/licensedomain(( )) -- dct:license --&gt; http://purl.org/dc/terms/licenserange(( ))
-http://purl.org/dc/terms/temporaldomain(( )) -- dct:temporal --&gt; http://purl.org/dc/terms/temporalrange(( ))
-http://purl.org/dc/terms/datedomain(( )) -- dct:date --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/isVersionOfdomain(( )) -- dct:isVersionOf --&gt; http://purl.org/dc/terms/isVersionOfrange(( ))
-http://purl.org/dc/terms/isReferencedBydomain(( )) -- dct:isReferencedBy --&gt; http://purl.org/dc/terms/isReferencedByrange(( ))
-http://purl.org/dc/terms/hasPartdomain(( )) -- dct:hasPart --&gt; http://purl.org/dc/terms/hasPartrange(( ))
-http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualPolicy --&gt; http://purl.org/dc/terms/accrualPolicyrange(( ))
-http://purl.org/dc/terms/createddomain(( )) -- dct:created --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/isPartOfdomain(( )) -- dct:isPartOf --&gt; http://purl.org/dc/terms/isPartOfrange(( ))
-http://purl.org/dc/terms/rightsHolderdomain(( )) -- dct:rightsHolder --&gt; http://purl.org/dc/terms/rightsHolderrange(( ))
-http://purl.org/dc/terms/coveragedomain(( )) -- dct:coverage --&gt; http://purl.org/dc/terms/coveragerange(( ))
-http://purl.org/dc/terms/requiresdomain(( )) -- dct:requires --&gt; http://purl.org/dc/terms/requiresrange(( ))
-http://purl.org/dc/terms/sourcedomain(( )) -- dct:source --&gt; http://purl.org/dc/terms/sourcerange(( ))
-http://purl.org/dc/terms/abstractdomain(( )) -- dct:abstract --&gt; http://purl.org/dc/terms/abstractrange(( ))
-http://purl.org/dc/terms/bibliographicCitationdomain(( )) -- dct:bibliographicCitation --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/isRequiredBydomain(( )) -- dct:isRequiredBy --&gt; http://purl.org/dc/terms/isRequiredByrange(( ))
-http://purl.org/dc/terms/RFC1766[dct:RFC1766]:::Datatype
-http://purl.org/dc/terms/W3CDTF[dct:W3CDTF]:::Datatype
-http://purl.org/dc/terms/ISO3166[dct:ISO3166]:::Datatype
-http://purl.org/dc/terms/Point[dct:Point]:::Datatype
-http://purl.org/dc/terms/RFC3066[dct:RFC3066]:::Datatype
-http://purl.org/dc/terms/Period[dct:Period]:::Datatype
-http://purl.org/dc/terms/ISO639-2[dct:ISO639-2]:::Datatype
-http://purl.org/dc/terms/RFC4646[dct:RFC4646]:::Datatype
-http://purl.org/dc/terms/URI[dct:URI]:::Datatype
-http://purl.org/dc/terms/ISO639-3[dct:ISO639-3]:::Datatype
-http://purl.org/dc/terms/RFC5646[dct:RFC5646]:::Datatype
-http://purl.org/dc/terms/Box[dct:Box]:::Datatype</pre><script type=module>
+http://purl.org/dc/terms/isRequiredBydomain(( )) -- "Is Required By" --&gt; http://purl.org/dc/terms/isRequiredByrange(( ))
+http://purl.org/dc/terms/dateSubmitteddomain(( )) -- "Date Submitted" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/hasVersiondomain(( )) -- "Has Version" --&gt; http://purl.org/dc/terms/hasVersionrange(( ))
+http://purl.org/dc/terms/spatialdomain(( )) -- "Spatial Coverage" --&gt; http://purl.org/dc/terms/spatialrange(( ))
+http://purl.org/dc/terms/mediatordomain(( )) -- "Mediator" --&gt; http://purl.org/dc/terms/mediatorrange(( ))
+http://purl.org/dc/terms/alternativedomain(( )) -- "Alternative Title" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/createddomain(( )) -- "Date Created" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/availabledomain(( )) -- "Date Available" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/mediumdomain(( )) -- "Medium" --&gt; http://purl.org/dc/terms/mediumrange(( ))
+http://purl.org/dc/terms/isFormatOfdomain(( )) -- "Is Format Of" --&gt; http://purl.org/dc/terms/isFormatOfrange(( ))
+http://purl.org/dc/terms/formatdomain(( )) -- "Format" --&gt; http://purl.org/dc/terms/formatrange(( ))
+http://purl.org/dc/terms/languagedomain(( )) -- "Language" --&gt; http://purl.org/dc/terms/languagerange(( ))
+http://purl.org/dc/terms/datedomain(( )) -- "Date" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/hasFormatdomain(( )) -- "Has Format" --&gt; http://purl.org/dc/terms/hasFormatrange(( ))
+http://purl.org/dc/terms/descriptiondomain(( )) -- "Description" --&gt; http://purl.org/dc/terms/descriptionrange(( ))
+http://purl.org/dc/terms/abstractdomain(( )) -- "Abstract" --&gt; http://purl.org/dc/terms/abstractrange(( ))
+http://purl.org/dc/terms/creatordomain(( )) -- "Creator" --&gt; http://purl.org/dc/terms/creatorrange(( ))
+http://purl.org/dc/terms/isPartOfdomain(( )) -- "Is Part Of" --&gt; http://purl.org/dc/terms/isPartOfrange(( ))
+http://purl.org/dc/terms/contributordomain(( )) -- "Contributor" --&gt; http://purl.org/dc/terms/contributorrange(( ))
+http://purl.org/dc/terms/titledomain(( )) -- "Title" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/isReplacedBydomain(( )) -- "Is Replaced By" --&gt; http://purl.org/dc/terms/isReplacedByrange(( ))
+http://purl.org/dc/terms/issueddomain(( )) -- "Date Issued" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/dcmitype/Collection(("Collection")) -- "Accrual Periodicity" --&gt; http://purl.org/dc/terms/accrualPeriodicityrange(( ))
+http://purl.org/dc/terms/educationLeveldomain(( )) -- "Audience Education Level" --&gt; http://purl.org/dc/terms/educationLevelrange(( ))
+http://purl.org/dc/terms/instructionalMethoddomain(( )) -- "Instructional Method" --&gt; http://purl.org/dc/terms/instructionalMethodrange(( ))
+http://purl.org/dc/terms/conformsTodomain(( )) -- "Conforms To" --&gt; http://purl.org/dc/terms/conformsTorange(( ))
+http://purl.org/dc/terms/validdomain(( )) -- "Date Valid" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/provenancedomain(( )) -- "Provenance" --&gt; http://purl.org/dc/terms/provenancerange(( ))
+http://purl.org/dc/terms/extentdomain(( )) -- "Extent" --&gt; http://purl.org/dc/terms/extentrange(( ))
+http://purl.org/dc/terms/relationdomain(( )) -- "Relation" --&gt; http://purl.org/dc/terms/relationrange(( ))
+http://purl.org/dc/terms/publisherdomain(( )) -- "Publisher" --&gt; http://purl.org/dc/terms/publisherrange(( ))
+http://purl.org/dc/terms/rightsdomain(( )) -- "Rights" --&gt; http://purl.org/dc/terms/rightsrange(( ))
+http://purl.org/dc/terms/replacesdomain(( )) -- "Replaces" --&gt; http://purl.org/dc/terms/replacesrange(( ))
+http://purl.org/dc/terms/rightsHolderdomain(( )) -- "Rights Holder" --&gt; http://purl.org/dc/terms/rightsHolderrange(( ))
+http://purl.org/dc/terms/bibliographicCitationdomain(( )) -- "Bibliographic Citation" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/temporaldomain(( )) -- "Temporal Coverage" --&gt; http://purl.org/dc/terms/temporalrange(( ))
+http://purl.org/dc/terms/audiencedomain(( )) -- "Audience" --&gt; http://purl.org/dc/terms/audiencerange(( ))
+http://purl.org/dc/dcmitype/Collection(("Collection")) -- "Accrual Policy" --&gt; http://purl.org/dc/terms/accrualPolicyrange(( ))
+http://purl.org/dc/terms/licensedomain(( )) -- "License" --&gt; http://purl.org/dc/terms/licenserange(( ))
+http://purl.org/dc/terms/dateCopyrighteddomain(( )) -- "Date Copyrighted" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/sourcedomain(( )) -- "Source" --&gt; http://purl.org/dc/terms/sourcerange(( ))
+http://purl.org/dc/terms/referencesdomain(( )) -- "References" --&gt; http://purl.org/dc/terms/referencesrange(( ))
+http://purl.org/dc/terms/coveragedomain(( )) -- "Coverage" --&gt; http://purl.org/dc/terms/coveragerange(( ))
+http://purl.org/dc/terms/typedomain(( )) -- "Type" --&gt; http://purl.org/dc/terms/typerange(( ))
+http://purl.org/dc/terms/subjectdomain(( )) -- "Subject" --&gt; http://purl.org/dc/terms/subjectrange(( ))
+http://purl.org/dc/terms/accessRightsdomain(( )) -- "Access Rights" --&gt; http://purl.org/dc/terms/accessRightsrange(( ))
+http://purl.org/dc/terms/isVersionOfdomain(( )) -- "Is Version Of" --&gt; http://purl.org/dc/terms/isVersionOfrange(( ))
+http://purl.org/dc/terms/hasPartdomain(( )) -- "Has Part" --&gt; http://purl.org/dc/terms/hasPartrange(( ))
+http://purl.org/dc/terms/identifierdomain(( )) -- "Identifier" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/modifieddomain(( )) -- "Date Modified" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/requiresdomain(( )) -- "Requires" --&gt; http://purl.org/dc/terms/requiresrange(( ))
+http://purl.org/dc/terms/tableOfContentsdomain(( )) -- "Table Of Contents" --&gt; http://purl.org/dc/terms/tableOfContentsrange(( ))
+http://purl.org/dc/terms/dateAccepteddomain(( )) -- "Date Accepted" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/isReferencedBydomain(( )) -- "Is Referenced By" --&gt; http://purl.org/dc/terms/isReferencedByrange(( ))
+http://purl.org/dc/dcmitype/Collection(("Collection")) -- "Accrual Method" --&gt; http://purl.org/dc/terms/accrualMethodrange(( ))
+http://purl.org/dc/terms/ISO639-2["ISO 639-2"]:::Datatype
+http://purl.org/dc/terms/RFC3066["RFC 3066"]:::Datatype
+http://purl.org/dc/terms/URI["URI"]:::Datatype
+http://purl.org/dc/terms/RFC1766["RFC 1766"]:::Datatype
+http://purl.org/dc/terms/ISO3166["ISO 3166"]:::Datatype
+http://purl.org/dc/terms/Point["DCMI Point"]:::Datatype
+http://purl.org/dc/terms/RFC5646["RFC 5646"]:::Datatype
+http://purl.org/dc/terms/W3CDTF["W3C-DTF"]:::Datatype
+http://purl.org/dc/terms/RFC4646["RFC 4646"]:::Datatype
+http://purl.org/dc/terms/Box["DCMI Box"]:::Datatype
+http://purl.org/dc/terms/ISO639-3["ISO 639-3"]:::Datatype
+http://purl.org/dc/terms/Period["DCMI Period"]:::Datatype</pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
 </script></div></body></html>

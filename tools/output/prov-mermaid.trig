@@ -115,11 +115,11 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:subPropertyOf rdfs:seeAlso .
 
-    doc1:6e47f60c-d7e6-466c-9670-7e3abf393212 a html:Document ;
-        dcterms:isVersionOf doc1:91043f46-a2bc-454f-8952-982e731bdb8f ;
-        rdf:_1 doc1:5a465e0f-0c68-4721-9786-024899367531 ;
-        rdf:_2 doc1:bd3c10b7-cbd6-47cc-b774-199ebb40e76e ;
-        prov:wasDerivedFrom doc1:91043f46-a2bc-454f-8952-982e731bdb8f,
+    doc1:987ea4a7-d317-4957-bbaf-c65db95794be a html:Document ;
+        dcterms:isVersionOf doc1:686c6cec-7775-4b85-a03e-645cc74f50eb ;
+        rdf:_1 doc1:661c0e20-3e88-4ba0-a5a7-4a6b1337e700 ;
+        rdf:_2 doc1:0935d939-cfe0-4916-8d41-20d0d1515d22 ;
+        prov:wasDerivedFrom doc1:686c6cec-7775-4b85-a03e-645cc74f50eb,
             mermaid: .
 
     prov: a owl:Ontology .
@@ -247,7 +247,17 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         prov:editorialNote "The editor's definition comes from http://www.w3.org/TR/rdf-primer/#rdfvalue",
             "This property serves the same purpose as rdf:value, but has been reintroduced to avoid some of the definitional ambiguity in the RDF specification (specifically, 'may be used in describing structured values')."@en .
 
-    doc1:4760294241279501714 a mermaid:Generation ;
+    doc1:070bdcb7-de01-4d96-904d-330fd7f83929 a html:Text ;
+        html:fragment """
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+""" .
+
+    doc1:0935d939-cfe0-4916-8d41-20d0d1515d22 a html:Html ;
+        rdf:_1 doc1:560ff64a-d366-4f9b-9e33-7b74aa2b7449 ;
+        rdf:_2 doc1:5c1109ad-6024-4652-81ea-e3c751c03c36 .
+
+    doc1:1998951719388610511 a mermaid:Generation ;
         mermaid:documentNamespace "https://example.org/mermaid/id/" ;
         mermaid:include "class",
             "concept",
@@ -261,16 +271,29 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
             "rdf property",
             "subproperty" ;
         mermaid:language "en" ;
-        mermaid:notationType "prefixed IRI" .
+        mermaid:notationType "label" .
 
-    doc1:4bf93b42-697a-4226-8160-7e060f9bb95c a html:Div ;
-        rdf:_1 doc1:b8545396-451a-4353-8dd4-d294a5f5c6fe ;
-        rdf:_2 doc1:da4eaef5-37d4-405e-8139-64e5c8d815cb .
+    doc1:560ff64a-d366-4f9b-9e33-7b74aa2b7449 a html:Head .
 
-    doc1:5a465e0f-0c68-4721-9786-024899367531 a html:DocumentType ;
+    doc1:5c1109ad-6024-4652-81ea-e3c751c03c36 a html:Body ;
+        rdf:_1 doc1:bf0c3fb4-e91d-44c7-8092-a196885a6af0 .
+
+    doc1:661c0e20-3e88-4ba0-a5a7-4a6b1337e700 a html:DocumentType ;
         html:documentTypeName "html" .
 
-    doc1:7a8021bd-5357-4024-9915-6d2e2011d759 a html:Text ;
+    doc1:900a19c5-3d51-45ba-a477-56fd48c208c7 a html:Script ;
+        rdf:_1 doc1:070bdcb7-de01-4d96-904d-330fd7f83929 ;
+        html:type "module" .
+
+    doc1:9dcd8629-d3e8-430c-b748-395d515d2c0b a html:Pre ;
+        rdf:_1 doc1:cb6026b7-bf62-4de5-848c-81bf88054545 ;
+        html:class "mermaid" .
+
+    doc1:bf0c3fb4-e91d-44c7-8092-a196885a6af0 a html:Div ;
+        rdf:_1 doc1:9dcd8629-d3e8-430c-b748-395d515d2c0b ;
+        rdf:_2 doc1:900a19c5-3d51-45ba-a477-56fd48c208c7 .
+
+    doc1:cb6026b7-bf62-4de5-848c-81bf88054545 a html:Text ;
         html:fragment """
 %%{
                   init: {
@@ -283,767 +306,744 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Location((prov:Location))
-http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
-http://www.w3.org/ns/prov#Influence((prov:Influence))
-http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://www.w3.org/ns/prov#Role((prov:Role))
-http://www.w3.org/ns/prov#Agent((prov:Agent))
-subgraph n3211196d735a422e884c824934e7ef47b1 [Restriction ≤ N R]
-n3211196d735a422e884c824934e7ef47b1thing((thing)) --> n3211196d735a422e884c824934e7ef47b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
+http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
+http://www.w3.org/ns/prov#Location(("Location"))
+http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Role(("Role"))
+http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Influence(("Influence"))
+subgraph n5f7b01140a53445d8919292c866de2f7b1 [Restriction ≤ N R]
+n5f7b01140a53445d8919292c866de2f7b1thing((thing)) --> n5f7b01140a53445d8919292c866de2f7b1http://www.w3.org/ns/prov#hadActivity["hadActivity"]
 
-n3211196d735a422e884c824934e7ef47b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
+n5f7b01140a53445d8919292c866de2f7b1http://www.w3.org/ns/prov#hadActivity["hadActivity"]
  -- max --> 0
 end
 
-http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Organization(("Organization")) -- subClassOf --> http://www.w3.org/ns/prov#Agent(("Agent"))
 
-http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence")) -- subClassOf --> http://www.w3.org/ns/prov#Influence(("Influence"))
 
-http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+http://www.w3.org/ns/prov#Invalidation(("Invalidation")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#EmptyCollection((prov:EmptyCollection)) -- subClassOf --> http://www.w3.org/ns/prov#Collection((prov:Collection))
+http://www.w3.org/ns/prov#Invalidation(("Invalidation")) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
 
-http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+http://www.w3.org/ns/prov#Person(("Person")) -- subClassOf --> http://www.w3.org/ns/prov#Agent(("Agent"))
 
-http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+http://www.w3.org/ns/prov#Attribution(("Attribution")) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
 
-http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#SoftwareAgent(("SoftwareAgent")) -- subClassOf --> http://www.w3.org/ns/prov#Agent(("Agent"))
 
-http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+http://www.w3.org/ns/prov#Usage(("Usage")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --> n3211196d735a422e884c824934e7ef47b1((Anonymous class))
+http://www.w3.org/ns/prov#Usage(("Usage")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#EmptyCollection(("EmptyCollection")) -- subClassOf --> http://www.w3.org/ns/prov#Collection(("Collection"))
 
-http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Collection(("Collection")) -- subClassOf --> http://www.w3.org/ns/prov#Entity(("Entity"))
 
-http://www.w3.org/ns/prov#Quotation((prov:Quotation)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+http://www.w3.org/ns/prov#Derivation(("Derivation")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#Attribution((prov:Attribution)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+http://www.w3.org/ns/prov#Start(("Start")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#Start(("Start")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Quotation(("Quotation")) -- subClassOf --> http://www.w3.org/ns/prov#Derivation(("Derivation"))
 
-http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#Generation(("Generation")) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
 
-http://www.w3.org/ns/prov#Person((prov:Person)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
+http://www.w3.org/ns/prov#Generation(("Generation")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Communication((prov:Communication)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+http://www.w3.org/ns/prov#Communication(("Communication")) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
 
-http://www.w3.org/ns/prov#Plan((prov:Plan)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+http://www.w3.org/ns/prov#End(("End")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+http://www.w3.org/ns/prov#End(("End")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Organization((prov:Organization)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
+http://www.w3.org/ns/prov#Bundle(("Bundle")) -- subClassOf --> http://www.w3.org/ns/prov#Entity(("Entity"))
 
-http://www.w3.org/ns/prov#PrimarySource((prov:PrimarySource)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence")) -- subClassOf --> http://www.w3.org/ns/prov#Influence(("Influence"))
 
-http://www.w3.org/ns/prov#SoftwareAgent((prov:SoftwareAgent)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
+http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence")) -- subClassOf --> http://www.w3.org/ns/prov#Influence(("Influence"))
 
-http://www.w3.org/ns/prov#Bundle((prov:Bundle)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence")) -- subClassOf --> n5f7b01140a53445d8919292c866de2f7b1((Anonymous class))
 
-http://www.w3.org/ns/prov#Revision((prov:Revision)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+http://www.w3.org/ns/prov#Delegation(("Delegation")) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
 
-http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+http://www.w3.org/ns/prov#PrimarySource(("PrimarySource")) -- subClassOf --> http://www.w3.org/ns/prov#Derivation(("Derivation"))
 
-http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Revision(("Revision")) -- subClassOf --> http://www.w3.org/ns/prov#Derivation(("Derivation"))
 
-http://www.w3.org/ns/prov#Collection((prov:Collection)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+http://www.w3.org/ns/prov#Plan(("Plan")) -- subClassOf --> http://www.w3.org/ns/prov#Entity(("Entity"))
 
-http://www.w3.org/ns/prov#Association((prov:Association)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+http://www.w3.org/ns/prov#Association(("Association")) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
 
-subgraph n3211196d735a422e884c824934e7ef47b16[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b16http://www.w3.org/ns/prov#Association((prov:Association)) -- or --- n3211196d735a422e884c824934e7ef47b16http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+subgraph n5f7b01140a53445d8919292c866de2f7b39[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Entity(("Entity"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b19[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Entity((prov:Entity))
+subgraph n5f7b01140a53445d8919292c866de2f7b16[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b16http://www.w3.org/ns/prov#Association(("Association")) -- or --- n5f7b01140a53445d8919292c866de2f7b16http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b35[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Entity((prov:Entity))
+subgraph n5f7b01140a53445d8919292c866de2f7b35[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Entity(("Entity"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b9[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#End((prov:End)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Start((prov:Start))
+subgraph n5f7b01140a53445d8919292c866de2f7b19[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Entity(("Entity"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b39[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Entity((prov:Entity))
+subgraph n5f7b01140a53445d8919292c866de2f7b4[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Entity(("Entity")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b4[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Entity((prov:Entity)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+subgraph n5f7b01140a53445d8919292c866de2f7b9[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Delegation(("Delegation")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Derivation(("Derivation")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#End(("End")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Start(("Start"))
 end
 
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasRevisionOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-n3211196d735a422e884c824934e7ef47b9((n3211196d735a422e884c824934e7ef47b9)) -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:specializationOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasStartedBy --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence)) -- prov:entity --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasGeneratedBy --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- prov:activity --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedEnd --> http://www.w3.org/ns/prov#End((prov:End))
-http://www.w3.org/ns/prov#Association((prov:Association)) -- prov:hadPlan --> http://www.w3.org/ns/prov#Plan((prov:Plan))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:alternateOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:generated --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-n3211196d735a422e884c824934e7ef47b19((n3211196d735a422e884c824934e7ef47b19)) -- prov:qualifiedInfluence --> http://www.w3.org/ns/prov#Influence((prov:Influence))
-http://www.w3.org/ns/prov#Collection((prov:Collection)) -- prov:hadMember --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedUsage --> http://www.w3.org/ns/prov#Usage((prov:Usage))
-http://www.w3.org/ns/prov#Agent((prov:Agent)) -- prov:qualifiedDelegation --> http://www.w3.org/ns/prov#Delegation((prov:Delegation))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedStart --> http://www.w3.org/ns/prov#Start((prov:Start))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:invalidated --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:influencer --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedCommunication --> http://www.w3.org/ns/prov#Communication((prov:Communication))
-http://www.w3.org/ns/prov#influenceddomain(( )) -- prov:influenced --> http://www.w3.org/ns/prov#influencedrange(( ))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasEndedBy --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedPrimarySource --> http://www.w3.org/ns/prov#PrimarySource((prov:PrimarySource))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasAttributedTo --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasInformedBy --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-n3211196d735a422e884c824934e7ef47b4((n3211196d735a422e884c824934e7ef47b4)) -- prov:atLocation --> http://www.w3.org/ns/prov#Location((prov:Location))
-http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence)) -- prov:agent --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- prov:hadUsage --> http://www.w3.org/ns/prov#Usage((prov:Usage))
-http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:hadRole --> http://www.w3.org/ns/prov#Role((prov:Role))
-n3211196d735a422e884c824934e7ef47b16((n3211196d735a422e884c824934e7ef47b16)) -- prov:hadRole --> http://www.w3.org/ns/prov#Role((prov:Role))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedQuotation --> http://www.w3.org/ns/prov#Quotation((prov:Quotation))
-http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- prov:hadGeneration --> http://www.w3.org/ns/prov#Generation((prov:Generation))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedGeneration --> http://www.w3.org/ns/prov#Generation((prov:Generation))
-n3211196d735a422e884c824934e7ef47b35((n3211196d735a422e884c824934e7ef47b35)) -- prov:wasInfluencedBy --> n3211196d735a422e884c824934e7ef47b39((n3211196d735a422e884c824934e7ef47b39))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasQuotedFrom --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedDerivation --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
-http://www.w3.org/ns/prov#Agent((prov:Agent)) -- prov:actedOnBehalfOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasInvalidatedBy --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:hadPrimarySource --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasDerivedFrom --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedAssociation --> http://www.w3.org/ns/prov#Association((prov:Association))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasAssociatedWith --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:used --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedRevision --> http://www.w3.org/ns/prov#Revision((prov:Revision))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedInvalidation --> http://www.w3.org/ns/prov#Invalidation((prov:Invalidation))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedAttribution --> http://www.w3.org/ns/prov#Attribution((prov:Attribution))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:startedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:value --> http://www.w3.org/ns/prov#valuerange(( ))
-http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent)) -- prov:atTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:endedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:generatedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:invalidatedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype""" .
-
-    doc1:805cd507-d238-49af-af18-461f3d1f85d3 a html:Head .
-
-    doc1:b8545396-451a-4353-8dd4-d294a5f5c6fe a html:Pre ;
-        rdf:_1 doc1:7a8021bd-5357-4024-9915-6d2e2011d759 ;
-        html:class "mermaid" .
-
-    doc1:bd2d6622-456c-46d4-83ad-a67e77967a9e a html:Body ;
-        rdf:_1 doc1:4bf93b42-697a-4226-8160-7e060f9bb95c .
-
-    doc1:bd3c10b7-cbd6-47cc-b774-199ebb40e76e a html:Html ;
-        rdf:_1 doc1:805cd507-d238-49af-af18-461f3d1f85d3 ;
-        rdf:_2 doc1:bd2d6622-456c-46d4-83ad-a67e77967a9e .
-
-    doc1:da4eaef5-37d4-405e-8139-64e5c8d815cb a html:Script ;
-        rdf:_1 doc1:e7a8b82c-8c59-4649-9086-ee592af28baa ;
-        html:type "module" .
-
-    doc1:e7a8b82c-8c59-4649-9086-ee592af28baa a html:Text ;
-        html:fragment """
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
-""" .
-
-    doc:011f2126-7bbc-4f8a-8fc6-2202773943ce a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedPrimarySource,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedPrimarySource --> http://www.w3.org/ns/prov#PrimarySource((prov:PrimarySource))" .
-
-    doc:0461f31f-4126-4a8f-a97e-cb4e671f4f92 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:specializationOf,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:specializationOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:069312b5-80cb-458e-8af4-f850e2ce860a a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:EntityInfluence,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
-""" .
-
-    doc:0b013421-0326-413f-92c3-c9678a2fd108 a mermaid:Code ;
-        dcterms:type "datatype property" ;
-        prov:wasDerivedFrom prov:startedAtTime,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:startedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype" .
-
-    doc:0ce16ae6-29e5-494d-881b-811e445692b1 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:hadGeneration,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- prov:hadGeneration --> http://www.w3.org/ns/prov#Generation((prov:Generation))" .
-
-    doc:0f07587e-070e-4768-b8a2-838df1c9db14 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Usage,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
-""",
-            """http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
-""" .
-
-    doc:0fce89ce-47e9-488c-8a0f-24a6d4527f4c a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:InstantaneousEvent,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))" .
-
-    doc:102c9084-78a5-47c1-af0e-a7a63b812080 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedCommunication,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedCommunication --> http://www.w3.org/ns/prov#Communication((prov:Communication))" .
-
-    doc:10f0ac56-e3b7-4a0d-8a9b-c2925064ab4c a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Association,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Association((prov:Association)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
-""" .
-
-    doc:11748e1b-cc03-4699-9573-6756de82dd55 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Activity,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity))" .
-
-    doc:19c0a07f-8d62-4102-8156-c3d5390f68e6 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:agent,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence)) -- prov:agent --> http://www.w3.org/ns/prov#Agent((prov:Agent))" .
-
-    doc:1abdd03a-1e34-49b7-a483-6ad258427f00 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedStart,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedStart --> http://www.w3.org/ns/prov#Start((prov:Start))" .
-
-    doc:1b9bc54a-4e32-40b8-bb09-2ef3cc6e8d7b a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:wasRevisionOf,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasRevisionOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:297757f6-fc98-4d81-a713-39f308b53ff0 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedQuotation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedQuotation --> http://www.w3.org/ns/prov#Quotation((prov:Quotation))" .
-
-    doc:2982bf97-e3da-4e38-8825-f54a17ad4a88 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedInvalidation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedInvalidation --> http://www.w3.org/ns/prov#Invalidation((prov:Invalidation))" .
-
-    doc:2c5c604b-5665-411a-982a-748cee13eabf a mermaid:Code ;
-        dcterms:type "datatype property" ;
-        prov:wasDerivedFrom prov:endedAtTime,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:endedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype" .
-
-    doc:2ef204b6-81fc-4717-a309-03fce74b9f3c a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedUsage,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedUsage --> http://www.w3.org/ns/prov#Usage((prov:Usage))" .
-
-    doc:2f20f078-2210-4a4a-98fb-3f4715fb7ff8 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Quotation,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Quotation((prov:Quotation)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
-""" .
-
-    doc:2f37e470-0d2d-4913-8b01-3cc6a7f37cce a mermaid:Code ;
-        dcterms:type "datatype property" ;
-        prov:wasDerivedFrom prov:atTime,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent)) -- prov:atTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype" .
-
-    doc:321b70d0-0e17-48dd-8f65-e00aae3c6ef8 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:wasInvalidatedBy,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasInvalidatedBy --> http://www.w3.org/ns/prov#Activity((prov:Activity))" .
-
-    doc:337c2b7c-bd66-4546-9d1d-6f044951d516 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:wasQuotedFrom,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasQuotedFrom --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:37fa2767-727b-4a1b-aea3-dfbc51228982 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom _:n3211196d735a422e884c824934e7ef47b4,
-            shp:Serializable_unionOf ;
-        mermaid:fragment """subgraph n3211196d735a422e884c824934e7ef47b4[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Entity((prov:Entity)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
-end
-""" .
-
-    doc:381632cc-81b6-4a01-bc80-055e75716cd0 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Derivation,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
-""" .
-
-    doc:3a05a6db-cfa0-4f62-b2bd-03ca9cd09a3b a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedDerivation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedDerivation --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))" .
-
-    doc:3eb30e28-f66e-43a1-b8d4-ce9b5ca7234f a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Delegation,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
-""" .
-
-    doc:4174630e-9c7e-425d-b286-c3c0ee798813 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Plan,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Plan((prov:Plan)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-""" .
-
-    doc:41b6c942-20e3-450c-b013-9a678317d6a1 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Influence,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Influence((prov:Influence))" .
-
-    doc:459a9ffa-db02-443f-a00b-ec6ed39e12ae a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedInfluence,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "n3211196d735a422e884c824934e7ef47b19((n3211196d735a422e884c824934e7ef47b19)) -- prov:qualifiedInfluence --> http://www.w3.org/ns/prov#Influence((prov:Influence))" .
-
-    doc:46d8c560-ab16-44a6-9d00-af4b30c50541 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Invalidation,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
-""",
-            """http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
-""" .
-
-    doc:4706b6ac-4bfe-44a4-a406-12676089db6f a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:hadPrimarySource,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:hadPrimarySource --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:4a98fdee-8b74-4484-88d0-a05a0b255878 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:influencer,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:influencer --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
-
-    doc:52f1ae2e-4a78-4891-8676-332e52012e24 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:End,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
-""",
-            """http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
-""" .
-
-    doc:57d52dae-7a5e-406e-9683-6d849a7d2990 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:actedOnBehalfOf,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Agent((prov:Agent)) -- prov:actedOnBehalfOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))" .
-
-    doc:585c703f-1c16-43ab-82ce-d74783e36ac7 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:SoftwareAgent,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#SoftwareAgent((prov:SoftwareAgent)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-""" .
-
-    doc:595c5446-ba81-4410-a2cb-55948cf193ea a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:hadMember,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Collection((prov:Collection)) -- prov:hadMember --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:5c76dc24-36df-419a-a2aa-d8f2803e65dd a mermaid:Code ;
-        dcterms:type "datatype property" ;
-        prov:wasDerivedFrom prov:generatedAtTime,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:generatedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype" .
-
-    doc:5e3e71ae-0921-40d9-9774-980b54c64ba3 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Agent,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Agent((prov:Agent))" .
-
-    doc:64957a96-4755-4ba0-bb5b-569d11e9bee6 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Person,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Person((prov:Person)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-""" .
-
-    doc:6505d847-51d3-4cfc-8821-e8d7bbc6f59c a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom owl:Thing,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((owl:Thing))" .
-
-    doc:67615462-57ad-42a8-8099-d230d91f2cde a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedEnd,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedEnd --> http://www.w3.org/ns/prov#End((prov:End))" .
-
-    doc:6f3653c2-f957-4f73-90eb-cc0c1f578728 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:wasAttributedTo,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasAttributedTo --> http://www.w3.org/ns/prov#Agent((prov:Agent))" .
-
-    doc:6fb3bbee-22a4-4382-bdcf-2db9cc7a6145 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Organization,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Organization((prov:Organization)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-""" .
-
-    doc:75666a8d-ae10-4653-b5ce-01c6aab68c75 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:invalidated,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:invalidated --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:7b1c1adc-9148-42a1-a707-ee884b40eac4 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:atLocation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "n3211196d735a422e884c824934e7ef47b4((n3211196d735a422e884c824934e7ef47b4)) -- prov:atLocation --> http://www.w3.org/ns/prov#Location((prov:Location))" .
-
-    doc:7e3848c2-d284-4178-b930-bf5c723a5f27 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:wasInfluencedBy,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "n3211196d735a422e884c824934e7ef47b35((n3211196d735a422e884c824934e7ef47b35)) -- prov:wasInfluencedBy --> n3211196d735a422e884c824934e7ef47b39((n3211196d735a422e884c824934e7ef47b39))" .
-
-    doc:82a3d696-0e0b-42f4-b7ce-7c918777df75 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Generation,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
-""",
-            """http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
-""" .
-
-    doc:8509b898-5d05-47e3-8f83-1e5bf3faa312 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom _:n3211196d735a422e884c824934e7ef47b35,
-            shp:Serializable_unionOf ;
-        mermaid:fragment """subgraph n3211196d735a422e884c824934e7ef47b35[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Entity((prov:Entity))
-end
-""" .
-
-    doc:8e5cdc83-360e-4b57-b040-2425a873d474 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedDelegation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Agent((prov:Agent)) -- prov:qualifiedDelegation --> http://www.w3.org/ns/prov#Delegation((prov:Delegation))" .
-
-    doc:93e2318a-9fa9-4d2e-bf07-ae4222f5df5e a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:AgentInfluence,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
-""" .
-
-    doc:963ce795-1005-4fb5-bbf5-81a59bc05e10 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:hadRole,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:hadRole --> http://www.w3.org/ns/prov#Role((prov:Role))",
-            "n3211196d735a422e884c824934e7ef47b16((n3211196d735a422e884c824934e7ef47b16)) -- prov:hadRole --> http://www.w3.org/ns/prov#Role((prov:Role))" .
-
-    doc:981bc82f-4e6f-430c-83ed-fa4fa78dcbe0 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom _:n3211196d735a422e884c824934e7ef47b1,
-            shp:SerializableOwlRestriction_maxCardinality ;
-        mermaid:fragment """subgraph n3211196d735a422e884c824934e7ef47b1 [Restriction ≤ N R]
-n3211196d735a422e884c824934e7ef47b1thing((thing)) --> n3211196d735a422e884c824934e7ef47b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
-
-n3211196d735a422e884c824934e7ef47b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
- -- max --> 0
-end
-""" .
-
-    doc:9837b934-711a-4a9a-a2cc-af8671681f2e a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:used,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:used --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:9a6140e6-3b1c-4aea-a268-4e534ab71c5c a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom _:n3211196d735a422e884c824934e7ef47b9,
-            shp:Serializable_unionOf ;
-        mermaid:fragment """subgraph n3211196d735a422e884c824934e7ef47b9[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#End((prov:End)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Start((prov:Start))
-end
-""" .
-
-    doc:9c15a724-e504-4f40-bf1a-0e369d6d00bb a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Collection,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Collection((prov:Collection)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-""" .
-
-    doc:9cc807b7-2b3c-44f6-9074-e10fdbfd0dd8 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:entity,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence)) -- prov:entity --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:9e7c48fd-bc24-485e-9d15-f27265dddb22 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:activity,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- prov:activity --> http://www.w3.org/ns/prov#Activity((prov:Activity))" .
-
-    doc:a1550700-8aca-400e-963a-6599b74d25ea a mermaid:Code ;
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedUsage" --> http://www.w3.org/ns/prov#Usage(("Usage"))
+http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence")) -- "entity" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Agent(("Agent")) -- "qualifiedDelegation" --> http://www.w3.org/ns/prov#Delegation(("Delegation"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedPrimarySource" --> http://www.w3.org/ns/prov#PrimarySource(("PrimarySource"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasRevisionOf" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "generated" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#influenceddomain(( )) -- "influenced" --> http://www.w3.org/ns/prov#influencedrange(( ))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedGeneration" --> http://www.w3.org/ns/prov#Generation(("Generation"))
+http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence")) -- "agent" --> http://www.w3.org/ns/prov#Agent(("Agent"))
+n5f7b01140a53445d8919292c866de2f7b35((n5f7b01140a53445d8919292c866de2f7b35)) -- "wasInfluencedBy" --> n5f7b01140a53445d8919292c866de2f7b39((n5f7b01140a53445d8919292c866de2f7b39))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "used" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasAttributedTo" --> http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasEndedBy" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasDerivedFrom" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+n5f7b01140a53445d8919292c866de2f7b19((n5f7b01140a53445d8919292c866de2f7b19)) -- "qualifiedInfluence" --> http://www.w3.org/ns/prov#Influence(("Influence"))
+n5f7b01140a53445d8919292c866de2f7b4((n5f7b01140a53445d8919292c866de2f7b4)) -- "atLocation" --> http://www.w3.org/ns/prov#Location(("Location"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedDerivation" --> http://www.w3.org/ns/prov#Derivation(("Derivation"))
+http://www.w3.org/ns/prov#Derivation(("Derivation")) -- "hadUsage" --> http://www.w3.org/ns/prov#Usage(("Usage"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedQuotation" --> http://www.w3.org/ns/prov#Quotation(("Quotation"))
+n5f7b01140a53445d8919292c866de2f7b16((n5f7b01140a53445d8919292c866de2f7b16)) -- "hadRole" --> http://www.w3.org/ns/prov#Role(("Role"))
+http://www.w3.org/ns/prov#Influence(("Influence")) -- "hadRole" --> http://www.w3.org/ns/prov#Role(("Role"))
+http://www.w3.org/ns/prov#Collection(("Collection")) -- "hadMember" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "specializationOf" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedRevision" --> http://www.w3.org/ns/prov#Revision(("Revision"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "invalidated" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedCommunication" --> http://www.w3.org/ns/prov#Communication(("Communication"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasAssociatedWith" --> http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedEnd" --> http://www.w3.org/ns/prov#End(("End"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasGeneratedBy" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedAttribution" --> http://www.w3.org/ns/prov#Attribution(("Attribution"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasQuotedFrom" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedAssociation" --> http://www.w3.org/ns/prov#Association(("Association"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasStartedBy" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence")) -- "activity" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Association(("Association")) -- "hadPlan" --> http://www.w3.org/ns/prov#Plan(("Plan"))
+http://www.w3.org/ns/prov#Derivation(("Derivation")) -- "hadGeneration" --> http://www.w3.org/ns/prov#Generation(("Generation"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "hadPrimarySource" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Influence(("Influence")) -- "hadActivity" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+n5f7b01140a53445d8919292c866de2f7b9((n5f7b01140a53445d8919292c866de2f7b9)) -- "hadActivity" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasInformedBy" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "alternateOf" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedStart" --> http://www.w3.org/ns/prov#Start(("Start"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedInvalidation" --> http://www.w3.org/ns/prov#Invalidation(("Invalidation"))
+http://www.w3.org/ns/prov#Agent(("Agent")) -- "actedOnBehalfOf" --> http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasInvalidatedBy" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Influence(("Influence")) -- "influencer" --> http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "startedAtTime" --> http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "invalidatedAtTime" --> http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent")) -- "atTime" --> http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "generatedAtTime" --> http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "value" --> http://www.w3.org/ns/prov#valuerange(( ))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "endedAtTime" --> http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype""" .
+
+    doc:005d0ba3-78f5-43bc-98c4-54db1bbd63b5 a mermaid:Code ;
         dcterms:type "object property" ;
         prov:wasDerivedFrom prov:wasAssociatedWith,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasAssociatedWith --> http://www.w3.org/ns/prov#Agent((prov:Agent))" .
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"wasAssociatedWith\" --> http://www.w3.org/ns/prov#Agent((\"Agent\"))" .
 
-    doc:a55d1f87-d3e6-4163-bfdc-876a3affb798 a mermaid:Code ;
-        dcterms:type "datatype property" ;
-        prov:wasDerivedFrom prov:invalidatedAtTime,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:invalidatedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype" .
-
-    doc:a69c34b7-e7d9-48ce-ae5e-c210616efda3 a mermaid:Code ;
+    doc:062353f8-b36e-40a2-a36e-87eb2ad5dea3 a mermaid:Code ;
         dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Attribution,
+        prov:wasDerivedFrom prov:Usage,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Attribution((prov:Attribution)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
-""" .
-
-    doc:ad66b356-5c46-472b-8b08-b07e8c056cb8 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Role,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Role((prov:Role))" .
-
-    doc:b03b7965-2b50-4b34-882d-b5e4d258b86a a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:hadActivity,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity((prov:Activity))",
-            "n3211196d735a422e884c824934e7ef47b9((n3211196d735a422e884c824934e7ef47b9)) -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity((prov:Activity))" .
-
-    doc:b0e14ca1-a73b-49ae-b577-f9b044e35389 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:wasDerivedFrom,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasDerivedFrom --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:b348a902-3046-43ce-b831-3846008e6a07 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:wasGeneratedBy,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasGeneratedBy --> http://www.w3.org/ns/prov#Activity((prov:Activity))" .
-
-    doc:b547bfe0-169d-4a1f-94fe-25921e60b072 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom _:n3211196d735a422e884c824934e7ef47b19,
-            shp:Serializable_unionOf ;
-        mermaid:fragment """subgraph n3211196d735a422e884c824934e7ef47b19[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Entity((prov:Entity))
-end
-""" .
-
-    doc:b6bc854e-bd65-4fd6-96c7-7571f68ca1d1 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:alternateOf,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:alternateOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:ba17b126-7a86-4862-9139-fddbfc5dfc33 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:hadUsage,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- prov:hadUsage --> http://www.w3.org/ns/prov#Usage((prov:Usage))" .
-
-    doc:bcd4a36d-aa79-4e7d-bfc0-cbd394c63580 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:ActivityInfluence,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+        mermaid:fragment """http://www.w3.org/ns/prov#Usage(("Usage")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 """,
-            """http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --> n3211196d735a422e884c824934e7ef47b1((Anonymous class))
+            """http://www.w3.org/ns/prov#Usage(("Usage")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 """ .
 
-    doc:be0da036-9a42-4b0b-92b5-8e173051ecfc a mermaid:Code ;
+    doc:06b40dd4-bb43-4eaa-b47b-c6461b4c8d6b a mermaid:Code ;
         dcterms:type "class" ;
-        prov:wasDerivedFrom _:n3211196d735a422e884c824934e7ef47b16,
+        prov:wasDerivedFrom _:n5f7b01140a53445d8919292c866de2f7b4,
             shp:Serializable_unionOf ;
-        mermaid:fragment """subgraph n3211196d735a422e884c824934e7ef47b16[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b16http://www.w3.org/ns/prov#Association((prov:Association)) -- or --- n3211196d735a422e884c824934e7ef47b16http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+        mermaid:fragment """subgraph n5f7b01140a53445d8919292c866de2f7b4[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Entity(("Entity")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 end
 """ .
 
-    doc:bec50d52-2881-439e-b45e-61aec04e8144 a mermaid:Code ;
+    doc:0a942525-4104-4f5b-b7f7-661f835745bf a mermaid:Code ;
         dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:wasInformedBy,
+        prov:wasDerivedFrom prov:wasRevisionOf,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasInformedBy --> http://www.w3.org/ns/prov#Activity((prov:Activity))" .
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"wasRevisionOf\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
 
-    doc:c1d71699-5c4b-4f03-9ae6-d6a53ae60714 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedRevision,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedRevision --> http://www.w3.org/ns/prov#Revision((prov:Revision))" .
-
-    doc:c7fab6c5-d6e1-4e96-b5ab-37ac9473b8e5 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Bundle,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Bundle((prov:Bundle)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-""" .
-
-    doc:ca07618a-e909-4ab0-9a61-a7f8b1bb5247 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:generated,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:generated --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:ca0d0e3f-ccce-44c4-a60c-076a9f914df4 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:EmptyCollection,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#EmptyCollection((prov:EmptyCollection)) -- subClassOf --> http://www.w3.org/ns/prov#Collection((prov:Collection))
-""" .
-
-    doc:ce5e61ac-da28-47e5-b882-7fcee8ac4f26 a mermaid:Code ;
-        dcterms:type "datatype property" ;
-        prov:wasDerivedFrom prov:value,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:value --> http://www.w3.org/ns/prov#valuerange(( ))" .
-
-    doc:d0852e4f-3313-434d-b016-b8d9feb9f776 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedAttribution,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedAttribution --> http://www.w3.org/ns/prov#Attribution((prov:Attribution))" .
-
-    doc:d38f6528-27bd-4b98-924d-e221bf71a9a7 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedGeneration,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedGeneration --> http://www.w3.org/ns/prov#Generation((prov:Generation))" .
-
-    doc:d39717d6-45f9-4086-938a-b86c1a31cf4e a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:influenced,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#influenceddomain(( )) -- prov:influenced --> http://www.w3.org/ns/prov#influencedrange(( ))" .
-
-    doc:d39abb03-d00c-431e-9bec-09125ceba8ad a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Communication,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Communication((prov:Communication)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
-""" .
-
-    doc:d6e0b362-11ea-4490-bc05-714d4eed171d a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom _:n3211196d735a422e884c824934e7ef47b39,
-            shp:Serializable_unionOf ;
-        mermaid:fragment """subgraph n3211196d735a422e884c824934e7ef47b39[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Entity((prov:Entity))
-end
-""" .
-
-    doc:df8153db-4873-4ba1-86b2-205466e9ed39 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:qualifiedAssociation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedAssociation --> http://www.w3.org/ns/prov#Association((prov:Association))" .
-
-    doc:e7e7032d-484b-4bc0-b9c1-55ade4a8c012 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Location,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Location((prov:Location))" .
-
-    doc:e92012c0-421d-4f0f-9d33-f6ae2e4dfae3 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom prov:PrimarySource,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#PrimarySource((prov:PrimarySource)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
-""" .
-
-    doc:eb519b31-b9dd-46ca-851d-954579222964 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:wasEndedBy,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasEndedBy --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:efced23a-9f2d-41f0-8716-e382f9de4532 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:wasStartedBy,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasStartedBy --> http://www.w3.org/ns/prov#Entity((prov:Entity))" .
-
-    doc:f4950527-e60b-4a15-be40-0d8628b0e96d a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom prov:hadPlan,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Association((prov:Association)) -- prov:hadPlan --> http://www.w3.org/ns/prov#Plan((prov:Plan))" .
-
-    doc:f59bffa5-289d-4c98-82f6-4070baf1085b a mermaid:Code ;
+    doc:0d6ff0fa-3329-40a1-8dc2-89b7eaee00a3 a mermaid:Code ;
         dcterms:type "class" ;
         prov:wasDerivedFrom prov:Start,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+        mermaid:fragment """http://www.w3.org/ns/prov#Start(("Start")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 """,
-            """http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+            """http://www.w3.org/ns/prov#Start(("Start")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 """ .
 
-    doc:f9b08366-64be-4271-bc6f-a828f9fe67f2 a mermaid:Code ;
+    doc:0f89ac7a-b95e-4b04-a816-867972848312 a mermaid:Code ;
         dcterms:type "class" ;
-        prov:wasDerivedFrom prov:Revision,
+        prov:wasDerivedFrom prov:AgentInfluence,
             shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/ns/prov#Revision((prov:Revision)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+        mermaid:fragment """http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence")) -- subClassOf --> http://www.w3.org/ns/prov#Influence(("Influence"))
 """ .
 
-    doc:ffa1c4be-76a1-4ab9-95ec-89cc61325e44 a mermaid:Code ;
+    doc:1295b4fd-4214-4642-bf30-aa0f19846923 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom prov:startedAtTime,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"startedAtTime\" --> http://www.w3.org/2001/XMLSchema#dateTime((\"dateTime\")):::Datatype" .
+
+    doc:12cb5157-14e6-4da1-ad04-dfb79c9b90f3 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Quotation,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Quotation(("Quotation")) -- subClassOf --> http://www.w3.org/ns/prov#Derivation(("Derivation"))
+""" .
+
+    doc:132578c8-47aa-4a34-86f6-9b1396109c76 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:actedOnBehalfOf,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Agent((\"Agent\")) -- \"actedOnBehalfOf\" --> http://www.w3.org/ns/prov#Agent((\"Agent\"))" .
+
+    doc:13276554-4376-4892-9a43-643d3e6dc4fa a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:wasStartedBy,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"wasStartedBy\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:14233f3d-da6b-447b-85a8-b5af4393c5b4 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:hadUsage,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Derivation((\"Derivation\")) -- \"hadUsage\" --> http://www.w3.org/ns/prov#Usage((\"Usage\"))" .
+
+    doc:1632c7f0-b093-424e-8d87-d3d9628f9b0c a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:wasQuotedFrom,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"wasQuotedFrom\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:16e6ab0e-0f36-43a4-8f64-cb9e23dc1f38 a mermaid:Code ;
         dcterms:type "class" ;
         prov:wasDerivedFrom prov:Entity,
             shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/ns/prov#Entity((prov:Entity))" .
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:1a998433-b946-4cad-9bd7-14b48dd936eb a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:EntityInfluence,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence")) -- subClassOf --> http://www.w3.org/ns/prov#Influence(("Influence"))
+""" .
+
+    doc:1c1603ec-e75b-49c9-ae71-4f31797bb2aa a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom _:n5f7b01140a53445d8919292c866de2f7b39,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n5f7b01140a53445d8919292c866de2f7b39[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Entity(("Entity"))
+end
+""" .
+
+    doc:1cc46dfc-1a25-4a75-a39f-7f7f45e3b121 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedStart,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"qualifiedStart\" --> http://www.w3.org/ns/prov#Start((\"Start\"))" .
+
+    doc:1f6522e3-74ec-4d12-9b76-a9464754dcec a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:alternateOf,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"alternateOf\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:212c5965-dbf5-4241-8f10-2175738d1ef1 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom _:n5f7b01140a53445d8919292c866de2f7b16,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n5f7b01140a53445d8919292c866de2f7b16[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b16http://www.w3.org/ns/prov#Association(("Association")) -- or --- n5f7b01140a53445d8919292c866de2f7b16http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
+end
+""" .
+
+    doc:22f57767-a7c4-41b8-921a-3f5afedc2576 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedDelegation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Agent((\"Agent\")) -- \"qualifiedDelegation\" --> http://www.w3.org/ns/prov#Delegation((\"Delegation\"))" .
+
+    doc:24acad23-973e-4807-8ce3-53688085ef95 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:activity,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#ActivityInfluence((\"ActivityInfluence\")) -- \"activity\" --> http://www.w3.org/ns/prov#Activity((\"Activity\"))" .
+
+    doc:26ad9125-17dd-408e-ad5f-51aff46accef a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:hadPrimarySource,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"hadPrimarySource\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:2a332b47-6cab-4495-9daa-af795dcc41a4 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:influencer,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Influence((\"Influence\")) -- \"influencer\" --> http://www.w3.org/2002/07/owl#Thing((\"Thing\"))" .
+
+    doc:2c426278-115b-4bb4-9f60-baccb86ac0d7 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom owl:Thing,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/2002/07/owl#Thing((\"Thing\"))" .
+
+    doc:2ce4351c-0287-4fb3-a56c-8e2e51cf6100 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Bundle,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Bundle(("Bundle")) -- subClassOf --> http://www.w3.org/ns/prov#Entity(("Entity"))
+""" .
+
+    doc:2e7880f8-d21a-4322-9602-228543acf88e a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:used,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"used\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:2ecee9aa-b11a-404d-9db4-a30142c116ce a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:influenced,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#influenceddomain(( )) -- \"influenced\" --> http://www.w3.org/ns/prov#influencedrange(( ))" .
+
+    doc:2efaa750-a430-4d43-b37c-972e89ceaff5 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedAssociation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"qualifiedAssociation\" --> http://www.w3.org/ns/prov#Association((\"Association\"))" .
+
+    doc:37a65a67-b1e3-46f6-8297-e6dd2c3fe3f0 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom prov:invalidatedAtTime,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"invalidatedAtTime\" --> http://www.w3.org/2001/XMLSchema#dateTime((\"dateTime\")):::Datatype" .
+
+    doc:38008c79-00d2-407c-b2a3-4b23f1b42410 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Person,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Person(("Person")) -- subClassOf --> http://www.w3.org/ns/prov#Agent(("Agent"))
+""" .
+
+    doc:3991fcf6-ca8e-43c3-8ae6-bebe0f1a45ee a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom prov:value,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"value\" --> http://www.w3.org/ns/prov#valuerange(( ))" .
+
+    doc:3e1648f6-387e-4dc9-852c-367594d41536 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:End,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#End(("End")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
+""",
+            """http://www.w3.org/ns/prov#End(("End")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
+""" .
+
+    doc:4450eb57-e579-4008-bbe8-2e089e6b6a11 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedInfluence,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "n5f7b01140a53445d8919292c866de2f7b19((n5f7b01140a53445d8919292c866de2f7b19)) -- \"qualifiedInfluence\" --> http://www.w3.org/ns/prov#Influence((\"Influence\"))" .
+
+    doc:49fd058d-b401-4bd0-a13c-4d2f17aa3b88 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedPrimarySource,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"qualifiedPrimarySource\" --> http://www.w3.org/ns/prov#PrimarySource((\"PrimarySource\"))" .
+
+    doc:4a077d40-98f5-4e0e-a629-4972de84a44b a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Revision,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Revision(("Revision")) -- subClassOf --> http://www.w3.org/ns/prov#Derivation(("Derivation"))
+""" .
+
+    doc:4b2ab003-bb22-40f9-8104-8c3e374d7087 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:wasInvalidatedBy,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"wasInvalidatedBy\" --> http://www.w3.org/ns/prov#Activity((\"Activity\"))" .
+
+    doc:592834f3-777c-4be3-a34d-b61586a92b04 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:hadActivity,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Influence((\"Influence\")) -- \"hadActivity\" --> http://www.w3.org/ns/prov#Activity((\"Activity\"))",
+            "n5f7b01140a53445d8919292c866de2f7b9((n5f7b01140a53445d8919292c866de2f7b9)) -- \"hadActivity\" --> http://www.w3.org/ns/prov#Activity((\"Activity\"))" .
+
+    doc:5bb36f5a-7199-488a-ab08-fb8f17df5f7d a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:specializationOf,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"specializationOf\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:5d98ee45-b192-4572-b9e2-4a36242e3ce9 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedInvalidation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"qualifiedInvalidation\" --> http://www.w3.org/ns/prov#Invalidation((\"Invalidation\"))" .
+
+    doc:5e593cf5-1074-47ee-9143-0c409f5d4479 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedUsage,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"qualifiedUsage\" --> http://www.w3.org/ns/prov#Usage((\"Usage\"))" .
+
+    doc:6319a4ec-194a-4e89-975e-5d4e01cc3d57 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:atLocation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "n5f7b01140a53445d8919292c866de2f7b4((n5f7b01140a53445d8919292c866de2f7b4)) -- \"atLocation\" --> http://www.w3.org/ns/prov#Location((\"Location\"))" .
+
+    doc:63736d5f-6b6e-4c60-8b7a-bd700f4e542e a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Attribution,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Attribution(("Attribution")) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
+""" .
+
+    doc:661ec362-3e27-4127-a032-b62515afb986 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:invalidated,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"invalidated\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:68769a8f-f3bd-4a7d-9d11-b10ff6721e8e a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:hadRole,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Influence((\"Influence\")) -- \"hadRole\" --> http://www.w3.org/ns/prov#Role((\"Role\"))",
+            "n5f7b01140a53445d8919292c866de2f7b16((n5f7b01140a53445d8919292c866de2f7b16)) -- \"hadRole\" --> http://www.w3.org/ns/prov#Role((\"Role\"))" .
+
+    doc:6cd0c7f5-8a4d-4716-8c28-c21702a35b90 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Plan,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Plan(("Plan")) -- subClassOf --> http://www.w3.org/ns/prov#Entity(("Entity"))
+""" .
+
+    doc:70742b23-fba8-4fe2-9872-6fcf656bf533 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Agent,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Agent((\"Agent\"))" .
+
+    doc:71d38a24-893f-4f42-892c-f8af2f4b576f a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:InstantaneousEvent,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent((\"InstantaneousEvent\"))" .
+
+    doc:797411fa-45db-45b9-8862-56b89c3a157e a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom prov:atTime,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#InstantaneousEvent((\"InstantaneousEvent\")) -- \"atTime\" --> http://www.w3.org/2001/XMLSchema#dateTime((\"dateTime\")):::Datatype" .
+
+    doc:7b52ea47-af53-4606-b0d1-30b53ee4ff37 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Location,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Location((\"Location\"))" .
+
+    doc:7d28aff6-51bf-4746-8f9c-5092cc72d5c3 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:wasInfluencedBy,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "n5f7b01140a53445d8919292c866de2f7b35((n5f7b01140a53445d8919292c866de2f7b35)) -- \"wasInfluencedBy\" --> n5f7b01140a53445d8919292c866de2f7b39((n5f7b01140a53445d8919292c866de2f7b39))" .
+
+    doc:7e8a4978-53a6-45cc-8eb4-29807da6fbd8 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Communication,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Communication(("Communication")) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
+""" .
+
+    doc:84f63f51-caf7-4849-a081-d7bc396cea6e a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:hadMember,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Collection((\"Collection\")) -- \"hadMember\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:895c677a-c50f-494e-8f8e-211e0d5c3437 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Association,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Association(("Association")) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
+""" .
+
+    doc:89ebe3b5-e3c3-4af9-9403-4114a7b995b3 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedCommunication,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"qualifiedCommunication\" --> http://www.w3.org/ns/prov#Communication((\"Communication\"))" .
+
+    doc:8f91794a-515b-4ce5-b990-15544570a21b a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:entity,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#EntityInfluence((\"EntityInfluence\")) -- \"entity\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:964373d5-aede-4cc1-8032-e42b335485cb a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:SoftwareAgent,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#SoftwareAgent(("SoftwareAgent")) -- subClassOf --> http://www.w3.org/ns/prov#Agent(("Agent"))
+""" .
+
+    doc:a049adce-4f90-4787-abde-3df88a09390f a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Collection,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Collection(("Collection")) -- subClassOf --> http://www.w3.org/ns/prov#Entity(("Entity"))
+""" .
+
+    doc:a370d31a-0eeb-4149-81a6-df520a165c41 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom _:n5f7b01140a53445d8919292c866de2f7b1,
+            shp:SerializableOwlRestriction_maxCardinality ;
+        mermaid:fragment """subgraph n5f7b01140a53445d8919292c866de2f7b1 [Restriction ≤ N R]
+n5f7b01140a53445d8919292c866de2f7b1thing((thing)) --> n5f7b01140a53445d8919292c866de2f7b1http://www.w3.org/ns/prov#hadActivity["hadActivity"]
+
+n5f7b01140a53445d8919292c866de2f7b1http://www.w3.org/ns/prov#hadActivity["hadActivity"]
+ -- max --> 0
+end
+""" .
+
+    doc:a43853df-f146-4db9-b112-d61fdf58ff92 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedQuotation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"qualifiedQuotation\" --> http://www.w3.org/ns/prov#Quotation((\"Quotation\"))" .
+
+    doc:a6d050f9-daa2-47ed-b8c4-2c79e1518a38 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:wasInformedBy,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"wasInformedBy\" --> http://www.w3.org/ns/prov#Activity((\"Activity\"))" .
+
+    doc:a7032b6a-ffac-4a63-a71a-aa112aae5436 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Organization,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Organization(("Organization")) -- subClassOf --> http://www.w3.org/ns/prov#Agent(("Agent"))
+""" .
+
+    doc:a857eeeb-8928-4067-bb8c-db1b726bc50c a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedAttribution,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"qualifiedAttribution\" --> http://www.w3.org/ns/prov#Attribution((\"Attribution\"))" .
+
+    doc:a918ca47-5951-4392-af43-e656ed351f57 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Role,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Role((\"Role\"))" .
+
+    doc:ac0fc9ef-6e37-446b-9353-ca148861641f a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Delegation,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Delegation(("Delegation")) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
+""" .
+
+    doc:b1878e8e-706c-461f-8b37-53944fdc6dd1 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:generated,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"generated\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:b817edd7-19e1-4573-aa07-ec4fc038763d a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:hadGeneration,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Derivation((\"Derivation\")) -- \"hadGeneration\" --> http://www.w3.org/ns/prov#Generation((\"Generation\"))" .
+
+    doc:bca44b9d-be81-4f9d-9be9-771bdc2d3abc a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:wasDerivedFrom,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"wasDerivedFrom\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:bdee68bb-6a07-4196-a8b0-6e49f27e9b30 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:PrimarySource,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#PrimarySource(("PrimarySource")) -- subClassOf --> http://www.w3.org/ns/prov#Derivation(("Derivation"))
+""" .
+
+    doc:c13293f2-8e44-4949-84b8-f86e40c8d247 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Generation,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Generation(("Generation")) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
+""",
+            """http://www.w3.org/ns/prov#Generation(("Generation")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
+""" .
+
+    doc:c2ec8b9b-faec-4a87-baa0-b47f91f4c4e0 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Activity,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\"))" .
+
+    doc:c715f952-0940-4381-a0b2-403d599b70a0 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedEnd,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"qualifiedEnd\" --> http://www.w3.org/ns/prov#End((\"End\"))" .
+
+    doc:cf6ac3d3-e2eb-42f3-beae-2f7ac17a5949 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom prov:generatedAtTime,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"generatedAtTime\" --> http://www.w3.org/2001/XMLSchema#dateTime((\"dateTime\")):::Datatype" .
+
+    doc:cfb252b6-4897-448e-8432-2ede1d16113d a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:wasAttributedTo,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"wasAttributedTo\" --> http://www.w3.org/ns/prov#Agent((\"Agent\"))" .
+
+    doc:cfcb8ebc-cd99-4e95-a6d8-154bf2e7710d a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:wasGeneratedBy,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"wasGeneratedBy\" --> http://www.w3.org/ns/prov#Activity((\"Activity\"))" .
+
+    doc:d07bc9e7-a09e-4b77-8193-cfea56599268 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:agent,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#AgentInfluence((\"AgentInfluence\")) -- \"agent\" --> http://www.w3.org/ns/prov#Agent((\"Agent\"))" .
+
+    doc:d6e95e4c-2684-4d15-adde-c773992d22e5 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom prov:endedAtTime,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"endedAtTime\" --> http://www.w3.org/2001/XMLSchema#dateTime((\"dateTime\")):::Datatype" .
+
+    doc:d6ec0de0-503e-466c-a643-1caccc12f41b a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Influence,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Influence((\"Influence\"))" .
+
+    doc:d6ff53a9-33ee-4ab5-9783-fc9703b0c480 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:ActivityInfluence,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence")) -- subClassOf --> http://www.w3.org/ns/prov#Influence(("Influence"))
+""",
+            """http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence")) -- subClassOf --> n5f7b01140a53445d8919292c866de2f7b1((Anonymous class))
+""" .
+
+    doc:db02500f-ab83-4e6e-bc39-33079a1bfa40 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Derivation,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Derivation(("Derivation")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
+""" .
+
+    doc:db3fc299-2a74-4207-9d11-1902ded0e6db a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedRevision,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"qualifiedRevision\" --> http://www.w3.org/ns/prov#Revision((\"Revision\"))" .
+
+    doc:dfe1e2d9-1001-46ba-a59e-23534c84bb28 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom _:n5f7b01140a53445d8919292c866de2f7b35,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n5f7b01140a53445d8919292c866de2f7b35[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Entity(("Entity"))
+end
+""" .
+
+    doc:e20b2629-2341-40d2-a212-1bfd391b1389 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:Invalidation,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#Invalidation(("Invalidation")) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
+""",
+            """http://www.w3.org/ns/prov#Invalidation(("Invalidation")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
+""" .
+
+    doc:e29d6a67-c1e0-4d2d-9e16-62df86d9ff68 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom _:n5f7b01140a53445d8919292c866de2f7b9,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n5f7b01140a53445d8919292c866de2f7b9[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Delegation(("Delegation")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Derivation(("Derivation")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#End(("End")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Start(("Start"))
+end
+""" .
+
+    doc:ee8cc5b9-ece6-468c-aa9f-b052fc9a41e8 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedGeneration,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"qualifiedGeneration\" --> http://www.w3.org/ns/prov#Generation((\"Generation\"))" .
+
+    doc:f0fed7b9-1002-4886-9e00-4d4b1a060d92 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom prov:EmptyCollection,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/ns/prov#EmptyCollection(("EmptyCollection")) -- subClassOf --> http://www.w3.org/ns/prov#Collection(("Collection"))
+""" .
+
+    doc:f2b2c080-891e-494f-972b-c1ab0896ee59 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:hadPlan,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Association((\"Association\")) -- \"hadPlan\" --> http://www.w3.org/ns/prov#Plan((\"Plan\"))" .
+
+    doc:f6aa97ce-89d9-4577-b8ae-a1206cad3469 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom _:n5f7b01140a53445d8919292c866de2f7b19,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n5f7b01140a53445d8919292c866de2f7b19[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Entity(("Entity"))
+end
+""" .
+
+    doc:f75719b6-acc7-46b0-9414-0af2deaba951 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:wasEndedBy,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Activity((\"Activity\")) -- \"wasEndedBy\" --> http://www.w3.org/ns/prov#Entity((\"Entity\"))" .
+
+    doc:fce1e414-8037-4023-bab9-39248f17a75a a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom prov:qualifiedDerivation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/ns/prov#Entity((\"Entity\")) -- \"qualifiedDerivation\" --> http://www.w3.org/ns/prov#Derivation((\"Derivation\"))" .
 
     owl:Thing a owl:Class .
 
@@ -1051,7 +1051,7 @@ end
         rdfs:label "atLocation" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "The Location of any resource."@en ;
-        rdfs:domain _:n3211196d735a422e884c824934e7ef47b4 ;
+        rdfs:domain _:n5f7b01140a53445d8919292c866de2f7b4 ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Location ;
         prov:category "expanded" ;
@@ -1088,7 +1088,7 @@ end
         rdfs:label "hadActivity" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "The _optional_ Activity of an Influence, which used, generated, invalidated, or was the responsibility of some Entity. This property is _not_ used by ActivityInfluence (use prov:activity instead)."@en ;
-        rdfs:domain _:n3211196d735a422e884c824934e7ef47b9,
+        rdfs:domain _:n5f7b01140a53445d8919292c866de2f7b9,
             prov:Influence ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
@@ -1113,7 +1113,7 @@ end
         rdfs:label "hadRole" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "The _optional_ Role that an Entity assumed in the context of an Activity. For example, :baking prov:used :spoon; prov:qualified [ a prov:Usage; prov:entity :spoon; prov:hadRole roles:mixing_implement ]."@en ;
-        rdfs:domain _:n3211196d735a422e884c824934e7ef47b16,
+        rdfs:domain _:n5f7b01140a53445d8919292c866de2f7b16,
             prov:Influence ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Role ;
@@ -1170,7 +1170,7 @@ end
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b43 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b43 ;
         prov:category "starting-point" ;
         prov:component "entities-activities" ;
         prov:inverse "informed" ;
@@ -1215,7 +1215,7 @@ end
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Agent ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b2 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b2 ;
         prov:category "starting-point" ;
         prov:component "agents-responsibility" ;
         prov:inverse "hadDelegate" ;
@@ -1421,7 +1421,7 @@ end
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b23 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b23 ;
         prov:category "starting-point" ;
         prov:component "entities-activities" ;
         prov:inverse "wasUsedBy" ;
@@ -1435,7 +1435,7 @@ end
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Agent ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b25 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b25 ;
         prov:category "starting-point" ;
         prov:component "agents-responsibility" ;
         prov:inverse "wasAssociateFor" ;
@@ -1449,7 +1449,7 @@ end
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b31 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b31 ;
         prov:category "expanded" ;
         prov:component "entities-activities" ;
         prov:inverse "ended" ;
@@ -1463,104 +1463,104 @@ end
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b51 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b51 ;
         prov:category "expanded" ;
         prov:component "entities-activities" ;
         prov:inverse "started" ;
         prov:qualifiedForm prov:Start,
             prov:qualifiedStart .
 
-    doc1:91043f46-a2bc-454f-8952-982e731bdb8f a mermaid:Diagram ;
-        rdf:_1 doc1:91043f46-a2bc-454f-8952-982e731bdb8f ;
-        rdf:_10 doc:1abdd03a-1e34-49b7-a483-6ad258427f00 ;
-        rdf:_11 doc:2ef204b6-81fc-4717-a309-03fce74b9f3c ;
-        rdf:_12 doc:0b013421-0326-413f-92c3-c9678a2fd108 ;
-        rdf:_124 doc:82a3d696-0e0b-42f4-b7ce-7c918777df75 ;
-        rdf:_13 doc:9837b934-711a-4a9a-a2cc-af8671681f2e ;
-        rdf:_14 doc:a1550700-8aca-400e-963a-6599b74d25ea ;
-        rdf:_140 doc:46d8c560-ab16-44a6-9d00-af4b30c50541 ;
-        rdf:_15 doc:eb519b31-b9dd-46ca-851d-954579222964 ;
-        rdf:_151 doc:963ce795-1005-4fb5-bbf5-81a59bc05e10 ;
-        rdf:_154 doc:b03b7965-2b50-4b34-882d-b5e4d258b86a ;
-        rdf:_16 doc:bec50d52-2881-439e-b45e-61aec04e8144 ;
-        rdf:_162 doc:f59bffa5-289d-4c98-82f6-4070baf1085b ;
-        rdf:_166 doc:0f07587e-070e-4768-b8a2-838df1c9db14 ;
-        rdf:_17 doc:efced23a-9f2d-41f0-8716-e382f9de4532 ;
-        rdf:_18 doc:9e7c48fd-bc24-485e-9d15-f27265dddb22 ;
-        rdf:_2 doc:6505d847-51d3-4cfc-8821-e8d7bbc6f59c ;
-        rdf:_21 doc:5e3e71ae-0921-40d9-9774-980b54c64ba3 ;
-        rdf:_22 doc:57d52dae-7a5e-406e-9683-6d849a7d2990 ;
-        rdf:_23 doc:8e5cdc83-360e-4b57-b040-2425a873d474 ;
-        rdf:_24 doc:19c0a07f-8d62-4102-8156-c3d5390f68e6 ;
-        rdf:_25 doc:93e2318a-9fa9-4d2e-bf07-ae4222f5df5e ;
-        rdf:_26 doc:f4950527-e60b-4a15-be40-0d8628b0e96d ;
-        rdf:_27 doc:10f0ac56-e3b7-4a0d-8a9b-c2925064ab4c ;
-        rdf:_28 doc:a69c34b7-e7d9-48ce-ae5e-c210616efda3 ;
-        rdf:_29 doc:c7fab6c5-d6e1-4e96-b5ab-37ac9473b8e5 ;
-        rdf:_3 doc:11748e1b-cc03-4699-9573-6756de82dd55 ;
-        rdf:_30 doc:595c5446-ba81-4410-a2cb-55948cf193ea ;
-        rdf:_31 doc:9c15a724-e504-4f40-bf1a-0e369d6d00bb ;
-        rdf:_32 doc:d39abb03-d00c-431e-9bec-09125ceba8ad ;
-        rdf:_33 doc:3eb30e28-f66e-43a1-b8d4-ce9b5ca7234f ;
-        rdf:_34 doc:0ce16ae6-29e5-494d-881b-811e445692b1 ;
-        rdf:_35 doc:ba17b126-7a86-4862-9139-fddbfc5dfc33 ;
-        rdf:_36 doc:381632cc-81b6-4a01-bc80-055e75716cd0 ;
-        rdf:_37 doc:ca0d0e3f-ccce-44c4-a60c-076a9f914df4 ;
-        rdf:_38 doc:bcd4a36d-aa79-4e7d-bfc0-cbd394c63580 ;
-        rdf:_4 doc:2c5c604b-5665-411a-982a-748cee13eabf ;
-        rdf:_40 doc:ffa1c4be-76a1-4ab9-95ec-89cc61325e44 ;
-        rdf:_41 doc:b6bc854e-bd65-4fd6-96c7-7571f68ca1d1 ;
-        rdf:_42 doc:5c76dc24-36df-419a-a2aa-d8f2803e65dd ;
-        rdf:_43 doc:4706b6ac-4bfe-44a4-a406-12676089db6f ;
-        rdf:_44 doc:a55d1f87-d3e6-4163-bfdc-876a3affb798 ;
-        rdf:_45 doc:d0852e4f-3313-434d-b016-b8d9feb9f776 ;
-        rdf:_46 doc:3a05a6db-cfa0-4f62-b2bd-03ca9cd09a3b ;
-        rdf:_47 doc:d38f6528-27bd-4b98-924d-e221bf71a9a7 ;
-        rdf:_48 doc:2982bf97-e3da-4e38-8825-f54a17ad4a88 ;
-        rdf:_49 doc:011f2126-7bbc-4f8a-8fc6-2202773943ce ;
-        rdf:_5 doc:ca07618a-e909-4ab0-9a61-a7f8b1bb5247 ;
-        rdf:_50 doc:297757f6-fc98-4d81-a713-39f308b53ff0 ;
-        rdf:_51 doc:c1d71699-5c4b-4f03-9ae6-d6a53ae60714 ;
-        rdf:_52 doc:0461f31f-4126-4a8f-a97e-cb4e671f4f92 ;
-        rdf:_53 doc:ce5e61ac-da28-47e5-b882-7fcee8ac4f26 ;
-        rdf:_54 doc:6f3653c2-f957-4f73-90eb-cc0c1f578728 ;
-        rdf:_55 doc:b0e14ca1-a73b-49ae-b577-f9b044e35389 ;
-        rdf:_56 doc:b348a902-3046-43ce-b831-3846008e6a07 ;
-        rdf:_57 doc:321b70d0-0e17-48dd-8f65-e00aae3c6ef8 ;
-        rdf:_58 doc:337c2b7c-bd66-4546-9d1d-6f044951d516 ;
-        rdf:_59 doc:1b9bc54a-4e32-40b8-bb09-2ef3cc6e8d7b ;
-        rdf:_6 doc:75666a8d-ae10-4653-b5ce-01c6aab68c75 ;
-        rdf:_60 doc:9cc807b7-2b3c-44f6-9074-e10fdbfd0dd8 ;
-        rdf:_61 doc:069312b5-80cb-458e-8af4-f850e2ce860a ;
-        rdf:_64 doc:41b6c942-20e3-450c-b013-9a678317d6a1 ;
-        rdf:_67 doc:4a98fdee-8b74-4484-88d0-a05a0b255878 ;
-        rdf:_68 doc:0fce89ce-47e9-488c-8a0f-24a6d4527f4c ;
-        rdf:_69 doc:2f37e470-0d2d-4913-8b01-3cc6a7f37cce ;
-        rdf:_7 doc:df8153db-4873-4ba1-86b2-205466e9ed39 ;
-        rdf:_72 doc:e7e7032d-484b-4bc0-b9c1-55ade4a8c012 ;
-        rdf:_73 doc:6fb3bbee-22a4-4382-bdcf-2db9cc7a6145 ;
-        rdf:_74 doc:64957a96-4755-4ba0-bb5b-569d11e9bee6 ;
-        rdf:_75 doc:4174630e-9c7e-425d-b286-c3c0ee798813 ;
-        rdf:_76 doc:52f1ae2e-4a78-4891-8676-332e52012e24,
-            doc:e92012c0-421d-4f0f-9d33-f6ae2e4dfae3 ;
-        rdf:_77 doc:2f20f078-2210-4a4a-98fb-3f4715fb7ff8 ;
-        rdf:_78 doc:f9b08366-64be-4271-bc6f-a828f9fe67f2 ;
-        rdf:_79 doc:ad66b356-5c46-472b-8b08-b07e8c056cb8 ;
-        rdf:_8 doc:102c9084-78a5-47c1-af0e-a7a63b812080 ;
-        rdf:_80 doc:585c703f-1c16-43ab-82ce-d74783e36ac7 ;
-        rdf:_85 doc:d39717d6-45f9-4086-938a-b86c1a31cf4e ;
-        rdf:_87 doc:459a9ffa-db02-443f-a00b-ec6ed39e12ae ;
-        rdf:_88 doc:7e3848c2-d284-4178-b930-bf5c723a5f27 ;
-        rdf:_89 doc:7b1c1adc-9148-42a1-a707-ee884b40eac4 ;
-        rdf:_9 doc:67615462-57ad-42a8-8099-d230d91f2cde ;
-        rdf:_91 doc:981bc82f-4e6f-430c-83ed-fa4fa78dcbe0 ;
-        rdf:_92 doc:be0da036-9a42-4b0b-92b5-8e173051ecfc ;
-        rdf:_93 doc:b547bfe0-169d-4a1f-94fe-25921e60b072 ;
-        rdf:_94 doc:8509b898-5d05-47e3-8f83-1e5bf3faa312 ;
-        rdf:_95 doc:d6e0b362-11ea-4490-bc05-714d4eed171d ;
-        rdf:_96 doc:37fa2767-727b-4a1b-aea3-dfbc51228982 ;
-        rdf:_97 doc:9a6140e6-3b1c-4aea-a268-4e534ab71c5c ;
-        prov:wasDerivedFrom doc1:4760294241279501714,
+    doc1:686c6cec-7775-4b85-a03e-645cc74f50eb a mermaid:Diagram ;
+        rdf:_1 doc1:686c6cec-7775-4b85-a03e-645cc74f50eb ;
+        rdf:_10 doc:1cc46dfc-1a25-4a75-a39f-7f7f45e3b121 ;
+        rdf:_11 doc:5e593cf5-1074-47ee-9143-0c409f5d4479 ;
+        rdf:_12 doc:1295b4fd-4214-4642-bf30-aa0f19846923 ;
+        rdf:_124 doc:c13293f2-8e44-4949-84b8-f86e40c8d247 ;
+        rdf:_13 doc:2e7880f8-d21a-4322-9602-228543acf88e ;
+        rdf:_14 doc:005d0ba3-78f5-43bc-98c4-54db1bbd63b5 ;
+        rdf:_140 doc:e20b2629-2341-40d2-a212-1bfd391b1389 ;
+        rdf:_15 doc:f75719b6-acc7-46b0-9414-0af2deaba951 ;
+        rdf:_151 doc:68769a8f-f3bd-4a7d-9d11-b10ff6721e8e ;
+        rdf:_154 doc:592834f3-777c-4be3-a34d-b61586a92b04 ;
+        rdf:_16 doc:a6d050f9-daa2-47ed-b8c4-2c79e1518a38 ;
+        rdf:_162 doc:0d6ff0fa-3329-40a1-8dc2-89b7eaee00a3 ;
+        rdf:_166 doc:062353f8-b36e-40a2-a36e-87eb2ad5dea3 ;
+        rdf:_17 doc:13276554-4376-4892-9a43-643d3e6dc4fa ;
+        rdf:_18 doc:24acad23-973e-4807-8ce3-53688085ef95 ;
+        rdf:_2 doc:2c426278-115b-4bb4-9f60-baccb86ac0d7 ;
+        rdf:_21 doc:70742b23-fba8-4fe2-9872-6fcf656bf533 ;
+        rdf:_22 doc:132578c8-47aa-4a34-86f6-9b1396109c76 ;
+        rdf:_23 doc:22f57767-a7c4-41b8-921a-3f5afedc2576 ;
+        rdf:_24 doc:d07bc9e7-a09e-4b77-8193-cfea56599268 ;
+        rdf:_25 doc:0f89ac7a-b95e-4b04-a816-867972848312 ;
+        rdf:_26 doc:f2b2c080-891e-494f-972b-c1ab0896ee59 ;
+        rdf:_27 doc:895c677a-c50f-494e-8f8e-211e0d5c3437 ;
+        rdf:_28 doc:63736d5f-6b6e-4c60-8b7a-bd700f4e542e ;
+        rdf:_29 doc:2ce4351c-0287-4fb3-a56c-8e2e51cf6100 ;
+        rdf:_3 doc:c2ec8b9b-faec-4a87-baa0-b47f91f4c4e0 ;
+        rdf:_30 doc:84f63f51-caf7-4849-a081-d7bc396cea6e ;
+        rdf:_31 doc:a049adce-4f90-4787-abde-3df88a09390f ;
+        rdf:_32 doc:7e8a4978-53a6-45cc-8eb4-29807da6fbd8 ;
+        rdf:_33 doc:ac0fc9ef-6e37-446b-9353-ca148861641f ;
+        rdf:_34 doc:b817edd7-19e1-4573-aa07-ec4fc038763d ;
+        rdf:_35 doc:14233f3d-da6b-447b-85a8-b5af4393c5b4 ;
+        rdf:_36 doc:db02500f-ab83-4e6e-bc39-33079a1bfa40 ;
+        rdf:_37 doc:f0fed7b9-1002-4886-9e00-4d4b1a060d92 ;
+        rdf:_38 doc:d6ff53a9-33ee-4ab5-9783-fc9703b0c480 ;
+        rdf:_4 doc:d6e95e4c-2684-4d15-adde-c773992d22e5 ;
+        rdf:_40 doc:16e6ab0e-0f36-43a4-8f64-cb9e23dc1f38 ;
+        rdf:_41 doc:1f6522e3-74ec-4d12-9b76-a9464754dcec ;
+        rdf:_42 doc:cf6ac3d3-e2eb-42f3-beae-2f7ac17a5949 ;
+        rdf:_43 doc:26ad9125-17dd-408e-ad5f-51aff46accef ;
+        rdf:_44 doc:37a65a67-b1e3-46f6-8297-e6dd2c3fe3f0 ;
+        rdf:_45 doc:a857eeeb-8928-4067-bb8c-db1b726bc50c ;
+        rdf:_46 doc:fce1e414-8037-4023-bab9-39248f17a75a ;
+        rdf:_47 doc:ee8cc5b9-ece6-468c-aa9f-b052fc9a41e8 ;
+        rdf:_48 doc:5d98ee45-b192-4572-b9e2-4a36242e3ce9 ;
+        rdf:_49 doc:49fd058d-b401-4bd0-a13c-4d2f17aa3b88 ;
+        rdf:_5 doc:b1878e8e-706c-461f-8b37-53944fdc6dd1 ;
+        rdf:_50 doc:a43853df-f146-4db9-b112-d61fdf58ff92 ;
+        rdf:_51 doc:db3fc299-2a74-4207-9d11-1902ded0e6db ;
+        rdf:_52 doc:5bb36f5a-7199-488a-ab08-fb8f17df5f7d ;
+        rdf:_53 doc:3991fcf6-ca8e-43c3-8ae6-bebe0f1a45ee ;
+        rdf:_54 doc:cfb252b6-4897-448e-8432-2ede1d16113d ;
+        rdf:_55 doc:bca44b9d-be81-4f9d-9be9-771bdc2d3abc ;
+        rdf:_56 doc:cfcb8ebc-cd99-4e95-a6d8-154bf2e7710d ;
+        rdf:_57 doc:4b2ab003-bb22-40f9-8104-8c3e374d7087 ;
+        rdf:_58 doc:1632c7f0-b093-424e-8d87-d3d9628f9b0c ;
+        rdf:_59 doc:0a942525-4104-4f5b-b7f7-661f835745bf ;
+        rdf:_6 doc:661ec362-3e27-4127-a032-b62515afb986 ;
+        rdf:_60 doc:8f91794a-515b-4ce5-b990-15544570a21b ;
+        rdf:_61 doc:1a998433-b946-4cad-9bd7-14b48dd936eb ;
+        rdf:_64 doc:d6ec0de0-503e-466c-a643-1caccc12f41b ;
+        rdf:_67 doc:2a332b47-6cab-4495-9daa-af795dcc41a4 ;
+        rdf:_68 doc:71d38a24-893f-4f42-892c-f8af2f4b576f ;
+        rdf:_69 doc:797411fa-45db-45b9-8862-56b89c3a157e ;
+        rdf:_7 doc:2efaa750-a430-4d43-b37c-972e89ceaff5 ;
+        rdf:_72 doc:7b52ea47-af53-4606-b0d1-30b53ee4ff37 ;
+        rdf:_73 doc:a7032b6a-ffac-4a63-a71a-aa112aae5436 ;
+        rdf:_74 doc:38008c79-00d2-407c-b2a3-4b23f1b42410 ;
+        rdf:_75 doc:6cd0c7f5-8a4d-4716-8c28-c21702a35b90 ;
+        rdf:_76 doc:3e1648f6-387e-4dc9-852c-367594d41536,
+            doc:bdee68bb-6a07-4196-a8b0-6e49f27e9b30 ;
+        rdf:_77 doc:12cb5157-14e6-4da1-ad04-dfb79c9b90f3 ;
+        rdf:_78 doc:4a077d40-98f5-4e0e-a629-4972de84a44b ;
+        rdf:_79 doc:a918ca47-5951-4392-af43-e656ed351f57 ;
+        rdf:_8 doc:89ebe3b5-e3c3-4af9-9403-4114a7b995b3 ;
+        rdf:_80 doc:964373d5-aede-4cc1-8032-e42b335485cb ;
+        rdf:_85 doc:2ecee9aa-b11a-404d-9db4-a30142c116ce ;
+        rdf:_87 doc:4450eb57-e579-4008-bbe8-2e089e6b6a11 ;
+        rdf:_88 doc:7d28aff6-51bf-4746-8f9c-5092cc72d5c3 ;
+        rdf:_89 doc:6319a4ec-194a-4e89-975e-5d4e01cc3d57 ;
+        rdf:_9 doc:c715f952-0940-4381-a0b2-403d599b70a0 ;
+        rdf:_91 doc:a370d31a-0eeb-4149-81a6-df520a165c41 ;
+        rdf:_92 doc:212c5965-dbf5-4241-8f10-2175738d1ef1 ;
+        rdf:_93 doc:f6aa97ce-89d9-4577-b8ae-a1206cad3469 ;
+        rdf:_94 doc:dfe1e2d9-1001-46ba-a59e-23534c84bb28 ;
+        rdf:_95 doc:1c1603ec-e75b-49c9-ae71-4f31797bb2aa ;
+        rdf:_96 doc:06b40dd4-bb43-4eaa-b47b-c6461b4c8d6b ;
+        rdf:_97 doc:e29d6a67-c1e0-4d2d-9e16-62df86d9ff68 ;
+        prov:wasDerivedFrom doc1:1998951719388610511,
             mermaid: ;
         mermaid:fragment """
 %%{
@@ -1574,155 +1574,155 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Location((prov:Location))
-http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
-http://www.w3.org/ns/prov#Influence((prov:Influence))
-http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://www.w3.org/ns/prov#Role((prov:Role))
-http://www.w3.org/ns/prov#Agent((prov:Agent))
-subgraph n3211196d735a422e884c824934e7ef47b1 [Restriction ≤ N R]
-n3211196d735a422e884c824934e7ef47b1thing((thing)) --> n3211196d735a422e884c824934e7ef47b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
+http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
+http://www.w3.org/ns/prov#Location(("Location"))
+http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Role(("Role"))
+http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Influence(("Influence"))
+subgraph n5f7b01140a53445d8919292c866de2f7b1 [Restriction ≤ N R]
+n5f7b01140a53445d8919292c866de2f7b1thing((thing)) --> n5f7b01140a53445d8919292c866de2f7b1http://www.w3.org/ns/prov#hadActivity["hadActivity"]
 
-n3211196d735a422e884c824934e7ef47b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
+n5f7b01140a53445d8919292c866de2f7b1http://www.w3.org/ns/prov#hadActivity["hadActivity"]
  -- max --> 0
 end
 
-http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Organization(("Organization")) -- subClassOf --> http://www.w3.org/ns/prov#Agent(("Agent"))
 
-http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence")) -- subClassOf --> http://www.w3.org/ns/prov#Influence(("Influence"))
 
-http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+http://www.w3.org/ns/prov#Invalidation(("Invalidation")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#EmptyCollection((prov:EmptyCollection)) -- subClassOf --> http://www.w3.org/ns/prov#Collection((prov:Collection))
+http://www.w3.org/ns/prov#Invalidation(("Invalidation")) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
 
-http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+http://www.w3.org/ns/prov#Person(("Person")) -- subClassOf --> http://www.w3.org/ns/prov#Agent(("Agent"))
 
-http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+http://www.w3.org/ns/prov#Attribution(("Attribution")) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
 
-http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#SoftwareAgent(("SoftwareAgent")) -- subClassOf --> http://www.w3.org/ns/prov#Agent(("Agent"))
 
-http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --> http://www.w3.org/ns/prov#Influence((prov:Influence))
+http://www.w3.org/ns/prov#Usage(("Usage")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --> n3211196d735a422e884c824934e7ef47b1((Anonymous class))
+http://www.w3.org/ns/prov#Usage(("Usage")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#EmptyCollection(("EmptyCollection")) -- subClassOf --> http://www.w3.org/ns/prov#Collection(("Collection"))
 
-http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Collection(("Collection")) -- subClassOf --> http://www.w3.org/ns/prov#Entity(("Entity"))
 
-http://www.w3.org/ns/prov#Quotation((prov:Quotation)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+http://www.w3.org/ns/prov#Derivation(("Derivation")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#Attribution((prov:Attribution)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+http://www.w3.org/ns/prov#Start(("Start")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#Start(("Start")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Quotation(("Quotation")) -- subClassOf --> http://www.w3.org/ns/prov#Derivation(("Derivation"))
 
-http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#Generation(("Generation")) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
 
-http://www.w3.org/ns/prov#Person((prov:Person)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
+http://www.w3.org/ns/prov#Generation(("Generation")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Communication((prov:Communication)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+http://www.w3.org/ns/prov#Communication(("Communication")) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
 
-http://www.w3.org/ns/prov#Plan((prov:Plan)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+http://www.w3.org/ns/prov#End(("End")) -- subClassOf --> http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+http://www.w3.org/ns/prov#End(("End")) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Organization((prov:Organization)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
+http://www.w3.org/ns/prov#Bundle(("Bundle")) -- subClassOf --> http://www.w3.org/ns/prov#Entity(("Entity"))
 
-http://www.w3.org/ns/prov#PrimarySource((prov:PrimarySource)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence")) -- subClassOf --> http://www.w3.org/ns/prov#Influence(("Influence"))
 
-http://www.w3.org/ns/prov#SoftwareAgent((prov:SoftwareAgent)) -- subClassOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
+http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence")) -- subClassOf --> http://www.w3.org/ns/prov#Influence(("Influence"))
 
-http://www.w3.org/ns/prov#Bundle((prov:Bundle)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence")) -- subClassOf --> n5f7b01140a53445d8919292c866de2f7b1((Anonymous class))
 
-http://www.w3.org/ns/prov#Revision((prov:Revision)) -- subClassOf --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+http://www.w3.org/ns/prov#Delegation(("Delegation")) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
 
-http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+http://www.w3.org/ns/prov#PrimarySource(("PrimarySource")) -- subClassOf --> http://www.w3.org/ns/prov#Derivation(("Derivation"))
 
-http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --> http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Revision(("Revision")) -- subClassOf --> http://www.w3.org/ns/prov#Derivation(("Derivation"))
 
-http://www.w3.org/ns/prov#Collection((prov:Collection)) -- subClassOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
+http://www.w3.org/ns/prov#Plan(("Plan")) -- subClassOf --> http://www.w3.org/ns/prov#Entity(("Entity"))
 
-http://www.w3.org/ns/prov#Association((prov:Association)) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+http://www.w3.org/ns/prov#Association(("Association")) -- subClassOf --> http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
 
-subgraph n3211196d735a422e884c824934e7ef47b16[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b16http://www.w3.org/ns/prov#Association((prov:Association)) -- or --- n3211196d735a422e884c824934e7ef47b16http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+subgraph n5f7b01140a53445d8919292c866de2f7b39[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Entity(("Entity"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b19[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Entity((prov:Entity))
+subgraph n5f7b01140a53445d8919292c866de2f7b16[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b16http://www.w3.org/ns/prov#Association(("Association")) -- or --- n5f7b01140a53445d8919292c866de2f7b16http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b35[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Entity((prov:Entity))
+subgraph n5f7b01140a53445d8919292c866de2f7b35[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Entity(("Entity"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b9[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#End((prov:End)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Start((prov:Start))
+subgraph n5f7b01140a53445d8919292c866de2f7b19[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Entity(("Entity"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b39[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Entity((prov:Entity))
+subgraph n5f7b01140a53445d8919292c866de2f7b4[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Entity(("Entity")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b4[Union C &cup; D]
-n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Entity((prov:Entity)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+subgraph n5f7b01140a53445d8919292c866de2f7b9[Union C &cup; D]
+n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Delegation(("Delegation")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Derivation(("Derivation")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#End(("End")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Start(("Start"))
 end
 
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasRevisionOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-n3211196d735a422e884c824934e7ef47b9((n3211196d735a422e884c824934e7ef47b9)) -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:hadActivity --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:specializationOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasStartedBy --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence)) -- prov:entity --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasGeneratedBy --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- prov:activity --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedEnd --> http://www.w3.org/ns/prov#End((prov:End))
-http://www.w3.org/ns/prov#Association((prov:Association)) -- prov:hadPlan --> http://www.w3.org/ns/prov#Plan((prov:Plan))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:alternateOf --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:generated --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-n3211196d735a422e884c824934e7ef47b19((n3211196d735a422e884c824934e7ef47b19)) -- prov:qualifiedInfluence --> http://www.w3.org/ns/prov#Influence((prov:Influence))
-http://www.w3.org/ns/prov#Collection((prov:Collection)) -- prov:hadMember --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedUsage --> http://www.w3.org/ns/prov#Usage((prov:Usage))
-http://www.w3.org/ns/prov#Agent((prov:Agent)) -- prov:qualifiedDelegation --> http://www.w3.org/ns/prov#Delegation((prov:Delegation))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedStart --> http://www.w3.org/ns/prov#Start((prov:Start))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:invalidated --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:influencer --> http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedCommunication --> http://www.w3.org/ns/prov#Communication((prov:Communication))
-http://www.w3.org/ns/prov#influenceddomain(( )) -- prov:influenced --> http://www.w3.org/ns/prov#influencedrange(( ))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasEndedBy --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedPrimarySource --> http://www.w3.org/ns/prov#PrimarySource((prov:PrimarySource))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasAttributedTo --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasInformedBy --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-n3211196d735a422e884c824934e7ef47b4((n3211196d735a422e884c824934e7ef47b4)) -- prov:atLocation --> http://www.w3.org/ns/prov#Location((prov:Location))
-http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence)) -- prov:agent --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- prov:hadUsage --> http://www.w3.org/ns/prov#Usage((prov:Usage))
-http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:hadRole --> http://www.w3.org/ns/prov#Role((prov:Role))
-n3211196d735a422e884c824934e7ef47b16((n3211196d735a422e884c824934e7ef47b16)) -- prov:hadRole --> http://www.w3.org/ns/prov#Role((prov:Role))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedQuotation --> http://www.w3.org/ns/prov#Quotation((prov:Quotation))
-http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- prov:hadGeneration --> http://www.w3.org/ns/prov#Generation((prov:Generation))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedGeneration --> http://www.w3.org/ns/prov#Generation((prov:Generation))
-n3211196d735a422e884c824934e7ef47b35((n3211196d735a422e884c824934e7ef47b35)) -- prov:wasInfluencedBy --> n3211196d735a422e884c824934e7ef47b39((n3211196d735a422e884c824934e7ef47b39))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasQuotedFrom --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedDerivation --> http://www.w3.org/ns/prov#Derivation((prov:Derivation))
-http://www.w3.org/ns/prov#Agent((prov:Agent)) -- prov:actedOnBehalfOf --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasInvalidatedBy --> http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:hadPrimarySource --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasDerivedFrom --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedAssociation --> http://www.w3.org/ns/prov#Association((prov:Association))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasAssociatedWith --> http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:used --> http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedRevision --> http://www.w3.org/ns/prov#Revision((prov:Revision))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedInvalidation --> http://www.w3.org/ns/prov#Invalidation((prov:Invalidation))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedAttribution --> http://www.w3.org/ns/prov#Attribution((prov:Attribution))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:startedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:value --> http://www.w3.org/ns/prov#valuerange(( ))
-http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent)) -- prov:atTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:endedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:generatedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:invalidatedAtTime --> http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype""" .
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedUsage" --> http://www.w3.org/ns/prov#Usage(("Usage"))
+http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence")) -- "entity" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Agent(("Agent")) -- "qualifiedDelegation" --> http://www.w3.org/ns/prov#Delegation(("Delegation"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedPrimarySource" --> http://www.w3.org/ns/prov#PrimarySource(("PrimarySource"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasRevisionOf" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "generated" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#influenceddomain(( )) -- "influenced" --> http://www.w3.org/ns/prov#influencedrange(( ))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedGeneration" --> http://www.w3.org/ns/prov#Generation(("Generation"))
+http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence")) -- "agent" --> http://www.w3.org/ns/prov#Agent(("Agent"))
+n5f7b01140a53445d8919292c866de2f7b35((n5f7b01140a53445d8919292c866de2f7b35)) -- "wasInfluencedBy" --> n5f7b01140a53445d8919292c866de2f7b39((n5f7b01140a53445d8919292c866de2f7b39))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "used" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasAttributedTo" --> http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasEndedBy" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasDerivedFrom" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+n5f7b01140a53445d8919292c866de2f7b19((n5f7b01140a53445d8919292c866de2f7b19)) -- "qualifiedInfluence" --> http://www.w3.org/ns/prov#Influence(("Influence"))
+n5f7b01140a53445d8919292c866de2f7b4((n5f7b01140a53445d8919292c866de2f7b4)) -- "atLocation" --> http://www.w3.org/ns/prov#Location(("Location"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedDerivation" --> http://www.w3.org/ns/prov#Derivation(("Derivation"))
+http://www.w3.org/ns/prov#Derivation(("Derivation")) -- "hadUsage" --> http://www.w3.org/ns/prov#Usage(("Usage"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedQuotation" --> http://www.w3.org/ns/prov#Quotation(("Quotation"))
+n5f7b01140a53445d8919292c866de2f7b16((n5f7b01140a53445d8919292c866de2f7b16)) -- "hadRole" --> http://www.w3.org/ns/prov#Role(("Role"))
+http://www.w3.org/ns/prov#Influence(("Influence")) -- "hadRole" --> http://www.w3.org/ns/prov#Role(("Role"))
+http://www.w3.org/ns/prov#Collection(("Collection")) -- "hadMember" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "specializationOf" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedRevision" --> http://www.w3.org/ns/prov#Revision(("Revision"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "invalidated" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedCommunication" --> http://www.w3.org/ns/prov#Communication(("Communication"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasAssociatedWith" --> http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedEnd" --> http://www.w3.org/ns/prov#End(("End"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasGeneratedBy" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedAttribution" --> http://www.w3.org/ns/prov#Attribution(("Attribution"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasQuotedFrom" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedAssociation" --> http://www.w3.org/ns/prov#Association(("Association"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasStartedBy" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence")) -- "activity" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Association(("Association")) -- "hadPlan" --> http://www.w3.org/ns/prov#Plan(("Plan"))
+http://www.w3.org/ns/prov#Derivation(("Derivation")) -- "hadGeneration" --> http://www.w3.org/ns/prov#Generation(("Generation"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "hadPrimarySource" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Influence(("Influence")) -- "hadActivity" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+n5f7b01140a53445d8919292c866de2f7b9((n5f7b01140a53445d8919292c866de2f7b9)) -- "hadActivity" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasInformedBy" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "alternateOf" --> http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedStart" --> http://www.w3.org/ns/prov#Start(("Start"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedInvalidation" --> http://www.w3.org/ns/prov#Invalidation(("Invalidation"))
+http://www.w3.org/ns/prov#Agent(("Agent")) -- "actedOnBehalfOf" --> http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasInvalidatedBy" --> http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Influence(("Influence")) -- "influencer" --> http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "startedAtTime" --> http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "invalidatedAtTime" --> http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent")) -- "atTime" --> http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "generatedAtTime" --> http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "value" --> http://www.w3.org/ns/prov#valuerange(( ))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "endedAtTime" --> http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype""" .
 
     prov:Attribution a owl:Class ;
         rdfs:label "Attribution" ;
@@ -1794,7 +1794,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasDerivedFrom ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b14 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b14 ;
         prov:category "expanded" ;
         prov:component "derivations" ;
         prov:inverse "wasPrimarySourceOf" ;
@@ -1820,7 +1820,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Agent ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b27 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b27 ;
         prov:category "starting-point" ;
         prov:component "agents-responsibility" ;
         prov:definition "Attribution is the ascribing of an entity to an agent."@en ;
@@ -1834,7 +1834,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b33 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b33 ;
         prov:category "starting-point" ;
         prov:component "entities-activities" ;
         prov:inverse "generated" ;
@@ -1847,7 +1847,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Activity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b45 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b45 ;
         prov:category "expanded" ;
         prov:component "entities-activities" ;
         prov:inverse "invalidated" ;
@@ -1861,7 +1861,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasDerivedFrom ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b47 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b47 ;
         prov:category "expanded" ;
         prov:component "derivations" ;
         prov:inverse "quotedAs" ;
@@ -1876,7 +1876,7 @@ A primary source relation is a particular case of derivation of secondary materi
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasDerivedFrom ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b49 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b49 ;
         prov:category "expanded" ;
         prov:component "derivations" ;
         prov:inverse "hadRevision" ;
@@ -1889,7 +1889,7 @@ A primary source relation is a particular case of derivation of secondary materi
             "It is not recommended that the type ActivityInfluence be asserted without also asserting one of its more specific subclasses."@en ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:seeAlso prov:activity ;
-        rdfs:subClassOf _:n3211196d735a422e884c824934e7ef47b1,
+        rdfs:subClassOf _:n5f7b01140a53445d8919292c866de2f7b1,
             prov:Influence ;
         owl:disjointWith prov:EntityInfluence ;
         prov:category "qualified" ;
@@ -2095,7 +2095,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Entity ;
         rdfs:subPropertyOf prov:wasInfluencedBy ;
-        owl:propertyChainAxiom _:n3211196d735a422e884c824934e7ef47b29 ;
+        owl:propertyChainAxiom _:n5f7b01140a53445d8919292c866de2f7b29 ;
         prov:category "starting-point" ;
         prov:component "derivations" ;
         prov:definition "A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity."@en ;
@@ -2127,7 +2127,7 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
     prov:qualifiedInfluence a owl:ObjectProperty ;
         rdfs:label "qualifiedInfluence" ;
         rdfs:comment "Because prov:qualifiedInfluence is a broad relation, the more specific relations (qualifiedCommunication, qualifiedDelegation, qualifiedEnd, etc.) should be used when applicable."@en ;
-        rdfs:domain _:n3211196d735a422e884c824934e7ef47b19 ;
+        rdfs:domain _:n5f7b01140a53445d8919292c866de2f7b19 ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
         rdfs:range prov:Influence ;
         prov:category "qualified" ;
@@ -2150,9 +2150,9 @@ For example, a student acted on behalf of his supervisor, who acted on behalf of
         rdfs:label "wasInfluencedBy" ;
         rdfs:comment "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>.",
             "Because prov:wasInfluencedBy is a broad relation, its more specific subproperties (e.g. prov:wasInformedBy, prov:actedOnBehalfOf, prov:wasEndedBy, etc.) should be used when applicable."@en ;
-        rdfs:domain _:n3211196d735a422e884c824934e7ef47b35 ;
+        rdfs:domain _:n5f7b01140a53445d8919292c866de2f7b35 ;
         rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
-        rdfs:range _:n3211196d735a422e884c824934e7ef47b39 ;
+        rdfs:range _:n5f7b01140a53445d8919292c866de2f7b39 ;
         prov:category "qualified" ;
         prov:component "agents-responsibility" ;
         prov:editorialNote """The sub-properties of prov:wasInfluencedBy can be elaborated in more detail using the Qualification Pattern. For example, the binary relation :baking prov:used :spoon can be qualified by asserting :baking prov:qualifiedUsage [ a prov:Usage; prov:entity :spoon; prov:atLocation :kitchen ] .
@@ -2200,239 +2200,239 @@ If you wish to make comments regarding this document, please send them to public
         prov:specializationOf <http://www.w3.org/ns/prov-o> ;
         prov:wasRevisionOf <http://www.w3.org/ns/prov-o-20130312> .
 
-    _:n3211196d735a422e884c824934e7ef47b54 a owl:Axiom ;
+    _:n5f7b01140a53445d8919292c866de2f7b54 a owl:Axiom ;
         rdfs:comment "A collection is an entity that provides a structure to some constituents, which are themselves entities. These constituents are said to be member of the collections."@en ;
         owl:annotatedProperty rdfs:range ;
         owl:annotatedSource prov:hadMember ;
         owl:annotatedTarget prov:Entity ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-collection" .
 
-    _:n3211196d735a422e884c824934e7ef47b56 a owl:Axiom ;
+    _:n5f7b01140a53445d8919292c866de2f7b56 a owl:Axiom ;
         rdfs:comment "hadPrimarySource property is a particular case of wasDerivedFrom (see http://www.w3.org/TR/prov-dm/#term-original-source) that aims to give credit to the source that originated some information." ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:hadPrimarySource ;
         owl:annotatedTarget prov:wasDerivedFrom .
 
-    _:n3211196d735a422e884c824934e7ef47b58 a owl:Axiom ;
+    _:n5f7b01140a53445d8919292c866de2f7b58 a owl:Axiom ;
         rdfs:comment "Attribution is a particular case of trace (see http://www.w3.org/TR/prov-dm/#concept-trace), in the sense that it links an entity to the agent that ascribed it." ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasAttributedTo ;
         owl:annotatedTarget prov:wasInfluencedBy ;
         prov:definition "IF wasAttributedTo(e2,ag1,aAttr) holds, THEN wasInfluencedBy(e2,ag1) also holds. " .
 
-    _:n3211196d735a422e884c824934e7ef47b60 a owl:Axiom ;
+    _:n5f7b01140a53445d8919292c866de2f7b60 a owl:Axiom ;
         rdfs:comment "Derivation is a particular case of trace (see http://www.w3.org/TR/prov-dm/#term-trace), since it links an entity to another entity that contributed to its existence." ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasDerivedFrom ;
         owl:annotatedTarget prov:wasInfluencedBy .
 
-    _:n3211196d735a422e884c824934e7ef47b62 a owl:Axiom ;
+    _:n5f7b01140a53445d8919292c866de2f7b62 a owl:Axiom ;
         owl:annotatedProperty rdfs:range ;
         owl:annotatedSource prov:wasInfluencedBy ;
-        owl:annotatedTarget _:n3211196d735a422e884c824934e7ef47b63 ;
+        owl:annotatedTarget _:n5f7b01140a53445d8919292c866de2f7b63 ;
         prov:definition "influencer: an identifier (o1) for an ancestor entity, activity, or agent that the former depends on;" ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence" .
 
-    _:n3211196d735a422e884c824934e7ef47b68 a owl:Axiom ;
+    _:n5f7b01140a53445d8919292c866de2f7b68 a owl:Axiom ;
         owl:annotatedProperty rdfs:domain ;
         owl:annotatedSource prov:wasInfluencedBy ;
-        owl:annotatedTarget _:n3211196d735a422e884c824934e7ef47b69 ;
+        owl:annotatedTarget _:n5f7b01140a53445d8919292c866de2f7b69 ;
         prov:definition "influencee: an identifier (o2) for an entity, activity, or agent; " ;
         prov:dm "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence" .
 
-    _:n3211196d735a422e884c824934e7ef47b74 a owl:Axiom ;
+    _:n5f7b01140a53445d8919292c866de2f7b74 a owl:Axiom ;
         rdfs:comment "Quotation is a particular case of derivation (see http://www.w3.org/TR/prov-dm/#term-quotation) in which an entity is derived from an original entity by copying, or \"quoting\", some or all of it. " ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasQuotedFrom ;
         owl:annotatedTarget prov:wasDerivedFrom .
 
-    _:n3211196d735a422e884c824934e7ef47b76 a owl:Axiom ;
+    _:n5f7b01140a53445d8919292c866de2f7b76 a owl:Axiom ;
         rdfs:comment """Revision is a derivation (see http://www.w3.org/TR/prov-dm/#term-Revision). Moreover, according to 
 http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 2012 'wasRevisionOf is a strict sub-relation of wasDerivedFrom since two entities e2 and e1 may satisfy wasDerivedFrom(e2,e1) without being a variant of each other.'""" ;
         owl:annotatedProperty rdfs:subPropertyOf ;
         owl:annotatedSource prov:wasRevisionOf ;
         owl:annotatedTarget prov:wasDerivedFrom .
 
-    _:n3211196d735a422e884c824934e7ef47b10 rdf:first prov:Delegation ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b11 .
+    _:n5f7b01140a53445d8919292c866de2f7b10 rdf:first prov:Delegation ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b11 .
 
-    _:n3211196d735a422e884c824934e7ef47b11 rdf:first prov:Derivation ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b12 .
+    _:n5f7b01140a53445d8919292c866de2f7b11 rdf:first prov:Derivation ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b12 .
 
-    _:n3211196d735a422e884c824934e7ef47b12 rdf:first prov:End ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b13 .
+    _:n5f7b01140a53445d8919292c866de2f7b12 rdf:first prov:End ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b13 .
 
-    _:n3211196d735a422e884c824934e7ef47b13 rdf:first prov:Start ;
+    _:n5f7b01140a53445d8919292c866de2f7b13 rdf:first prov:Start ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b14 rdf:first prov:qualifiedPrimarySource ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b15 .
+    _:n5f7b01140a53445d8919292c866de2f7b14 rdf:first prov:qualifiedPrimarySource ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b15 .
 
-    _:n3211196d735a422e884c824934e7ef47b15 rdf:first prov:entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b15 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b17 rdf:first prov:Association ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b18 .
+    _:n5f7b01140a53445d8919292c866de2f7b17 rdf:first prov:Association ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b18 .
 
-    _:n3211196d735a422e884c824934e7ef47b18 rdf:first prov:InstantaneousEvent ;
+    _:n5f7b01140a53445d8919292c866de2f7b18 rdf:first prov:InstantaneousEvent ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b2 rdf:first prov:qualifiedDelegation ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b3 .
+    _:n5f7b01140a53445d8919292c866de2f7b2 rdf:first prov:qualifiedDelegation ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b3 .
 
-    _:n3211196d735a422e884c824934e7ef47b20 rdf:first prov:Activity ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b21 .
+    _:n5f7b01140a53445d8919292c866de2f7b20 rdf:first prov:Activity ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b21 .
 
-    _:n3211196d735a422e884c824934e7ef47b21 rdf:first prov:Agent ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b22 .
+    _:n5f7b01140a53445d8919292c866de2f7b21 rdf:first prov:Agent ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b22 .
 
-    _:n3211196d735a422e884c824934e7ef47b22 rdf:first prov:Entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b22 rdf:first prov:Entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b23 rdf:first prov:qualifiedUsage ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b24 .
+    _:n5f7b01140a53445d8919292c866de2f7b23 rdf:first prov:qualifiedUsage ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b24 .
 
-    _:n3211196d735a422e884c824934e7ef47b24 rdf:first prov:entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b24 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b25 rdf:first prov:qualifiedAssociation ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b26 .
+    _:n5f7b01140a53445d8919292c866de2f7b25 rdf:first prov:qualifiedAssociation ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b26 .
 
-    _:n3211196d735a422e884c824934e7ef47b26 rdf:first prov:agent ;
+    _:n5f7b01140a53445d8919292c866de2f7b26 rdf:first prov:agent ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b27 rdf:first prov:qualifiedAttribution ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b28 .
+    _:n5f7b01140a53445d8919292c866de2f7b27 rdf:first prov:qualifiedAttribution ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b28 .
 
-    _:n3211196d735a422e884c824934e7ef47b28 rdf:first prov:agent ;
+    _:n5f7b01140a53445d8919292c866de2f7b28 rdf:first prov:agent ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b29 rdf:first prov:qualifiedDerivation ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b30 .
+    _:n5f7b01140a53445d8919292c866de2f7b29 rdf:first prov:qualifiedDerivation ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b30 .
 
-    _:n3211196d735a422e884c824934e7ef47b3 rdf:first prov:agent ;
+    _:n5f7b01140a53445d8919292c866de2f7b3 rdf:first prov:agent ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b30 rdf:first prov:entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b30 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b31 rdf:first prov:qualifiedEnd ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b32 .
+    _:n5f7b01140a53445d8919292c866de2f7b31 rdf:first prov:qualifiedEnd ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b32 .
 
-    _:n3211196d735a422e884c824934e7ef47b32 rdf:first prov:entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b32 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b33 rdf:first prov:qualifiedGeneration ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b34 .
+    _:n5f7b01140a53445d8919292c866de2f7b33 rdf:first prov:qualifiedGeneration ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b34 .
 
-    _:n3211196d735a422e884c824934e7ef47b34 rdf:first prov:activity ;
+    _:n5f7b01140a53445d8919292c866de2f7b34 rdf:first prov:activity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b36 rdf:first prov:Activity ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b37 .
+    _:n5f7b01140a53445d8919292c866de2f7b36 rdf:first prov:Activity ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b37 .
 
-    _:n3211196d735a422e884c824934e7ef47b37 rdf:first prov:Agent ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b38 .
+    _:n5f7b01140a53445d8919292c866de2f7b37 rdf:first prov:Agent ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b38 .
 
-    _:n3211196d735a422e884c824934e7ef47b38 rdf:first prov:Entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b38 rdf:first prov:Entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b40 rdf:first prov:Activity ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b41 .
+    _:n5f7b01140a53445d8919292c866de2f7b40 rdf:first prov:Activity ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b41 .
 
-    _:n3211196d735a422e884c824934e7ef47b41 rdf:first prov:Agent ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b42 .
+    _:n5f7b01140a53445d8919292c866de2f7b41 rdf:first prov:Agent ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b42 .
 
-    _:n3211196d735a422e884c824934e7ef47b42 rdf:first prov:Entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b42 rdf:first prov:Entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b43 rdf:first prov:qualifiedCommunication ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b44 .
+    _:n5f7b01140a53445d8919292c866de2f7b43 rdf:first prov:qualifiedCommunication ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b44 .
 
-    _:n3211196d735a422e884c824934e7ef47b44 rdf:first prov:activity ;
+    _:n5f7b01140a53445d8919292c866de2f7b44 rdf:first prov:activity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b45 rdf:first prov:qualifiedInvalidation ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b46 .
+    _:n5f7b01140a53445d8919292c866de2f7b45 rdf:first prov:qualifiedInvalidation ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b46 .
 
-    _:n3211196d735a422e884c824934e7ef47b46 rdf:first prov:activity ;
+    _:n5f7b01140a53445d8919292c866de2f7b46 rdf:first prov:activity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b47 rdf:first prov:qualifiedQuotation ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b48 .
+    _:n5f7b01140a53445d8919292c866de2f7b47 rdf:first prov:qualifiedQuotation ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b48 .
 
-    _:n3211196d735a422e884c824934e7ef47b48 rdf:first prov:entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b48 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b49 rdf:first prov:qualifiedRevision ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b50 .
+    _:n5f7b01140a53445d8919292c866de2f7b49 rdf:first prov:qualifiedRevision ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b50 .
 
-    _:n3211196d735a422e884c824934e7ef47b5 rdf:first prov:Activity ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b6 .
+    _:n5f7b01140a53445d8919292c866de2f7b5 rdf:first prov:Activity ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b6 .
 
-    _:n3211196d735a422e884c824934e7ef47b50 rdf:first prov:entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b50 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b51 rdf:first prov:qualifiedStart ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b52 .
+    _:n5f7b01140a53445d8919292c866de2f7b51 rdf:first prov:qualifiedStart ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b52 .
 
-    _:n3211196d735a422e884c824934e7ef47b52 rdf:first prov:entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b52 rdf:first prov:entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b6 rdf:first prov:Agent ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b7 .
+    _:n5f7b01140a53445d8919292c866de2f7b6 rdf:first prov:Agent ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b7 .
 
-    _:n3211196d735a422e884c824934e7ef47b63 a owl:Class ;
-        owl:unionOf _:n3211196d735a422e884c824934e7ef47b64 .
+    _:n5f7b01140a53445d8919292c866de2f7b63 a owl:Class ;
+        owl:unionOf _:n5f7b01140a53445d8919292c866de2f7b64 .
 
-    _:n3211196d735a422e884c824934e7ef47b64 rdf:first prov:Activity ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b65 .
+    _:n5f7b01140a53445d8919292c866de2f7b64 rdf:first prov:Activity ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b65 .
 
-    _:n3211196d735a422e884c824934e7ef47b65 rdf:first prov:Agent ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b66 .
+    _:n5f7b01140a53445d8919292c866de2f7b65 rdf:first prov:Agent ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b66 .
 
-    _:n3211196d735a422e884c824934e7ef47b66 rdf:first prov:Entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b66 rdf:first prov:Entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b69 a owl:Class ;
-        owl:unionOf _:n3211196d735a422e884c824934e7ef47b70 .
+    _:n5f7b01140a53445d8919292c866de2f7b69 a owl:Class ;
+        owl:unionOf _:n5f7b01140a53445d8919292c866de2f7b70 .
 
-    _:n3211196d735a422e884c824934e7ef47b7 rdf:first prov:Entity ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b8 .
+    _:n5f7b01140a53445d8919292c866de2f7b7 rdf:first prov:Entity ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b8 .
 
-    _:n3211196d735a422e884c824934e7ef47b70 rdf:first prov:Activity ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b71 .
+    _:n5f7b01140a53445d8919292c866de2f7b70 rdf:first prov:Activity ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b71 .
 
-    _:n3211196d735a422e884c824934e7ef47b71 rdf:first prov:Agent ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b72 .
+    _:n5f7b01140a53445d8919292c866de2f7b71 rdf:first prov:Agent ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b72 .
 
-    _:n3211196d735a422e884c824934e7ef47b72 rdf:first prov:Entity ;
+    _:n5f7b01140a53445d8919292c866de2f7b72 rdf:first prov:Entity ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b8 rdf:first prov:InstantaneousEvent ;
+    _:n5f7b01140a53445d8919292c866de2f7b8 rdf:first prov:InstantaneousEvent ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b1 a owl:Restriction ;
+    _:n5f7b01140a53445d8919292c866de2f7b1 a owl:Restriction ;
         owl:maxCardinality "0"^^xsd:nonNegativeInteger ;
         owl:onProperty prov:hadActivity .
 
-    _:n3211196d735a422e884c824934e7ef47b16 a owl:Class ;
-        owl:unionOf _:n3211196d735a422e884c824934e7ef47b17 .
+    _:n5f7b01140a53445d8919292c866de2f7b16 a owl:Class ;
+        owl:unionOf _:n5f7b01140a53445d8919292c866de2f7b17 .
 
-    _:n3211196d735a422e884c824934e7ef47b19 a owl:Class ;
-        owl:unionOf _:n3211196d735a422e884c824934e7ef47b20 .
+    _:n5f7b01140a53445d8919292c866de2f7b19 a owl:Class ;
+        owl:unionOf _:n5f7b01140a53445d8919292c866de2f7b20 .
 
-    _:n3211196d735a422e884c824934e7ef47b35 a owl:Class ;
-        owl:unionOf _:n3211196d735a422e884c824934e7ef47b36 .
+    _:n5f7b01140a53445d8919292c866de2f7b35 a owl:Class ;
+        owl:unionOf _:n5f7b01140a53445d8919292c866de2f7b36 .
 
-    _:n3211196d735a422e884c824934e7ef47b39 a owl:Class ;
-        owl:unionOf _:n3211196d735a422e884c824934e7ef47b40 .
+    _:n5f7b01140a53445d8919292c866de2f7b39 a owl:Class ;
+        owl:unionOf _:n5f7b01140a53445d8919292c866de2f7b40 .
 
-    _:n3211196d735a422e884c824934e7ef47b4 a owl:Class ;
-        owl:unionOf _:n3211196d735a422e884c824934e7ef47b5 .
+    _:n5f7b01140a53445d8919292c866de2f7b4 a owl:Class ;
+        owl:unionOf _:n5f7b01140a53445d8919292c866de2f7b5 .
 
-    _:n3211196d735a422e884c824934e7ef47b9 a owl:Class ;
-        owl:unionOf _:n3211196d735a422e884c824934e7ef47b10 .
+    _:n5f7b01140a53445d8919292c866de2f7b9 a owl:Class ;
+        owl:unionOf _:n5f7b01140a53445d8919292c866de2f7b10 .
 }
 
 mermaid: {
@@ -2450,7 +2450,7 @@ mermaid: {
 
     function:escapeHTML a sh:SPARQLFunction ;
         rdfs:comment "Escapes HTML characters in the input string." ;
-        sh:parameter _:n3211196d735a422e884c824934e7ef47b81 ;
+        sh:parameter _:n5f7b01140a53445d8919292c866de2f7b81 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -2472,8 +2472,8 @@ mermaid: {
 
     function:getLabel a sh:SPARQLFunction ;
         rdfs:comment "Gets a label for a RDF resource." ;
-        sh:parameter _:n3211196d735a422e884c824934e7ef47b79,
-            _:n3211196d735a422e884c824934e7ef47b80 ;
+        sh:parameter _:n5f7b01140a53445d8919292c866de2f7b79,
+            _:n5f7b01140a53445d8919292c866de2f7b80 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -2512,7 +2512,7 @@ select ?result where {
 
     function:getNotation a sh:SPARQLFunction ;
         rdfs:comment "Gets the preferred notation for a IRI." ;
-        sh:parameter _:n3211196d735a422e884c824934e7ef47b77 ;
+        sh:parameter _:n5f7b01140a53445d8919292c866de2f7b77 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -2536,7 +2536,7 @@ SELECT ?result WHERE {
     function:getPrefixedIRI a sh:SPARQLFunction ;
         rdfs:comment "Gets prefixed IRI from full IRI." ;
         skos:example "Assume an ontology with namespace \"http://example.org/\", prefix \"ex\" and a class \"Person\" as defined by this ontology. The function call will result in \"ex:Person\" for the IRI http://example.org/Person" ;
-        sh:parameter _:n3211196d735a422e884c824934e7ef47b78 ;
+        sh:parameter _:n5f7b01140a53445d8919292c866de2f7b78 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -2589,7 +2589,7 @@ SELECT ?result WHERE {
     function:isBlank a sh:SPARQLFunction ;
         rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the native SPARQL isBlank() function. However, some triple stores use the \"well-known IRI\" concept to replace blank nodes and then that function would return \"IRI\" for a blank node. This leads to misprocessing of an ontology. This function therefore checks whether a resource is a blank node, a well-known IRI or a proper IRI." ;
         skos:editorialNote "This function temporarily cannot be used in RDFLib/PyShacl due to bug https://github.com/RDFLib/pySHACL/issues/344. When this bug is solved, mermaid: can make use of this function again. For the time being, all references in mermaid: to function:isBlank() are replaced by native SPARQL isBlank() references." ;
-        sh:parameter _:n3211196d735a422e884c824934e7ef47b86 ;
+        sh:parameter _:n5f7b01140a53445d8919292c866de2f7b86 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:boolean ;
         sh:select """
@@ -2880,12 +2880,12 @@ construct {
         skos:prefLabel "Mermaid-diagram"@en .
 
     list:IRILike a rdf:List ;
-        rdf:first _:n3211196d735a422e884c824934e7ef47b82 ;
+        rdf:first _:n5f7b01140a53445d8919292c866de2f7b82 ;
         rdf:rest list:URILike .
 
     list:URILike a rdf:List ;
-        rdf:first _:n3211196d735a422e884c824934e7ef47b83 ;
-        rdf:rest _:n3211196d735a422e884c824934e7ef47b84 .
+        rdf:first _:n5f7b01140a53445d8919292c866de2f7b83 ;
+        rdf:rest _:n5f7b01140a53445d8919292c866de2f7b84 .
 
     parameter:IRILike a sh:Parameter ;
         sh:or list:IRILike ;
@@ -5101,36 +5101,36 @@ select $this {
         skos:definition "A mermaid fragment for a component of an ontology."@en ;
         skos:prefLabel "Mermaid-code"@en .
 
-    _:n3211196d735a422e884c824934e7ef47b77 sh:datatype xsd:anyURI ;
+    _:n5f7b01140a53445d8919292c866de2f7b77 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:n3211196d735a422e884c824934e7ef47b78 sh:datatype xsd:anyURI ;
+    _:n5f7b01140a53445d8919292c866de2f7b78 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:n3211196d735a422e884c824934e7ef47b79 sh:datatype xsd:anyURI ;
+    _:n5f7b01140a53445d8919292c866de2f7b79 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:resource .
 
-    _:n3211196d735a422e884c824934e7ef47b80 sh:datatype xsd:string ;
+    _:n5f7b01140a53445d8919292c866de2f7b80 sh:datatype xsd:string ;
         sh:description "The language tag of a RDF resource as defined in an ontology." ;
         sh:path function:someLanguage .
 
-    _:n3211196d735a422e884c824934e7ef47b81 sh:datatype xsd:string ;
+    _:n5f7b01140a53445d8919292c866de2f7b81 sh:datatype xsd:string ;
         sh:description "The input string to escape HTML characters from." ;
         sh:path function:input .
 
-    _:n3211196d735a422e884c824934e7ef47b82 sh:class rdfs:Resource .
+    _:n5f7b01140a53445d8919292c866de2f7b82 sh:class rdfs:Resource .
 
-    _:n3211196d735a422e884c824934e7ef47b83 sh:datatype xsd:anyuri .
+    _:n5f7b01140a53445d8919292c866de2f7b83 sh:datatype xsd:anyuri .
 
-    _:n3211196d735a422e884c824934e7ef47b84 rdf:first _:n3211196d735a422e884c824934e7ef47b85 ;
+    _:n5f7b01140a53445d8919292c866de2f7b84 rdf:first _:n5f7b01140a53445d8919292c866de2f7b85 ;
         rdf:rest () .
 
-    _:n3211196d735a422e884c824934e7ef47b85 sh:datatype xsd:string .
+    _:n5f7b01140a53445d8919292c866de2f7b85 sh:datatype xsd:string .
 
-    _:n3211196d735a422e884c824934e7ef47b86 sh:datatype xsd:anyURI ;
+    _:n5f7b01140a53445d8919292c866de2f7b86 sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
         sh:path parameter:IRILike .
 }

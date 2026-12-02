@@ -1,6 +1,8 @@
 # About
 
-A RDF-based vocabulary to express OWL ontologies into Mermaid diagram language.
+A family of RDF-based vocabularies to express OWL ontologies, SKOS concepts, and graphs of RDF triples into Mermaid diagram language. Simply input your OWL ontology, SKOS concepts and graphs and let the SHACL-based OntoMermaid generate a HTML document with a visual depiction of your input.
+
+![overview](/Overview.JPG)
 
 # Status
 
@@ -8,7 +10,9 @@ Unstable, no release yet. Permanent beta. Work in progress.
 
 ## Abstract
 
-The RDF-based vocabulary OntoMermaid serves as a bridge between the expressive power of OWL (Web Ontology Language) and the visual clarity of Mermaid diagrams. This vocabulary enables the representation of OWL ontologies in a structured and visual manner using the Mermaid diagram language. By doing so, it facilitates the understanding and communication of complex ontological structures, making them more accessible to a wider audience. 
+The RDF-based vocabularies of OntoMermaid can express OWL ontologies, SKOS concepts, and graphs of RDF triples into the visual language of Mermaid diagram language. Simply input your OWL ontology, SKOS concepts and graphs and let the SHACL-based OntoMermaid generate a HTML document with a visual depiction of your input.
+
+OntoMermaid is able to show complex logical structures in OWL and SKOS, making them more accessible to a wider audience. It is also able to show any triple when presented with a graph containing RDF.
 
 ![An example of a Mermaid diagram of an owl ontology](/examples/ExampleMermaid.JPG)
 

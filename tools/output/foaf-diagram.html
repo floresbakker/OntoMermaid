@@ -9,102 +9,102 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://xmlns.com/foaf/0.1/LabelProperty((foaf:LabelProperty))
-http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
-http://xmlns.com/foaf/0.1/Project((foaf:Project))
-http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
-http://xmlns.com/foaf/0.1/OnlineChatAccount((foaf:OnlineChatAccount)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+http://xmlns.com/foaf/0.1/Project(("Project"))
+http://xmlns.com/foaf/0.1/LabelProperty(("LabelProperty"))
+http://www.w3.org/2000/01/rdf-schema#Class(("Class"))
+http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing(("SpatialThing"))
+http://xmlns.com/foaf/0.1/OnlineAccount(("OnlineAccount")) -- subClassOf --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
 
-http://xmlns.com/foaf/0.1/OnlineEcommerceAccount((foaf:OnlineEcommerceAccount)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+http://xmlns.com/foaf/0.1/OnlineEcommerceAccount(("OnlineEcommerceAccount")) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/OnlineAccount(("OnlineAccount"))
 
-http://xmlns.com/foaf/0.1/OnlineGamingAccount((foaf:OnlineGamingAccount)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
+http://xmlns.com/foaf/0.1/PersonalProfileDocument(("PersonalProfileDocument")) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
 
-http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Organization(("Organization")) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent(("Agent"))
 
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+http://xmlns.com/foaf/0.1/Image(("Image")) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
 
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- subClassOf --&gt; http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
+http://xmlns.com/foaf/0.1/OnlineChatAccount(("OnlineChatAccount")) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/OnlineAccount(("OnlineAccount"))
 
-http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+http://xmlns.com/foaf/0.1/OnlineGamingAccount(("OnlineGamingAccount")) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/OnlineAccount(("OnlineAccount"))
 
-http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- subClassOf --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
+http://xmlns.com/foaf/0.1/Group(("Group")) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent(("Agent"))
 
-http://xmlns.com/foaf/0.1/Organization((foaf:Organization)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent(("Agent"))
 
-http://xmlns.com/foaf/0.1/PersonalProfileDocument((foaf:PersonalProfileDocument)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- subClassOf --&gt; http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing(("SpatialThing"))
 
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --&gt; http://schema.org/Person((schema:Person))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- equivalentTo --&gt; http://www.w3.org/2000/10/swap/pim/contact#Person(("Person"))
 
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- equivalentTo --&gt; http://www.w3.org/2000/10/swap/pim/contact#Person((http://www.w3.org/2000/10/swap/pim/contact#Person))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- equivalentTo --&gt; http://schema.org/Person(("Person"))
 
-http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- equivalentTo --&gt; http://schema.org/ImageObject((schema:ImageObject))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- equivalentTo --&gt; http://purl.org/dc/terms/Agent(("Agent"))
 
-http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- equivalentTo --&gt; http://schema.org/CreativeWork((schema:CreativeWork))
+http://xmlns.com/foaf/0.1/Document(("Document")) -- equivalentTo --&gt; http://schema.org/CreativeWork(("CreativeWork"))
 
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- equivalentTo --&gt; http://purl.org/dc/terms/Agent((dct:Agent))
+http://xmlns.com/foaf/0.1/Image(("Image")) -- equivalentTo --&gt; http://schema.org/ImageObject(("ImageObject"))
 
-http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:maker --&gt; http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
-http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- foaf:thumbnail --&gt; http://xmlns.com/foaf/0.1/Image((foaf:Image))
-http://xmlns.com/foaf/0.1/Image((foaf:Image)) -- foaf:depicts --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://xmlns.com/foaf/0.1/phonedomain(( )) -- foaf:phone --&gt; http://xmlns.com/foaf/0.1/phonerange(( ))
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:workInfoHomepage --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:page --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:pastProject --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:openid --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing)) -- foaf:based_near --&gt; http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing((http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing))
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:schoolHomepage --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:currentProject --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:knows --&gt; http://xmlns.com/foaf/0.1/Person((foaf:Person))
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:topic_interest --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:homepage --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:fundedBy --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:primaryTopic --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:account --&gt; http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:publications --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:made --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:tipjar --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:interest --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- foaf:accountServiceHomepage --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- foaf:focus --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:img --&gt; http://xmlns.com/foaf/0.1/Image((foaf:Image))
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:holdsAccount --&gt; http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount))
-http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:theme --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:weblog --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:workplaceHomepage --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:logo --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://xmlns.com/foaf/0.1/Group((foaf:Group)) -- foaf:member --&gt; http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
-http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:depiction --&gt; http://xmlns.com/foaf/0.1/Image((foaf:Image))
-http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:topic --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:mbox --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:name --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:msnChatID --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:surname --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:familyName --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:myersBriggs --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:age --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Document((foaf:Document)) -- foaf:sha1 --&gt; http://xmlns.com/foaf/0.1/sha1range(( ))
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:family_name --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:birthday --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:jabberID --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:lastName --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/dnaChecksumdomain(( )) -- foaf:dnaChecksum --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:icqChatID --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:geekcode --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/givenNamedomain(( )) -- foaf:givenName --&gt; http://xmlns.com/foaf/0.1/givenNamerange(( ))
-http://xmlns.com/foaf/0.1/titledomain(( )) -- foaf:title --&gt; http://xmlns.com/foaf/0.1/titlerange(( ))
-http://xmlns.com/foaf/0.1/givennamedomain(( )) -- foaf:givenname --&gt; http://xmlns.com/foaf/0.1/givennamerange(( ))
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:skypeID --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:plan --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:mbox_sha1sum --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:yahooChatID --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:status --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- foaf:firstName --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/nickdomain(( )) -- foaf:nick --&gt; http://xmlns.com/foaf/0.1/nickrange(( ))
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:aimChatID --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/Agent((foaf:Agent)) -- foaf:gender --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://xmlns.com/foaf/0.1/OnlineAccount((foaf:OnlineAccount)) -- foaf:accountName --&gt; http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal)):::Datatype
-http://www.w3.org/2002/07/owl#Thing((owl:Thing)) -- foaf:isPrimaryTopicOf --&gt; http://xmlns.com/foaf/0.1/Document((foaf:Document))
-http://xmlns.com/foaf/0.1/membershipClassdomain(( )) -- foaf:membershipClass --&gt; http://xmlns.com/foaf/0.1/membershipClassrange(( ))</pre><script type=module>
+http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing(("SpatialThing")) -- "based_near" --&gt; http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing(("SpatialThing"))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "openid" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://www.w3.org/2002/07/owl#Thing(("Thing")) -- "theme" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://www.w3.org/2004/02/skos/core#Concept(("Concept")) -- "focus" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://xmlns.com/foaf/0.1/phonedomain(( )) -- "phone" --&gt; http://xmlns.com/foaf/0.1/phonerange(( ))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "schoolHomepage" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://xmlns.com/foaf/0.1/Document(("Document")) -- "topic" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://xmlns.com/foaf/0.1/Image(("Image")) -- "thumbnail" --&gt; http://xmlns.com/foaf/0.1/Image(("Image"))
+http://xmlns.com/foaf/0.1/OnlineAccount(("OnlineAccount")) -- "accountServiceHomepage" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://www.w3.org/2002/07/owl#Thing(("Thing")) -- "fundedBy" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://xmlns.com/foaf/0.1/Group(("Group")) -- "member" --&gt; http://xmlns.com/foaf/0.1/Agent(("Agent"))
+http://www.w3.org/2002/07/owl#Thing(("Thing")) -- "homepage" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "knows" --&gt; http://xmlns.com/foaf/0.1/Person(("Person"))
+http://www.w3.org/2002/07/owl#Thing(("Thing")) -- "maker" --&gt; http://xmlns.com/foaf/0.1/Agent(("Agent"))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "workplaceHomepage" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "pastProject" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "weblog" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://www.w3.org/2002/07/owl#Thing(("Thing")) -- "depiction" --&gt; http://xmlns.com/foaf/0.1/Image(("Image"))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "publications" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "topic_interest" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "img" --&gt; http://xmlns.com/foaf/0.1/Image(("Image"))
+http://xmlns.com/foaf/0.1/Image(("Image")) -- "depicts" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "holdsAccount" --&gt; http://xmlns.com/foaf/0.1/OnlineAccount(("OnlineAccount"))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "workInfoHomepage" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "interest" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "made" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://xmlns.com/foaf/0.1/Document(("Document")) -- "primaryTopic" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "account" --&gt; http://xmlns.com/foaf/0.1/OnlineAccount(("OnlineAccount"))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "tipjar" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "mbox" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://www.w3.org/2002/07/owl#Thing(("Thing")) -- "page" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://www.w3.org/2002/07/owl#Thing(("Thing")) -- "logo" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "currentProject" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://xmlns.com/foaf/0.1/OnlineAccount(("OnlineAccount")) -- "accountName" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "firstName" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "icqChatID" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "geekcode" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "birthday" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "family_name" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "age" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/dnaChecksumdomain(( )) -- "dnaChecksum" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/titledomain(( )) -- "title" --&gt; http://xmlns.com/foaf/0.1/titlerange(( ))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "msnChatID" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "yahooChatID" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "familyName" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "myersBriggs" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/givenNamedomain(( )) -- "givenName" --&gt; http://xmlns.com/foaf/0.1/givenNamerange(( ))
+http://www.w3.org/2002/07/owl#Thing(("Thing")) -- "name" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/nickdomain(( )) -- "nick" --&gt; http://xmlns.com/foaf/0.1/nickrange(( ))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "mbox_sha1sum" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/givennamedomain(( )) -- "givenname" --&gt; http://xmlns.com/foaf/0.1/givennamerange(( ))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "status" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Document(("Document")) -- "sha1" --&gt; http://xmlns.com/foaf/0.1/sha1range(( ))
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "aimChatID" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "surname" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "lastName" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "jabberID" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Person(("Person")) -- "plan" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "gender" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "skypeID" --&gt; http://www.w3.org/2000/01/rdf-schema#Literal(("Literal")):::Datatype
+http://www.w3.org/2002/07/owl#Thing(("Thing")) -- "isPrimaryTopicOf" --&gt; http://xmlns.com/foaf/0.1/Document(("Document"))
+http://xmlns.com/foaf/0.1/membershipClassdomain(( )) -- "membershipClass" --&gt; http://xmlns.com/foaf/0.1/membershipClassrange(( ))</pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
 </script></div></body></html>

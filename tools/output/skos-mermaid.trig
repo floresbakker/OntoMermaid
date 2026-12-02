@@ -24,11 +24,11 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 {
-    doc1:079caadd-4dce-4648-aad3-2b7541cfffe8 a html:Document ;
-        dcterms:isVersionOf doc1:d3995aad-29d3-4a29-bd66-81575c305dbd ;
-        rdf:_1 doc1:ad512bcd-a9f5-49f8-afd9-bfc904f80ce9 ;
-        rdf:_2 doc1:e5c37530-7090-4a99-950e-4de3c6416958 ;
-        prov:wasDerivedFrom doc1:d3995aad-29d3-4a29-bd66-81575c305dbd,
+    doc1:a6fdc46d-091d-4259-ac97-57ef7b12ecb0 a html:Document ;
+        dcterms:isVersionOf doc1:bb8df565-ab86-411e-bed5-de7c26e35f16 ;
+        rdf:_1 doc1:820545c2-d5bc-4866-ab17-fd2f8afd21a2 ;
+        rdf:_2 doc1:d4542349-5e25-455a-b5ad-d95e937f5e37 ;
+        prov:wasDerivedFrom doc1:bb8df565-ab86-411e-bed5-de7c26e35f16,
             mermaid: .
 
     skos:altLabel a rdf:Property,
@@ -100,7 +100,7 @@
         rdfs:label "has member"@en ;
         rdfs:domain skos:Collection ;
         rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
-        rdfs:range _:n062ecaecd4f448cf83f8e6d7dbc8c465b1 ;
+        rdfs:range _:n32b5e27ea2b14d1fa1e8989eaae78f4ab1 ;
         skos:definition "Relates a collection to one of its members."@en .
 
     skos:memberList a rdf:Property,
@@ -148,7 +148,7 @@
         rdfs:subPropertyOf skos:note ;
         skos:definition "A note that helps to clarify the meaning and/or the use of a concept."@en .
 
-    <https://example.org/mermaid/id/-3410803528343639585> a mermaid:Generation ;
+    <https://example.org/mermaid/id/-3776647855539155314> a mermaid:Generation ;
         mermaid:documentNamespace "https://example.org/mermaid/id/" ;
         mermaid:include "class",
             "concept",
@@ -162,20 +162,9 @@
             "rdf property",
             "subproperty" ;
         mermaid:language "en" ;
-        mermaid:notationType "prefixed IRI" .
+        mermaid:notationType "label" .
 
-    doc1:05c8241e-449a-4056-92f4-2e3c5771d48f a html:Text ;
-        html:fragment """
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
-""" .
-
-    doc1:0fcc112f-1b0b-4b43-ac0d-13348188328f a html:Body ;
-        rdf:_1 doc1:77ca054c-38cc-4dac-9147-419aa53534a7 .
-
-    doc1:1151cf6c-52d9-417b-8dd4-eea54570a0bc a html:Head .
-
-    doc1:24a6fe31-6299-4ced-a040-5f33e85b026d a html:Text ;
+    doc1:185e6688-def2-4c6a-a9be-42b58d022c15 a html:Text ;
         html:fragment """
 %%{
                   init: {
@@ -188,264 +177,275 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
-http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
-http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
-http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+http://www.w3.org/2004/02/skos/core#Concept(("Concept"))
+http://www.w3.org/2004/02/skos/core#Collection(("Collection"))
+http://www.w3.org/2004/02/skos/core#ConceptScheme(("Concept Scheme"))
+http://www.w3.org/2004/02/skos/core#OrderedCollection(("Ordered Collection")) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection(("Collection"))
 
-subgraph n062ecaecd4f448cf83f8e6d7dbc8c465b1[Union C &cup; D]
-n062ecaecd4f448cf83f8e6d7dbc8c465b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n062ecaecd4f448cf83f8e6d7dbc8c465b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+subgraph n32b5e27ea2b14d1fa1e8989eaae78f4ab1[Union C &cup; D]
+n32b5e27ea2b14d1fa1e8989eaae78f4ab1http://www.w3.org/2004/02/skos/core#Concept(("Concept")) -- or --- n32b5e27ea2b14d1fa1e8989eaae78f4ab1http://www.w3.org/2004/02/skos/core#Collection(("Collection"))
 end
 
-http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- skos:memberList --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List((rdf:List))
-http://www.w3.org/2004/02/skos/core#broaderTransitivedomain(( )) -- skos:broaderTransitive --> http://www.w3.org/2004/02/skos/core#broaderTransitiverange(( ))
-http://www.w3.org/2004/02/skos/core#mappingRelationdomain(( )) -- skos:mappingRelation --> http://www.w3.org/2004/02/skos/core#mappingRelationrange(( ))
-http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
-http://www.w3.org/2004/02/skos/core#Collection((skos:Collection)) -- skos:member --> n062ecaecd4f448cf83f8e6d7dbc8c465b1((n062ecaecd4f448cf83f8e6d7dbc8c465b1))
-http://www.w3.org/2004/02/skos/core#narrowMatchdomain(( )) -- skos:narrowMatch --> http://www.w3.org/2004/02/skos/core#narrowMatchrange(( ))
-http://www.w3.org/2004/02/skos/core#relatedMatchdomain(( )) -- skos:relatedMatch --> http://www.w3.org/2004/02/skos/core#relatedMatchrange(( ))
-http://www.w3.org/2004/02/skos/core#narrowerTransitivedomain(( )) -- skos:narrowerTransitive --> http://www.w3.org/2004/02/skos/core#narrowerTransitiverange(( ))
-http://www.w3.org/2004/02/skos/core#exactMatchdomain(( )) -- skos:exactMatch --> http://www.w3.org/2004/02/skos/core#exactMatchrange(( ))
-http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
-http://www.w3.org/2004/02/skos/core#inSchemedomain(( )) -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
-http://www.w3.org/2004/02/skos/core#broadMatchdomain(( )) -- skos:broadMatch --> http://www.w3.org/2004/02/skos/core#broadMatchrange(( ))
-http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme)) -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
-http://www.w3.org/2004/02/skos/core#relateddomain(( )) -- skos:related --> http://www.w3.org/2004/02/skos/core#relatedrange(( ))
-http://www.w3.org/2004/02/skos/core#broaderdomain(( )) -- skos:broader --> http://www.w3.org/2004/02/skos/core#broaderrange(( ))
-http://www.w3.org/2004/02/skos/core#narrowerdomain(( )) -- skos:narrower --> http://www.w3.org/2004/02/skos/core#narrowerrange(( ))
-http://www.w3.org/2004/02/skos/core#closeMatchdomain(( )) -- skos:closeMatch --> http://www.w3.org/2004/02/skos/core#closeMatchrange(( ))
-http://www.w3.org/2004/02/skos/core#notationdomain(( )) -- skos:notation --> http://www.w3.org/2004/02/skos/core#notationrange(( ))
-http://www.w3.org/2004/02/skos/core#scopeNotedomain(( )) -- skos:scopeNote --> http://www.w3.org/2004/02/skos/core#scopeNoterange(( ))
-http://www.w3.org/2004/02/skos/core#hiddenLabeldomain(( )) -- skos:hiddenLabel --> http://www.w3.org/2004/02/skos/core#hiddenLabelrange(( ))
-http://www.w3.org/2004/02/skos/core#editorialNotedomain(( )) -- skos:editorialNote --> http://www.w3.org/2004/02/skos/core#editorialNoterange(( ))
-http://www.w3.org/2004/02/skos/core#notedomain(( )) -- skos:note --> http://www.w3.org/2004/02/skos/core#noterange(( ))
-http://www.w3.org/2004/02/skos/core#altLabeldomain(( )) -- skos:altLabel --> http://www.w3.org/2004/02/skos/core#altLabelrange(( ))
-http://www.w3.org/2004/02/skos/core#historyNotedomain(( )) -- skos:historyNote --> http://www.w3.org/2004/02/skos/core#historyNoterange(( ))
-http://www.w3.org/2004/02/skos/core#definitiondomain(( )) -- skos:definition --> http://www.w3.org/2004/02/skos/core#definitionrange(( ))
-http://www.w3.org/2004/02/skos/core#changeNotedomain(( )) -- skos:changeNote --> http://www.w3.org/2004/02/skos/core#changeNoterange(( ))
-http://www.w3.org/2004/02/skos/core#exampledomain(( )) -- skos:example --> http://www.w3.org/2004/02/skos/core#examplerange(( ))
-http://www.w3.org/2004/02/skos/core#prefLabeldomain(( )) -- skos:prefLabel --> http://www.w3.org/2004/02/skos/core#prefLabelrange(( ))""" .
+http://www.w3.org/2004/02/skos/core#Concept(("Concept")) -- "is in semantic relation with" --> http://www.w3.org/2004/02/skos/core#Concept(("Concept"))
+http://www.w3.org/2004/02/skos/core#relateddomain(( )) -- "has related" --> http://www.w3.org/2004/02/skos/core#relatedrange(( ))
+http://www.w3.org/2004/02/skos/core#narrowerdomain(( )) -- "has narrower" --> http://www.w3.org/2004/02/skos/core#narrowerrange(( ))
+http://www.w3.org/2004/02/skos/core#exactMatchdomain(( )) -- "has exact match" --> http://www.w3.org/2004/02/skos/core#exactMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#narrowMatchdomain(( )) -- "has narrower match" --> http://www.w3.org/2004/02/skos/core#narrowMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#OrderedCollection(("Ordered Collection")) -- "has member list" --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List(("List"))
+http://www.w3.org/2004/02/skos/core#ConceptScheme(("Concept Scheme")) -- "has top concept" --> http://www.w3.org/2004/02/skos/core#Concept(("Concept"))
+http://www.w3.org/2004/02/skos/core#inSchemedomain(( )) -- "is in scheme" --> http://www.w3.org/2004/02/skos/core#ConceptScheme(("Concept Scheme"))
+http://www.w3.org/2004/02/skos/core#broaderTransitivedomain(( )) -- "has broader transitive" --> http://www.w3.org/2004/02/skos/core#broaderTransitiverange(( ))
+http://www.w3.org/2004/02/skos/core#Concept(("Concept")) -- "is top concept in scheme" --> http://www.w3.org/2004/02/skos/core#ConceptScheme(("Concept Scheme"))
+http://www.w3.org/2004/02/skos/core#Collection(("Collection")) -- "has member" --> n32b5e27ea2b14d1fa1e8989eaae78f4ab1((n32b5e27ea2b14d1fa1e8989eaae78f4ab1))
+http://www.w3.org/2004/02/skos/core#relatedMatchdomain(( )) -- "has related match" --> http://www.w3.org/2004/02/skos/core#relatedMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#narrowerTransitivedomain(( )) -- "has narrower transitive" --> http://www.w3.org/2004/02/skos/core#narrowerTransitiverange(( ))
+http://www.w3.org/2004/02/skos/core#broadMatchdomain(( )) -- "has broader match" --> http://www.w3.org/2004/02/skos/core#broadMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#closeMatchdomain(( )) -- "has close match" --> http://www.w3.org/2004/02/skos/core#closeMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#broaderdomain(( )) -- "has broader" --> http://www.w3.org/2004/02/skos/core#broaderrange(( ))
+http://www.w3.org/2004/02/skos/core#mappingRelationdomain(( )) -- "is in mapping relation with" --> http://www.w3.org/2004/02/skos/core#mappingRelationrange(( ))
+http://www.w3.org/2004/02/skos/core#notationdomain(( )) -- "notation" --> http://www.w3.org/2004/02/skos/core#notationrange(( ))
+http://www.w3.org/2004/02/skos/core#historyNotedomain(( )) -- "history note" --> http://www.w3.org/2004/02/skos/core#historyNoterange(( ))
+http://www.w3.org/2004/02/skos/core#prefLabeldomain(( )) -- "preferred label" --> http://www.w3.org/2004/02/skos/core#prefLabelrange(( ))
+http://www.w3.org/2004/02/skos/core#editorialNotedomain(( )) -- "editorial note" --> http://www.w3.org/2004/02/skos/core#editorialNoterange(( ))
+http://www.w3.org/2004/02/skos/core#altLabeldomain(( )) -- "alternative label" --> http://www.w3.org/2004/02/skos/core#altLabelrange(( ))
+http://www.w3.org/2004/02/skos/core#exampledomain(( )) -- "example" --> http://www.w3.org/2004/02/skos/core#examplerange(( ))
+http://www.w3.org/2004/02/skos/core#hiddenLabeldomain(( )) -- "hidden label" --> http://www.w3.org/2004/02/skos/core#hiddenLabelrange(( ))
+http://www.w3.org/2004/02/skos/core#scopeNotedomain(( )) -- "scope note" --> http://www.w3.org/2004/02/skos/core#scopeNoterange(( ))
+http://www.w3.org/2004/02/skos/core#definitiondomain(( )) -- "definition" --> http://www.w3.org/2004/02/skos/core#definitionrange(( ))
+http://www.w3.org/2004/02/skos/core#changeNotedomain(( )) -- "change note" --> http://www.w3.org/2004/02/skos/core#changeNoterange(( ))
+http://www.w3.org/2004/02/skos/core#notedomain(( )) -- "note" --> http://www.w3.org/2004/02/skos/core#noterange(( ))""" .
 
-    doc1:77ca054c-38cc-4dac-9147-419aa53534a7 a html:Div ;
-        rdf:_1 doc1:8bc5ce50-50fd-455a-819a-773d8620b337 ;
-        rdf:_2 doc1:b20a68fe-96af-4c17-947f-56cb0bf7ba0a .
+    doc1:2733a70b-0e72-44cf-95d3-bb2711348c5f a html:Div ;
+        rdf:_1 doc1:e004ef86-d204-4a01-b0fa-e50aac9a07fc ;
+        rdf:_2 doc1:74d5cad2-a1a1-4c79-bf86-0b8c0b252706 .
 
-    doc1:8bc5ce50-50fd-455a-819a-773d8620b337 a html:Pre ;
-        rdf:_1 doc1:24a6fe31-6299-4ced-a040-5f33e85b026d ;
-        html:class "mermaid" .
+    doc1:65ed1b64-d618-427c-9528-5348081b5420 a html:Head .
 
-    doc1:ad512bcd-a9f5-49f8-afd9-bfc904f80ce9 a html:DocumentType ;
-        html:documentTypeName "html" .
-
-    doc1:b20a68fe-96af-4c17-947f-56cb0bf7ba0a a html:Script ;
-        rdf:_1 doc1:05c8241e-449a-4056-92f4-2e3c5771d48f ;
+    doc1:74d5cad2-a1a1-4c79-bf86-0b8c0b252706 a html:Script ;
+        rdf:_1 doc1:ab68d238-95ca-4b15-b4b9-e159c604ea03 ;
         html:type "module" .
 
-    doc1:e5c37530-7090-4a99-950e-4de3c6416958 a html:Html ;
-        rdf:_1 doc1:1151cf6c-52d9-417b-8dd4-eea54570a0bc ;
-        rdf:_2 doc1:0fcc112f-1b0b-4b43-ac0d-13348188328f .
+    doc1:820545c2-d5bc-4866-ab17-fd2f8afd21a2 a html:DocumentType ;
+        html:documentTypeName "html" .
 
-    doc:001e4c24-5412-4b8f-9063-549928b79cb6 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom skos:historyNote,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#historyNotedomain(( )) -- skos:historyNote --> http://www.w3.org/2004/02/skos/core#historyNoterange(( ))" .
-
-    doc:1d9444da-b8a1-435c-a92f-af81732683ba a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom skos:Collection,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))" .
-
-    doc:2162476e-3c3a-4113-b26c-7fcb99ba1d5a a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:member,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Collection((skos:Collection)) -- skos:member --> n062ecaecd4f448cf83f8e6d7dbc8c465b1((n062ecaecd4f448cf83f8e6d7dbc8c465b1))" .
-
-    doc:257e15ba-229c-451a-9226-d02bd8d35fdc a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom _:n062ecaecd4f448cf83f8e6d7dbc8c465b1,
-            shp:Serializable_unionOf ;
-        mermaid:fragment """subgraph n062ecaecd4f448cf83f8e6d7dbc8c465b1[Union C &cup; D]
-n062ecaecd4f448cf83f8e6d7dbc8c465b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n062ecaecd4f448cf83f8e6d7dbc8c465b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
-end
+    doc1:ab68d238-95ca-4b15-b4b9-e159c604ea03 a html:Text ;
+        html:fragment """
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
 """ .
 
-    doc:3310d69a-9e0a-41ec-8f40-00312259fbec a mermaid:Code ;
+    doc1:d4542349-5e25-455a-b5ad-d95e937f5e37 a html:Html ;
+        rdf:_1 doc1:65ed1b64-d618-427c-9528-5348081b5420 ;
+        rdf:_2 doc1:e5868ffb-6231-488f-8a68-c3d2e13f1af7 .
+
+    doc1:e004ef86-d204-4a01-b0fa-e50aac9a07fc a html:Pre ;
+        rdf:_1 doc1:185e6688-def2-4c6a-a9be-42b58d022c15 ;
+        html:class "mermaid" .
+
+    doc1:e5868ffb-6231-488f-8a68-c3d2e13f1af7 a html:Body ;
+        rdf:_1 doc1:2733a70b-0e72-44cf-95d3-bb2711348c5f .
+
+    doc:10ad5aa3-912a-4747-89f6-3de718635067 a mermaid:Code ;
         dcterms:type "object property" ;
         prov:wasDerivedFrom skos:narrowMatch,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#narrowMatchdomain(( )) -- skos:narrowMatch --> http://www.w3.org/2004/02/skos/core#narrowMatchrange(( ))" .
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#narrowMatchdomain(( )) -- \"has narrower match\" --> http://www.w3.org/2004/02/skos/core#narrowMatchrange(( ))" .
 
-    doc:379d9427-a507-4665-9193-b604961fde04 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom skos:hiddenLabel,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#hiddenLabeldomain(( )) -- skos:hiddenLabel --> http://www.w3.org/2004/02/skos/core#hiddenLabelrange(( ))" .
-
-    doc:3ab35dec-70da-4283-b41f-78e04bb517fc a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:inScheme,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#inSchemedomain(( )) -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))" .
-
-    doc:3eb8d7fd-580a-4eaf-8c0a-4c3c2ecf1e2a a mermaid:Code ;
-        dcterms:type "datatype property" ;
-        prov:wasDerivedFrom skos:notation,
-            shp:Serializable_datatypeProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#notationdomain(( )) -- skos:notation --> http://www.w3.org/2004/02/skos/core#notationrange(( ))" .
-
-    doc:4094acb2-93d7-4732-880d-4505634b9d8f a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom skos:prefLabel,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#prefLabeldomain(( )) -- skos:prefLabel --> http://www.w3.org/2004/02/skos/core#prefLabelrange(( ))" .
-
-    doc:57479100-6dd0-4032-b94d-a8548466727b a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:semanticRelation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))" .
-
-    doc:6b43d485-7ec0-45b9-8964-690955594d66 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom skos:changeNote,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#changeNotedomain(( )) -- skos:changeNote --> http://www.w3.org/2004/02/skos/core#changeNoterange(( ))" .
-
-    doc:6ba7c461-330b-49a5-9510-e20fde9326f0 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:topConceptOf,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))" .
-
-    doc:6da55300-c01b-45c4-93ba-6c6ed46e177d a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom skos:editorialNote,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#editorialNotedomain(( )) -- skos:editorialNote --> http://www.w3.org/2004/02/skos/core#editorialNoterange(( ))" .
-
-    doc:6de7bbde-1c5f-4f8e-82f0-49c81cb5d939 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:narrower,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#narrowerdomain(( )) -- skos:narrower --> http://www.w3.org/2004/02/skos/core#narrowerrange(( ))" .
-
-    doc:74eb12cd-509c-45f7-b63f-d75b37665da0 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:related,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#relateddomain(( )) -- skos:related --> http://www.w3.org/2004/02/skos/core#relatedrange(( ))" .
-
-    doc:8166e4b7-b0d4-4034-a680-7d9a5a9858e7 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom skos:definition,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#definitiondomain(( )) -- skos:definition --> http://www.w3.org/2004/02/skos/core#definitionrange(( ))" .
-
-    doc:878b6110-7074-46a4-900f-d0c9c4f7c91a a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom skos:altLabel,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#altLabeldomain(( )) -- skos:altLabel --> http://www.w3.org/2004/02/skos/core#altLabelrange(( ))" .
-
-    doc:92f375d8-619d-441e-a1a2-fcc4e4241fff a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom skos:ConceptScheme,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))" .
-
-    doc:93fe7f1d-0744-4263-9b09-534e5df0af59 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom skos:Concept,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))" .
-
-    doc:98a80c8b-d45f-4d9b-9381-b6e66b69e1a6 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:narrowerTransitive,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#narrowerTransitivedomain(( )) -- skos:narrowerTransitive --> http://www.w3.org/2004/02/skos/core#narrowerTransitiverange(( ))" .
-
-    doc:9bf5be0b-35c7-453c-8639-8e4234095b0b a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:memberList,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- skos:memberList --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List((rdf:List))" .
-
-    doc:a8ec1cea-1951-4f1f-be81-7d816a4829b1 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:mappingRelation,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#mappingRelationdomain(( )) -- skos:mappingRelation --> http://www.w3.org/2004/02/skos/core#mappingRelationrange(( ))" .
-
-    doc:af806928-37a4-4f39-9dbf-2fbac1b82891 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:broaderTransitive,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#broaderTransitivedomain(( )) -- skos:broaderTransitive --> http://www.w3.org/2004/02/skos/core#broaderTransitiverange(( ))" .
-
-    doc:b04d4a53-4c5b-4a97-926e-2ff11c35fa8f a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:exactMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#exactMatchdomain(( )) -- skos:exactMatch --> http://www.w3.org/2004/02/skos/core#exactMatchrange(( ))" .
-
-    doc:bdc42af8-c71f-47d8-bc2f-b1f238048ec1 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:relatedMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#relatedMatchdomain(( )) -- skos:relatedMatch --> http://www.w3.org/2004/02/skos/core#relatedMatchrange(( ))" .
-
-    doc:c9ada01f-f993-4ab0-8979-711db403743a a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom skos:example,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#exampledomain(( )) -- skos:example --> http://www.w3.org/2004/02/skos/core#examplerange(( ))" .
-
-    doc:e14a4931-4a7a-45ea-8b05-3dabecc14e83 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom skos:note,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#notedomain(( )) -- skos:note --> http://www.w3.org/2004/02/skos/core#noterange(( ))" .
-
-    doc:e16e7284-4347-467e-931b-f54db987e90a a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:broader,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#broaderdomain(( )) -- skos:broader --> http://www.w3.org/2004/02/skos/core#broaderrange(( ))" .
-
-    doc:e3069a74-dbf7-41bf-b731-6876fb58ebdc a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom skos:OrderedCollection,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
-""" .
-
-    doc:f2bb46ae-ea8a-4d1c-a689-8b7551931732 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:broadMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#broadMatchdomain(( )) -- skos:broadMatch --> http://www.w3.org/2004/02/skos/core#broadMatchrange(( ))" .
-
-    doc:f5c1be0d-cd00-412b-b7eb-926bbe046cf9 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom skos:scopeNote,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#scopeNotedomain(( )) -- skos:scopeNote --> http://www.w3.org/2004/02/skos/core#scopeNoterange(( ))" .
-
-    doc:f72d9109-a06b-440d-94f5-9dfd044a28a8 a mermaid:Code ;
-        dcterms:type "object property" ;
-        prov:wasDerivedFrom skos:closeMatch,
-            shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#closeMatchdomain(( )) -- skos:closeMatch --> http://www.w3.org/2004/02/skos/core#closeMatchrange(( ))" .
-
-    doc:fb5259bd-fba3-4617-8ec8-381d902b22b2 a mermaid:Code ;
+    doc:1139ff2a-5870-4cb3-853e-8becc1082807 a mermaid:Code ;
         dcterms:type "object property" ;
         prov:wasDerivedFrom skos:hasTopConcept,
             shp:Serializable_objectProperty ;
-        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme)) -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))" .
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme((\"Concept Scheme\")) -- \"has top concept\" --> http://www.w3.org/2004/02/skos/core#Concept((\"Concept\"))" .
+
+    doc:12f01205-32d7-47c9-b586-6375bda337c9 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom _:n32b5e27ea2b14d1fa1e8989eaae78f4ab1,
+            shp:Serializable_unionOf ;
+        mermaid:fragment """subgraph n32b5e27ea2b14d1fa1e8989eaae78f4ab1[Union C &cup; D]
+n32b5e27ea2b14d1fa1e8989eaae78f4ab1http://www.w3.org/2004/02/skos/core#Concept(("Concept")) -- or --- n32b5e27ea2b14d1fa1e8989eaae78f4ab1http://www.w3.org/2004/02/skos/core#Collection(("Collection"))
+end
+""" .
+
+    doc:13a140cf-0d51-4a0a-8c6c-d9118e501683 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:related,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#relateddomain(( )) -- \"has related\" --> http://www.w3.org/2004/02/skos/core#relatedrange(( ))" .
+
+    doc:16d69f42-2da8-49ce-82dc-16590705631a a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom skos:hiddenLabel,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#hiddenLabeldomain(( )) -- \"hidden label\" --> http://www.w3.org/2004/02/skos/core#hiddenLabelrange(( ))" .
+
+    doc:17b9f62f-fb1f-411d-a037-bb886879e3ee a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom skos:note,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#notedomain(( )) -- \"note\" --> http://www.w3.org/2004/02/skos/core#noterange(( ))" .
+
+    doc:17f2cc80-a58a-4348-8857-bfcc331e1ba0 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom skos:editorialNote,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#editorialNotedomain(( )) -- \"editorial note\" --> http://www.w3.org/2004/02/skos/core#editorialNoterange(( ))" .
+
+    doc:1a0a77b6-6288-4dc6-a37d-d69969d39a21 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom skos:altLabel,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#altLabeldomain(( )) -- \"alternative label\" --> http://www.w3.org/2004/02/skos/core#altLabelrange(( ))" .
+
+    doc:1b1917c8-c85c-45fb-91ed-68be4bc60225 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom skos:scopeNote,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#scopeNotedomain(( )) -- \"scope note\" --> http://www.w3.org/2004/02/skos/core#scopeNoterange(( ))" .
+
+    doc:2d97bfe0-1c6f-435c-8908-a277be8f0602 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom skos:changeNote,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#changeNotedomain(( )) -- \"change note\" --> http://www.w3.org/2004/02/skos/core#changeNoterange(( ))" .
+
+    doc:38761416-9914-4282-82d3-0c2b13942328 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:broader,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#broaderdomain(( )) -- \"has broader\" --> http://www.w3.org/2004/02/skos/core#broaderrange(( ))" .
+
+    doc:3fb53a1e-84c3-47fc-9e84-b131c0c19647 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:narrowerTransitive,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#narrowerTransitivedomain(( )) -- \"has narrower transitive\" --> http://www.w3.org/2004/02/skos/core#narrowerTransitiverange(( ))" .
+
+    doc:41cd815e-dcc7-4323-9481-f1243635dd97 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom skos:OrderedCollection,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://www.w3.org/2004/02/skos/core#OrderedCollection(("Ordered Collection")) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection(("Collection"))
+""" .
+
+    doc:4272609a-b72c-40ad-92c4-c9c098b0d5aa a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:relatedMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#relatedMatchdomain(( )) -- \"has related match\" --> http://www.w3.org/2004/02/skos/core#relatedMatchrange(( ))" .
+
+    doc:578964df-5b1f-4967-aaeb-4768d577e760 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:mappingRelation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#mappingRelationdomain(( )) -- \"is in mapping relation with\" --> http://www.w3.org/2004/02/skos/core#mappingRelationrange(( ))" .
+
+    doc:5ada9033-8e30-4ca8-869b-9cb46ba21425 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:broadMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#broadMatchdomain(( )) -- \"has broader match\" --> http://www.w3.org/2004/02/skos/core#broadMatchrange(( ))" .
+
+    doc:5e7c7af5-a664-44fb-8f40-91f23a287b00 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom skos:prefLabel,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#prefLabeldomain(( )) -- \"preferred label\" --> http://www.w3.org/2004/02/skos/core#prefLabelrange(( ))" .
+
+    doc:70207895-1505-4782-8362-5b5fc4c7b34d a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:closeMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#closeMatchdomain(( )) -- \"has close match\" --> http://www.w3.org/2004/02/skos/core#closeMatchrange(( ))" .
+
+    doc:753ab446-a57e-44e9-9579-595b7396ad25 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:semanticRelation,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept((\"Concept\")) -- \"is in semantic relation with\" --> http://www.w3.org/2004/02/skos/core#Concept((\"Concept\"))" .
+
+    doc:806f9b99-fced-4932-bd8d-c030a43e3a39 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:exactMatch,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#exactMatchdomain(( )) -- \"has exact match\" --> http://www.w3.org/2004/02/skos/core#exactMatchrange(( ))" .
+
+    doc:9551b24f-04c9-4197-9637-4da1a62febf2 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom skos:definition,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#definitiondomain(( )) -- \"definition\" --> http://www.w3.org/2004/02/skos/core#definitionrange(( ))" .
+
+    doc:961f15a8-be72-4982-a1dc-22d64bdc5311 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:narrower,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#narrowerdomain(( )) -- \"has narrower\" --> http://www.w3.org/2004/02/skos/core#narrowerrange(( ))" .
+
+    doc:9e295b41-1f1c-4f90-ae00-aa24585c4912 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom skos:Collection,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Collection((\"Collection\"))" .
+
+    doc:a4a126ce-5315-44b0-afb4-1a9fa4ab1e2e a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom skos:example,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#exampledomain(( )) -- \"example\" --> http://www.w3.org/2004/02/skos/core#examplerange(( ))" .
+
+    doc:a508a88f-a3ac-4ef4-8559-a540bb2793c6 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:memberList,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#OrderedCollection((\"Ordered Collection\")) -- \"has member list\" --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List((\"List\"))" .
+
+    doc:a948507c-fb39-49a8-8b76-b30828617d17 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:inScheme,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#inSchemedomain(( )) -- \"is in scheme\" --> http://www.w3.org/2004/02/skos/core#ConceptScheme((\"Concept Scheme\"))" .
+
+    doc:a9a87769-2a3c-4e1d-8468-8b8f619af3e4 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:broaderTransitive,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#broaderTransitivedomain(( )) -- \"has broader transitive\" --> http://www.w3.org/2004/02/skos/core#broaderTransitiverange(( ))" .
+
+    doc:b42b663e-2630-4c8a-974f-3f4640668e11 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:topConceptOf,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept((\"Concept\")) -- \"is top concept in scheme\" --> http://www.w3.org/2004/02/skos/core#ConceptScheme((\"Concept Scheme\"))" .
+
+    doc:c2620c9c-f54d-4483-a717-02677105eb05 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom skos:Concept,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Concept((\"Concept\"))" .
+
+    doc:dbab8f6f-0761-4df0-9d35-6750474966f4 a mermaid:Code ;
+        dcterms:type "datatype property" ;
+        prov:wasDerivedFrom skos:notation,
+            shp:Serializable_datatypeProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#notationdomain(( )) -- \"notation\" --> http://www.w3.org/2004/02/skos/core#notationrange(( ))" .
+
+    doc:dce74a09-9775-4360-8946-bf615ee412af a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom skos:ConceptScheme,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#ConceptScheme((\"Concept Scheme\"))" .
+
+    doc:f7a8f140-370b-4d6a-8d6d-0387dad963d5 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom skos:historyNote,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#historyNotedomain(( )) -- \"history note\" --> http://www.w3.org/2004/02/skos/core#historyNoterange(( ))" .
+
+    doc:f8d5e14f-5b61-4419-9864-8f0385904c58 a mermaid:Code ;
+        dcterms:type "object property" ;
+        prov:wasDerivedFrom skos:member,
+            shp:Serializable_objectProperty ;
+        mermaid:fragment "http://www.w3.org/2004/02/skos/core#Collection((\"Collection\")) -- \"has member\" --> n32b5e27ea2b14d1fa1e8989eaae78f4ab1((n32b5e27ea2b14d1fa1e8989eaae78f4ab1))" .
 
     skos:OrderedCollection a owl:Class ;
         rdfs:label "Ordered Collection"@en ;
@@ -556,42 +556,42 @@ end
         skos:definition "skos:narrowerTransitive is a transitive superproperty of skos:narrower." ;
         skos:scopeNote "By convention, skos:narrowerTransitive is not used to make assertions. Rather, the properties can be used to draw inferences about the transitive closure of the hierarchical relation, which is useful e.g. when implementing a simple query expansion algorithm in a search application."@en .
 
-    doc1:d3995aad-29d3-4a29-bd66-81575c305dbd a mermaid:Diagram ;
-        rdf:_1 doc1:d3995aad-29d3-4a29-bd66-81575c305dbd ;
-        rdf:_10 doc:e3069a74-dbf7-41bf-b731-6876fb58ebdc ;
-        rdf:_11 doc:878b6110-7074-46a4-900f-d0c9c4f7c91a ;
-        rdf:_12 doc:f2bb46ae-ea8a-4d1c-a689-8b7551931732 ;
-        rdf:_13 doc:af806928-37a4-4f39-9dbf-2fbac1b82891 ;
-        rdf:_14 doc:e16e7284-4347-467e-931b-f54db987e90a ;
-        rdf:_15 doc:6b43d485-7ec0-45b9-8964-690955594d66 ;
-        rdf:_16 doc:f72d9109-a06b-440d-94f5-9dfd044a28a8 ;
-        rdf:_17 doc:8166e4b7-b0d4-4034-a680-7d9a5a9858e7 ;
-        rdf:_18 doc:6da55300-c01b-45c4-93ba-6c6ed46e177d ;
-        rdf:_19 doc:b04d4a53-4c5b-4a97-926e-2ff11c35fa8f ;
-        rdf:_2 doc:1d9444da-b8a1-435c-a92f-af81732683ba ;
-        rdf:_20 doc:c9ada01f-f993-4ab0-8979-711db403743a ;
-        rdf:_21 doc:379d9427-a507-4665-9193-b604961fde04 ;
-        rdf:_22 doc:001e4c24-5412-4b8f-9063-549928b79cb6 ;
-        rdf:_23 doc:3ab35dec-70da-4283-b41f-78e04bb517fc ;
-        rdf:_24 doc:a8ec1cea-1951-4f1f-be81-7d816a4829b1 ;
-        rdf:_25 doc:3310d69a-9e0a-41ec-8f40-00312259fbec ;
-        rdf:_26 doc:98a80c8b-d45f-4d9b-9381-b6e66b69e1a6 ;
-        rdf:_27 doc:6de7bbde-1c5f-4f8e-82f0-49c81cb5d939 ;
-        rdf:_28 doc:3eb8d7fd-580a-4eaf-8c0a-4c3c2ecf1e2a ;
-        rdf:_29 doc:e14a4931-4a7a-45ea-8b05-3dabecc14e83 ;
-        rdf:_3 doc:2162476e-3c3a-4113-b26c-7fcb99ba1d5a ;
-        rdf:_30 doc:4094acb2-93d7-4732-880d-4505634b9d8f ;
-        rdf:_31 doc:bdc42af8-c71f-47d8-bc2f-b1f238048ec1 ;
-        rdf:_32 doc:74eb12cd-509c-45f7-b63f-d75b37665da0 ;
-        rdf:_33 doc:f5c1be0d-cd00-412b-b7eb-926bbe046cf9 ;
-        rdf:_34 doc:257e15ba-229c-451a-9226-d02bd8d35fdc ;
-        rdf:_4 doc:93fe7f1d-0744-4263-9b09-534e5df0af59 ;
-        rdf:_5 doc:57479100-6dd0-4032-b94d-a8548466727b ;
-        rdf:_6 doc:6ba7c461-330b-49a5-9510-e20fde9326f0 ;
-        rdf:_7 doc:92f375d8-619d-441e-a1a2-fcc4e4241fff ;
-        rdf:_8 doc:fb5259bd-fba3-4617-8ec8-381d902b22b2 ;
-        rdf:_9 doc:9bf5be0b-35c7-453c-8639-8e4234095b0b ;
-        prov:wasDerivedFrom <https://example.org/mermaid/id/-3410803528343639585>,
+    doc1:bb8df565-ab86-411e-bed5-de7c26e35f16 a mermaid:Diagram ;
+        rdf:_1 doc1:bb8df565-ab86-411e-bed5-de7c26e35f16 ;
+        rdf:_10 doc:41cd815e-dcc7-4323-9481-f1243635dd97 ;
+        rdf:_11 doc:1a0a77b6-6288-4dc6-a37d-d69969d39a21 ;
+        rdf:_12 doc:5ada9033-8e30-4ca8-869b-9cb46ba21425 ;
+        rdf:_13 doc:a9a87769-2a3c-4e1d-8468-8b8f619af3e4 ;
+        rdf:_14 doc:38761416-9914-4282-82d3-0c2b13942328 ;
+        rdf:_15 doc:2d97bfe0-1c6f-435c-8908-a277be8f0602 ;
+        rdf:_16 doc:70207895-1505-4782-8362-5b5fc4c7b34d ;
+        rdf:_17 doc:9551b24f-04c9-4197-9637-4da1a62febf2 ;
+        rdf:_18 doc:17f2cc80-a58a-4348-8857-bfcc331e1ba0 ;
+        rdf:_19 doc:806f9b99-fced-4932-bd8d-c030a43e3a39 ;
+        rdf:_2 doc:9e295b41-1f1c-4f90-ae00-aa24585c4912 ;
+        rdf:_20 doc:a4a126ce-5315-44b0-afb4-1a9fa4ab1e2e ;
+        rdf:_21 doc:16d69f42-2da8-49ce-82dc-16590705631a ;
+        rdf:_22 doc:f7a8f140-370b-4d6a-8d6d-0387dad963d5 ;
+        rdf:_23 doc:a948507c-fb39-49a8-8b76-b30828617d17 ;
+        rdf:_24 doc:578964df-5b1f-4967-aaeb-4768d577e760 ;
+        rdf:_25 doc:10ad5aa3-912a-4747-89f6-3de718635067 ;
+        rdf:_26 doc:3fb53a1e-84c3-47fc-9e84-b131c0c19647 ;
+        rdf:_27 doc:961f15a8-be72-4982-a1dc-22d64bdc5311 ;
+        rdf:_28 doc:dbab8f6f-0761-4df0-9d35-6750474966f4 ;
+        rdf:_29 doc:17b9f62f-fb1f-411d-a037-bb886879e3ee ;
+        rdf:_3 doc:f8d5e14f-5b61-4419-9864-8f0385904c58 ;
+        rdf:_30 doc:5e7c7af5-a664-44fb-8f40-91f23a287b00 ;
+        rdf:_31 doc:4272609a-b72c-40ad-92c4-c9c098b0d5aa ;
+        rdf:_32 doc:13a140cf-0d51-4a0a-8c6c-d9118e501683 ;
+        rdf:_33 doc:1b1917c8-c85c-45fb-91ed-68be4bc60225 ;
+        rdf:_34 doc:12f01205-32d7-47c9-b586-6375bda337c9 ;
+        rdf:_4 doc:c2620c9c-f54d-4483-a717-02677105eb05 ;
+        rdf:_5 doc:753ab446-a57e-44e9-9579-595b7396ad25 ;
+        rdf:_6 doc:b42b663e-2630-4c8a-974f-3f4640668e11 ;
+        rdf:_7 doc:dce74a09-9775-4360-8946-bf615ee412af ;
+        rdf:_8 doc:1139ff2a-5870-4cb3-853e-8becc1082807 ;
+        rdf:_9 doc:a508a88f-a3ac-4ef4-8559-a540bb2793c6 ;
+        prov:wasDerivedFrom <https://example.org/mermaid/id/-3776647855539155314>,
             mermaid: ;
         mermaid:fragment """
 %%{
@@ -605,43 +605,43 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
-http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
-http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
-http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+http://www.w3.org/2004/02/skos/core#Concept(("Concept"))
+http://www.w3.org/2004/02/skos/core#Collection(("Collection"))
+http://www.w3.org/2004/02/skos/core#ConceptScheme(("Concept Scheme"))
+http://www.w3.org/2004/02/skos/core#OrderedCollection(("Ordered Collection")) -- subClassOf --> http://www.w3.org/2004/02/skos/core#Collection(("Collection"))
 
-subgraph n062ecaecd4f448cf83f8e6d7dbc8c465b1[Union C &cup; D]
-n062ecaecd4f448cf83f8e6d7dbc8c465b1http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- or --- n062ecaecd4f448cf83f8e6d7dbc8c465b1http://www.w3.org/2004/02/skos/core#Collection((skos:Collection))
+subgraph n32b5e27ea2b14d1fa1e8989eaae78f4ab1[Union C &cup; D]
+n32b5e27ea2b14d1fa1e8989eaae78f4ab1http://www.w3.org/2004/02/skos/core#Concept(("Concept")) -- or --- n32b5e27ea2b14d1fa1e8989eaae78f4ab1http://www.w3.org/2004/02/skos/core#Collection(("Collection"))
 end
 
-http://www.w3.org/2004/02/skos/core#OrderedCollection((skos:OrderedCollection)) -- skos:memberList --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List((rdf:List))
-http://www.w3.org/2004/02/skos/core#broaderTransitivedomain(( )) -- skos:broaderTransitive --> http://www.w3.org/2004/02/skos/core#broaderTransitiverange(( ))
-http://www.w3.org/2004/02/skos/core#mappingRelationdomain(( )) -- skos:mappingRelation --> http://www.w3.org/2004/02/skos/core#mappingRelationrange(( ))
-http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- skos:topConceptOf --> http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
-http://www.w3.org/2004/02/skos/core#Collection((skos:Collection)) -- skos:member --> n062ecaecd4f448cf83f8e6d7dbc8c465b1((n062ecaecd4f448cf83f8e6d7dbc8c465b1))
-http://www.w3.org/2004/02/skos/core#narrowMatchdomain(( )) -- skos:narrowMatch --> http://www.w3.org/2004/02/skos/core#narrowMatchrange(( ))
-http://www.w3.org/2004/02/skos/core#relatedMatchdomain(( )) -- skos:relatedMatch --> http://www.w3.org/2004/02/skos/core#relatedMatchrange(( ))
-http://www.w3.org/2004/02/skos/core#narrowerTransitivedomain(( )) -- skos:narrowerTransitive --> http://www.w3.org/2004/02/skos/core#narrowerTransitiverange(( ))
-http://www.w3.org/2004/02/skos/core#exactMatchdomain(( )) -- skos:exactMatch --> http://www.w3.org/2004/02/skos/core#exactMatchrange(( ))
-http://www.w3.org/2004/02/skos/core#Concept((skos:Concept)) -- skos:semanticRelation --> http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
-http://www.w3.org/2004/02/skos/core#inSchemedomain(( )) -- skos:inScheme --> http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme))
-http://www.w3.org/2004/02/skos/core#broadMatchdomain(( )) -- skos:broadMatch --> http://www.w3.org/2004/02/skos/core#broadMatchrange(( ))
-http://www.w3.org/2004/02/skos/core#ConceptScheme((skos:ConceptScheme)) -- skos:hasTopConcept --> http://www.w3.org/2004/02/skos/core#Concept((skos:Concept))
-http://www.w3.org/2004/02/skos/core#relateddomain(( )) -- skos:related --> http://www.w3.org/2004/02/skos/core#relatedrange(( ))
-http://www.w3.org/2004/02/skos/core#broaderdomain(( )) -- skos:broader --> http://www.w3.org/2004/02/skos/core#broaderrange(( ))
-http://www.w3.org/2004/02/skos/core#narrowerdomain(( )) -- skos:narrower --> http://www.w3.org/2004/02/skos/core#narrowerrange(( ))
-http://www.w3.org/2004/02/skos/core#closeMatchdomain(( )) -- skos:closeMatch --> http://www.w3.org/2004/02/skos/core#closeMatchrange(( ))
-http://www.w3.org/2004/02/skos/core#notationdomain(( )) -- skos:notation --> http://www.w3.org/2004/02/skos/core#notationrange(( ))
-http://www.w3.org/2004/02/skos/core#scopeNotedomain(( )) -- skos:scopeNote --> http://www.w3.org/2004/02/skos/core#scopeNoterange(( ))
-http://www.w3.org/2004/02/skos/core#hiddenLabeldomain(( )) -- skos:hiddenLabel --> http://www.w3.org/2004/02/skos/core#hiddenLabelrange(( ))
-http://www.w3.org/2004/02/skos/core#editorialNotedomain(( )) -- skos:editorialNote --> http://www.w3.org/2004/02/skos/core#editorialNoterange(( ))
-http://www.w3.org/2004/02/skos/core#notedomain(( )) -- skos:note --> http://www.w3.org/2004/02/skos/core#noterange(( ))
-http://www.w3.org/2004/02/skos/core#altLabeldomain(( )) -- skos:altLabel --> http://www.w3.org/2004/02/skos/core#altLabelrange(( ))
-http://www.w3.org/2004/02/skos/core#historyNotedomain(( )) -- skos:historyNote --> http://www.w3.org/2004/02/skos/core#historyNoterange(( ))
-http://www.w3.org/2004/02/skos/core#definitiondomain(( )) -- skos:definition --> http://www.w3.org/2004/02/skos/core#definitionrange(( ))
-http://www.w3.org/2004/02/skos/core#changeNotedomain(( )) -- skos:changeNote --> http://www.w3.org/2004/02/skos/core#changeNoterange(( ))
-http://www.w3.org/2004/02/skos/core#exampledomain(( )) -- skos:example --> http://www.w3.org/2004/02/skos/core#examplerange(( ))
-http://www.w3.org/2004/02/skos/core#prefLabeldomain(( )) -- skos:prefLabel --> http://www.w3.org/2004/02/skos/core#prefLabelrange(( ))""" .
+http://www.w3.org/2004/02/skos/core#Concept(("Concept")) -- "is in semantic relation with" --> http://www.w3.org/2004/02/skos/core#Concept(("Concept"))
+http://www.w3.org/2004/02/skos/core#relateddomain(( )) -- "has related" --> http://www.w3.org/2004/02/skos/core#relatedrange(( ))
+http://www.w3.org/2004/02/skos/core#narrowerdomain(( )) -- "has narrower" --> http://www.w3.org/2004/02/skos/core#narrowerrange(( ))
+http://www.w3.org/2004/02/skos/core#exactMatchdomain(( )) -- "has exact match" --> http://www.w3.org/2004/02/skos/core#exactMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#narrowMatchdomain(( )) -- "has narrower match" --> http://www.w3.org/2004/02/skos/core#narrowMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#OrderedCollection(("Ordered Collection")) -- "has member list" --> http://www.w3.org/1999/02/22-rdf-syntax-ns#List(("List"))
+http://www.w3.org/2004/02/skos/core#ConceptScheme(("Concept Scheme")) -- "has top concept" --> http://www.w3.org/2004/02/skos/core#Concept(("Concept"))
+http://www.w3.org/2004/02/skos/core#inSchemedomain(( )) -- "is in scheme" --> http://www.w3.org/2004/02/skos/core#ConceptScheme(("Concept Scheme"))
+http://www.w3.org/2004/02/skos/core#broaderTransitivedomain(( )) -- "has broader transitive" --> http://www.w3.org/2004/02/skos/core#broaderTransitiverange(( ))
+http://www.w3.org/2004/02/skos/core#Concept(("Concept")) -- "is top concept in scheme" --> http://www.w3.org/2004/02/skos/core#ConceptScheme(("Concept Scheme"))
+http://www.w3.org/2004/02/skos/core#Collection(("Collection")) -- "has member" --> n32b5e27ea2b14d1fa1e8989eaae78f4ab1((n32b5e27ea2b14d1fa1e8989eaae78f4ab1))
+http://www.w3.org/2004/02/skos/core#relatedMatchdomain(( )) -- "has related match" --> http://www.w3.org/2004/02/skos/core#relatedMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#narrowerTransitivedomain(( )) -- "has narrower transitive" --> http://www.w3.org/2004/02/skos/core#narrowerTransitiverange(( ))
+http://www.w3.org/2004/02/skos/core#broadMatchdomain(( )) -- "has broader match" --> http://www.w3.org/2004/02/skos/core#broadMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#closeMatchdomain(( )) -- "has close match" --> http://www.w3.org/2004/02/skos/core#closeMatchrange(( ))
+http://www.w3.org/2004/02/skos/core#broaderdomain(( )) -- "has broader" --> http://www.w3.org/2004/02/skos/core#broaderrange(( ))
+http://www.w3.org/2004/02/skos/core#mappingRelationdomain(( )) -- "is in mapping relation with" --> http://www.w3.org/2004/02/skos/core#mappingRelationrange(( ))
+http://www.w3.org/2004/02/skos/core#notationdomain(( )) -- "notation" --> http://www.w3.org/2004/02/skos/core#notationrange(( ))
+http://www.w3.org/2004/02/skos/core#historyNotedomain(( )) -- "history note" --> http://www.w3.org/2004/02/skos/core#historyNoterange(( ))
+http://www.w3.org/2004/02/skos/core#prefLabeldomain(( )) -- "preferred label" --> http://www.w3.org/2004/02/skos/core#prefLabelrange(( ))
+http://www.w3.org/2004/02/skos/core#editorialNotedomain(( )) -- "editorial note" --> http://www.w3.org/2004/02/skos/core#editorialNoterange(( ))
+http://www.w3.org/2004/02/skos/core#altLabeldomain(( )) -- "alternative label" --> http://www.w3.org/2004/02/skos/core#altLabelrange(( ))
+http://www.w3.org/2004/02/skos/core#exampledomain(( )) -- "example" --> http://www.w3.org/2004/02/skos/core#examplerange(( ))
+http://www.w3.org/2004/02/skos/core#hiddenLabeldomain(( )) -- "hidden label" --> http://www.w3.org/2004/02/skos/core#hiddenLabelrange(( ))
+http://www.w3.org/2004/02/skos/core#scopeNotedomain(( )) -- "scope note" --> http://www.w3.org/2004/02/skos/core#scopeNoterange(( ))
+http://www.w3.org/2004/02/skos/core#definitiondomain(( )) -- "definition" --> http://www.w3.org/2004/02/skos/core#definitionrange(( ))
+http://www.w3.org/2004/02/skos/core#changeNotedomain(( )) -- "change note" --> http://www.w3.org/2004/02/skos/core#changeNoterange(( ))
+http://www.w3.org/2004/02/skos/core#notedomain(( )) -- "note" --> http://www.w3.org/2004/02/skos/core#noterange(( ))""" .
 
     skos:Collection a owl:Class ;
         rdfs:label "Collection"@en ;
@@ -698,14 +698,14 @@ http://www.w3.org/2004/02/skos/core#prefLabeldomain(( )) -- skos:prefLabel --> h
         dcterms:title "SKOS Vocabulary"@en ;
         rdfs:seeAlso <http://www.w3.org/TR/skos-reference/> .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b2 rdf:first skos:Concept ;
-        rdf:rest _:n062ecaecd4f448cf83f8e6d7dbc8c465b3 .
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab2 rdf:first skos:Concept ;
+        rdf:rest _:n32b5e27ea2b14d1fa1e8989eaae78f4ab3 .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b3 rdf:first skos:Collection ;
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab3 rdf:first skos:Collection ;
         rdf:rest () .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b1 a owl:Class ;
-        owl:unionOf _:n062ecaecd4f448cf83f8e6d7dbc8c465b2 .
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab1 a owl:Class ;
+        owl:unionOf _:n32b5e27ea2b14d1fa1e8989eaae78f4ab2 .
 }
 
 mermaid: {
@@ -723,7 +723,7 @@ mermaid: {
 
     function:escapeHTML a sh:SPARQLFunction ;
         rdfs:comment "Escapes HTML characters in the input string." ;
-        sh:parameter _:n062ecaecd4f448cf83f8e6d7dbc8c465b8 ;
+        sh:parameter _:n32b5e27ea2b14d1fa1e8989eaae78f4ab8 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -745,8 +745,8 @@ mermaid: {
 
     function:getLabel a sh:SPARQLFunction ;
         rdfs:comment "Gets a label for a RDF resource." ;
-        sh:parameter _:n062ecaecd4f448cf83f8e6d7dbc8c465b6,
-            _:n062ecaecd4f448cf83f8e6d7dbc8c465b7 ;
+        sh:parameter _:n32b5e27ea2b14d1fa1e8989eaae78f4ab6,
+            _:n32b5e27ea2b14d1fa1e8989eaae78f4ab7 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -785,7 +785,7 @@ select ?result where {
 
     function:getNotation a sh:SPARQLFunction ;
         rdfs:comment "Gets the preferred notation for a IRI." ;
-        sh:parameter _:n062ecaecd4f448cf83f8e6d7dbc8c465b4 ;
+        sh:parameter _:n32b5e27ea2b14d1fa1e8989eaae78f4ab4 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -809,7 +809,7 @@ SELECT ?result WHERE {
     function:getPrefixedIRI a sh:SPARQLFunction ;
         rdfs:comment "Gets prefixed IRI from full IRI." ;
         skos:example "Assume an ontology with namespace \"http://example.org/\", prefix \"ex\" and a class \"Person\" as defined by this ontology. The function call will result in \"ex:Person\" for the IRI http://example.org/Person" ;
-        sh:parameter _:n062ecaecd4f448cf83f8e6d7dbc8c465b5 ;
+        sh:parameter _:n32b5e27ea2b14d1fa1e8989eaae78f4ab5 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -862,7 +862,7 @@ SELECT ?result WHERE {
     function:isBlank a sh:SPARQLFunction ;
         rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the native SPARQL isBlank() function. However, some triple stores use the \"well-known IRI\" concept to replace blank nodes and then that function would return \"IRI\" for a blank node. This leads to misprocessing of an ontology. This function therefore checks whether a resource is a blank node, a well-known IRI or a proper IRI." ;
         skos:editorialNote "This function temporarily cannot be used in RDFLib/PyShacl due to bug https://github.com/RDFLib/pySHACL/issues/344. When this bug is solved, mermaid: can make use of this function again. For the time being, all references in mermaid: to function:isBlank() are replaced by native SPARQL isBlank() references." ;
-        sh:parameter _:n062ecaecd4f448cf83f8e6d7dbc8c465b13 ;
+        sh:parameter _:n32b5e27ea2b14d1fa1e8989eaae78f4ab13 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:boolean ;
         sh:select """
@@ -1153,12 +1153,12 @@ construct {
         skos:prefLabel "Mermaid-diagram"@en .
 
     list:IRILike a rdf:List ;
-        rdf:first _:n062ecaecd4f448cf83f8e6d7dbc8c465b9 ;
+        rdf:first _:n32b5e27ea2b14d1fa1e8989eaae78f4ab9 ;
         rdf:rest list:URILike .
 
     list:URILike a rdf:List ;
-        rdf:first _:n062ecaecd4f448cf83f8e6d7dbc8c465b10 ;
-        rdf:rest _:n062ecaecd4f448cf83f8e6d7dbc8c465b11 .
+        rdf:first _:n32b5e27ea2b14d1fa1e8989eaae78f4ab10 ;
+        rdf:rest _:n32b5e27ea2b14d1fa1e8989eaae78f4ab11 .
 
     parameter:IRILike a sh:Parameter ;
         sh:or list:IRILike ;
@@ -3374,37 +3374,37 @@ select $this {
             decl:xsd ;
         foaf:homepage "https://www.w3.org/community/mermaid/"^^xsd:anyURI .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b10 sh:datatype xsd:anyuri .
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab10 sh:datatype xsd:anyuri .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b11 rdf:first _:n062ecaecd4f448cf83f8e6d7dbc8c465b12 ;
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab11 rdf:first _:n32b5e27ea2b14d1fa1e8989eaae78f4ab12 ;
         rdf:rest () .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b12 sh:datatype xsd:string .
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab12 sh:datatype xsd:string .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b13 sh:datatype xsd:anyURI ;
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab13 sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
         sh:path parameter:IRILike .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b4 sh:datatype xsd:anyURI ;
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab4 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b5 sh:datatype xsd:anyURI ;
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab5 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b6 sh:datatype xsd:anyURI ;
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab6 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:resource .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b7 sh:datatype xsd:string ;
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab7 sh:datatype xsd:string ;
         sh:description "The language tag of a RDF resource as defined in an ontology." ;
         sh:path function:someLanguage .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b8 sh:datatype xsd:string ;
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab8 sh:datatype xsd:string ;
         sh:description "The input string to escape HTML characters from." ;
         sh:path function:input .
 
-    _:n062ecaecd4f448cf83f8e6d7dbc8c465b9 sh:class rdfs:Resource .
+    _:n32b5e27ea2b14d1fa1e8989eaae78f4ab9 sh:class rdfs:Resource .
 }
 

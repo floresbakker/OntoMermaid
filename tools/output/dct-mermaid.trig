@@ -234,11 +234,11 @@
         rdfs:isDefinedBy dcterms: ;
         rdfs:seeAlso <http://www.udcc.org/> .
 
-    doc1:ed31c422-a87e-476f-9b23-0611b012bbc7 a html:Document ;
-        dcterms:isVersionOf doc1:2019f494-4dd1-4e0d-a65f-e145f7b401e7 ;
-        rdf:_1 doc1:7999e4ef-9f2e-436c-965b-853c1a1dadbb ;
-        rdf:_2 doc1:694853d0-8b7c-4d8e-b046-913d50f2aa07 ;
-        prov:wasDerivedFrom doc1:2019f494-4dd1-4e0d-a65f-e145f7b401e7,
+    doc1:def1840e-dced-4d00-a5be-620e1aa58d79 a html:Document ;
+        dcterms:isVersionOf doc1:3860971f-0acb-48df-864d-e6d5be8458eb ;
+        rdf:_1 doc1:480b0a8a-4c55-4bbc-a025-fb85012dbf60 ;
+        rdf:_2 doc1:ad32ad7b-88d1-4c66-8337-bc1aa93ec47f ;
+        prov:wasDerivedFrom doc1:3860971f-0acb-48df-864d-e6d5be8458eb,
             mermaid: .
 
     dcterms:Box a rdfs:Datatype ;
@@ -733,7 +733,7 @@
         rdfs:subPropertyOf dc:date,
             dcterms:date .
 
-    <https://example.org/mermaid/id/-5360922324433851927> a mermaid:Generation ;
+    doc1:2321256276309166943 a mermaid:Generation ;
         mermaid:documentNamespace "https://example.org/mermaid/id/" ;
         mermaid:include "class",
             "concept",
@@ -747,12 +747,35 @@
             "rdf property",
             "subproperty" ;
         mermaid:language "en" ;
-        mermaid:notationType "prefixed IRI" .
+        mermaid:notationType "label" .
 
-    doc1:23208e4f-89e7-448a-a3de-cd575232665a a html:Body ;
-        rdf:_1 doc1:bc0f380e-9592-460a-83ac-0f47976c8393 .
+    doc1:2a4771d6-8d00-40b9-9352-558e5fddd280 a html:Div ;
+        rdf:_1 doc1:449c1dff-68f1-4e97-9208-bfbb4fd1c10d ;
+        rdf:_2 doc1:f75e0706-3484-4461-8ca6-1dd3f19f0c20 .
 
-    doc1:4ece30a1-9f51-440e-b9df-8a739020e663 a html:Text ;
+    doc1:449c1dff-68f1-4e97-9208-bfbb4fd1c10d a html:Pre ;
+        rdf:_1 doc1:f68b6645-a575-4189-b448-c8d98c637b0a ;
+        html:class "mermaid" .
+
+    doc1:480b0a8a-4c55-4bbc-a025-fb85012dbf60 a html:DocumentType ;
+        html:documentTypeName "html" .
+
+    doc1:7454fbef-6085-42ee-9b26-76cf2a423f6f a html:Head .
+
+    doc1:7c2be6fb-41b6-4827-8a69-db57617d0392 a html:Text ;
+        html:fragment """
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+""" .
+
+    doc1:ad32ad7b-88d1-4c66-8337-bc1aa93ec47f a html:Html ;
+        rdf:_1 doc1:7454fbef-6085-42ee-9b26-76cf2a423f6f ;
+        rdf:_2 doc1:ade34227-76f2-4e25-871b-72b899d51ab1 .
+
+    doc1:ade34227-76f2-4e25-871b-72b899d51ab1 a html:Body ;
+        rdf:_1 doc1:2a4771d6-8d00-40b9-9352-558e5fddd280 .
+
+    doc1:f68b6645-a575-4189-b448-c8d98c637b0a a html:Text ;
         html:fragment """
 %%{
                   init: {
@@ -765,674 +788,651 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://purl.org/dc/terms/MethodOfAccrual((dct:MethodOfAccrual))
-http://purl.org/dc/terms/Standard((dct:Standard))
-http://purl.org/dc/terms/BibliographicResource((dct:BibliographicResource))
-http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
-http://purl.org/dc/terms/RightsStatement((dct:RightsStatement))
-http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
-http://purl.org/dc/terms/ProvenanceStatement((dct:ProvenanceStatement))
-http://purl.org/dc/terms/Policy((dct:Policy))
-http://purl.org/dc/terms/PhysicalResource((dct:PhysicalResource))
-http://purl.org/dc/terms/LinguisticSystem((dct:LinguisticSystem))
-http://purl.org/dc/terms/Frequency((dct:Frequency))
-http://purl.org/dc/terms/MethodOfInstruction((dct:MethodOfInstruction))
-http://purl.org/dc/terms/Agent((dct:Agent))
-http://purl.org/dc/terms/Location((dct:Location)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/MethodOfInstruction(("Method of Instruction"))
+http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
+http://purl.org/dc/terms/LinguisticSystem(("Linguistic System"))
+http://purl.org/dc/terms/MediaTypeOrExtent(("Media Type or Extent"))
+http://purl.org/dc/terms/ProvenanceStatement(("Provenance Statement"))
+http://purl.org/dc/terms/Policy(("Policy"))
+http://purl.org/dc/terms/MethodOfAccrual(("Method of Accrual"))
+http://purl.org/dc/terms/PhysicalResource(("Physical Resource"))
+http://purl.org/dc/terms/RightsStatement(("Rights Statement"))
+http://purl.org/dc/terms/Agent(("Agent"))
+http://purl.org/dc/terms/Frequency(("Frequency"))
+http://purl.org/dc/terms/BibliographicResource(("Bibliographic Resource"))
+http://purl.org/dc/terms/Standard(("Standard"))
+http://purl.org/dc/terms/SizeOrDuration(("Size or Duration")) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent(("Media Type or Extent"))
 
-http://purl.org/dc/terms/PeriodOfTime((dct:PeriodOfTime)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/MediaType(("Media Type")) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent(("Media Type or Extent"))
 
-http://purl.org/dc/terms/SizeOrDuration((dct:SizeOrDuration)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
+http://purl.org/dc/terms/Jurisdiction(("Jurisdiction")) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
 
-http://purl.org/dc/terms/AgentClass((dct:AgentClass)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+http://purl.org/dc/terms/PhysicalMedium(("Physical Medium")) -- subClassOf --> http://purl.org/dc/terms/MediaType(("Media Type"))
 
-http://purl.org/dc/terms/LicenseDocument((dct:LicenseDocument)) -- subClassOf --> http://purl.org/dc/terms/RightsStatement((dct:RightsStatement))
+http://purl.org/dc/terms/PeriodOfTime(("Period of Time")) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
 
-http://purl.org/dc/terms/FileFormat((dct:FileFormat)) -- subClassOf --> http://purl.org/dc/terms/MediaType((dct:MediaType))
+http://purl.org/dc/terms/AgentClass(("Agent Class")) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class(("Class"))
 
-http://purl.org/dc/terms/MediaType((dct:MediaType)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
+http://purl.org/dc/terms/LicenseDocument(("License Document")) -- subClassOf --> http://purl.org/dc/terms/RightsStatement(("Rights Statement"))
 
-http://purl.org/dc/terms/PhysicalMedium((dct:PhysicalMedium)) -- subClassOf --> http://purl.org/dc/terms/MediaType((dct:MediaType))
+http://purl.org/dc/terms/Location(("Location")) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
 
-http://purl.org/dc/terms/Jurisdiction((dct:Jurisdiction)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/FileFormat(("File Format")) -- subClassOf --> http://purl.org/dc/terms/MediaType(("Media Type"))
 
-http://purl.org/dc/terms/issueddomain(( )) -- dct:issued --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/formatdomain(( )) -- dct:format --> http://purl.org/dc/terms/formatrange(( ))
-http://purl.org/dc/terms/isReplacedBydomain(( )) -- dct:isReplacedBy --> http://purl.org/dc/terms/isReplacedByrange(( ))
-http://purl.org/dc/terms/tableOfContentsdomain(( )) -- dct:tableOfContents --> http://purl.org/dc/terms/tableOfContentsrange(( ))
-http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualPeriodicity --> http://purl.org/dc/terms/accrualPeriodicityrange(( ))
-http://purl.org/dc/terms/educationLeveldomain(( )) -- dct:educationLevel --> http://purl.org/dc/terms/educationLevelrange(( ))
-http://purl.org/dc/terms/typedomain(( )) -- dct:type --> http://purl.org/dc/terms/typerange(( ))
-http://purl.org/dc/terms/dateAccepteddomain(( )) -- dct:dateAccepted --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualMethod --> http://purl.org/dc/terms/accrualMethodrange(( ))
-http://purl.org/dc/terms/isFormatOfdomain(( )) -- dct:isFormatOf --> http://purl.org/dc/terms/isFormatOfrange(( ))
-http://purl.org/dc/terms/mediatordomain(( )) -- dct:mediator --> http://purl.org/dc/terms/mediatorrange(( ))
-http://purl.org/dc/terms/mediumdomain(( )) -- dct:medium --> http://purl.org/dc/terms/mediumrange(( ))
-http://purl.org/dc/terms/alternativedomain(( )) -- dct:alternative --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/titledomain(( )) -- dct:title --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/dateCopyrighteddomain(( )) -- dct:dateCopyrighted --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/referencesdomain(( )) -- dct:references --> http://purl.org/dc/terms/referencesrange(( ))
-http://purl.org/dc/terms/hasVersiondomain(( )) -- dct:hasVersion --> http://purl.org/dc/terms/hasVersionrange(( ))
-http://purl.org/dc/terms/identifierdomain(( )) -- dct:identifier --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/accessRightsdomain(( )) -- dct:accessRights --> http://purl.org/dc/terms/accessRightsrange(( ))
-http://purl.org/dc/terms/hasFormatdomain(( )) -- dct:hasFormat --> http://purl.org/dc/terms/hasFormatrange(( ))
-http://purl.org/dc/terms/subjectdomain(( )) -- dct:subject --> http://purl.org/dc/terms/subjectrange(( ))
-http://purl.org/dc/terms/descriptiondomain(( )) -- dct:description --> http://purl.org/dc/terms/descriptionrange(( ))
-http://purl.org/dc/terms/validdomain(( )) -- dct:valid --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/modifieddomain(( )) -- dct:modified --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/rightsdomain(( )) -- dct:rights --> http://purl.org/dc/terms/rightsrange(( ))
-http://purl.org/dc/terms/relationdomain(( )) -- dct:relation --> http://purl.org/dc/terms/relationrange(( ))
-http://purl.org/dc/terms/replacesdomain(( )) -- dct:replaces --> http://purl.org/dc/terms/replacesrange(( ))
-http://purl.org/dc/terms/languagedomain(( )) -- dct:language --> http://purl.org/dc/terms/languagerange(( ))
-http://purl.org/dc/terms/availabledomain(( )) -- dct:available --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/instructionalMethoddomain(( )) -- dct:instructionalMethod --> http://purl.org/dc/terms/instructionalMethodrange(( ))
-http://purl.org/dc/terms/audiencedomain(( )) -- dct:audience --> http://purl.org/dc/terms/audiencerange(( ))
-http://purl.org/dc/terms/conformsTodomain(( )) -- dct:conformsTo --> http://purl.org/dc/terms/conformsTorange(( ))
-http://purl.org/dc/terms/publisherdomain(( )) -- dct:publisher --> http://purl.org/dc/terms/publisherrange(( ))
-http://purl.org/dc/terms/extentdomain(( )) -- dct:extent --> http://purl.org/dc/terms/extentrange(( ))
-http://purl.org/dc/terms/provenancedomain(( )) -- dct:provenance --> http://purl.org/dc/terms/provenancerange(( ))
-http://purl.org/dc/terms/contributordomain(( )) -- dct:contributor --> http://purl.org/dc/terms/contributorrange(( ))
-http://purl.org/dc/terms/creatordomain(( )) -- dct:creator --> http://purl.org/dc/terms/creatorrange(( ))
-http://purl.org/dc/terms/dateSubmitteddomain(( )) -- dct:dateSubmitted --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/spatialdomain(( )) -- dct:spatial --> http://purl.org/dc/terms/spatialrange(( ))
-http://purl.org/dc/terms/licensedomain(( )) -- dct:license --> http://purl.org/dc/terms/licenserange(( ))
-http://purl.org/dc/terms/temporaldomain(( )) -- dct:temporal --> http://purl.org/dc/terms/temporalrange(( ))
-http://purl.org/dc/terms/datedomain(( )) -- dct:date --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/isVersionOfdomain(( )) -- dct:isVersionOf --> http://purl.org/dc/terms/isVersionOfrange(( ))
-http://purl.org/dc/terms/isReferencedBydomain(( )) -- dct:isReferencedBy --> http://purl.org/dc/terms/isReferencedByrange(( ))
-http://purl.org/dc/terms/hasPartdomain(( )) -- dct:hasPart --> http://purl.org/dc/terms/hasPartrange(( ))
-http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualPolicy --> http://purl.org/dc/terms/accrualPolicyrange(( ))
-http://purl.org/dc/terms/createddomain(( )) -- dct:created --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/isPartOfdomain(( )) -- dct:isPartOf --> http://purl.org/dc/terms/isPartOfrange(( ))
-http://purl.org/dc/terms/rightsHolderdomain(( )) -- dct:rightsHolder --> http://purl.org/dc/terms/rightsHolderrange(( ))
-http://purl.org/dc/terms/coveragedomain(( )) -- dct:coverage --> http://purl.org/dc/terms/coveragerange(( ))
-http://purl.org/dc/terms/requiresdomain(( )) -- dct:requires --> http://purl.org/dc/terms/requiresrange(( ))
-http://purl.org/dc/terms/sourcedomain(( )) -- dct:source --> http://purl.org/dc/terms/sourcerange(( ))
-http://purl.org/dc/terms/abstractdomain(( )) -- dct:abstract --> http://purl.org/dc/terms/abstractrange(( ))
-http://purl.org/dc/terms/bibliographicCitationdomain(( )) -- dct:bibliographicCitation --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/isRequiredBydomain(( )) -- dct:isRequiredBy --> http://purl.org/dc/terms/isRequiredByrange(( ))
-http://purl.org/dc/terms/RFC1766[dct:RFC1766]:::Datatype
-http://purl.org/dc/terms/W3CDTF[dct:W3CDTF]:::Datatype
-http://purl.org/dc/terms/ISO3166[dct:ISO3166]:::Datatype
-http://purl.org/dc/terms/Point[dct:Point]:::Datatype
-http://purl.org/dc/terms/RFC3066[dct:RFC3066]:::Datatype
-http://purl.org/dc/terms/Period[dct:Period]:::Datatype
-http://purl.org/dc/terms/ISO639-2[dct:ISO639-2]:::Datatype
-http://purl.org/dc/terms/RFC4646[dct:RFC4646]:::Datatype
-http://purl.org/dc/terms/URI[dct:URI]:::Datatype
-http://purl.org/dc/terms/ISO639-3[dct:ISO639-3]:::Datatype
-http://purl.org/dc/terms/RFC5646[dct:RFC5646]:::Datatype
-http://purl.org/dc/terms/Box[dct:Box]:::Datatype""" .
+http://purl.org/dc/terms/isRequiredBydomain(( )) -- "Is Required By" --> http://purl.org/dc/terms/isRequiredByrange(( ))
+http://purl.org/dc/terms/dateSubmitteddomain(( )) -- "Date Submitted" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/hasVersiondomain(( )) -- "Has Version" --> http://purl.org/dc/terms/hasVersionrange(( ))
+http://purl.org/dc/terms/spatialdomain(( )) -- "Spatial Coverage" --> http://purl.org/dc/terms/spatialrange(( ))
+http://purl.org/dc/terms/mediatordomain(( )) -- "Mediator" --> http://purl.org/dc/terms/mediatorrange(( ))
+http://purl.org/dc/terms/alternativedomain(( )) -- "Alternative Title" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/createddomain(( )) -- "Date Created" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/availabledomain(( )) -- "Date Available" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/mediumdomain(( )) -- "Medium" --> http://purl.org/dc/terms/mediumrange(( ))
+http://purl.org/dc/terms/isFormatOfdomain(( )) -- "Is Format Of" --> http://purl.org/dc/terms/isFormatOfrange(( ))
+http://purl.org/dc/terms/formatdomain(( )) -- "Format" --> http://purl.org/dc/terms/formatrange(( ))
+http://purl.org/dc/terms/languagedomain(( )) -- "Language" --> http://purl.org/dc/terms/languagerange(( ))
+http://purl.org/dc/terms/datedomain(( )) -- "Date" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/hasFormatdomain(( )) -- "Has Format" --> http://purl.org/dc/terms/hasFormatrange(( ))
+http://purl.org/dc/terms/descriptiondomain(( )) -- "Description" --> http://purl.org/dc/terms/descriptionrange(( ))
+http://purl.org/dc/terms/abstractdomain(( )) -- "Abstract" --> http://purl.org/dc/terms/abstractrange(( ))
+http://purl.org/dc/terms/creatordomain(( )) -- "Creator" --> http://purl.org/dc/terms/creatorrange(( ))
+http://purl.org/dc/terms/isPartOfdomain(( )) -- "Is Part Of" --> http://purl.org/dc/terms/isPartOfrange(( ))
+http://purl.org/dc/terms/contributordomain(( )) -- "Contributor" --> http://purl.org/dc/terms/contributorrange(( ))
+http://purl.org/dc/terms/titledomain(( )) -- "Title" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/isReplacedBydomain(( )) -- "Is Replaced By" --> http://purl.org/dc/terms/isReplacedByrange(( ))
+http://purl.org/dc/terms/issueddomain(( )) -- "Date Issued" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/dcmitype/Collection(("Collection")) -- "Accrual Periodicity" --> http://purl.org/dc/terms/accrualPeriodicityrange(( ))
+http://purl.org/dc/terms/educationLeveldomain(( )) -- "Audience Education Level" --> http://purl.org/dc/terms/educationLevelrange(( ))
+http://purl.org/dc/terms/instructionalMethoddomain(( )) -- "Instructional Method" --> http://purl.org/dc/terms/instructionalMethodrange(( ))
+http://purl.org/dc/terms/conformsTodomain(( )) -- "Conforms To" --> http://purl.org/dc/terms/conformsTorange(( ))
+http://purl.org/dc/terms/validdomain(( )) -- "Date Valid" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/provenancedomain(( )) -- "Provenance" --> http://purl.org/dc/terms/provenancerange(( ))
+http://purl.org/dc/terms/extentdomain(( )) -- "Extent" --> http://purl.org/dc/terms/extentrange(( ))
+http://purl.org/dc/terms/relationdomain(( )) -- "Relation" --> http://purl.org/dc/terms/relationrange(( ))
+http://purl.org/dc/terms/publisherdomain(( )) -- "Publisher" --> http://purl.org/dc/terms/publisherrange(( ))
+http://purl.org/dc/terms/rightsdomain(( )) -- "Rights" --> http://purl.org/dc/terms/rightsrange(( ))
+http://purl.org/dc/terms/replacesdomain(( )) -- "Replaces" --> http://purl.org/dc/terms/replacesrange(( ))
+http://purl.org/dc/terms/rightsHolderdomain(( )) -- "Rights Holder" --> http://purl.org/dc/terms/rightsHolderrange(( ))
+http://purl.org/dc/terms/bibliographicCitationdomain(( )) -- "Bibliographic Citation" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/temporaldomain(( )) -- "Temporal Coverage" --> http://purl.org/dc/terms/temporalrange(( ))
+http://purl.org/dc/terms/audiencedomain(( )) -- "Audience" --> http://purl.org/dc/terms/audiencerange(( ))
+http://purl.org/dc/dcmitype/Collection(("Collection")) -- "Accrual Policy" --> http://purl.org/dc/terms/accrualPolicyrange(( ))
+http://purl.org/dc/terms/licensedomain(( )) -- "License" --> http://purl.org/dc/terms/licenserange(( ))
+http://purl.org/dc/terms/dateCopyrighteddomain(( )) -- "Date Copyrighted" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/sourcedomain(( )) -- "Source" --> http://purl.org/dc/terms/sourcerange(( ))
+http://purl.org/dc/terms/referencesdomain(( )) -- "References" --> http://purl.org/dc/terms/referencesrange(( ))
+http://purl.org/dc/terms/coveragedomain(( )) -- "Coverage" --> http://purl.org/dc/terms/coveragerange(( ))
+http://purl.org/dc/terms/typedomain(( )) -- "Type" --> http://purl.org/dc/terms/typerange(( ))
+http://purl.org/dc/terms/subjectdomain(( )) -- "Subject" --> http://purl.org/dc/terms/subjectrange(( ))
+http://purl.org/dc/terms/accessRightsdomain(( )) -- "Access Rights" --> http://purl.org/dc/terms/accessRightsrange(( ))
+http://purl.org/dc/terms/isVersionOfdomain(( )) -- "Is Version Of" --> http://purl.org/dc/terms/isVersionOfrange(( ))
+http://purl.org/dc/terms/hasPartdomain(( )) -- "Has Part" --> http://purl.org/dc/terms/hasPartrange(( ))
+http://purl.org/dc/terms/identifierdomain(( )) -- "Identifier" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/modifieddomain(( )) -- "Date Modified" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/requiresdomain(( )) -- "Requires" --> http://purl.org/dc/terms/requiresrange(( ))
+http://purl.org/dc/terms/tableOfContentsdomain(( )) -- "Table Of Contents" --> http://purl.org/dc/terms/tableOfContentsrange(( ))
+http://purl.org/dc/terms/dateAccepteddomain(( )) -- "Date Accepted" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/isReferencedBydomain(( )) -- "Is Referenced By" --> http://purl.org/dc/terms/isReferencedByrange(( ))
+http://purl.org/dc/dcmitype/Collection(("Collection")) -- "Accrual Method" --> http://purl.org/dc/terms/accrualMethodrange(( ))
+http://purl.org/dc/terms/ISO639-2["ISO 639-2"]:::Datatype
+http://purl.org/dc/terms/RFC3066["RFC 3066"]:::Datatype
+http://purl.org/dc/terms/URI["URI"]:::Datatype
+http://purl.org/dc/terms/RFC1766["RFC 1766"]:::Datatype
+http://purl.org/dc/terms/ISO3166["ISO 3166"]:::Datatype
+http://purl.org/dc/terms/Point["DCMI Point"]:::Datatype
+http://purl.org/dc/terms/RFC5646["RFC 5646"]:::Datatype
+http://purl.org/dc/terms/W3CDTF["W3C-DTF"]:::Datatype
+http://purl.org/dc/terms/RFC4646["RFC 4646"]:::Datatype
+http://purl.org/dc/terms/Box["DCMI Box"]:::Datatype
+http://purl.org/dc/terms/ISO639-3["ISO 639-3"]:::Datatype
+http://purl.org/dc/terms/Period["DCMI Period"]:::Datatype""" .
 
-    doc1:53d310cc-7baf-481e-9475-43c88bc92458 a html:Text ;
-        html:fragment """
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
-""" .
-
-    doc1:694853d0-8b7c-4d8e-b046-913d50f2aa07 a html:Html ;
-        rdf:_1 doc1:ca3447d5-04b9-412b-825f-f7e2d86b6930 ;
-        rdf:_2 doc1:23208e4f-89e7-448a-a3de-cd575232665a .
-
-    doc1:736b6cf0-3908-4096-8f98-240ee3847082 a html:Script ;
-        rdf:_1 doc1:53d310cc-7baf-481e-9475-43c88bc92458 ;
+    doc1:f75e0706-3484-4461-8ca6-1dd3f19f0c20 a html:Script ;
+        rdf:_1 doc1:7c2be6fb-41b6-4827-8a69-db57617d0392 ;
         html:type "module" .
 
-    doc1:782244a7-c40f-4afb-b65a-e99b6ba58458 a html:Pre ;
-        rdf:_1 doc1:4ece30a1-9f51-440e-b9df-8a739020e663 ;
-        html:class "mermaid" .
-
-    doc1:7999e4ef-9f2e-436c-965b-853c1a1dadbb a html:DocumentType ;
-        html:documentTypeName "html" .
-
-    doc1:bc0f380e-9592-460a-83ac-0f47976c8393 a html:Div ;
-        rdf:_1 doc1:782244a7-c40f-4afb-b65a-e99b6ba58458 ;
-        rdf:_2 doc1:736b6cf0-3908-4096-8f98-240ee3847082 .
-
-    doc1:ca3447d5-04b9-412b-825f-f7e2d86b6930 a html:Head .
-
-    doc:03d1c667-f91c-4b6e-9eae-03869e2acb1f a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:temporal,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/temporaldomain(( )) -- dct:temporal --> http://purl.org/dc/terms/temporalrange(( ))" .
-
-    doc:04698528-061d-4c33-9aea-048b3cb82622 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:isPartOf,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/isPartOfdomain(( )) -- dct:isPartOf --> http://purl.org/dc/terms/isPartOfrange(( ))" .
-
-    doc:057d83a2-3650-41c6-ad86-3c20d755ff2b a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:RFC1766,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/RFC1766[dct:RFC1766]:::Datatype" .
-
-    doc:05cc2fe3-0c8c-4194-a46f-8ae523a5fa9d a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:Jurisdiction,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://purl.org/dc/terms/Jurisdiction((dct:Jurisdiction)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
-""" .
-
-    doc:06c6c63d-befa-4a65-a435-c7d5a52c14a3 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:dateAccepted,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/dateAccepteddomain(( )) -- dct:dateAccepted --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:07c02127-4f8d-4929-a0ad-c45869c3fd0d a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:MediaType,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://purl.org/dc/terms/MediaType((dct:MediaType)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
-""" .
-
-    doc:07cfa958-5426-408c-801c-5046b540a667 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:provenance,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/provenancedomain(( )) -- dct:provenance --> http://purl.org/dc/terms/provenancerange(( ))" .
-
-    doc:0e5cfdd1-ef08-4e7e-bbb3-5b0321de3be5 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:relation,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/relationdomain(( )) -- dct:relation --> http://purl.org/dc/terms/relationrange(( ))" .
-
-    doc:0f7f73a0-1bbd-44da-a14d-ce7533a95082 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:LicenseDocument,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://purl.org/dc/terms/LicenseDocument((dct:LicenseDocument)) -- subClassOf --> http://purl.org/dc/terms/RightsStatement((dct:RightsStatement))
-""" .
-
-    doc:132d7fb0-ceeb-41e6-b32d-5c10f124b14a a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:subject,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/subjectdomain(( )) -- dct:subject --> http://purl.org/dc/terms/subjectrange(( ))" .
-
-    doc:1378bbcf-85ed-4885-af28-418d09dbe219 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:publisher,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/publisherdomain(( )) -- dct:publisher --> http://purl.org/dc/terms/publisherrange(( ))" .
-
-    doc:1eafd994-f881-41f2-836a-26775f576ef7 a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:Period,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/Period[dct:Period]:::Datatype" .
-
-    doc:26b5e0dd-0939-4726-8415-d40fa4b4d3b8 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:SizeOrDuration,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://purl.org/dc/terms/SizeOrDuration((dct:SizeOrDuration)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
-""" .
-
-    doc:2ab571e8-835c-409c-b64b-1184086755f5 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:mediator,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/mediatordomain(( )) -- dct:mediator --> http://purl.org/dc/terms/mediatorrange(( ))" .
-
-    doc:2de29d01-d6e8-41a4-bfe1-6693427a35a6 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:requires,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/requiresdomain(( )) -- dct:requires --> http://purl.org/dc/terms/requiresrange(( ))" .
-
-    doc:2e302ae7-7722-417c-9d06-973f930ed25b a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:conformsTo,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/conformsTodomain(( )) -- dct:conformsTo --> http://purl.org/dc/terms/conformsTorange(( ))" .
-
-    doc:33cbbd6d-7ec2-419f-881a-47e6c1f43336 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:ProvenanceStatement,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/ProvenanceStatement((dct:ProvenanceStatement))" .
-
-    doc:33d4e218-967f-4947-b404-6235df082449 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:MethodOfInstruction,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/MethodOfInstruction((dct:MethodOfInstruction))" .
-
-    doc:3a14bce0-12aa-4105-9a5e-a2cc0dc95c16 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:LinguisticSystem,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/LinguisticSystem((dct:LinguisticSystem))" .
-
-    doc:3d877417-9fc6-49f9-830c-343cd82bc2a0 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:isReferencedBy,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/isReferencedBydomain(( )) -- dct:isReferencedBy --> http://purl.org/dc/terms/isReferencedByrange(( ))" .
-
-    doc:3e6680ea-395a-4e78-9adb-2332206a2635 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:available,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/availabledomain(( )) -- dct:available --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:410e4fad-3eb8-476e-9dac-9abb2ef5e355 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:Standard,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/Standard((dct:Standard))" .
-
-    doc:42dffd72-dd32-4bb7-bc11-6913180ca44d a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:replaces,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/replacesdomain(( )) -- dct:replaces --> http://purl.org/dc/terms/replacesrange(( ))" .
-
-    doc:4839cf65-2605-44fa-a679-cced15e2118c a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:modified,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/modifieddomain(( )) -- dct:modified --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:48f7d62a-0465-467b-93fe-8a68495bd5b7 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:spatial,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/spatialdomain(( )) -- dct:spatial --> http://purl.org/dc/terms/spatialrange(( ))" .
-
-    doc:4aea45ee-78d3-4690-a2a4-5358c4d418df a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:dateSubmitted,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/dateSubmitteddomain(( )) -- dct:dateSubmitted --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:4daa5016-9b1f-49ce-8bb3-91c8d5150425 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:Agent,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/Agent((dct:Agent))" .
-
-    doc:4eff3459-1b34-4d57-8c2d-4211b70f1e40 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:date,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/datedomain(( )) -- dct:date --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:509b2a60-0397-403e-899b-4cf5f8ac4225 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:hasFormat,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/hasFormatdomain(( )) -- dct:hasFormat --> http://purl.org/dc/terms/hasFormatrange(( ))" .
-
-    doc:527f406c-6aff-4a84-bc6e-8c5e973e2cea a mermaid:Code ;
+    doc:000090fd-8412-4d13-99cd-65a59431e992 a mermaid:Code ;
         dcterms:type "rdf property" ;
         prov:wasDerivedFrom dcterms:source,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/sourcedomain(( )) -- dct:source --> http://purl.org/dc/terms/sourcerange(( ))" .
+        mermaid:fragment "http://purl.org/dc/terms/sourcedomain(( )) -- \"Source\" --> http://purl.org/dc/terms/sourcerange(( ))" .
 
-    doc:5d7a85c8-3af2-46a6-bc96-c54cec992254 a mermaid:Code ;
+    doc:01e024ad-26e3-4572-8f0c-58bf9c3c1aaf a mermaid:Code ;
         dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:coverage,
+        prov:wasDerivedFrom dcterms:conformsTo,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/coveragedomain(( )) -- dct:coverage --> http://purl.org/dc/terms/coveragerange(( ))" .
+        mermaid:fragment "http://purl.org/dc/terms/conformsTodomain(( )) -- \"Conforms To\" --> http://purl.org/dc/terms/conformsTorange(( ))" .
 
-    doc:5fc3bc77-d0b0-4bef-8aad-390bcb46cb0a a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:LocationPeriodOrJurisdiction,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))" .
-
-    doc:60ecc0a7-23fe-4068-9747-cd2141a935b5 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:created,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/createddomain(( )) -- dct:created --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:62a58cc3-dcef-4fec-ad8c-085b37e4f8d8 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:PhysicalResource,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/PhysicalResource((dct:PhysicalResource))" .
-
-    doc:62d9764d-7d78-48a4-a1a6-3432745ff1bc a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:rights,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/rightsdomain(( )) -- dct:rights --> http://purl.org/dc/terms/rightsrange(( ))" .
-
-    doc:6374184d-4188-4e59-ad66-2eaca4a0782c a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:medium,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/mediumdomain(( )) -- dct:medium --> http://purl.org/dc/terms/mediumrange(( ))" .
-
-    doc:65352368-5b01-4ae1-8c61-7dcaad9aee54 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:instructionalMethod,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/instructionalMethoddomain(( )) -- dct:instructionalMethod --> http://purl.org/dc/terms/instructionalMethodrange(( ))" .
-
-    doc:66fc13f6-8986-4226-b634-d6c48409d26f a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:MethodOfAccrual,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/MethodOfAccrual((dct:MethodOfAccrual))" .
-
-    doc:6cc2b828-7d07-4b4f-b9aa-6f8340526501 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:alternative,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/alternativedomain(( )) -- dct:alternative --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:6ceb5b69-1698-489a-9907-0016cabeece9 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:AgentClass,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://purl.org/dc/terms/AgentClass((dct:AgentClass)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
-""" .
-
-    doc:6cfc6185-ddb0-4356-aa52-e657701378ee a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:Box,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/Box[dct:Box]:::Datatype" .
-
-    doc:6d42b6db-2992-4542-9a2f-965c453f98af a mermaid:Code ;
+    doc:0352ad51-a82f-4329-973a-94293da2ccb5 a mermaid:Code ;
         dcterms:type "rdf property" ;
         prov:wasDerivedFrom dcterms:contributor,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/contributordomain(( )) -- dct:contributor --> http://purl.org/dc/terms/contributorrange(( ))" .
+        mermaid:fragment "http://purl.org/dc/terms/contributordomain(( )) -- \"Contributor\" --> http://purl.org/dc/terms/contributorrange(( ))" .
 
-    doc:6e1022a7-6fe1-4b03-a763-c70f5d566478 a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:ISO3166,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/ISO3166[dct:ISO3166]:::Datatype" .
-
-    doc:6ff90807-f668-4fb0-944e-aa936aafeccd a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:isVersionOf,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/isVersionOfdomain(( )) -- dct:isVersionOf --> http://purl.org/dc/terms/isVersionOfrange(( ))" .
-
-    doc:75c40f2a-6a6d-4e3f-87b5-de9de74808d5 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:accrualPolicy,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualPolicy --> http://purl.org/dc/terms/accrualPolicyrange(( ))" .
-
-    doc:7ae0f048-ea7c-4746-b710-9713b883a296 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:valid,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/validdomain(( )) -- dct:valid --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:7d086721-1d32-4516-87aa-91f6cf6db91c a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:RFC5646,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/RFC5646[dct:RFC5646]:::Datatype" .
-
-    doc:7d5c7c6d-4aef-4d00-9ef4-41074aef0c67 a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:RFC3066,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/RFC3066[dct:RFC3066]:::Datatype" .
-
-    doc:8540e916-db3d-4379-804c-066544a96bb9 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:accrualMethod,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualMethod --> http://purl.org/dc/terms/accrualMethodrange(( ))" .
-
-    doc:8a2c3c98-dd25-4bf5-b3cb-fdffc6b96a08 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:audience,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/audiencedomain(( )) -- dct:audience --> http://purl.org/dc/terms/audiencerange(( ))" .
-
-    doc:90561933-4f3f-4fc4-837c-3b2bdba9f5f1 a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:RFC4646,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/RFC4646[dct:RFC4646]:::Datatype" .
-
-    doc:94ef8f56-5731-44e4-8fb2-660bcda0a0dd a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:identifier,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/identifierdomain(( )) -- dct:identifier --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:97d9a389-6d0a-49c1-98ce-b23143edfbad a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:accrualPeriodicity,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualPeriodicity --> http://purl.org/dc/terms/accrualPeriodicityrange(( ))" .
-
-    doc:9afe941c-31a1-4587-abd5-4ddb1bdd4c05 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:extent,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/extentdomain(( )) -- dct:extent --> http://purl.org/dc/terms/extentrange(( ))" .
-
-    doc:9ca2c8d7-3057-466c-9f76-f2859ca624a6 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:dateCopyrighted,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/dateCopyrighteddomain(( )) -- dct:dateCopyrighted --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:9fb7ad81-98ef-4e5d-874b-83a46d375ecc a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:Point,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/Point[dct:Point]:::Datatype" .
-
-    doc:a21cd742-6473-4595-bec1-e266dc54924f a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:ISO639-3,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/ISO639-3[dct:ISO639-3]:::Datatype" .
-
-    doc:a309b240-ab5a-4529-9467-0f7d9b1790e7 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:title,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/titledomain(( )) -- dct:title --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:a8ce7ef2-696c-4aa9-8d6d-438f2f46d5ec a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:Frequency,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/Frequency((dct:Frequency))" .
-
-    doc:a909f26d-b607-457c-a492-d53e96939987 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:license,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/licensedomain(( )) -- dct:license --> http://purl.org/dc/terms/licenserange(( ))" .
-
-    doc:ad6d5e09-716a-45d4-842e-55d7765825da a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:BibliographicResource,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/BibliographicResource((dct:BibliographicResource))" .
-
-    doc:b45c43b6-9d9f-43bd-93a5-5abc264927d9 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:abstract,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/abstractdomain(( )) -- dct:abstract --> http://purl.org/dc/terms/abstractrange(( ))" .
-
-    doc:b8832aaa-1e09-4406-bb03-b462ccb3af0e a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:isRequiredBy,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/isRequiredBydomain(( )) -- dct:isRequiredBy --> http://purl.org/dc/terms/isRequiredByrange(( ))" .
-
-    doc:bae25b5f-77aa-4a56-ad0e-c5d73e158e9e a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:W3CDTF,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/W3CDTF[dct:W3CDTF]:::Datatype" .
-
-    doc:bb6f1f3f-a121-4edd-876e-6376dafeb94a a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:PhysicalMedium,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://purl.org/dc/terms/PhysicalMedium((dct:PhysicalMedium)) -- subClassOf --> http://purl.org/dc/terms/MediaType((dct:MediaType))
-""" .
-
-    doc:bd11ed8b-4dc2-4a39-a0f0-9c0b87d1bd8a a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:tableOfContents,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/tableOfContentsdomain(( )) -- dct:tableOfContents --> http://purl.org/dc/terms/tableOfContentsrange(( ))" .
-
-    doc:c20aca0d-b5d0-461e-9c64-b422de6d0645 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:description,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/descriptiondomain(( )) -- dct:description --> http://purl.org/dc/terms/descriptionrange(( ))" .
-
-    doc:c820d2ac-cd01-4073-9b85-1286dba79d28 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:references,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/referencesdomain(( )) -- dct:references --> http://purl.org/dc/terms/referencesrange(( ))" .
-
-    doc:ca3b6590-eb00-4b8c-b367-132606007ecc a mermaid:Code ;
+    doc:05ff78fa-782f-476a-a5c4-651f05e19f6f a mermaid:Code ;
         dcterms:type "rdf property" ;
         prov:wasDerivedFrom dcterms:isReplacedBy,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/isReplacedBydomain(( )) -- dct:isReplacedBy --> http://purl.org/dc/terms/isReplacedByrange(( ))" .
+        mermaid:fragment "http://purl.org/dc/terms/isReplacedBydomain(( )) -- \"Is Replaced By\" --> http://purl.org/dc/terms/isReplacedByrange(( ))" .
 
-    doc:cbfd07f1-2be8-4e57-931d-cb44a2d666ad a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:accessRights,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/accessRightsdomain(( )) -- dct:accessRights --> http://purl.org/dc/terms/accessRightsrange(( ))" .
-
-    doc:d0b3249b-b108-4e5f-946f-fa9a3b46c4ad a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:hasVersion,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/hasVersiondomain(( )) -- dct:hasVersion --> http://purl.org/dc/terms/hasVersionrange(( ))" .
-
-    doc:d3289d4b-b206-41c8-a407-94f3e992a121 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:format,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/formatdomain(( )) -- dct:format --> http://purl.org/dc/terms/formatrange(( ))" .
-
-    doc:d8a8a337-c334-490b-962e-44c4c48a947c a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:isFormatOf,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/isFormatOfdomain(( )) -- dct:isFormatOf --> http://purl.org/dc/terms/isFormatOfrange(( ))" .
-
-    doc:d8dc8d93-4f97-442f-9782-0ba113a064f5 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:FileFormat,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://purl.org/dc/terms/FileFormat((dct:FileFormat)) -- subClassOf --> http://purl.org/dc/terms/MediaType((dct:MediaType))
-""" .
-
-    doc:d9d72a25-3c84-4fc6-a62b-b8c5869a865f a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:RightsStatement,
-            shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/RightsStatement((dct:RightsStatement))" .
-
-    doc:d9ff66c1-a92c-4333-a867-3c554edd176d a mermaid:Code ;
+    doc:06df9815-b2fe-4ae0-ae6d-e67d6810fe7b a mermaid:Code ;
         dcterms:type "class" ;
         prov:wasDerivedFrom dcterms:MediaTypeOrExtent,
             shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))" .
+        mermaid:fragment "http://purl.org/dc/terms/MediaTypeOrExtent((\"Media Type or Extent\"))" .
 
-    doc:daf3e9ee-8ac3-4b2f-9765-1403f8814b1f a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:issued,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/issueddomain(( )) -- dct:issued --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
-
-    doc:dc031d54-3bdf-4597-854e-1f5be04d88ee a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:educationLevel,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/educationLeveldomain(( )) -- dct:educationLevel --> http://purl.org/dc/terms/educationLevelrange(( ))" .
-
-    doc:dc3d0c5e-34e0-4c4f-ba09-85bf595a497f a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:ISO639-2,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/ISO639-2[dct:ISO639-2]:::Datatype" .
-
-    doc:dfe2d8fa-9610-4d91-b5ef-0edf1e67aa58 a mermaid:Code ;
+    doc:07d763fc-931b-4a99-a83a-09e84d2b2cc9 a mermaid:Code ;
         dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:Location,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://purl.org/dc/terms/Location((dct:Location)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
-""" .
+        prov:wasDerivedFrom dcterms:MethodOfInstruction,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://purl.org/dc/terms/MethodOfInstruction((\"Method of Instruction\"))" .
 
-    doc:e9927275-6d41-46e3-98f9-71f6c889a120 a mermaid:Code ;
+    doc:08abf244-a183-4474-a9ec-d1a5112f5c37 a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:RFC3066,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC3066[\"RFC 3066\"]:::Datatype" .
+
+    doc:0eee2c5b-a080-4bd8-9e0e-c66a4cb9e33b a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:tableOfContents,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/tableOfContentsdomain(( )) -- \"Table Of Contents\" --> http://purl.org/dc/terms/tableOfContentsrange(( ))" .
+
+    doc:0fa26bad-2cf8-4cd0-8c5b-69df11679d4e a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:accrualMethod,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/dcmitype/Collection((\"Collection\")) -- \"Accrual Method\" --> http://purl.org/dc/terms/accrualMethodrange(( ))" .
+
+    doc:16affaf2-4135-42c1-89ea-49b291d6876d a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:Frequency,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://purl.org/dc/terms/Frequency((\"Frequency\"))" .
+
+    doc:18c040db-4eea-4ee4-aff9-e6dfa9bad47a a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:abstract,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/abstractdomain(( )) -- \"Abstract\" --> http://purl.org/dc/terms/abstractrange(( ))" .
+
+    doc:19556d97-69bc-4f29-969f-4b1663886e25 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:rights,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/rightsdomain(( )) -- \"Rights\" --> http://purl.org/dc/terms/rightsrange(( ))" .
+
+    doc:19d35353-83f6-4a0f-9a38-bca8774477b7 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:dateCopyrighted,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/dateCopyrighteddomain(( )) -- \"Date Copyrighted\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:1a4fcdb6-5581-42ce-8c0b-f4b73a6e5158 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:replaces,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/replacesdomain(( )) -- \"Replaces\" --> http://purl.org/dc/terms/replacesrange(( ))" .
+
+    doc:1c44a68e-09b1-4009-9b85-1b011c33f4bf a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:available,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/availabledomain(( )) -- \"Date Available\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:213c3217-dbba-47c7-a071-5420185c6733 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:temporal,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/temporaldomain(( )) -- \"Temporal Coverage\" --> http://purl.org/dc/terms/temporalrange(( ))" .
+
+    doc:22952225-cc8b-41d9-b833-1694e58e659a a mermaid:Code ;
         dcterms:type "class" ;
         prov:wasDerivedFrom dcterms:Policy,
             shp:SerializableOwlClass ;
-        mermaid:fragment "http://purl.org/dc/terms/Policy((dct:Policy))" .
+        mermaid:fragment "http://purl.org/dc/terms/Policy((\"Policy\"))" .
 
-    doc:ed6f9b95-32f0-4393-b069-00fc3f037cf7 a mermaid:Code ;
+    doc:26e4cc15-8f4d-4988-b46b-694181774453 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:PhysicalResource,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://purl.org/dc/terms/PhysicalResource((\"Physical Resource\"))" .
+
+    doc:272df227-33fd-4b35-b891-97099a70cda1 a mermaid:Code ;
         dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:creator,
+        prov:wasDerivedFrom dcterms:provenance,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/creatordomain(( )) -- dct:creator --> http://purl.org/dc/terms/creatorrange(( ))" .
+        mermaid:fragment "http://purl.org/dc/terms/provenancedomain(( )) -- \"Provenance\" --> http://purl.org/dc/terms/provenancerange(( ))" .
 
-    doc:edcf92b2-45d5-4206-9375-79055d1f272f a mermaid:Code ;
+    doc:296260fb-cdf1-431f-bc4d-1c890b3e2461 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:accrualPolicy,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/dcmitype/Collection((\"Collection\")) -- \"Accrual Policy\" --> http://purl.org/dc/terms/accrualPolicyrange(( ))" .
+
+    doc:2cc67f4b-0844-41c2-ab2a-197e3a205c19 a mermaid:Code ;
         dcterms:type "rdf property" ;
         prov:wasDerivedFrom dcterms:language,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/languagedomain(( )) -- dct:language --> http://purl.org/dc/terms/languagerange(( ))" .
+        mermaid:fragment "http://purl.org/dc/terms/languagedomain(( )) -- \"Language\" --> http://purl.org/dc/terms/languagerange(( ))" .
 
-    doc:ee0643f6-c32c-43c8-a39f-f6344d0590cd a mermaid:Code ;
+    doc:2cc6f2c2-7dc6-4fa0-ba7a-b8a35bf3abe2 a mermaid:Code ;
         dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:hasPart,
+        prov:wasDerivedFrom dcterms:coverage,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/hasPartdomain(( )) -- dct:hasPart --> http://purl.org/dc/terms/hasPartrange(( ))" .
+        mermaid:fragment "http://purl.org/dc/terms/coveragedomain(( )) -- \"Coverage\" --> http://purl.org/dc/terms/coveragerange(( ))" .
 
-    doc:ee163c68-2eb5-4ada-a614-03b46eda4a00 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:rightsHolder,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/rightsHolderdomain(( )) -- dct:rightsHolder --> http://purl.org/dc/terms/rightsHolderrange(( ))" .
-
-    doc:eedc77c7-9665-4fc3-8c31-2ba1cb41bec1 a mermaid:Code ;
-        dcterms:type "rdf property" ;
-        prov:wasDerivedFrom dcterms:type,
-            shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/typedomain(( )) -- dct:type --> http://purl.org/dc/terms/typerange(( ))" .
-
-    doc:f021e0f7-b26e-4904-b9ad-5c1946a4df9c a mermaid:Code ;
-        dcterms:type "datatype" ;
-        prov:wasDerivedFrom dcterms:URI,
-            shp:Serializable_Datatype ;
-        mermaid:fragment "http://purl.org/dc/terms/URI[dct:URI]:::Datatype" .
-
-    doc:f09e7a15-9b07-416b-b175-a49b31c86305 a mermaid:Code ;
-        dcterms:type "class" ;
-        prov:wasDerivedFrom dcterms:PeriodOfTime,
-            shp:Serializable_subClassOf ;
-        mermaid:fragment """http://purl.org/dc/terms/PeriodOfTime((dct:PeriodOfTime)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
-""" .
-
-    doc:f0c7f28e-2ba1-4086-9b62-77d118ad1184 a mermaid:Code ;
+    doc:360774c0-b633-47a1-9a96-3a3f7e67cb36 a mermaid:Code ;
         dcterms:type "rdf property" ;
         prov:wasDerivedFrom dcterms:bibliographicCitation,
             shp:Serializable_RDF_Property ;
-        mermaid:fragment "http://purl.org/dc/terms/bibliographicCitationdomain(( )) -- dct:bibliographicCitation --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))" .
+        mermaid:fragment "http://purl.org/dc/terms/bibliographicCitationdomain(( )) -- \"Bibliographic Citation\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:3772cc11-aba3-4476-8ff5-a741035466ba a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:modified,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/modifieddomain(( )) -- \"Date Modified\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:382af6f5-01be-49ca-a4c6-63ed686d2874 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:hasPart,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/hasPartdomain(( )) -- \"Has Part\" --> http://purl.org/dc/terms/hasPartrange(( ))" .
+
+    doc:3aefdb33-38d1-491c-b055-2a762a8e3381 a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:RFC5646,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC5646[\"RFC 5646\"]:::Datatype" .
+
+    doc:43747bad-7852-4870-a78f-3617106bfd6e a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:requires,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/requiresdomain(( )) -- \"Requires\" --> http://purl.org/dc/terms/requiresrange(( ))" .
+
+    doc:46bdf06e-9ee2-4b92-b430-442328e1a121 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:isRequiredBy,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/isRequiredBydomain(( )) -- \"Is Required By\" --> http://purl.org/dc/terms/isRequiredByrange(( ))" .
+
+    doc:4860163b-82ac-4c6a-ab60-1876f20d96e4 a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:ISO3166,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/ISO3166[\"ISO 3166\"]:::Datatype" .
+
+    doc:4d4d7585-2dfb-4a4f-94c8-90301b333bc8 a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:Point,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/Point[\"DCMI Point\"]:::Datatype" .
+
+    doc:4d5cf64d-5f65-4b1c-a196-866dd4bf6b9a a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:Period,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/Period[\"DCMI Period\"]:::Datatype" .
+
+    doc:5526206b-df49-426e-a333-845d97b538e1 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:PeriodOfTime,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://purl.org/dc/terms/PeriodOfTime(("Period of Time")) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
+""" .
+
+    doc:559de6a5-6227-4274-b970-b564b7f04730 a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:URI,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/URI[\"URI\"]:::Datatype" .
+
+    doc:5ecf8b0a-490c-4ea1-8f25-83be35051c0b a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:LocationPeriodOrJurisdiction,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://purl.org/dc/terms/LocationPeriodOrJurisdiction((\"Location, Period, or Jurisdiction\"))" .
+
+    doc:60451551-0039-4f39-ad99-90f80501658a a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:format,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/formatdomain(( )) -- \"Format\" --> http://purl.org/dc/terms/formatrange(( ))" .
+
+    doc:6155f599-b180-47fa-bd82-b4ec485e2059 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:AgentClass,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://purl.org/dc/terms/AgentClass(("Agent Class")) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class(("Class"))
+""" .
+
+    doc:62541e36-9f67-4552-b0c8-7bfce272a9dd a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:Box,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/Box[\"DCMI Box\"]:::Datatype" .
+
+    doc:63cec9eb-4ab6-4f46-97df-28deb2b2b785 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:relation,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/relationdomain(( )) -- \"Relation\" --> http://purl.org/dc/terms/relationrange(( ))" .
+
+    doc:66df95c2-5dce-4601-ac33-53e00f310fdc a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:references,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/referencesdomain(( )) -- \"References\" --> http://purl.org/dc/terms/referencesrange(( ))" .
+
+    doc:6c00ef8c-0448-47c1-94bd-ff384d8b17f1 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:date,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/datedomain(( )) -- \"Date\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:713e3c5e-2c5b-4be7-a1be-64f9636d3cbc a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:dateSubmitted,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/dateSubmitteddomain(( )) -- \"Date Submitted\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:784cf5dd-d9ab-4218-8f4f-f0d58e0f77a9 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:PhysicalMedium,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://purl.org/dc/terms/PhysicalMedium(("Physical Medium")) -- subClassOf --> http://purl.org/dc/terms/MediaType(("Media Type"))
+""" .
+
+    doc:7a6493c7-b7f4-49f7-91db-c9e12e1b1117 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:description,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/descriptiondomain(( )) -- \"Description\" --> http://purl.org/dc/terms/descriptionrange(( ))" .
+
+    doc:7f9b6734-8680-4420-8062-4760986034ae a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:type,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/typedomain(( )) -- \"Type\" --> http://purl.org/dc/terms/typerange(( ))" .
+
+    doc:7fdc027c-b1e9-4199-9a6a-0fee55b1499c a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:ISO639-2,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/ISO639-2[\"ISO 639-2\"]:::Datatype" .
+
+    doc:804c3094-ad4d-429d-92b6-08cbf9da5ed0 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:title,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/titledomain(( )) -- \"Title\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:8164184f-0515-4233-a672-5f48409404ef a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:W3CDTF,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/W3CDTF[\"W3C-DTF\"]:::Datatype" .
+
+    doc:85ab0e0f-4cd9-4437-9234-1fd06a6b0acb a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:medium,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/mediumdomain(( )) -- \"Medium\" --> http://purl.org/dc/terms/mediumrange(( ))" .
+
+    doc:87c5236b-6f29-47df-9fc0-d1fb6b3b319f a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:MediaType,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://purl.org/dc/terms/MediaType(("Media Type")) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent(("Media Type or Extent"))
+""" .
+
+    doc:88c042bf-4d38-4084-af10-7ff387536f0a a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:Standard,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://purl.org/dc/terms/Standard((\"Standard\"))" .
+
+    doc:88e7a00c-13a7-43cd-8ecb-58ceafc4f2b3 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:isFormatOf,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/isFormatOfdomain(( )) -- \"Is Format Of\" --> http://purl.org/dc/terms/isFormatOfrange(( ))" .
+
+    doc:8f761772-869f-4c78-94ff-f98065144954 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:alternative,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/alternativedomain(( )) -- \"Alternative Title\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:90dad92e-26d4-424f-9e1c-d63db45864d2 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:Location,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://purl.org/dc/terms/Location(("Location")) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
+""" .
+
+    doc:93d686b7-8d64-455c-8497-637a4fd40ce0 a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:RFC4646,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC4646[\"RFC 4646\"]:::Datatype" .
+
+    doc:94536d4a-2112-4563-92a2-a8137b68de51 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:LicenseDocument,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://purl.org/dc/terms/LicenseDocument(("License Document")) -- subClassOf --> http://purl.org/dc/terms/RightsStatement(("Rights Statement"))
+""" .
+
+    doc:951c7e49-227c-4afe-8fff-04d21e9a57c6 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:accrualPeriodicity,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/dcmitype/Collection((\"Collection\")) -- \"Accrual Periodicity\" --> http://purl.org/dc/terms/accrualPeriodicityrange(( ))" .
+
+    doc:9e7a83ba-96bc-4f9c-b87e-ca61dd5ca495 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:MethodOfAccrual,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://purl.org/dc/terms/MethodOfAccrual((\"Method of Accrual\"))" .
+
+    doc:9e976725-5f2c-4c09-a280-36d227881b6a a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:creator,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/creatordomain(( )) -- \"Creator\" --> http://purl.org/dc/terms/creatorrange(( ))" .
+
+    doc:a01ad032-a29a-4eaf-96c8-579695f4d2f2 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:hasFormat,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/hasFormatdomain(( )) -- \"Has Format\" --> http://purl.org/dc/terms/hasFormatrange(( ))" .
+
+    doc:a0ef8c51-1d92-4416-995f-a434d24ecc08 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:audience,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/audiencedomain(( )) -- \"Audience\" --> http://purl.org/dc/terms/audiencerange(( ))" .
+
+    doc:a610acb9-9387-4ba1-bf78-7b634fe55933 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:LinguisticSystem,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://purl.org/dc/terms/LinguisticSystem((\"Linguistic System\"))" .
+
+    doc:a613250a-e074-4751-9006-4f734468cadd a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:ProvenanceStatement,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://purl.org/dc/terms/ProvenanceStatement((\"Provenance Statement\"))" .
+
+    doc:a68c6464-0ff2-43e6-abef-b1f6f20341d8 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:rightsHolder,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/rightsHolderdomain(( )) -- \"Rights Holder\" --> http://purl.org/dc/terms/rightsHolderrange(( ))" .
+
+    doc:a781511d-7b89-4741-bf7e-b27c884abfcd a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:created,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/createddomain(( )) -- \"Date Created\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:a8b56276-1f8e-4790-92cc-e2580e332b30 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:educationLevel,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/educationLeveldomain(( )) -- \"Audience Education Level\" --> http://purl.org/dc/terms/educationLevelrange(( ))" .
+
+    doc:ac2c31dc-f7aa-49be-a486-4477e65f94a2 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:instructionalMethod,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/instructionalMethoddomain(( )) -- \"Instructional Method\" --> http://purl.org/dc/terms/instructionalMethodrange(( ))" .
+
+    doc:b6054426-0f9b-485b-934c-bfad5036f1d9 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:isReferencedBy,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/isReferencedBydomain(( )) -- \"Is Referenced By\" --> http://purl.org/dc/terms/isReferencedByrange(( ))" .
+
+    doc:b9d291e4-7cf8-407d-b882-e195a31f5098 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:Agent,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://purl.org/dc/terms/Agent((\"Agent\"))" .
+
+    doc:bafa7fb1-72e8-45b6-8cd1-b70e0af88096 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:subject,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/subjectdomain(( )) -- \"Subject\" --> http://purl.org/dc/terms/subjectrange(( ))" .
+
+    doc:bdf5f222-5833-433e-bc6a-29c49f46feca a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:mediator,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/mediatordomain(( )) -- \"Mediator\" --> http://purl.org/dc/terms/mediatorrange(( ))" .
+
+    doc:be31dc10-076d-479c-87d6-a14118996765 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:FileFormat,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://purl.org/dc/terms/FileFormat(("File Format")) -- subClassOf --> http://purl.org/dc/terms/MediaType(("Media Type"))
+""" .
+
+    doc:be69b32c-fec2-43c0-ab81-25c9c549d36c a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:spatial,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/spatialdomain(( )) -- \"Spatial Coverage\" --> http://purl.org/dc/terms/spatialrange(( ))" .
+
+    doc:bec995d7-92a3-4ec3-a827-b9e61e40be93 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:issued,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/issueddomain(( )) -- \"Date Issued\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:d40342ac-c989-40d0-8fdd-211101d5ce67 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:publisher,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/publisherdomain(( )) -- \"Publisher\" --> http://purl.org/dc/terms/publisherrange(( ))" .
+
+    doc:d4cf7dfe-2626-4d0d-b56b-b9a790f18e50 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:dateAccepted,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/dateAccepteddomain(( )) -- \"Date Accepted\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:d4f74a63-1326-4312-92ec-eaa8f51a5cd1 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:RightsStatement,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://purl.org/dc/terms/RightsStatement((\"Rights Statement\"))" .
+
+    doc:d553e2c9-3c50-4745-b664-9a3a6da21790 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:Jurisdiction,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://purl.org/dc/terms/Jurisdiction(("Jurisdiction")) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
+""" .
+
+    doc:d8814ed8-0cce-4b0b-a250-2c990cb6d0cc a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:identifier,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/identifierdomain(( )) -- \"Identifier\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:dc3e38f2-b98e-4323-9fdb-c890325673f7 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:accessRights,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/accessRightsdomain(( )) -- \"Access Rights\" --> http://purl.org/dc/terms/accessRightsrange(( ))" .
+
+    doc:dc6837db-1a35-42f6-b75d-9804eaece4a6 a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:RFC1766,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/RFC1766[\"RFC 1766\"]:::Datatype" .
+
+    doc:de7890a8-53af-48d4-b483-8e6b28863166 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:isVersionOf,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/isVersionOfdomain(( )) -- \"Is Version Of\" --> http://purl.org/dc/terms/isVersionOfrange(( ))" .
+
+    doc:e212cc67-ae26-43d2-94cd-ca338416da6e a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:SizeOrDuration,
+            shp:Serializable_subClassOf ;
+        mermaid:fragment """http://purl.org/dc/terms/SizeOrDuration(("Size or Duration")) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent(("Media Type or Extent"))
+""" .
+
+    doc:e6442f27-053e-4ac2-8797-c2f0786c2cce a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:isPartOf,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/isPartOfdomain(( )) -- \"Is Part Of\" --> http://purl.org/dc/terms/isPartOfrange(( ))" .
+
+    doc:e683f2f6-0ba7-4645-89d4-f1a58a391ac7 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:license,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/licensedomain(( )) -- \"License\" --> http://purl.org/dc/terms/licenserange(( ))" .
+
+    doc:f2a123c8-a337-41b2-843e-21e16169b1d7 a mermaid:Code ;
+        dcterms:type "class" ;
+        prov:wasDerivedFrom dcterms:BibliographicResource,
+            shp:SerializableOwlClass ;
+        mermaid:fragment "http://purl.org/dc/terms/BibliographicResource((\"Bibliographic Resource\"))" .
+
+    doc:f3eea37d-ded5-4659-8d3c-5eb73fbdeccb a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:valid,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/validdomain(( )) -- \"Date Valid\" --> http://www.w3.org/2000/01/rdf-schema#Literal((\"Literal\"))" .
+
+    doc:f8bac8fa-5227-48e6-9bbc-0de5df0652a5 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:extent,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/extentdomain(( )) -- \"Extent\" --> http://purl.org/dc/terms/extentrange(( ))" .
+
+    doc:fb423466-0f4c-44e4-9639-9b9841e26641 a mermaid:Code ;
+        dcterms:type "rdf property" ;
+        prov:wasDerivedFrom dcterms:hasVersion,
+            shp:Serializable_RDF_Property ;
+        mermaid:fragment "http://purl.org/dc/terms/hasVersiondomain(( )) -- \"Has Version\" --> http://purl.org/dc/terms/hasVersionrange(( ))" .
+
+    doc:ff0f3823-4241-48d3-8752-1cea655753d2 a mermaid:Code ;
+        dcterms:type "datatype" ;
+        prov:wasDerivedFrom dcterms:ISO639-3,
+            shp:Serializable_Datatype ;
+        mermaid:fragment "http://purl.org/dc/terms/ISO639-3[\"ISO 639-3\"]:::Datatype" .
 
     dcterms:Period a rdfs:Datatype ;
         rdfs:label "DCMI Period"@en ;
@@ -1513,98 +1513,98 @@ import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.mi
         rdfs:isDefinedBy dcterms: ;
         rdfs:subPropertyOf dc:rights .
 
-    doc1:2019f494-4dd1-4e0d-a65f-e145f7b401e7 a mermaid:Diagram ;
-        rdf:_1 doc1:2019f494-4dd1-4e0d-a65f-e145f7b401e7 ;
-        rdf:_10 doc:a8ce7ef2-696c-4aa9-8d6d-438f2f46d5ec ;
-        rdf:_11 doc:6e1022a7-6fe1-4b03-a763-c70f5d566478 ;
-        rdf:_12 doc:dc3d0c5e-34e0-4c4f-ba09-85bf595a497f ;
-        rdf:_13 doc:a21cd742-6473-4595-bec1-e266dc54924f ;
-        rdf:_14 doc:05cc2fe3-0c8c-4194-a46f-8ae523a5fa9d ;
-        rdf:_15 doc:0f7f73a0-1bbd-44da-a14d-ce7533a95082 ;
-        rdf:_16 doc:3a14bce0-12aa-4105-9a5e-a2cc0dc95c16 ;
-        rdf:_17 doc:dfe2d8fa-9610-4d91-b5ef-0edf1e67aa58 ;
-        rdf:_18 doc:5fc3bc77-d0b0-4bef-8aad-390bcb46cb0a ;
-        rdf:_19 doc:07c02127-4f8d-4929-a0ad-c45869c3fd0d ;
-        rdf:_2 doc:8540e916-db3d-4379-804c-066544a96bb9 ;
-        rdf:_20 doc:d9ff66c1-a92c-4333-a867-3c554edd176d ;
-        rdf:_21 doc:66fc13f6-8986-4226-b634-d6c48409d26f ;
-        rdf:_22 doc:33d4e218-967f-4947-b404-6235df082449 ;
-        rdf:_23 doc:f09e7a15-9b07-416b-b175-a49b31c86305 ;
-        rdf:_24 doc:1eafd994-f881-41f2-836a-26775f576ef7 ;
-        rdf:_25 doc:bb6f1f3f-a121-4edd-876e-6376dafeb94a ;
-        rdf:_26 doc:62a58cc3-dcef-4fec-ad8c-085b37e4f8d8 ;
-        rdf:_27 doc:9fb7ad81-98ef-4e5d-874b-83a46d375ecc ;
-        rdf:_28 doc:e9927275-6d41-46e3-98f9-71f6c889a120 ;
-        rdf:_29 doc:33cbbd6d-7ec2-419f-881a-47e6c1f43336 ;
-        rdf:_3 doc:97d9a389-6d0a-49c1-98ce-b23143edfbad ;
-        rdf:_30 doc:057d83a2-3650-41c6-ad86-3c20d755ff2b ;
-        rdf:_31 doc:7d5c7c6d-4aef-4d00-9ef4-41074aef0c67 ;
-        rdf:_32 doc:90561933-4f3f-4fc4-837c-3b2bdba9f5f1 ;
-        rdf:_33 doc:7d086721-1d32-4516-87aa-91f6cf6db91c ;
-        rdf:_34 doc:d9d72a25-3c84-4fc6-a62b-b8c5869a865f ;
-        rdf:_35 doc:26b5e0dd-0939-4726-8415-d40fa4b4d3b8 ;
-        rdf:_36 doc:410e4fad-3eb8-476e-9dac-9abb2ef5e355 ;
-        rdf:_37 doc:f021e0f7-b26e-4904-b9ad-5c1946a4df9c ;
-        rdf:_38 doc:bae25b5f-77aa-4a56-ad0e-c5d73e158e9e ;
-        rdf:_39 doc:b45c43b6-9d9f-43bd-93a5-5abc264927d9 ;
-        rdf:_4 doc:75c40f2a-6a6d-4e3f-87b5-de9de74808d5 ;
-        rdf:_40 doc:cbfd07f1-2be8-4e57-931d-cb44a2d666ad ;
-        rdf:_41 doc:6cc2b828-7d07-4b4f-b9aa-6f8340526501 ;
-        rdf:_42 doc:8a2c3c98-dd25-4bf5-b3cb-fdffc6b96a08 ;
-        rdf:_43 doc:3e6680ea-395a-4e78-9adb-2332206a2635 ;
-        rdf:_44 doc:f0c7f28e-2ba1-4086-9b62-77d118ad1184 ;
-        rdf:_45 doc:2e302ae7-7722-417c-9d06-973f930ed25b ;
-        rdf:_46 doc:6d42b6db-2992-4542-9a2f-965c453f98af ;
-        rdf:_47 doc:5d7a85c8-3af2-46a6-bc96-c54cec992254 ;
-        rdf:_48 doc:60ecc0a7-23fe-4068-9747-cd2141a935b5 ;
-        rdf:_49 doc:ed6f9b95-32f0-4393-b069-00fc3f037cf7 ;
-        rdf:_5 doc:4daa5016-9b1f-49ce-8bb3-91c8d5150425 ;
-        rdf:_50 doc:06c6c63d-befa-4a65-a435-c7d5a52c14a3 ;
-        rdf:_51 doc:9ca2c8d7-3057-466c-9f76-f2859ca624a6 ;
-        rdf:_52 doc:4aea45ee-78d3-4690-a2a4-5358c4d418df ;
-        rdf:_53 doc:4eff3459-1b34-4d57-8c2d-4211b70f1e40 ;
-        rdf:_54 doc:c20aca0d-b5d0-461e-9c64-b422de6d0645 ;
-        rdf:_55 doc:dc031d54-3bdf-4597-854e-1f5be04d88ee ;
-        rdf:_56 doc:9afe941c-31a1-4587-abd5-4ddb1bdd4c05 ;
-        rdf:_57 doc:d3289d4b-b206-41c8-a407-94f3e992a121 ;
-        rdf:_58 doc:509b2a60-0397-403e-899b-4cf5f8ac4225 ;
-        rdf:_59 doc:ee0643f6-c32c-43c8-a39f-f6344d0590cd ;
-        rdf:_6 doc:6ceb5b69-1698-489a-9907-0016cabeece9 ;
-        rdf:_60 doc:d0b3249b-b108-4e5f-946f-fa9a3b46c4ad ;
-        rdf:_61 doc:94ef8f56-5731-44e4-8fb2-660bcda0a0dd ;
-        rdf:_62 doc:65352368-5b01-4ae1-8c61-7dcaad9aee54 ;
-        rdf:_63 doc:d8a8a337-c334-490b-962e-44c4c48a947c ;
-        rdf:_64 doc:04698528-061d-4c33-9aea-048b3cb82622 ;
-        rdf:_65 doc:3d877417-9fc6-49f9-830c-343cd82bc2a0 ;
-        rdf:_66 doc:ca3b6590-eb00-4b8c-b367-132606007ecc ;
-        rdf:_67 doc:b8832aaa-1e09-4406-bb03-b462ccb3af0e ;
-        rdf:_68 doc:6ff90807-f668-4fb0-944e-aa936aafeccd ;
-        rdf:_69 doc:daf3e9ee-8ac3-4b2f-9765-1403f8814b1f ;
-        rdf:_7 doc:ad6d5e09-716a-45d4-842e-55d7765825da ;
-        rdf:_70 doc:edcf92b2-45d5-4206-9375-79055d1f272f ;
-        rdf:_71 doc:a909f26d-b607-457c-a492-d53e96939987 ;
-        rdf:_72 doc:2ab571e8-835c-409c-b64b-1184086755f5 ;
-        rdf:_73 doc:6374184d-4188-4e59-ad66-2eaca4a0782c ;
-        rdf:_74 doc:4839cf65-2605-44fa-a679-cced15e2118c ;
-        rdf:_75 doc:07cfa958-5426-408c-801c-5046b540a667 ;
-        rdf:_76 doc:1378bbcf-85ed-4885-af28-418d09dbe219 ;
-        rdf:_77 doc:c820d2ac-cd01-4073-9b85-1286dba79d28 ;
-        rdf:_78 doc:0e5cfdd1-ef08-4e7e-bbb3-5b0321de3be5 ;
-        rdf:_79 doc:42dffd72-dd32-4bb7-bc11-6913180ca44d ;
-        rdf:_8 doc:6cfc6185-ddb0-4356-aa52-e657701378ee ;
-        rdf:_80 doc:2de29d01-d6e8-41a4-bfe1-6693427a35a6 ;
-        rdf:_81 doc:ee163c68-2eb5-4ada-a614-03b46eda4a00 ;
-        rdf:_82 doc:62d9764d-7d78-48a4-a1a6-3432745ff1bc ;
-        rdf:_83 doc:527f406c-6aff-4a84-bc6e-8c5e973e2cea ;
-        rdf:_84 doc:48f7d62a-0465-467b-93fe-8a68495bd5b7 ;
-        rdf:_85 doc:132d7fb0-ceeb-41e6-b32d-5c10f124b14a ;
-        rdf:_86 doc:bd11ed8b-4dc2-4a39-a0f0-9c0b87d1bd8a ;
-        rdf:_87 doc:03d1c667-f91c-4b6e-9eae-03869e2acb1f ;
-        rdf:_88 doc:a309b240-ab5a-4529-9467-0f7d9b1790e7 ;
-        rdf:_89 doc:eedc77c7-9665-4fc3-8c31-2ba1cb41bec1 ;
-        rdf:_9 doc:d8dc8d93-4f97-442f-9782-0ba113a064f5 ;
-        rdf:_90 doc:7ae0f048-ea7c-4746-b710-9713b883a296 ;
-        prov:wasDerivedFrom <https://example.org/mermaid/id/-5360922324433851927>,
+    doc1:3860971f-0acb-48df-864d-e6d5be8458eb a mermaid:Diagram ;
+        rdf:_1 doc1:3860971f-0acb-48df-864d-e6d5be8458eb ;
+        rdf:_10 doc:16affaf2-4135-42c1-89ea-49b291d6876d ;
+        rdf:_11 doc:4860163b-82ac-4c6a-ab60-1876f20d96e4 ;
+        rdf:_12 doc:7fdc027c-b1e9-4199-9a6a-0fee55b1499c ;
+        rdf:_13 doc:ff0f3823-4241-48d3-8752-1cea655753d2 ;
+        rdf:_14 doc:d553e2c9-3c50-4745-b664-9a3a6da21790 ;
+        rdf:_15 doc:94536d4a-2112-4563-92a2-a8137b68de51 ;
+        rdf:_16 doc:a610acb9-9387-4ba1-bf78-7b634fe55933 ;
+        rdf:_17 doc:90dad92e-26d4-424f-9e1c-d63db45864d2 ;
+        rdf:_18 doc:5ecf8b0a-490c-4ea1-8f25-83be35051c0b ;
+        rdf:_19 doc:87c5236b-6f29-47df-9fc0-d1fb6b3b319f ;
+        rdf:_2 doc:0fa26bad-2cf8-4cd0-8c5b-69df11679d4e ;
+        rdf:_20 doc:06df9815-b2fe-4ae0-ae6d-e67d6810fe7b ;
+        rdf:_21 doc:9e7a83ba-96bc-4f9c-b87e-ca61dd5ca495 ;
+        rdf:_22 doc:07d763fc-931b-4a99-a83a-09e84d2b2cc9 ;
+        rdf:_23 doc:5526206b-df49-426e-a333-845d97b538e1 ;
+        rdf:_24 doc:4d5cf64d-5f65-4b1c-a196-866dd4bf6b9a ;
+        rdf:_25 doc:784cf5dd-d9ab-4218-8f4f-f0d58e0f77a9 ;
+        rdf:_26 doc:26e4cc15-8f4d-4988-b46b-694181774453 ;
+        rdf:_27 doc:4d4d7585-2dfb-4a4f-94c8-90301b333bc8 ;
+        rdf:_28 doc:22952225-cc8b-41d9-b833-1694e58e659a ;
+        rdf:_29 doc:a613250a-e074-4751-9006-4f734468cadd ;
+        rdf:_3 doc:951c7e49-227c-4afe-8fff-04d21e9a57c6 ;
+        rdf:_30 doc:dc6837db-1a35-42f6-b75d-9804eaece4a6 ;
+        rdf:_31 doc:08abf244-a183-4474-a9ec-d1a5112f5c37 ;
+        rdf:_32 doc:93d686b7-8d64-455c-8497-637a4fd40ce0 ;
+        rdf:_33 doc:3aefdb33-38d1-491c-b055-2a762a8e3381 ;
+        rdf:_34 doc:d4f74a63-1326-4312-92ec-eaa8f51a5cd1 ;
+        rdf:_35 doc:e212cc67-ae26-43d2-94cd-ca338416da6e ;
+        rdf:_36 doc:88c042bf-4d38-4084-af10-7ff387536f0a ;
+        rdf:_37 doc:559de6a5-6227-4274-b970-b564b7f04730 ;
+        rdf:_38 doc:8164184f-0515-4233-a672-5f48409404ef ;
+        rdf:_39 doc:18c040db-4eea-4ee4-aff9-e6dfa9bad47a ;
+        rdf:_4 doc:296260fb-cdf1-431f-bc4d-1c890b3e2461 ;
+        rdf:_40 doc:dc3e38f2-b98e-4323-9fdb-c890325673f7 ;
+        rdf:_41 doc:8f761772-869f-4c78-94ff-f98065144954 ;
+        rdf:_42 doc:a0ef8c51-1d92-4416-995f-a434d24ecc08 ;
+        rdf:_43 doc:1c44a68e-09b1-4009-9b85-1b011c33f4bf ;
+        rdf:_44 doc:360774c0-b633-47a1-9a96-3a3f7e67cb36 ;
+        rdf:_45 doc:01e024ad-26e3-4572-8f0c-58bf9c3c1aaf ;
+        rdf:_46 doc:0352ad51-a82f-4329-973a-94293da2ccb5 ;
+        rdf:_47 doc:2cc6f2c2-7dc6-4fa0-ba7a-b8a35bf3abe2 ;
+        rdf:_48 doc:a781511d-7b89-4741-bf7e-b27c884abfcd ;
+        rdf:_49 doc:9e976725-5f2c-4c09-a280-36d227881b6a ;
+        rdf:_5 doc:b9d291e4-7cf8-407d-b882-e195a31f5098 ;
+        rdf:_50 doc:d4cf7dfe-2626-4d0d-b56b-b9a790f18e50 ;
+        rdf:_51 doc:19d35353-83f6-4a0f-9a38-bca8774477b7 ;
+        rdf:_52 doc:713e3c5e-2c5b-4be7-a1be-64f9636d3cbc ;
+        rdf:_53 doc:6c00ef8c-0448-47c1-94bd-ff384d8b17f1 ;
+        rdf:_54 doc:7a6493c7-b7f4-49f7-91db-c9e12e1b1117 ;
+        rdf:_55 doc:a8b56276-1f8e-4790-92cc-e2580e332b30 ;
+        rdf:_56 doc:f8bac8fa-5227-48e6-9bbc-0de5df0652a5 ;
+        rdf:_57 doc:60451551-0039-4f39-ad99-90f80501658a ;
+        rdf:_58 doc:a01ad032-a29a-4eaf-96c8-579695f4d2f2 ;
+        rdf:_59 doc:382af6f5-01be-49ca-a4c6-63ed686d2874 ;
+        rdf:_6 doc:6155f599-b180-47fa-bd82-b4ec485e2059 ;
+        rdf:_60 doc:fb423466-0f4c-44e4-9639-9b9841e26641 ;
+        rdf:_61 doc:d8814ed8-0cce-4b0b-a250-2c990cb6d0cc ;
+        rdf:_62 doc:ac2c31dc-f7aa-49be-a486-4477e65f94a2 ;
+        rdf:_63 doc:88e7a00c-13a7-43cd-8ecb-58ceafc4f2b3 ;
+        rdf:_64 doc:e6442f27-053e-4ac2-8797-c2f0786c2cce ;
+        rdf:_65 doc:b6054426-0f9b-485b-934c-bfad5036f1d9 ;
+        rdf:_66 doc:05ff78fa-782f-476a-a5c4-651f05e19f6f ;
+        rdf:_67 doc:46bdf06e-9ee2-4b92-b430-442328e1a121 ;
+        rdf:_68 doc:de7890a8-53af-48d4-b483-8e6b28863166 ;
+        rdf:_69 doc:bec995d7-92a3-4ec3-a827-b9e61e40be93 ;
+        rdf:_7 doc:f2a123c8-a337-41b2-843e-21e16169b1d7 ;
+        rdf:_70 doc:2cc67f4b-0844-41c2-ab2a-197e3a205c19 ;
+        rdf:_71 doc:e683f2f6-0ba7-4645-89d4-f1a58a391ac7 ;
+        rdf:_72 doc:bdf5f222-5833-433e-bc6a-29c49f46feca ;
+        rdf:_73 doc:85ab0e0f-4cd9-4437-9234-1fd06a6b0acb ;
+        rdf:_74 doc:3772cc11-aba3-4476-8ff5-a741035466ba ;
+        rdf:_75 doc:272df227-33fd-4b35-b891-97099a70cda1 ;
+        rdf:_76 doc:d40342ac-c989-40d0-8fdd-211101d5ce67 ;
+        rdf:_77 doc:66df95c2-5dce-4601-ac33-53e00f310fdc ;
+        rdf:_78 doc:63cec9eb-4ab6-4f46-97df-28deb2b2b785 ;
+        rdf:_79 doc:1a4fcdb6-5581-42ce-8c0b-f4b73a6e5158 ;
+        rdf:_8 doc:62541e36-9f67-4552-b0c8-7bfce272a9dd ;
+        rdf:_80 doc:43747bad-7852-4870-a78f-3617106bfd6e ;
+        rdf:_81 doc:a68c6464-0ff2-43e6-abef-b1f6f20341d8 ;
+        rdf:_82 doc:19556d97-69bc-4f29-969f-4b1663886e25 ;
+        rdf:_83 doc:000090fd-8412-4d13-99cd-65a59431e992 ;
+        rdf:_84 doc:be69b32c-fec2-43c0-ab81-25c9c549d36c ;
+        rdf:_85 doc:bafa7fb1-72e8-45b6-8cd1-b70e0af88096 ;
+        rdf:_86 doc:0eee2c5b-a080-4bd8-9e0e-c66a4cb9e33b ;
+        rdf:_87 doc:213c3217-dbba-47c7-a071-5420185c6733 ;
+        rdf:_88 doc:804c3094-ad4d-429d-92b6-08cbf9da5ed0 ;
+        rdf:_89 doc:7f9b6734-8680-4420-8062-4760986034ae ;
+        rdf:_9 doc:be31dc10-076d-479c-87d6-a14118996765 ;
+        rdf:_90 doc:f3eea37d-ded5-4659-8d3c-5eb73fbdeccb ;
+        prov:wasDerivedFrom doc1:2321256276309166943,
             mermaid: ;
         mermaid:fragment """
 %%{
@@ -1618,104 +1618,104 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://purl.org/dc/terms/MethodOfAccrual((dct:MethodOfAccrual))
-http://purl.org/dc/terms/Standard((dct:Standard))
-http://purl.org/dc/terms/BibliographicResource((dct:BibliographicResource))
-http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
-http://purl.org/dc/terms/RightsStatement((dct:RightsStatement))
-http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
-http://purl.org/dc/terms/ProvenanceStatement((dct:ProvenanceStatement))
-http://purl.org/dc/terms/Policy((dct:Policy))
-http://purl.org/dc/terms/PhysicalResource((dct:PhysicalResource))
-http://purl.org/dc/terms/LinguisticSystem((dct:LinguisticSystem))
-http://purl.org/dc/terms/Frequency((dct:Frequency))
-http://purl.org/dc/terms/MethodOfInstruction((dct:MethodOfInstruction))
-http://purl.org/dc/terms/Agent((dct:Agent))
-http://purl.org/dc/terms/Location((dct:Location)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/MethodOfInstruction(("Method of Instruction"))
+http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
+http://purl.org/dc/terms/LinguisticSystem(("Linguistic System"))
+http://purl.org/dc/terms/MediaTypeOrExtent(("Media Type or Extent"))
+http://purl.org/dc/terms/ProvenanceStatement(("Provenance Statement"))
+http://purl.org/dc/terms/Policy(("Policy"))
+http://purl.org/dc/terms/MethodOfAccrual(("Method of Accrual"))
+http://purl.org/dc/terms/PhysicalResource(("Physical Resource"))
+http://purl.org/dc/terms/RightsStatement(("Rights Statement"))
+http://purl.org/dc/terms/Agent(("Agent"))
+http://purl.org/dc/terms/Frequency(("Frequency"))
+http://purl.org/dc/terms/BibliographicResource(("Bibliographic Resource"))
+http://purl.org/dc/terms/Standard(("Standard"))
+http://purl.org/dc/terms/SizeOrDuration(("Size or Duration")) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent(("Media Type or Extent"))
 
-http://purl.org/dc/terms/PeriodOfTime((dct:PeriodOfTime)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/MediaType(("Media Type")) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent(("Media Type or Extent"))
 
-http://purl.org/dc/terms/SizeOrDuration((dct:SizeOrDuration)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
+http://purl.org/dc/terms/Jurisdiction(("Jurisdiction")) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
 
-http://purl.org/dc/terms/AgentClass((dct:AgentClass)) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+http://purl.org/dc/terms/PhysicalMedium(("Physical Medium")) -- subClassOf --> http://purl.org/dc/terms/MediaType(("Media Type"))
 
-http://purl.org/dc/terms/LicenseDocument((dct:LicenseDocument)) -- subClassOf --> http://purl.org/dc/terms/RightsStatement((dct:RightsStatement))
+http://purl.org/dc/terms/PeriodOfTime(("Period of Time")) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
 
-http://purl.org/dc/terms/FileFormat((dct:FileFormat)) -- subClassOf --> http://purl.org/dc/terms/MediaType((dct:MediaType))
+http://purl.org/dc/terms/AgentClass(("Agent Class")) -- subClassOf --> http://www.w3.org/2000/01/rdf-schema#Class(("Class"))
 
-http://purl.org/dc/terms/MediaType((dct:MediaType)) -- subClassOf --> http://purl.org/dc/terms/MediaTypeOrExtent((dct:MediaTypeOrExtent))
+http://purl.org/dc/terms/LicenseDocument(("License Document")) -- subClassOf --> http://purl.org/dc/terms/RightsStatement(("Rights Statement"))
 
-http://purl.org/dc/terms/PhysicalMedium((dct:PhysicalMedium)) -- subClassOf --> http://purl.org/dc/terms/MediaType((dct:MediaType))
+http://purl.org/dc/terms/Location(("Location")) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction(("Location, Period, or Jurisdiction"))
 
-http://purl.org/dc/terms/Jurisdiction((dct:Jurisdiction)) -- subClassOf --> http://purl.org/dc/terms/LocationPeriodOrJurisdiction((dct:LocationPeriodOrJurisdiction))
+http://purl.org/dc/terms/FileFormat(("File Format")) -- subClassOf --> http://purl.org/dc/terms/MediaType(("Media Type"))
 
-http://purl.org/dc/terms/issueddomain(( )) -- dct:issued --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/formatdomain(( )) -- dct:format --> http://purl.org/dc/terms/formatrange(( ))
-http://purl.org/dc/terms/isReplacedBydomain(( )) -- dct:isReplacedBy --> http://purl.org/dc/terms/isReplacedByrange(( ))
-http://purl.org/dc/terms/tableOfContentsdomain(( )) -- dct:tableOfContents --> http://purl.org/dc/terms/tableOfContentsrange(( ))
-http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualPeriodicity --> http://purl.org/dc/terms/accrualPeriodicityrange(( ))
-http://purl.org/dc/terms/educationLeveldomain(( )) -- dct:educationLevel --> http://purl.org/dc/terms/educationLevelrange(( ))
-http://purl.org/dc/terms/typedomain(( )) -- dct:type --> http://purl.org/dc/terms/typerange(( ))
-http://purl.org/dc/terms/dateAccepteddomain(( )) -- dct:dateAccepted --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualMethod --> http://purl.org/dc/terms/accrualMethodrange(( ))
-http://purl.org/dc/terms/isFormatOfdomain(( )) -- dct:isFormatOf --> http://purl.org/dc/terms/isFormatOfrange(( ))
-http://purl.org/dc/terms/mediatordomain(( )) -- dct:mediator --> http://purl.org/dc/terms/mediatorrange(( ))
-http://purl.org/dc/terms/mediumdomain(( )) -- dct:medium --> http://purl.org/dc/terms/mediumrange(( ))
-http://purl.org/dc/terms/alternativedomain(( )) -- dct:alternative --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/titledomain(( )) -- dct:title --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/dateCopyrighteddomain(( )) -- dct:dateCopyrighted --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/referencesdomain(( )) -- dct:references --> http://purl.org/dc/terms/referencesrange(( ))
-http://purl.org/dc/terms/hasVersiondomain(( )) -- dct:hasVersion --> http://purl.org/dc/terms/hasVersionrange(( ))
-http://purl.org/dc/terms/identifierdomain(( )) -- dct:identifier --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/accessRightsdomain(( )) -- dct:accessRights --> http://purl.org/dc/terms/accessRightsrange(( ))
-http://purl.org/dc/terms/hasFormatdomain(( )) -- dct:hasFormat --> http://purl.org/dc/terms/hasFormatrange(( ))
-http://purl.org/dc/terms/subjectdomain(( )) -- dct:subject --> http://purl.org/dc/terms/subjectrange(( ))
-http://purl.org/dc/terms/descriptiondomain(( )) -- dct:description --> http://purl.org/dc/terms/descriptionrange(( ))
-http://purl.org/dc/terms/validdomain(( )) -- dct:valid --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/modifieddomain(( )) -- dct:modified --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/rightsdomain(( )) -- dct:rights --> http://purl.org/dc/terms/rightsrange(( ))
-http://purl.org/dc/terms/relationdomain(( )) -- dct:relation --> http://purl.org/dc/terms/relationrange(( ))
-http://purl.org/dc/terms/replacesdomain(( )) -- dct:replaces --> http://purl.org/dc/terms/replacesrange(( ))
-http://purl.org/dc/terms/languagedomain(( )) -- dct:language --> http://purl.org/dc/terms/languagerange(( ))
-http://purl.org/dc/terms/availabledomain(( )) -- dct:available --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/instructionalMethoddomain(( )) -- dct:instructionalMethod --> http://purl.org/dc/terms/instructionalMethodrange(( ))
-http://purl.org/dc/terms/audiencedomain(( )) -- dct:audience --> http://purl.org/dc/terms/audiencerange(( ))
-http://purl.org/dc/terms/conformsTodomain(( )) -- dct:conformsTo --> http://purl.org/dc/terms/conformsTorange(( ))
-http://purl.org/dc/terms/publisherdomain(( )) -- dct:publisher --> http://purl.org/dc/terms/publisherrange(( ))
-http://purl.org/dc/terms/extentdomain(( )) -- dct:extent --> http://purl.org/dc/terms/extentrange(( ))
-http://purl.org/dc/terms/provenancedomain(( )) -- dct:provenance --> http://purl.org/dc/terms/provenancerange(( ))
-http://purl.org/dc/terms/contributordomain(( )) -- dct:contributor --> http://purl.org/dc/terms/contributorrange(( ))
-http://purl.org/dc/terms/creatordomain(( )) -- dct:creator --> http://purl.org/dc/terms/creatorrange(( ))
-http://purl.org/dc/terms/dateSubmitteddomain(( )) -- dct:dateSubmitted --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/spatialdomain(( )) -- dct:spatial --> http://purl.org/dc/terms/spatialrange(( ))
-http://purl.org/dc/terms/licensedomain(( )) -- dct:license --> http://purl.org/dc/terms/licenserange(( ))
-http://purl.org/dc/terms/temporaldomain(( )) -- dct:temporal --> http://purl.org/dc/terms/temporalrange(( ))
-http://purl.org/dc/terms/datedomain(( )) -- dct:date --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/isVersionOfdomain(( )) -- dct:isVersionOf --> http://purl.org/dc/terms/isVersionOfrange(( ))
-http://purl.org/dc/terms/isReferencedBydomain(( )) -- dct:isReferencedBy --> http://purl.org/dc/terms/isReferencedByrange(( ))
-http://purl.org/dc/terms/hasPartdomain(( )) -- dct:hasPart --> http://purl.org/dc/terms/hasPartrange(( ))
-http://purl.org/dc/dcmitype/Collection((dcm:Collection)) -- dct:accrualPolicy --> http://purl.org/dc/terms/accrualPolicyrange(( ))
-http://purl.org/dc/terms/createddomain(( )) -- dct:created --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/isPartOfdomain(( )) -- dct:isPartOf --> http://purl.org/dc/terms/isPartOfrange(( ))
-http://purl.org/dc/terms/rightsHolderdomain(( )) -- dct:rightsHolder --> http://purl.org/dc/terms/rightsHolderrange(( ))
-http://purl.org/dc/terms/coveragedomain(( )) -- dct:coverage --> http://purl.org/dc/terms/coveragerange(( ))
-http://purl.org/dc/terms/requiresdomain(( )) -- dct:requires --> http://purl.org/dc/terms/requiresrange(( ))
-http://purl.org/dc/terms/sourcedomain(( )) -- dct:source --> http://purl.org/dc/terms/sourcerange(( ))
-http://purl.org/dc/terms/abstractdomain(( )) -- dct:abstract --> http://purl.org/dc/terms/abstractrange(( ))
-http://purl.org/dc/terms/bibliographicCitationdomain(( )) -- dct:bibliographicCitation --> http://www.w3.org/2000/01/rdf-schema#Literal((rdfs:Literal))
-http://purl.org/dc/terms/isRequiredBydomain(( )) -- dct:isRequiredBy --> http://purl.org/dc/terms/isRequiredByrange(( ))
-http://purl.org/dc/terms/RFC1766[dct:RFC1766]:::Datatype
-http://purl.org/dc/terms/W3CDTF[dct:W3CDTF]:::Datatype
-http://purl.org/dc/terms/ISO3166[dct:ISO3166]:::Datatype
-http://purl.org/dc/terms/Point[dct:Point]:::Datatype
-http://purl.org/dc/terms/RFC3066[dct:RFC3066]:::Datatype
-http://purl.org/dc/terms/Period[dct:Period]:::Datatype
-http://purl.org/dc/terms/ISO639-2[dct:ISO639-2]:::Datatype
-http://purl.org/dc/terms/RFC4646[dct:RFC4646]:::Datatype
-http://purl.org/dc/terms/URI[dct:URI]:::Datatype
-http://purl.org/dc/terms/ISO639-3[dct:ISO639-3]:::Datatype
-http://purl.org/dc/terms/RFC5646[dct:RFC5646]:::Datatype
-http://purl.org/dc/terms/Box[dct:Box]:::Datatype""" .
+http://purl.org/dc/terms/isRequiredBydomain(( )) -- "Is Required By" --> http://purl.org/dc/terms/isRequiredByrange(( ))
+http://purl.org/dc/terms/dateSubmitteddomain(( )) -- "Date Submitted" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/hasVersiondomain(( )) -- "Has Version" --> http://purl.org/dc/terms/hasVersionrange(( ))
+http://purl.org/dc/terms/spatialdomain(( )) -- "Spatial Coverage" --> http://purl.org/dc/terms/spatialrange(( ))
+http://purl.org/dc/terms/mediatordomain(( )) -- "Mediator" --> http://purl.org/dc/terms/mediatorrange(( ))
+http://purl.org/dc/terms/alternativedomain(( )) -- "Alternative Title" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/createddomain(( )) -- "Date Created" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/availabledomain(( )) -- "Date Available" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/mediumdomain(( )) -- "Medium" --> http://purl.org/dc/terms/mediumrange(( ))
+http://purl.org/dc/terms/isFormatOfdomain(( )) -- "Is Format Of" --> http://purl.org/dc/terms/isFormatOfrange(( ))
+http://purl.org/dc/terms/formatdomain(( )) -- "Format" --> http://purl.org/dc/terms/formatrange(( ))
+http://purl.org/dc/terms/languagedomain(( )) -- "Language" --> http://purl.org/dc/terms/languagerange(( ))
+http://purl.org/dc/terms/datedomain(( )) -- "Date" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/hasFormatdomain(( )) -- "Has Format" --> http://purl.org/dc/terms/hasFormatrange(( ))
+http://purl.org/dc/terms/descriptiondomain(( )) -- "Description" --> http://purl.org/dc/terms/descriptionrange(( ))
+http://purl.org/dc/terms/abstractdomain(( )) -- "Abstract" --> http://purl.org/dc/terms/abstractrange(( ))
+http://purl.org/dc/terms/creatordomain(( )) -- "Creator" --> http://purl.org/dc/terms/creatorrange(( ))
+http://purl.org/dc/terms/isPartOfdomain(( )) -- "Is Part Of" --> http://purl.org/dc/terms/isPartOfrange(( ))
+http://purl.org/dc/terms/contributordomain(( )) -- "Contributor" --> http://purl.org/dc/terms/contributorrange(( ))
+http://purl.org/dc/terms/titledomain(( )) -- "Title" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/isReplacedBydomain(( )) -- "Is Replaced By" --> http://purl.org/dc/terms/isReplacedByrange(( ))
+http://purl.org/dc/terms/issueddomain(( )) -- "Date Issued" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/dcmitype/Collection(("Collection")) -- "Accrual Periodicity" --> http://purl.org/dc/terms/accrualPeriodicityrange(( ))
+http://purl.org/dc/terms/educationLeveldomain(( )) -- "Audience Education Level" --> http://purl.org/dc/terms/educationLevelrange(( ))
+http://purl.org/dc/terms/instructionalMethoddomain(( )) -- "Instructional Method" --> http://purl.org/dc/terms/instructionalMethodrange(( ))
+http://purl.org/dc/terms/conformsTodomain(( )) -- "Conforms To" --> http://purl.org/dc/terms/conformsTorange(( ))
+http://purl.org/dc/terms/validdomain(( )) -- "Date Valid" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/provenancedomain(( )) -- "Provenance" --> http://purl.org/dc/terms/provenancerange(( ))
+http://purl.org/dc/terms/extentdomain(( )) -- "Extent" --> http://purl.org/dc/terms/extentrange(( ))
+http://purl.org/dc/terms/relationdomain(( )) -- "Relation" --> http://purl.org/dc/terms/relationrange(( ))
+http://purl.org/dc/terms/publisherdomain(( )) -- "Publisher" --> http://purl.org/dc/terms/publisherrange(( ))
+http://purl.org/dc/terms/rightsdomain(( )) -- "Rights" --> http://purl.org/dc/terms/rightsrange(( ))
+http://purl.org/dc/terms/replacesdomain(( )) -- "Replaces" --> http://purl.org/dc/terms/replacesrange(( ))
+http://purl.org/dc/terms/rightsHolderdomain(( )) -- "Rights Holder" --> http://purl.org/dc/terms/rightsHolderrange(( ))
+http://purl.org/dc/terms/bibliographicCitationdomain(( )) -- "Bibliographic Citation" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/temporaldomain(( )) -- "Temporal Coverage" --> http://purl.org/dc/terms/temporalrange(( ))
+http://purl.org/dc/terms/audiencedomain(( )) -- "Audience" --> http://purl.org/dc/terms/audiencerange(( ))
+http://purl.org/dc/dcmitype/Collection(("Collection")) -- "Accrual Policy" --> http://purl.org/dc/terms/accrualPolicyrange(( ))
+http://purl.org/dc/terms/licensedomain(( )) -- "License" --> http://purl.org/dc/terms/licenserange(( ))
+http://purl.org/dc/terms/dateCopyrighteddomain(( )) -- "Date Copyrighted" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/sourcedomain(( )) -- "Source" --> http://purl.org/dc/terms/sourcerange(( ))
+http://purl.org/dc/terms/referencesdomain(( )) -- "References" --> http://purl.org/dc/terms/referencesrange(( ))
+http://purl.org/dc/terms/coveragedomain(( )) -- "Coverage" --> http://purl.org/dc/terms/coveragerange(( ))
+http://purl.org/dc/terms/typedomain(( )) -- "Type" --> http://purl.org/dc/terms/typerange(( ))
+http://purl.org/dc/terms/subjectdomain(( )) -- "Subject" --> http://purl.org/dc/terms/subjectrange(( ))
+http://purl.org/dc/terms/accessRightsdomain(( )) -- "Access Rights" --> http://purl.org/dc/terms/accessRightsrange(( ))
+http://purl.org/dc/terms/isVersionOfdomain(( )) -- "Is Version Of" --> http://purl.org/dc/terms/isVersionOfrange(( ))
+http://purl.org/dc/terms/hasPartdomain(( )) -- "Has Part" --> http://purl.org/dc/terms/hasPartrange(( ))
+http://purl.org/dc/terms/identifierdomain(( )) -- "Identifier" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/modifieddomain(( )) -- "Date Modified" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/requiresdomain(( )) -- "Requires" --> http://purl.org/dc/terms/requiresrange(( ))
+http://purl.org/dc/terms/tableOfContentsdomain(( )) -- "Table Of Contents" --> http://purl.org/dc/terms/tableOfContentsrange(( ))
+http://purl.org/dc/terms/dateAccepteddomain(( )) -- "Date Accepted" --> http://www.w3.org/2000/01/rdf-schema#Literal(("Literal"))
+http://purl.org/dc/terms/isReferencedBydomain(( )) -- "Is Referenced By" --> http://purl.org/dc/terms/isReferencedByrange(( ))
+http://purl.org/dc/dcmitype/Collection(("Collection")) -- "Accrual Method" --> http://purl.org/dc/terms/accrualMethodrange(( ))
+http://purl.org/dc/terms/ISO639-2["ISO 639-2"]:::Datatype
+http://purl.org/dc/terms/RFC3066["RFC 3066"]:::Datatype
+http://purl.org/dc/terms/URI["URI"]:::Datatype
+http://purl.org/dc/terms/RFC1766["RFC 1766"]:::Datatype
+http://purl.org/dc/terms/ISO3166["ISO 3166"]:::Datatype
+http://purl.org/dc/terms/Point["DCMI Point"]:::Datatype
+http://purl.org/dc/terms/RFC5646["RFC 5646"]:::Datatype
+http://purl.org/dc/terms/W3CDTF["W3C-DTF"]:::Datatype
+http://purl.org/dc/terms/RFC4646["RFC 4646"]:::Datatype
+http://purl.org/dc/terms/Box["DCMI Box"]:::Datatype
+http://purl.org/dc/terms/ISO639-3["ISO 639-3"]:::Datatype
+http://purl.org/dc/terms/Period["DCMI Period"]:::Datatype""" .
 
     dcterms:date a rdf:Property ;
         rdfs:label "Date"@en ;
@@ -1754,7 +1754,7 @@ mermaid: {
 
     function:escapeHTML a sh:SPARQLFunction ;
         rdfs:comment "Escapes HTML characters in the input string." ;
-        sh:parameter _:n7fe94f4d3acd44798fd7362293af158eb5 ;
+        sh:parameter _:n46dce6fea2544a189141b7d609a9f0dcb5 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -1776,8 +1776,8 @@ mermaid: {
 
     function:getLabel a sh:SPARQLFunction ;
         rdfs:comment "Gets a label for a RDF resource." ;
-        sh:parameter _:n7fe94f4d3acd44798fd7362293af158eb3,
-            _:n7fe94f4d3acd44798fd7362293af158eb4 ;
+        sh:parameter _:n46dce6fea2544a189141b7d609a9f0dcb3,
+            _:n46dce6fea2544a189141b7d609a9f0dcb4 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -1816,7 +1816,7 @@ select ?result where {
 
     function:getNotation a sh:SPARQLFunction ;
         rdfs:comment "Gets the preferred notation for a IRI." ;
-        sh:parameter _:n7fe94f4d3acd44798fd7362293af158eb1 ;
+        sh:parameter _:n46dce6fea2544a189141b7d609a9f0dcb1 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -1840,7 +1840,7 @@ SELECT ?result WHERE {
     function:getPrefixedIRI a sh:SPARQLFunction ;
         rdfs:comment "Gets prefixed IRI from full IRI." ;
         skos:example "Assume an ontology with namespace \"http://example.org/\", prefix \"ex\" and a class \"Person\" as defined by this ontology. The function call will result in \"ex:Person\" for the IRI http://example.org/Person" ;
-        sh:parameter _:n7fe94f4d3acd44798fd7362293af158eb2 ;
+        sh:parameter _:n46dce6fea2544a189141b7d609a9f0dcb2 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:string ;
         sh:select """
@@ -1893,7 +1893,7 @@ SELECT ?result WHERE {
     function:isBlank a sh:SPARQLFunction ;
         rdfs:comment "Returns a boolean indicating whether an IRI is a blank node or not. Normally this could be done using the native SPARQL isBlank() function. However, some triple stores use the \"well-known IRI\" concept to replace blank nodes and then that function would return \"IRI\" for a blank node. This leads to misprocessing of an ontology. This function therefore checks whether a resource is a blank node, a well-known IRI or a proper IRI." ;
         skos:editorialNote "This function temporarily cannot be used in RDFLib/PyShacl due to bug https://github.com/RDFLib/pySHACL/issues/344. When this bug is solved, mermaid: can make use of this function again. For the time being, all references in mermaid: to function:isBlank() are replaced by native SPARQL isBlank() references." ;
-        sh:parameter _:n7fe94f4d3acd44798fd7362293af158eb10 ;
+        sh:parameter _:n46dce6fea2544a189141b7d609a9f0dcb10 ;
         sh:prefixes mermaid: ;
         sh:returnType xsd:boolean ;
         sh:select """
@@ -2194,12 +2194,12 @@ construct {
         skos:prefLabel "Mermaid-diagram"@en .
 
     list:IRILike a rdf:List ;
-        rdf:first _:n7fe94f4d3acd44798fd7362293af158eb6 ;
+        rdf:first _:n46dce6fea2544a189141b7d609a9f0dcb6 ;
         rdf:rest list:URILike .
 
     list:URILike a rdf:List ;
-        rdf:first _:n7fe94f4d3acd44798fd7362293af158eb7 ;
-        rdf:rest _:n7fe94f4d3acd44798fd7362293af158eb8 .
+        rdf:first _:n46dce6fea2544a189141b7d609a9f0dcb7 ;
+        rdf:rest _:n46dce6fea2544a189141b7d609a9f0dcb8 .
 
     parameter:IRILike a sh:Parameter ;
         sh:or list:IRILike ;
@@ -4405,37 +4405,37 @@ select $this {
         skos:definition "A mermaid fragment for a component of an ontology."@en ;
         skos:prefLabel "Mermaid-code"@en .
 
-    _:n7fe94f4d3acd44798fd7362293af158eb1 sh:datatype xsd:anyURI ;
+    _:n46dce6fea2544a189141b7d609a9f0dcb1 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:n7fe94f4d3acd44798fd7362293af158eb10 sh:datatype xsd:anyURI ;
+    _:n46dce6fea2544a189141b7d609a9f0dcb10 sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
         sh:path parameter:IRILike .
 
-    _:n7fe94f4d3acd44798fd7362293af158eb2 sh:datatype xsd:anyURI ;
+    _:n46dce6fea2544a189141b7d609a9f0dcb2 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:IRI .
 
-    _:n7fe94f4d3acd44798fd7362293af158eb3 sh:datatype xsd:anyURI ;
+    _:n46dce6fea2544a189141b7d609a9f0dcb3 sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
         sh:path function:resource .
 
-    _:n7fe94f4d3acd44798fd7362293af158eb4 sh:datatype xsd:string ;
+    _:n46dce6fea2544a189141b7d609a9f0dcb4 sh:datatype xsd:string ;
         sh:description "The language tag of a RDF resource as defined in an ontology." ;
         sh:path function:someLanguage .
 
-    _:n7fe94f4d3acd44798fd7362293af158eb5 sh:datatype xsd:string ;
+    _:n46dce6fea2544a189141b7d609a9f0dcb5 sh:datatype xsd:string ;
         sh:description "The input string to escape HTML characters from." ;
         sh:path function:input .
 
-    _:n7fe94f4d3acd44798fd7362293af158eb6 sh:class rdfs:Resource .
+    _:n46dce6fea2544a189141b7d609a9f0dcb6 sh:class rdfs:Resource .
 
-    _:n7fe94f4d3acd44798fd7362293af158eb7 sh:datatype xsd:anyuri .
+    _:n46dce6fea2544a189141b7d609a9f0dcb7 sh:datatype xsd:anyuri .
 
-    _:n7fe94f4d3acd44798fd7362293af158eb8 rdf:first _:n7fe94f4d3acd44798fd7362293af158eb9 ;
+    _:n46dce6fea2544a189141b7d609a9f0dcb8 rdf:first _:n46dce6fea2544a189141b7d609a9f0dcb9 ;
         rdf:rest () .
 
-    _:n7fe94f4d3acd44798fd7362293af158eb9 sh:datatype xsd:string .
+    _:n46dce6fea2544a189141b7d609a9f0dcb9 sh:datatype xsd:string .
 }
 

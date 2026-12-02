@@ -9,155 +9,155 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Location((prov:Location))
-http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
-http://www.w3.org/ns/prov#Influence((prov:Influence))
-http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://www.w3.org/ns/prov#Role((prov:Role))
-http://www.w3.org/ns/prov#Agent((prov:Agent))
-subgraph n3211196d735a422e884c824934e7ef47b1 [Restriction ≤ N R]
-n3211196d735a422e884c824934e7ef47b1thing((thing)) --&gt; n3211196d735a422e884c824934e7ef47b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
+http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
+http://www.w3.org/ns/prov#Location(("Location"))
+http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Role(("Role"))
+http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Influence(("Influence"))
+subgraph n5f7b01140a53445d8919292c866de2f7b1 [Restriction ≤ N R]
+n5f7b01140a53445d8919292c866de2f7b1thing((thing)) --&gt; n5f7b01140a53445d8919292c866de2f7b1http://www.w3.org/ns/prov#hadActivity["hadActivity"]
 
-n3211196d735a422e884c824934e7ef47b1http://www.w3.org/ns/prov#hadActivity[prov:hadActivity]
+n5f7b01140a53445d8919292c866de2f7b1http://www.w3.org/ns/prov#hadActivity["hadActivity"]
  -- max --&gt; 0
 end
 
-http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --&gt; http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Organization(("Organization")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Agent(("Agent"))
 
-http://www.w3.org/ns/prov#Usage((prov:Usage)) -- subClassOf --&gt; http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Influence(("Influence"))
 
-http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Influence((prov:Influence))
+http://www.w3.org/ns/prov#Invalidation(("Invalidation")) -- subClassOf --&gt; http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#EmptyCollection((prov:EmptyCollection)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Collection((prov:Collection))
+http://www.w3.org/ns/prov#Invalidation(("Invalidation")) -- subClassOf --&gt; http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
 
-http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Influence((prov:Influence))
+http://www.w3.org/ns/prov#Person(("Person")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Agent(("Agent"))
 
-http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --&gt; http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+http://www.w3.org/ns/prov#Attribution(("Attribution")) -- subClassOf --&gt; http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
 
-http://www.w3.org/ns/prov#Invalidation((prov:Invalidation)) -- subClassOf --&gt; http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#SoftwareAgent(("SoftwareAgent")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Agent(("Agent"))
 
-http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Influence((prov:Influence))
+http://www.w3.org/ns/prov#Usage(("Usage")) -- subClassOf --&gt; http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- subClassOf --&gt; n3211196d735a422e884c824934e7ef47b1((Anonymous class))
+http://www.w3.org/ns/prov#Usage(("Usage")) -- subClassOf --&gt; http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --&gt; http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#EmptyCollection(("EmptyCollection")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Collection(("Collection"))
 
-http://www.w3.org/ns/prov#Start((prov:Start)) -- subClassOf --&gt; http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Collection(("Collection")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
 
-http://www.w3.org/ns/prov#Quotation((prov:Quotation)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+http://www.w3.org/ns/prov#Derivation(("Derivation")) -- subClassOf --&gt; http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#Attribution((prov:Attribution)) -- subClassOf --&gt; http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+http://www.w3.org/ns/prov#Start(("Start")) -- subClassOf --&gt; http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- subClassOf --&gt; http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#Start(("Start")) -- subClassOf --&gt; http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --&gt; http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Quotation(("Quotation")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Derivation(("Derivation"))
 
-http://www.w3.org/ns/prov#End((prov:End)) -- subClassOf --&gt; http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence))
+http://www.w3.org/ns/prov#Generation(("Generation")) -- subClassOf --&gt; http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
 
-http://www.w3.org/ns/prov#Person((prov:Person)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Agent((prov:Agent))
+http://www.w3.org/ns/prov#Generation(("Generation")) -- subClassOf --&gt; http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Communication((prov:Communication)) -- subClassOf --&gt; http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+http://www.w3.org/ns/prov#Communication(("Communication")) -- subClassOf --&gt; http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence"))
 
-http://www.w3.org/ns/prov#Plan((prov:Plan)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
+http://www.w3.org/ns/prov#End(("End")) -- subClassOf --&gt; http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence"))
 
-http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- subClassOf --&gt; http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+http://www.w3.org/ns/prov#End(("End")) -- subClassOf --&gt; http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 
-http://www.w3.org/ns/prov#Organization((prov:Organization)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Agent((prov:Agent))
+http://www.w3.org/ns/prov#Bundle(("Bundle")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
 
-http://www.w3.org/ns/prov#PrimarySource((prov:PrimarySource)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Influence(("Influence"))
 
-http://www.w3.org/ns/prov#SoftwareAgent((prov:SoftwareAgent)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Agent((prov:Agent))
+http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Influence(("Influence"))
 
-http://www.w3.org/ns/prov#Bundle((prov:Bundle)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
+http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence")) -- subClassOf --&gt; n5f7b01140a53445d8919292c866de2f7b1((Anonymous class))
 
-http://www.w3.org/ns/prov#Revision((prov:Revision)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Derivation((prov:Derivation))
+http://www.w3.org/ns/prov#Delegation(("Delegation")) -- subClassOf --&gt; http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
 
-http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --&gt; http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence))
+http://www.w3.org/ns/prov#PrimarySource(("PrimarySource")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Derivation(("Derivation"))
 
-http://www.w3.org/ns/prov#Generation((prov:Generation)) -- subClassOf --&gt; http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+http://www.w3.org/ns/prov#Revision(("Revision")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Derivation(("Derivation"))
 
-http://www.w3.org/ns/prov#Collection((prov:Collection)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
+http://www.w3.org/ns/prov#Plan(("Plan")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
 
-http://www.w3.org/ns/prov#Association((prov:Association)) -- subClassOf --&gt; http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence))
+http://www.w3.org/ns/prov#Association(("Association")) -- subClassOf --&gt; http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence"))
 
-subgraph n3211196d735a422e884c824934e7ef47b16[Union C ∪ D]
-n3211196d735a422e884c824934e7ef47b16http://www.w3.org/ns/prov#Association((prov:Association)) -- or --- n3211196d735a422e884c824934e7ef47b16http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+subgraph n5f7b01140a53445d8919292c866de2f7b39[Union C ∪ D]
+n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b39http://www.w3.org/ns/prov#Entity(("Entity"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b19[Union C ∪ D]
-n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b19http://www.w3.org/ns/prov#Entity((prov:Entity))
+subgraph n5f7b01140a53445d8919292c866de2f7b16[Union C ∪ D]
+n5f7b01140a53445d8919292c866de2f7b16http://www.w3.org/ns/prov#Association(("Association")) -- or --- n5f7b01140a53445d8919292c866de2f7b16http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b35[Union C ∪ D]
-n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b35http://www.w3.org/ns/prov#Entity((prov:Entity))
+subgraph n5f7b01140a53445d8919292c866de2f7b35[Union C ∪ D]
+n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b35http://www.w3.org/ns/prov#Entity(("Entity"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b9[Union C ∪ D]
-n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Delegation((prov:Delegation)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#End((prov:End)) -- or --- n3211196d735a422e884c824934e7ef47b9http://www.w3.org/ns/prov#Start((prov:Start))
+subgraph n5f7b01140a53445d8919292c866de2f7b19[Union C ∪ D]
+n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b19http://www.w3.org/ns/prov#Entity(("Entity"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b39[Union C ∪ D]
-n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b39http://www.w3.org/ns/prov#Entity((prov:Entity))
+subgraph n5f7b01140a53445d8919292c866de2f7b4[Union C ∪ D]
+n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Activity(("Activity")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Agent(("Agent")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#Entity(("Entity")) -- or --- n5f7b01140a53445d8919292c866de2f7b4http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent"))
 end
 
-subgraph n3211196d735a422e884c824934e7ef47b4[Union C ∪ D]
-n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Activity((prov:Activity)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Agent((prov:Agent)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#Entity((prov:Entity)) -- or --- n3211196d735a422e884c824934e7ef47b4http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent))
+subgraph n5f7b01140a53445d8919292c866de2f7b9[Union C ∪ D]
+n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Delegation(("Delegation")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Derivation(("Derivation")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#End(("End")) -- or --- n5f7b01140a53445d8919292c866de2f7b9http://www.w3.org/ns/prov#Start(("Start"))
 end
 
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasRevisionOf --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-n3211196d735a422e884c824934e7ef47b9((n3211196d735a422e884c824934e7ef47b9)) -- prov:hadActivity --&gt; http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:hadActivity --&gt; http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:specializationOf --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasStartedBy --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#EntityInfluence((prov:EntityInfluence)) -- prov:entity --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasGeneratedBy --&gt; http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#ActivityInfluence((prov:ActivityInfluence)) -- prov:activity --&gt; http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedEnd --&gt; http://www.w3.org/ns/prov#End((prov:End))
-http://www.w3.org/ns/prov#Association((prov:Association)) -- prov:hadPlan --&gt; http://www.w3.org/ns/prov#Plan((prov:Plan))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:alternateOf --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:generated --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-n3211196d735a422e884c824934e7ef47b19((n3211196d735a422e884c824934e7ef47b19)) -- prov:qualifiedInfluence --&gt; http://www.w3.org/ns/prov#Influence((prov:Influence))
-http://www.w3.org/ns/prov#Collection((prov:Collection)) -- prov:hadMember --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedUsage --&gt; http://www.w3.org/ns/prov#Usage((prov:Usage))
-http://www.w3.org/ns/prov#Agent((prov:Agent)) -- prov:qualifiedDelegation --&gt; http://www.w3.org/ns/prov#Delegation((prov:Delegation))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedStart --&gt; http://www.w3.org/ns/prov#Start((prov:Start))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:invalidated --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:influencer --&gt; http://www.w3.org/2002/07/owl#Thing((owl:Thing))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedCommunication --&gt; http://www.w3.org/ns/prov#Communication((prov:Communication))
-http://www.w3.org/ns/prov#influenceddomain(( )) -- prov:influenced --&gt; http://www.w3.org/ns/prov#influencedrange(( ))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasEndedBy --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedPrimarySource --&gt; http://www.w3.org/ns/prov#PrimarySource((prov:PrimarySource))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasAttributedTo --&gt; http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasInformedBy --&gt; http://www.w3.org/ns/prov#Activity((prov:Activity))
-n3211196d735a422e884c824934e7ef47b4((n3211196d735a422e884c824934e7ef47b4)) -- prov:atLocation --&gt; http://www.w3.org/ns/prov#Location((prov:Location))
-http://www.w3.org/ns/prov#AgentInfluence((prov:AgentInfluence)) -- prov:agent --&gt; http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- prov:hadUsage --&gt; http://www.w3.org/ns/prov#Usage((prov:Usage))
-http://www.w3.org/ns/prov#Influence((prov:Influence)) -- prov:hadRole --&gt; http://www.w3.org/ns/prov#Role((prov:Role))
-n3211196d735a422e884c824934e7ef47b16((n3211196d735a422e884c824934e7ef47b16)) -- prov:hadRole --&gt; http://www.w3.org/ns/prov#Role((prov:Role))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedQuotation --&gt; http://www.w3.org/ns/prov#Quotation((prov:Quotation))
-http://www.w3.org/ns/prov#Derivation((prov:Derivation)) -- prov:hadGeneration --&gt; http://www.w3.org/ns/prov#Generation((prov:Generation))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedGeneration --&gt; http://www.w3.org/ns/prov#Generation((prov:Generation))
-n3211196d735a422e884c824934e7ef47b35((n3211196d735a422e884c824934e7ef47b35)) -- prov:wasInfluencedBy --&gt; n3211196d735a422e884c824934e7ef47b39((n3211196d735a422e884c824934e7ef47b39))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasQuotedFrom --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedDerivation --&gt; http://www.w3.org/ns/prov#Derivation((prov:Derivation))
-http://www.w3.org/ns/prov#Agent((prov:Agent)) -- prov:actedOnBehalfOf --&gt; http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasInvalidatedBy --&gt; http://www.w3.org/ns/prov#Activity((prov:Activity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:hadPrimarySource --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:wasDerivedFrom --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:qualifiedAssociation --&gt; http://www.w3.org/ns/prov#Association((prov:Association))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:wasAssociatedWith --&gt; http://www.w3.org/ns/prov#Agent((prov:Agent))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:used --&gt; http://www.w3.org/ns/prov#Entity((prov:Entity))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedRevision --&gt; http://www.w3.org/ns/prov#Revision((prov:Revision))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedInvalidation --&gt; http://www.w3.org/ns/prov#Invalidation((prov:Invalidation))
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:qualifiedAttribution --&gt; http://www.w3.org/ns/prov#Attribution((prov:Attribution))
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:startedAtTime --&gt; http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:value --&gt; http://www.w3.org/ns/prov#valuerange(( ))
-http://www.w3.org/ns/prov#InstantaneousEvent((prov:InstantaneousEvent)) -- prov:atTime --&gt; http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Activity((prov:Activity)) -- prov:endedAtTime --&gt; http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:generatedAtTime --&gt; http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype
-http://www.w3.org/ns/prov#Entity((prov:Entity)) -- prov:invalidatedAtTime --&gt; http://www.w3.org/2001/XMLSchema#dateTime((xsd:dateTime)):::Datatype</pre><script type=module>
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedUsage" --&gt; http://www.w3.org/ns/prov#Usage(("Usage"))
+http://www.w3.org/ns/prov#EntityInfluence(("EntityInfluence")) -- "entity" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Agent(("Agent")) -- "qualifiedDelegation" --&gt; http://www.w3.org/ns/prov#Delegation(("Delegation"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedPrimarySource" --&gt; http://www.w3.org/ns/prov#PrimarySource(("PrimarySource"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasRevisionOf" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "generated" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#influenceddomain(( )) -- "influenced" --&gt; http://www.w3.org/ns/prov#influencedrange(( ))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedGeneration" --&gt; http://www.w3.org/ns/prov#Generation(("Generation"))
+http://www.w3.org/ns/prov#AgentInfluence(("AgentInfluence")) -- "agent" --&gt; http://www.w3.org/ns/prov#Agent(("Agent"))
+n5f7b01140a53445d8919292c866de2f7b35((n5f7b01140a53445d8919292c866de2f7b35)) -- "wasInfluencedBy" --&gt; n5f7b01140a53445d8919292c866de2f7b39((n5f7b01140a53445d8919292c866de2f7b39))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "used" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasAttributedTo" --&gt; http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasEndedBy" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasDerivedFrom" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+n5f7b01140a53445d8919292c866de2f7b19((n5f7b01140a53445d8919292c866de2f7b19)) -- "qualifiedInfluence" --&gt; http://www.w3.org/ns/prov#Influence(("Influence"))
+n5f7b01140a53445d8919292c866de2f7b4((n5f7b01140a53445d8919292c866de2f7b4)) -- "atLocation" --&gt; http://www.w3.org/ns/prov#Location(("Location"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedDerivation" --&gt; http://www.w3.org/ns/prov#Derivation(("Derivation"))
+http://www.w3.org/ns/prov#Derivation(("Derivation")) -- "hadUsage" --&gt; http://www.w3.org/ns/prov#Usage(("Usage"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedQuotation" --&gt; http://www.w3.org/ns/prov#Quotation(("Quotation"))
+n5f7b01140a53445d8919292c866de2f7b16((n5f7b01140a53445d8919292c866de2f7b16)) -- "hadRole" --&gt; http://www.w3.org/ns/prov#Role(("Role"))
+http://www.w3.org/ns/prov#Influence(("Influence")) -- "hadRole" --&gt; http://www.w3.org/ns/prov#Role(("Role"))
+http://www.w3.org/ns/prov#Collection(("Collection")) -- "hadMember" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "specializationOf" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedRevision" --&gt; http://www.w3.org/ns/prov#Revision(("Revision"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "invalidated" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedCommunication" --&gt; http://www.w3.org/ns/prov#Communication(("Communication"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasAssociatedWith" --&gt; http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedEnd" --&gt; http://www.w3.org/ns/prov#End(("End"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasGeneratedBy" --&gt; http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedAttribution" --&gt; http://www.w3.org/ns/prov#Attribution(("Attribution"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasQuotedFrom" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedAssociation" --&gt; http://www.w3.org/ns/prov#Association(("Association"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasStartedBy" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#ActivityInfluence(("ActivityInfluence")) -- "activity" --&gt; http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Association(("Association")) -- "hadPlan" --&gt; http://www.w3.org/ns/prov#Plan(("Plan"))
+http://www.w3.org/ns/prov#Derivation(("Derivation")) -- "hadGeneration" --&gt; http://www.w3.org/ns/prov#Generation(("Generation"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "hadPrimarySource" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Influence(("Influence")) -- "hadActivity" --&gt; http://www.w3.org/ns/prov#Activity(("Activity"))
+n5f7b01140a53445d8919292c866de2f7b9((n5f7b01140a53445d8919292c866de2f7b9)) -- "hadActivity" --&gt; http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "wasInformedBy" --&gt; http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "alternateOf" --&gt; http://www.w3.org/ns/prov#Entity(("Entity"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "qualifiedStart" --&gt; http://www.w3.org/ns/prov#Start(("Start"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "qualifiedInvalidation" --&gt; http://www.w3.org/ns/prov#Invalidation(("Invalidation"))
+http://www.w3.org/ns/prov#Agent(("Agent")) -- "actedOnBehalfOf" --&gt; http://www.w3.org/ns/prov#Agent(("Agent"))
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "wasInvalidatedBy" --&gt; http://www.w3.org/ns/prov#Activity(("Activity"))
+http://www.w3.org/ns/prov#Influence(("Influence")) -- "influencer" --&gt; http://www.w3.org/2002/07/owl#Thing(("Thing"))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "startedAtTime" --&gt; http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "invalidatedAtTime" --&gt; http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#InstantaneousEvent(("InstantaneousEvent")) -- "atTime" --&gt; http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "generatedAtTime" --&gt; http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype
+http://www.w3.org/ns/prov#Entity(("Entity")) -- "value" --&gt; http://www.w3.org/ns/prov#valuerange(( ))
+http://www.w3.org/ns/prov#Activity(("Activity")) -- "endedAtTime" --&gt; http://www.w3.org/2001/XMLSchema#dateTime(("dateTime")):::Datatype</pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
 </script></div></body></html>

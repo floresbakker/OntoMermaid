@@ -76,7 +76,7 @@ html_result_query     = readStringFromFile(directory_path + "/tools/playground/s
 
 documentNamespace = "https://example.org/mermaid/id/"
 documentLanguage = 'en' # or 'nl'
-notationType = "prefixed IRI" #  Choose from "full IRI", "prefixed IRI" or "label" .
+notationType = "label" #  Choose from "full IRI", "prefixed IRI" or "label" .
 # graph = "https://example.org/mermaid/graph/" # When you want to visualize a graph, then add the graph IRI.
 doc = Namespace(documentNamespace)
 

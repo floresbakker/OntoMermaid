@@ -9,65 +9,65 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://www.w3.org/DOM/model/def/Tree((dom:Tree))
-http://www.w3.org/DOM/model/def/Node((dom:Node))
-subgraph nede8bd38c248482f9efcaef3cddef26db1[Restriction ∀ R C]
-nede8bd38c248482f9efcaef3cddef26db1thing((thing)) --&gt; nede8bd38c248482f9efcaef3cddef26db1http://www.w3.org/2000/01/rdf-schema#member[rdfs:member]
+http://www.w3.org/DOM/model/def/Node(("Node"))
+http://www.w3.org/DOM/model/def/Tree(("Tree"))
+subgraph n4ced889849284d70b6ba9fc38ef88f07b1[Restriction ∀ R C]
+n4ced889849284d70b6ba9fc38ef88f07b1thing((thing)) --&gt; n4ced889849284d70b6ba9fc38ef88f07b1http://www.w3.org/2000/01/rdf-schema#member["member"]
 
-nede8bd38c248482f9efcaef3cddef26db1http://www.w3.org/2000/01/rdf-schema#member[rdfs:member]
- -- only --&gt; nede8bd38c248482f9efcaef3cddef26db1http://www.w3.org/DOM/model/def/Node((dom:Node))
+n4ced889849284d70b6ba9fc38ef88f07b1http://www.w3.org/2000/01/rdf-schema#member["member"]
+ -- only --&gt; n4ced889849284d70b6ba9fc38ef88f07b1http://www.w3.org/DOM/model/def/Node(("Node"))
 
 end
 
-http://www.w3.org/DOM/model/def/DocumentFragment((dom:DocumentFragment)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/Node((dom:Node))
+http://www.w3.org/DOM/model/def/Element(("Element")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentTreeNode(("Document tree node"))
 
-http://www.w3.org/DOM/model/def/DocumentElement((dom:DocumentElement)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
+http://www.w3.org/DOM/model/def/NodeTree(("Node tree")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/Tree(("Tree"))
 
-http://www.w3.org/DOM/model/def/NodeTree((dom:NodeTree)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/Tree((dom:Tree))
+http://www.w3.org/DOM/model/def/Text(("Text")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/CharacterData(("Character Data"))
 
-http://www.w3.org/DOM/model/def/Comment((dom:Comment)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
+http://www.w3.org/DOM/model/def/Document(("Document")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentTreeNode(("Document tree node"))
 
-http://www.w3.org/DOM/model/def/ProcessingInstruction((dom:ProcessingInstruction)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
+http://www.w3.org/DOM/model/def/CharacterData(("Character Data")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentTreeNode(("Document tree node"))
 
-http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/Node((dom:Node))
+http://www.w3.org/DOM/model/def/DocumentType(("Doctype")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentTreeNode(("Document tree node"))
 
-http://www.w3.org/DOM/model/def/Attribute((dom:Attribute)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/Node((dom:Node))
+http://www.w3.org/DOM/model/def/DocumentElement(("Document element")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentTreeNode(("Document tree node"))
 
-http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
+http://www.w3.org/DOM/model/def/CDATASection(("CDATA Section")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/Text(("Text"))
 
-http://www.w3.org/DOM/model/def/ShadowRoot((dom:ShadowRoot)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentFragment((dom:DocumentFragment))
+http://www.w3.org/DOM/model/def/DocumentTreeNode(("Document tree node")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/Node(("Node"))
 
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
+http://www.w3.org/DOM/model/def/Attribute(("Attribute")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/Node(("Node"))
 
-http://www.w3.org/DOM/model/def/Text((dom:Text)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/CharacterData((dom:CharacterData))
+http://www.w3.org/DOM/model/def/ProcessingInstruction(("Processing Instruction")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/CharacterData(("Character Data"))
 
-http://www.w3.org/DOM/model/def/DocumentType((dom:DocumentType)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
+http://www.w3.org/DOM/model/def/DocumentFragment(("Document Fragment")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/Node(("Node"))
 
-http://www.w3.org/DOM/model/def/CDATASection((dom:CDATASection)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/Text((dom:Text))
+http://www.w3.org/DOM/model/def/Comment(("Comment")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/CharacterData(("Character Data"))
 
-http://www.w3.org/DOM/model/def/Document((dom:Document)) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentTreeNode((dom:DocumentTreeNode))
+http://www.w3.org/DOM/model/def/ShadowRoot(("Shadow Root")) -- subClassOf --&gt; http://www.w3.org/DOM/model/def/DocumentFragment(("Document Fragment"))
 
-http://www.w3.org/DOM/model/def/NodeTree((dom:NodeTree)) -- equivalentTo --&gt; nede8bd38c248482f9efcaef3cddef26db1((Anonymous class))
+http://www.w3.org/DOM/model/def/NodeTree(("Node tree")) -- equivalentTo --&gt; n4ced889849284d70b6ba9fc38ef88f07b1((Anonymous class))
 
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- dom:name --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- dom:isValue --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- dom:namespacePrefix --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- dom:id --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
-http://www.w3.org/DOM/model/def/Node((dom:Node)) -- dom:nodeName --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
-http://www.w3.org/DOM/model/def/Document((dom:Document)) -- dom:documentBaseURL --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- dom:slot --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- dom:customElementState --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- dom:localName --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- dom:class --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- dom:namespace --&gt; http://www.w3.org/2001/XMLSchema#anyUri((xsd:anyUri)):::Datatype
-http://www.w3.org/DOM/model/def/Element((dom:Element)) -- dom:customElementDefinition --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
-http://www.w3.org/DOM/model/def/class((dom:class)) -- instanceOf --&gt; http://www.w3.org/DOM/model/def/Attribute((dom:Attribute))
+http://www.w3.org/DOM/model/def/Element(("Element")) -- "custom element definition" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
+http://www.w3.org/DOM/model/def/Element(("Element")) -- "the slot attribute" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
+http://www.w3.org/DOM/model/def/Document(("Document")) -- "document base URL" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
+http://www.w3.org/DOM/model/def/Element(("Element")) -- "custom element state" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
+http://www.w3.org/DOM/model/def/Element(("Element")) -- "local name" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
+http://www.w3.org/DOM/model/def/Element(("Element")) -- "namespace prefix" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
+http://www.w3.org/DOM/model/def/Element(("Element")) -- "is value" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
+http://www.w3.org/DOM/model/def/Node(("Node")) -- "node name" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
+http://www.w3.org/DOM/model/def/Element(("Element")) -- "the class attribute" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
+http://www.w3.org/DOM/model/def/Element(("Element")) -- "namespace" --&gt; http://www.w3.org/2001/XMLSchema#anyUri(("anyUri")):::Datatype
+http://www.w3.org/DOM/model/def/Element(("Element")) -- "the name attribute" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
+http://www.w3.org/DOM/model/def/Element(("Element")) -- "the id attribute" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
+http://www.w3.org/DOM/model/def/class(("the class attribute")) -- instanceOf --&gt; http://www.w3.org/DOM/model/def/Attribute(("Attribute"))
 
-http://www.w3.org/DOM/model/def/slot((dom:slot)) -- instanceOf --&gt; http://www.w3.org/DOM/model/def/Attribute((dom:Attribute))
+http://www.w3.org/DOM/model/def/id(("the id attribute")) -- instanceOf --&gt; http://www.w3.org/DOM/model/def/Attribute(("Attribute"))
 
-http://www.w3.org/DOM/model/def/name((dom:name)) -- instanceOf --&gt; http://www.w3.org/DOM/model/def/Attribute((dom:Attribute))
+http://www.w3.org/DOM/model/def/name(("the name attribute")) -- instanceOf --&gt; http://www.w3.org/DOM/model/def/Attribute(("Attribute"))
 
-http://www.w3.org/DOM/model/def/id((dom:id)) -- instanceOf --&gt; http://www.w3.org/DOM/model/def/Attribute((dom:Attribute))
+http://www.w3.org/DOM/model/def/slot(("the slot attribute")) -- instanceOf --&gt; http://www.w3.org/DOM/model/def/Attribute(("Attribute"))
 </pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });

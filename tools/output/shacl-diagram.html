@@ -9,374 +9,374 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#Rule(("Rule")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#TargetType(("Target type")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Parameterizable(("Parameterizable"))
 
-http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
+http://www.w3.org/ns/shacl#TargetType(("Target type")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Class(("Class"))
 
-http://www.w3.org/ns/shacl#TargetType((sh:TargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Parameterizable(("Parameterizable"))
 
-http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+http://www.w3.org/ns/shacl#JSLibrary(("JavaScript library")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#Parameter(("Parameter")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#PropertyShape(("Property shape"))
 
-http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+http://www.w3.org/ns/shacl#PropertyGroup(("Property group")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Validator((sh:Validator))
+http://www.w3.org/ns/shacl#NodeKind(("Node kind")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#Validator((sh:Validator)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#Shape(("Shape")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#ValidationReport(("Validation report")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
+http://www.w3.org/ns/shacl#ValidationResult(("Validation result")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#AbstractResult(("Abstract result"))
 
-http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Function((sh:Function))
+http://www.w3.org/ns/shacl#SPARQLSelectExecutable(("SPARQL SELECT executable")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable(("SPARQL executable"))
 
-http://www.w3.org/ns/shacl#SPARQLFunction((sh:SPARQLFunction)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+http://www.w3.org/ns/shacl#JSFunction(("JavaScript function")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Function(("Function"))
 
-http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
+http://www.w3.org/ns/shacl#JSFunction(("JavaScript function")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable(("JavaScript executable"))
 
-http://www.w3.org/ns/shacl#JSTargetType((sh:JSTargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+http://www.w3.org/ns/shacl#TripleRule(("A rule based on triple (subject, predicate, object) pattern.")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Rule(("Rule"))
 
-http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Rule((sh:Rule))
+http://www.w3.org/ns/shacl#Function(("Function")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Parameterizable(("Parameterizable"))
 
-http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+http://www.w3.org/ns/shacl#NodeShape(("Node shape")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Shape(("Shape"))
 
-http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Rule((sh:Rule))
+http://www.w3.org/ns/shacl#SPARQLAskExecutable(("SPARQL ASK executable")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable(("SPARQL executable"))
 
-http://www.w3.org/ns/shacl#JSRule((sh:JSRule)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+http://www.w3.org/ns/shacl#JSTarget(("JavaScript target")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable(("JavaScript executable"))
 
-http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Rule((sh:Rule))
+http://www.w3.org/ns/shacl#JSTarget(("JavaScript target")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Target(("Target"))
 
-http://www.w3.org/ns/shacl#SPARQLRule((sh:SPARQLRule)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable))
+http://www.w3.org/ns/shacl#SPARQLExecutable(("SPARQL executable")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#SPARQLConstraint(("SPARQL constraint")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable(("SPARQL SELECT executable"))
 
-http://www.w3.org/ns/shacl#Function((sh:Function)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+http://www.w3.org/ns/shacl#ResultAnnotation(("Result annotation")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#SPARQLUpdateExecutable((sh:SPARQLUpdateExecutable)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+http://www.w3.org/ns/shacl#Target(("Target")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#SPARQLTargetType(("SPARQL target type")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#TargetType(("Target type"))
 
-http://www.w3.org/ns/shacl#ValidationResult((sh:ValidationResult)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult))
+http://www.w3.org/ns/shacl#SPARQLTargetType(("SPARQL target type")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable(("SPARQL SELECT executable"))
 
-http://www.w3.org/ns/shacl#SPARQLConstraint((sh:SPARQLConstraint)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+http://www.w3.org/ns/shacl#SPARQLTargetType(("SPARQL target type")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable(("SPARQL ASK executable"))
 
-http://www.w3.org/ns/shacl#Target((sh:Target)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#Parameterizable(("Parameterizable")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#ValidationReport((sh:ValidationReport)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#JSExecutable(("JavaScript executable")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#SPARQLConstructExecutable(("SPARQL CONSTRUCT executable")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable(("SPARQL executable"))
 
-http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Validator((sh:Validator))
+http://www.w3.org/ns/shacl#Severity(("Severity")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#JSValidator((sh:JSValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+http://www.w3.org/ns/shacl#AbstractResult(("Abstract result")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable))
+http://www.w3.org/ns/shacl#PropertyShape(("Property shape")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Shape(("Shape"))
 
-http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Shape((sh:Shape))
+http://www.w3.org/ns/shacl#SPARQLTarget(("SPARQL target")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Target(("Target"))
 
-http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+http://www.w3.org/ns/shacl#SPARQLTarget(("SPARQL target")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable(("SPARQL ASK executable"))
 
-http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#TargetType((sh:TargetType))
+http://www.w3.org/ns/shacl#SPARQLTarget(("SPARQL target")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable(("SPARQL SELECT executable"))
 
-http://www.w3.org/ns/shacl#SPARQLTargetType((sh:SPARQLTargetType)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
+http://www.w3.org/ns/shacl#Validator(("Validator")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#Severity((sh:Severity)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#JSConstraint(("JavaScript-based constraint")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable(("JavaScript executable"))
 
-http://www.w3.org/ns/shacl#Rule((sh:Rule)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#SPARQLSelectValidator(("SPARQL SELECT validator")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Validator(("Validator"))
 
-http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Validator((sh:Validator))
+http://www.w3.org/ns/shacl#SPARQLSelectValidator(("SPARQL SELECT validator")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable(("SPARQL SELECT executable"))
 
-http://www.w3.org/ns/shacl#SPARQLAskValidator((sh:SPARQLAskValidator)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
+http://www.w3.org/ns/shacl#SPARQLRule(("SPARQL CONSTRUCT rule")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Rule(("Rule"))
 
-http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable))
+http://www.w3.org/ns/shacl#SPARQLRule(("SPARQL CONSTRUCT rule")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLConstructExecutable(("SPARQL CONSTRUCT executable"))
 
-http://www.w3.org/ns/shacl#PropertyGroup((sh:PropertyGroup)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
+http://www.w3.org/ns/shacl#SPARQLAskValidator(("SPARQL ASK validator")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Validator(("Validator"))
 
-http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+http://www.w3.org/ns/shacl#SPARQLAskValidator(("SPARQL ASK validator")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable(("SPARQL ASK executable"))
 
-http://www.w3.org/ns/shacl#JSTarget((sh:JSTarget)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Target((sh:Target))
+http://www.w3.org/ns/shacl#JSTargetType(("JavaScript target type")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#TargetType(("Target type"))
 
-http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Function((sh:Function))
+http://www.w3.org/ns/shacl#JSTargetType(("JavaScript target type")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable(("JavaScript executable"))
 
-http://www.w3.org/ns/shacl#JSFunction((sh:JSFunction)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
+http://www.w3.org/ns/shacl#PrefixDeclaration(("Prefix declaration")) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
 
-http://www.w3.org/ns/shacl#NodeShape((sh:NodeShape)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Shape((sh:Shape))
+http://www.w3.org/ns/shacl#JSRule(("JavaScript rule")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Rule(("Rule"))
 
-http://www.w3.org/ns/shacl#Parameter((sh:Parameter)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
+http://www.w3.org/ns/shacl#JSRule(("JavaScript rule")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable(("JavaScript executable"))
 
-http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable))
+http://www.w3.org/ns/shacl#JSValidator(("JavaScript validator")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable(("JavaScript executable"))
 
-http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable))
-
-http://www.w3.org/ns/shacl#SPARQLTarget((sh:SPARQLTarget)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Target((sh:Target))
-
-http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-
-http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- subClassOf --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-
-http://www.w3.org/ns/shacl#JSConstraint((sh:JSConstraint)) -- subClassOf --&gt; http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable))
-
-http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- sh:labelTemplate --&gt; http://www.w3.org/ns/shacl#labelTemplaterange(( ))
-http://www.w3.org/ns/shacl#xonedomain(( )) -- sh:xone --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List((rdf:List))
-http://www.w3.org/ns/shacl#disjointdomain(( )) -- sh:disjoint --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property((rdf:Property))
-http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- sh:sparql --&gt; http://www.w3.org/ns/shacl#SPARQLConstraint((sh:SPARQLConstraint))
-http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- sh:rule --&gt; http://www.w3.org/ns/shacl#Rule((sh:Rule))
-http://www.w3.org/ns/shacl#SPARQLConstructExecutable((sh:SPARQLConstructExecutable)) -- sh:construct --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string))
-http://www.w3.org/ns/shacl#hasValuedomain(( )) -- sh:hasValue --&gt; http://www.w3.org/ns/shacl#hasValuerange(( ))
-http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- sh:value --&gt; http://www.w3.org/ns/shacl#valuerange(( ))
-http://www.w3.org/ns/shacl#ValidationReport((sh:ValidationReport)) -- sh:conforms --&gt; http://www.w3.org/2001/XMLSchema#boolean((xsd:boolean))
-http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- sh:detail --&gt; http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult))
-http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- sh:path --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-http://www.w3.org/2002/07/owl#Ontology((owl:Ontology)) -- sh:shapesGraph --&gt; http://www.w3.org/2002/07/owl#Ontology((owl:Ontology))
-http://www.w3.org/ns/shacl#indomain(( )) -- sh:in --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List((rdf:List))
-http://www.w3.org/ns/shacl#minCountdomain(( )) -- sh:minCount --&gt; http://www.w3.org/2001/XMLSchema#integer((xsd:integer))
-http://www.w3.org/ns/shacl#nodedomain(( )) -- sh:node --&gt; http://www.w3.org/ns/shacl#NodeShape((sh:NodeShape))
-http://www.w3.org/ns/shacl#lessThanOrEqualsdomain(( )) -- sh:lessThanOrEquals --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property((rdf:Property))
-http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- sh:description --&gt; http://www.w3.org/ns/shacl#descriptionrange(( ))
-http://www.w3.org/ns/shacl#intersectiondomain(( )) -- sh:intersection --&gt; http://www.w3.org/ns/shacl#intersectionrange(( ))
-http://www.w3.org/ns/shacl#Function((sh:Function)) -- sh:returnType --&gt; http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
-http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- sh:targetNode --&gt; http://www.w3.org/ns/shacl#targetNoderange(( ))
-http://www.w3.org/ns/shacl#uniondomain(( )) -- sh:union --&gt; http://www.w3.org/ns/shacl#unionrange(( ))
-http://www.w3.org/ns/shacl#SPARQLSelectExecutable((sh:SPARQLSelectExecutable)) -- sh:select --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string))
-http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- sh:resultPath --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-http://www.w3.org/ns/shacl#SPARQLAskExecutable((sh:SPARQLAskExecutable)) -- sh:ask --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string))
-http://www.w3.org/ns/shacl#anddomain(( )) -- sh:and --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List((rdf:List))
-http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- sh:focusNode --&gt; http://www.w3.org/ns/shacl#focusNoderange(( ))
-http://www.w3.org/ns/shacl#Parameterizable((sh:Parameterizable)) -- sh:parameter --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
-http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- sh:prefix --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string))
-http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- sh:sourceConstraintComponent --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
-http://www.w3.org/2002/07/owl#Ontology((owl:Ontology)) -- sh:entailment --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- sh:defaultValue --&gt; http://www.w3.org/ns/shacl#defaultValuerange(( ))
-http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- sh:group --&gt; http://www.w3.org/ns/shacl#PropertyGroup((sh:PropertyGroup))
-http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- sh:resultSeverity --&gt; http://www.w3.org/ns/shacl#Severity((sh:Severity))
-http://www.w3.org/ns/shacl#SPARQLUpdateExecutable((sh:SPARQLUpdateExecutable)) -- sh:update --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string))
-http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- sh:severity --&gt; http://www.w3.org/ns/shacl#Severity((sh:Severity))
-http://www.w3.org/ns/shacl#ignoredPropertiesdomain(( )) -- sh:ignoredProperties --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List((rdf:List))
-http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- sh:targetObjectsOf --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property((rdf:Property))
-http://www.w3.org/ns/shacl#JSExecutable((sh:JSExecutable)) -- sh:jsFunctionName --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string))
-http://www.w3.org/ns/shacl#zeroOrMorePathdomain(( )) -- sh:zeroOrMorePath --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-http://www.w3.org/ns/shacl#filterShapedomain(( )) -- sh:filterShape --&gt; http://www.w3.org/ns/shacl#Shape((sh:Shape))
-http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary)) -- sh:jsLibraryURL --&gt; http://www.w3.org/2001/XMLSchema#anyURI((xsd:anyURI))
-http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration)) -- sh:namespace --&gt; http://www.w3.org/2001/XMLSchema#anyURI((xsd:anyURI))
-http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- sh:target --&gt; http://www.w3.org/ns/shacl#Target((sh:Target))
-http://www.w3.org/2002/07/owl#Ontology((owl:Ontology)) -- sh:suggestedShapesGraph --&gt; http://www.w3.org/2002/07/owl#Ontology((owl:Ontology))
-http://www.w3.org/ns/shacl#patterndomain(( )) -- sh:pattern --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string))
-http://www.w3.org/ns/shacl#oneOrMorePathdomain(( )) -- sh:oneOrMorePath --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-http://www.w3.org/ns/shacl#nodeKinddomain(( )) -- sh:nodeKind --&gt; http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind))
-http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- sh:object --&gt; http://www.w3.org/ns/shacl#objectrange(( ))
-http://www.w3.org/ns/shacl#lessThandomain(( )) -- sh:lessThan --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property((rdf:Property))
-http://www.w3.org/ns/shacl#qualifiedMinCountdomain(( )) -- sh:qualifiedMinCount --&gt; http://www.w3.org/2001/XMLSchema#integer((xsd:integer))
-http://www.w3.org/ns/shacl#minLengthdomain(( )) -- sh:minLength --&gt; http://www.w3.org/2001/XMLSchema#integer((xsd:integer))
-http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- sh:annotationProperty --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property((rdf:Property))
-http://www.w3.org/ns/shacl#closeddomain(( )) -- sh:closed --&gt; http://www.w3.org/2001/XMLSchema#boolean((xsd:boolean))
-http://www.w3.org/ns/shacl#datatypedomain(( )) -- sh:datatype --&gt; http://www.w3.org/2000/01/rdf-schema#Datatype((rdfs:Datatype))
-http://www.w3.org/ns/shacl#jsdomain(( )) -- sh:js --&gt; http://www.w3.org/ns/shacl#JSConstraint((sh:JSConstraint))
-http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- sh:sourceShape --&gt; http://www.w3.org/ns/shacl#Shape((sh:Shape))
-http://www.w3.org/ns/shacl#inversePathdomain(( )) -- sh:inversePath --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- sh:predicate --&gt; http://www.w3.org/ns/shacl#predicaterange(( ))
-http://www.w3.org/ns/shacl#minInclusivedomain(( )) -- sh:minInclusive --&gt; http://www.w3.org/ns/shacl#minInclusiverange(( ))
-http://www.w3.org/ns/shacl#maxLengthdomain(( )) -- sh:maxLength --&gt; http://www.w3.org/2001/XMLSchema#integer((xsd:integer))
-http://www.w3.org/ns/shacl#Rule((sh:Rule)) -- sh:condition --&gt; http://www.w3.org/ns/shacl#Shape((sh:Shape))
-http://www.w3.org/ns/shacl#minExclusivedomain(( )) -- sh:minExclusive --&gt; http://www.w3.org/ns/shacl#minExclusiverange(( ))
-http://www.w3.org/ns/shacl#classdomain(( )) -- sh:class --&gt; http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
-http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- sh:annotationValue --&gt; http://www.w3.org/ns/shacl#annotationValuerange(( ))
-http://www.w3.org/ns/shacl#SPARQLExecutable((sh:SPARQLExecutable)) -- sh:prefixes --&gt; http://www.w3.org/2002/07/owl#Ontology((owl:Ontology))
-http://www.w3.org/ns/shacl#expressiondomain(( )) -- sh:expression --&gt; http://www.w3.org/ns/shacl#expressionrange(( ))
-http://www.w3.org/2002/07/owl#Ontology((owl:Ontology)) -- sh:declare --&gt; http://www.w3.org/ns/shacl#PrefixDeclaration((sh:PrefixDeclaration))
-http://www.w3.org/ns/shacl#messagedomain(( )) -- sh:message --&gt; http://www.w3.org/ns/shacl#messagerange(( ))
-http://www.w3.org/ns/shacl#notdomain(( )) -- sh:not --&gt; http://www.w3.org/ns/shacl#Shape((sh:Shape))
-http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape)) -- sh:name --&gt; http://www.w3.org/ns/shacl#namerange(( ))
-http://www.w3.org/ns/shacl#qualifiedValueShapedomain(( )) -- sh:qualifiedValueShape --&gt; http://www.w3.org/ns/shacl#Shape((sh:Shape))
-http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- sh:targetClass --&gt; http://www.w3.org/2000/01/rdf-schema#Class((rdfs:Class))
-http://www.w3.org/ns/shacl#Parameter((sh:Parameter)) -- sh:optional --&gt; http://www.w3.org/2001/XMLSchema#boolean((xsd:boolean))
-http://www.w3.org/ns/shacl#flagsdomain(( )) -- sh:flags --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string))
-http://www.w3.org/ns/shacl#ValidationReport((sh:ValidationReport)) -- sh:shapesGraphWellFormed --&gt; http://www.w3.org/2001/XMLSchema#boolean((xsd:boolean))
-http://www.w3.org/ns/shacl#deactivateddomain(( )) -- sh:deactivated --&gt; http://www.w3.org/2001/XMLSchema#boolean((xsd:boolean))
-http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation)) -- sh:annotationVarName --&gt; http://www.w3.org/2001/XMLSchema#string((xsd:string))
-http://www.w3.org/ns/shacl#TripleRule((sh:TripleRule)) -- sh:subject --&gt; http://www.w3.org/ns/shacl#subjectrange(( ))
-http://www.w3.org/ns/shacl#languageIndomain(( )) -- sh:languageIn --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List((rdf:List))
-http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- sh:resultMessage --&gt; http://www.w3.org/ns/shacl#resultMessagerange(( ))
-http://www.w3.org/ns/shacl#qualifiedMaxCountdomain(( )) -- sh:qualifiedMaxCount --&gt; http://www.w3.org/2001/XMLSchema#integer((xsd:integer))
-http://www.w3.org/ns/shacl#nodesdomain(( )) -- sh:nodes --&gt; http://www.w3.org/ns/shacl#nodesrange(( ))
-http://www.w3.org/ns/shacl#uniqueLangdomain(( )) -- sh:uniqueLang --&gt; http://www.w3.org/2001/XMLSchema#boolean((xsd:boolean))
-http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- sh:propertyValidator --&gt; http://www.w3.org/ns/shacl#Validator((sh:Validator))
-http://www.w3.org/ns/shacl#ordomain(( )) -- sh:or --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List((rdf:List))
-http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- sh:property --&gt; http://www.w3.org/ns/shacl#PropertyShape((sh:PropertyShape))
-http://www.w3.org/ns/shacl#AbstractResult((sh:AbstractResult)) -- sh:sourceConstraint --&gt; http://www.w3.org/ns/shacl#sourceConstraintrange(( ))
-http://www.w3.org/ns/shacl#jsLibrarydomain(( )) -- sh:jsLibrary --&gt; http://www.w3.org/ns/shacl#JSLibrary((sh:JSLibrary))
-http://www.w3.org/ns/shacl#SPARQLSelectValidator((sh:SPARQLSelectValidator)) -- sh:resultAnnotation --&gt; http://www.w3.org/ns/shacl#ResultAnnotation((sh:ResultAnnotation))
-http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- sh:validator --&gt; http://www.w3.org/ns/shacl#Validator((sh:Validator))
-http://www.w3.org/ns/shacl#maxInclusivedomain(( )) -- sh:maxInclusive --&gt; http://www.w3.org/ns/shacl#maxInclusiverange(( ))
-http://www.w3.org/ns/shacl#maxExclusivedomain(( )) -- sh:maxExclusive --&gt; http://www.w3.org/ns/shacl#maxExclusiverange(( ))
-http://www.w3.org/ns/shacl#ValidationReport((sh:ValidationReport)) -- sh:result --&gt; http://www.w3.org/ns/shacl#ValidationResult((sh:ValidationResult))
-http://www.w3.org/ns/shacl#Shape((sh:Shape)) -- sh:targetSubjectsOf --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property((rdf:Property))
-http://www.w3.org/ns/shacl#alternativePathdomain(( )) -- sh:alternativePath --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List((rdf:List))
-http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent)) -- sh:nodeValidator --&gt; http://www.w3.org/ns/shacl#Validator((sh:Validator))
-http://www.w3.org/ns/shacl#orderdomain(( )) -- sh:order --&gt; http://www.w3.org/ns/shacl#orderrange(( ))
-http://www.w3.org/ns/shacl#zeroOrOnePathdomain(( )) -- sh:zeroOrOnePath --&gt; http://www.w3.org/2000/01/rdf-schema#Resource((rdfs:Resource))
-http://www.w3.org/ns/shacl#equalsdomain(( )) -- sh:equals --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property((rdf:Property))
-http://www.w3.org/ns/shacl#maxCountdomain(( )) -- sh:maxCount --&gt; http://www.w3.org/2001/XMLSchema#integer((xsd:integer))
-http://www.w3.org/ns/shacl#qualifiedValueShapesDisjointdomain(( )) -- sh:qualifiedValueShapesDisjoint --&gt; http://www.w3.org/2001/XMLSchema#boolean((xsd:boolean))
-http://www.w3.org/ns/shacl#MinExclusiveConstraintComponent((sh:MinExclusiveConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#JSValidator(("JavaScript validator")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Validator(("Validator"))
+
+http://www.w3.org/ns/shacl#SPARQLFunction(("SPARQL function")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLSelectExecutable(("SPARQL SELECT executable"))
+
+http://www.w3.org/ns/shacl#SPARQLFunction(("SPARQL function")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#Function(("Function"))
+
+http://www.w3.org/ns/shacl#SPARQLFunction(("SPARQL function")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLAskExecutable(("SPARQL ASK executable"))
+
+http://www.w3.org/ns/shacl#SPARQLUpdateExecutable(("SPARQL UPDATE executable")) -- subClassOf --&gt; http://www.w3.org/ns/shacl#SPARQLExecutable(("SPARQL executable"))
+
+http://www.w3.org/ns/shacl#Shape(("Shape")) -- "property" --&gt; http://www.w3.org/ns/shacl#PropertyShape(("Property shape"))
+http://www.w3.org/ns/shacl#qualifiedValueShapedomain(( )) -- "qualified value shape" --&gt; http://www.w3.org/ns/shacl#Shape(("Shape"))
+http://www.w3.org/ns/shacl#ResultAnnotation(("Result annotation")) -- "annotation value" --&gt; http://www.w3.org/ns/shacl#annotationValuerange(( ))
+http://www.w3.org/ns/shacl#lessThanOrEqualsdomain(( )) -- "less than or equals" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property(("Property"))
+http://www.w3.org/ns/shacl#ValidationReport(("Validation report")) -- "result" --&gt; http://www.w3.org/ns/shacl#ValidationResult(("Validation result"))
+http://www.w3.org/ns/shacl#Rule(("Rule")) -- "condition" --&gt; http://www.w3.org/ns/shacl#Shape(("Shape"))
+http://www.w3.org/ns/shacl#SPARQLUpdateExecutable(("SPARQL UPDATE executable")) -- "update" --&gt; http://www.w3.org/2001/XMLSchema#string(("string"))
+http://www.w3.org/ns/shacl#ordomain(( )) -- "or" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List(("List"))
+http://www.w3.org/ns/shacl#maxInclusivedomain(( )) -- "max inclusive" --&gt; http://www.w3.org/ns/shacl#maxInclusiverange(( ))
+http://www.w3.org/ns/shacl#datatypedomain(( )) -- "datatype" --&gt; http://www.w3.org/2000/01/rdf-schema#Datatype(("Datatype"))
+http://www.w3.org/ns/shacl#SPARQLConstructExecutable(("SPARQL CONSTRUCT executable")) -- "construct" --&gt; http://www.w3.org/2001/XMLSchema#string(("string"))
+http://www.w3.org/ns/shacl#uniondomain(( )) -- "union" --&gt; http://www.w3.org/ns/shacl#unionrange(( ))
+http://www.w3.org/ns/shacl#qualifiedMaxCountdomain(( )) -- "qualified max count" --&gt; http://www.w3.org/2001/XMLSchema#integer(("integer"))
+http://www.w3.org/ns/shacl#PropertyShape(("Property shape")) -- "default value" --&gt; http://www.w3.org/ns/shacl#defaultValuerange(( ))
+http://www.w3.org/ns/shacl#patterndomain(( )) -- "pattern" --&gt; http://www.w3.org/2001/XMLSchema#string(("string"))
+http://www.w3.org/ns/shacl#TripleRule(("A rule based on triple (subject, predicate, object) pattern.")) -- "subject" --&gt; http://www.w3.org/ns/shacl#subjectrange(( ))
+http://www.w3.org/ns/shacl#AbstractResult(("Abstract result")) -- "source constraint component" --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
+http://www.w3.org/ns/shacl#Shape(("Shape")) -- "target" --&gt; http://www.w3.org/ns/shacl#Target(("Target"))
+http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component")) -- "validator" --&gt; http://www.w3.org/ns/shacl#Validator(("Validator"))
+http://www.w3.org/ns/shacl#nodedomain(( )) -- "node" --&gt; http://www.w3.org/ns/shacl#NodeShape(("Node shape"))
+http://www.w3.org/ns/shacl#JSLibrary(("JavaScript library")) -- "JavaScript library URL" --&gt; http://www.w3.org/2001/XMLSchema#anyURI(("anyURI"))
+http://www.w3.org/ns/shacl#zeroOrMorePathdomain(( )) -- "zero or more path" --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
+http://www.w3.org/ns/shacl#PropertyShape(("Property shape")) -- "group" --&gt; http://www.w3.org/ns/shacl#PropertyGroup(("Property group"))
+http://www.w3.org/2002/07/owl#Ontology(("Ontology")) -- "entailment" --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
+http://www.w3.org/ns/shacl#Parameter(("Parameter")) -- "optional" --&gt; http://www.w3.org/2001/XMLSchema#boolean(("boolean"))
+http://www.w3.org/ns/shacl#languageIndomain(( )) -- "language in" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List(("List"))
+http://www.w3.org/ns/shacl#PropertyShape(("Property shape")) -- "path" --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
+http://www.w3.org/ns/shacl#nodeKinddomain(( )) -- "node kind" --&gt; http://www.w3.org/ns/shacl#NodeKind(("Node kind"))
+http://www.w3.org/ns/shacl#ResultAnnotation(("Result annotation")) -- "annotation property" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property(("Property"))
+http://www.w3.org/ns/shacl#Shape(("Shape")) -- "target subjects of" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property(("Property"))
+http://www.w3.org/ns/shacl#AbstractResult(("Abstract result")) -- "value" --&gt; http://www.w3.org/ns/shacl#valuerange(( ))
+http://www.w3.org/ns/shacl#jsLibrarydomain(( )) -- "JavaScript library" --&gt; http://www.w3.org/ns/shacl#JSLibrary(("JavaScript library"))
+http://www.w3.org/ns/shacl#filterShapedomain(( )) -- "filter shape" --&gt; http://www.w3.org/ns/shacl#Shape(("Shape"))
+http://www.w3.org/ns/shacl#oneOrMorePathdomain(( )) -- "one or more path" --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
+http://www.w3.org/2002/07/owl#Ontology(("Ontology")) -- "suggested shapes graph" --&gt; http://www.w3.org/2002/07/owl#Ontology(("Ontology"))
+http://www.w3.org/ns/shacl#jsdomain(( )) -- "JavaScript constraint" --&gt; http://www.w3.org/ns/shacl#JSConstraint(("JavaScript-based constraint"))
+http://www.w3.org/ns/shacl#PrefixDeclaration(("Prefix declaration")) -- "namespace" --&gt; http://www.w3.org/2001/XMLSchema#anyURI(("anyURI"))
+http://www.w3.org/ns/shacl#SPARQLSelectValidator(("SPARQL SELECT validator")) -- "result annotation" --&gt; http://www.w3.org/ns/shacl#ResultAnnotation(("Result annotation"))
+http://www.w3.org/ns/shacl#alternativePathdomain(( )) -- "alternative path" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List(("List"))
+http://www.w3.org/ns/shacl#SPARQLAskExecutable(("SPARQL ASK executable")) -- "ask" --&gt; http://www.w3.org/2001/XMLSchema#string(("string"))
+http://www.w3.org/ns/shacl#PropertyShape(("Property shape")) -- "name" --&gt; http://www.w3.org/ns/shacl#namerange(( ))
+http://www.w3.org/ns/shacl#AbstractResult(("Abstract result")) -- "detail" --&gt; http://www.w3.org/ns/shacl#AbstractResult(("Abstract result"))
+http://www.w3.org/2002/07/owl#Ontology(("Ontology")) -- "shapes graph" --&gt; http://www.w3.org/2002/07/owl#Ontology(("Ontology"))
+http://www.w3.org/ns/shacl#lessThandomain(( )) -- "less than" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property(("Property"))
+http://www.w3.org/ns/shacl#AbstractResult(("Abstract result")) -- "source constraint" --&gt; http://www.w3.org/ns/shacl#sourceConstraintrange(( ))
+http://www.w3.org/ns/shacl#anddomain(( )) -- "and" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List(("List"))
+http://www.w3.org/ns/shacl#minLengthdomain(( )) -- "min length" --&gt; http://www.w3.org/2001/XMLSchema#integer(("integer"))
+http://www.w3.org/ns/shacl#qualifiedMinCountdomain(( )) -- "qualified min count" --&gt; http://www.w3.org/2001/XMLSchema#integer(("integer"))
+http://www.w3.org/ns/shacl#minExclusivedomain(( )) -- "min exclusive" --&gt; http://www.w3.org/ns/shacl#minExclusiverange(( ))
+http://www.w3.org/ns/shacl#AbstractResult(("Abstract result")) -- "focus node" --&gt; http://www.w3.org/ns/shacl#focusNoderange(( ))
+http://www.w3.org/ns/shacl#ResultAnnotation(("Result annotation")) -- "annotation variable name" --&gt; http://www.w3.org/2001/XMLSchema#string(("string"))
+http://www.w3.org/ns/shacl#uniqueLangdomain(( )) -- "unique languages" --&gt; http://www.w3.org/2001/XMLSchema#boolean(("boolean"))
+http://www.w3.org/ns/shacl#SPARQLExecutable(("SPARQL executable")) -- "prefixes" --&gt; http://www.w3.org/2002/07/owl#Ontology(("Ontology"))
+http://www.w3.org/ns/shacl#messagedomain(( )) -- "message" --&gt; http://www.w3.org/ns/shacl#messagerange(( ))
+http://www.w3.org/ns/shacl#maxExclusivedomain(( )) -- "max exclusive" --&gt; http://www.w3.org/ns/shacl#maxExclusiverange(( ))
+http://www.w3.org/ns/shacl#TripleRule(("A rule based on triple (subject, predicate, object) pattern.")) -- "object" --&gt; http://www.w3.org/ns/shacl#objectrange(( ))
+http://www.w3.org/ns/shacl#PrefixDeclaration(("Prefix declaration")) -- "prefix" --&gt; http://www.w3.org/2001/XMLSchema#string(("string"))
+http://www.w3.org/ns/shacl#JSExecutable(("JavaScript executable")) -- "JavaScript function name" --&gt; http://www.w3.org/2001/XMLSchema#string(("string"))
+http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component")) -- "shape validator" --&gt; http://www.w3.org/ns/shacl#Validator(("Validator"))
+http://www.w3.org/ns/shacl#hasValuedomain(( )) -- "has value" --&gt; http://www.w3.org/ns/shacl#hasValuerange(( ))
+http://www.w3.org/ns/shacl#disjointdomain(( )) -- "disjoint" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property(("Property"))
+http://www.w3.org/ns/shacl#notdomain(( )) -- "not" --&gt; http://www.w3.org/ns/shacl#Shape(("Shape"))
+http://www.w3.org/ns/shacl#ValidationReport(("Validation report")) -- "shapes graph well-formed" --&gt; http://www.w3.org/2001/XMLSchema#boolean(("boolean"))
+http://www.w3.org/ns/shacl#Function(("Function")) -- "return type" --&gt; http://www.w3.org/2000/01/rdf-schema#Class(("Class"))
+http://www.w3.org/ns/shacl#intersectiondomain(( )) -- "intersection" --&gt; http://www.w3.org/ns/shacl#intersectionrange(( ))
+http://www.w3.org/ns/shacl#AbstractResult(("Abstract result")) -- "source shape" --&gt; http://www.w3.org/ns/shacl#Shape(("Shape"))
+http://www.w3.org/2002/07/owl#Ontology(("Ontology")) -- "declare" --&gt; http://www.w3.org/ns/shacl#PrefixDeclaration(("Prefix declaration"))
+http://www.w3.org/ns/shacl#PropertyShape(("Property shape")) -- "description" --&gt; http://www.w3.org/ns/shacl#descriptionrange(( ))
+http://www.w3.org/ns/shacl#classdomain(( )) -- "class" --&gt; http://www.w3.org/2000/01/rdf-schema#Class(("Class"))
+http://www.w3.org/ns/shacl#Shape(("Shape")) -- "target objects of" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property(("Property"))
+http://www.w3.org/ns/shacl#Shape(("Shape")) -- "target class" --&gt; http://www.w3.org/2000/01/rdf-schema#Class(("Class"))
+http://www.w3.org/ns/shacl#maxLengthdomain(( )) -- "max length" --&gt; http://www.w3.org/2001/XMLSchema#integer(("integer"))
+http://www.w3.org/ns/shacl#closeddomain(( )) -- "closed" --&gt; http://www.w3.org/2001/XMLSchema#boolean(("boolean"))
+http://www.w3.org/ns/shacl#SPARQLSelectExecutable(("SPARQL SELECT executable")) -- "select" --&gt; http://www.w3.org/2001/XMLSchema#string(("string"))
+http://www.w3.org/ns/shacl#expressiondomain(( )) -- "expression" --&gt; http://www.w3.org/ns/shacl#expressionrange(( ))
+http://www.w3.org/ns/shacl#maxCountdomain(( )) -- "max count" --&gt; http://www.w3.org/2001/XMLSchema#integer(("integer"))
+http://www.w3.org/ns/shacl#AbstractResult(("Abstract result")) -- "result message" --&gt; http://www.w3.org/ns/shacl#resultMessagerange(( ))
+http://www.w3.org/ns/shacl#minCountdomain(( )) -- "min count" --&gt; http://www.w3.org/2001/XMLSchema#integer(("integer"))
+http://www.w3.org/ns/shacl#inversePathdomain(( )) -- "inverse path" --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
+http://www.w3.org/ns/shacl#Parameterizable(("Parameterizable")) -- "parameter" --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
+http://www.w3.org/ns/shacl#equalsdomain(( )) -- "equals" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property(("Property"))
+http://www.w3.org/ns/shacl#Shape(("Shape")) -- "constraint (in SPARQL)" --&gt; http://www.w3.org/ns/shacl#SPARQLConstraint(("SPARQL constraint"))
+http://www.w3.org/ns/shacl#ValidationReport(("Validation report")) -- "conforms" --&gt; http://www.w3.org/2001/XMLSchema#boolean(("boolean"))
+http://www.w3.org/ns/shacl#orderdomain(( )) -- "order" --&gt; http://www.w3.org/ns/shacl#orderrange(( ))
+http://www.w3.org/ns/shacl#Shape(("Shape")) -- "target node" --&gt; http://www.w3.org/ns/shacl#targetNoderange(( ))
+http://www.w3.org/ns/shacl#Parameterizable(("Parameterizable")) -- "label template" --&gt; http://www.w3.org/ns/shacl#labelTemplaterange(( ))
+http://www.w3.org/ns/shacl#AbstractResult(("Abstract result")) -- "result severity" --&gt; http://www.w3.org/ns/shacl#Severity(("Severity"))
+http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component")) -- "property validator" --&gt; http://www.w3.org/ns/shacl#Validator(("Validator"))
+http://www.w3.org/ns/shacl#Shape(("Shape")) -- "rule" --&gt; http://www.w3.org/ns/shacl#Rule(("Rule"))
+http://www.w3.org/ns/shacl#deactivateddomain(( )) -- "deactivated" --&gt; http://www.w3.org/2001/XMLSchema#boolean(("boolean"))
+http://www.w3.org/ns/shacl#xonedomain(( )) -- "exactly one" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List(("List"))
+http://www.w3.org/ns/shacl#qualifiedValueShapesDisjointdomain(( )) -- "qualified value shapes disjoint" --&gt; http://www.w3.org/2001/XMLSchema#boolean(("boolean"))
+http://www.w3.org/ns/shacl#TripleRule(("A rule based on triple (subject, predicate, object) pattern.")) -- "predicate" --&gt; http://www.w3.org/ns/shacl#predicaterange(( ))
+http://www.w3.org/ns/shacl#AbstractResult(("Abstract result")) -- "result path" --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
+http://www.w3.org/ns/shacl#flagsdomain(( )) -- "flags" --&gt; http://www.w3.org/2001/XMLSchema#string(("string"))
+http://www.w3.org/ns/shacl#indomain(( )) -- "in" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List(("List"))
+http://www.w3.org/ns/shacl#minInclusivedomain(( )) -- "min inclusive" --&gt; http://www.w3.org/ns/shacl#minInclusiverange(( ))
+http://www.w3.org/ns/shacl#zeroOrOnePathdomain(( )) -- "zero or one path" --&gt; http://www.w3.org/2000/01/rdf-schema#Resource(("Resource"))
+http://www.w3.org/ns/shacl#Shape(("Shape")) -- "severity" --&gt; http://www.w3.org/ns/shacl#Severity(("Severity"))
+http://www.w3.org/ns/shacl#ignoredPropertiesdomain(( )) -- "ignored properties" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#List(("List"))
+http://www.w3.org/ns/shacl#nodesdomain(( )) -- "nodes" --&gt; http://www.w3.org/ns/shacl#nodesrange(( ))
+http://www.w3.org/ns/shacl#LessThanOrEqualsConstraintComponent-lessThanOrEquals(("LessThanOrEqualsConstraintComponent-lessThanOrEquals")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#OrConstraintComponent((sh:OrConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#ClassConstraintComponent(("Class constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent-minInclusive((sh:MinInclusiveConstraintComponent-minInclusive)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#DisjointConstraintComponent-disjoint(("DisjointConstraintComponent-disjoint")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#DisjointConstraintComponent((sh:DisjointConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#SPARQLConstraintComponent(("SPARQL constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#ClosedConstraintComponent-closed((sh:ClosedConstraintComponent-closed)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent(("Min-inclusive constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#ClosedConstraintComponent-ignoredProperties((sh:ClosedConstraintComponent-ignoredProperties)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#ExpressionConstraintComponent(("Expression constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#EqualsConstraintComponent-equals((sh:EqualsConstraintComponent-equals)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#BlankNodeOrIRI(("Blank node or IRI")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind(("Node kind"))
 
-http://www.w3.org/ns/shacl#BlankNodeOrLiteral((sh:BlankNodeOrLiteral)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind))
+http://www.w3.org/ns/shacl#LanguageInConstraintComponent(("Language-in constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#AndConstraintComponent-and((sh:AndConstraintComponent-and)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent-maxInclusive(("MaxInclusiveConstraintComponent-maxInclusive")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#DisjointConstraintComponent-disjoint((sh:DisjointConstraintComponent-disjoint)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#JSConstraintComponent(("JavaScript constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#ClassConstraintComponent-class((sh:ClassConstraintComponent-class)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#Info(("Info")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Severity(("Severity"))
 
-http://www.w3.org/ns/shacl#ClosedConstraintComponent((sh:ClosedConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#BlankNode(("Blank node")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind(("Node kind"))
 
-http://www.w3.org/ns/shacl#QualifiedMaxCountConstraintComponent-qualifiedValueShape((sh:QualifiedMaxCountConstraintComponent-qualifiedValueShape)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#UniqueLangConstraintComponent-uniqueLang(("UniqueLangConstraintComponent-uniqueLang")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#PropertyConstraintComponent((sh:PropertyConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#PatternConstraintComponent-pattern(("PatternConstraintComponent-pattern")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#DatatypeConstraintComponent((sh:DatatypeConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#MinLengthConstraintComponent(("Min-length constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent-qualifiedMinCount((sh:QualifiedMinCountConstraintComponent-qualifiedMinCount)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#EqualsConstraintComponent-equals(("EqualsConstraintComponent-equals")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#HasValueConstraintComponent((sh:HasValueConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#InConstraintComponent-in(("InConstraintComponent-in")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#DatatypeConstraintComponent-datatype((sh:DatatypeConstraintComponent-datatype)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#HasValueConstraintComponent(("Has-value constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#IRI((sh:IRI)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind))
+http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent-qualifiedValueShapesDisjoint(("QualifiedMinCountConstraintComponent-qualifiedValueShapesDisjoint")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#MaxLengthConstraintComponent((sh:MaxLengthConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent(("Qualified-min-count constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent((sh:QualifiedMinCountConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#DisjointConstraintComponent(("Disjoint constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#Literal((sh:Literal)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind))
+http://www.w3.org/ns/shacl#Warning(("Warning")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Severity(("Severity"))
 
-http://www.w3.org/ns/shacl#EqualsConstraintComponent((sh:EqualsConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#MinExclusiveConstraintComponent(("Min-exclusive constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#MinExclusiveConstraintComponent-minExclusive((sh:MinExclusiveConstraintComponent-minExclusive)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#UniqueLangConstraintComponent(("Unique-languages constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#LanguageInConstraintComponent-languageIn((sh:LanguageInConstraintComponent-languageIn)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#EqualsConstraintComponent(("Equals constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#SPARQLConstraintComponent((sh:SPARQLConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#Violation(("Violation")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Severity(("Severity"))
 
-http://www.w3.org/ns/shacl#Warning((sh:Warning)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Severity((sh:Severity))
+http://www.w3.org/ns/shacl#XoneConstraintComponent(("Exactly one constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#MinLengthConstraintComponent((sh:MinLengthConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#IRI(("IRI")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind(("Node kind"))
 
-http://www.w3.org/ns/shacl#PatternConstraintComponent((sh:PatternConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent-minInclusive(("MinInclusiveConstraintComponent-minInclusive")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#ExpressionConstraintComponent((sh:ExpressionConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#HasValueConstraintComponent-hasValue(("HasValueConstraintComponent-hasValue")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#PatternConstraintComponent-pattern((sh:PatternConstraintComponent-pattern)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#MaxLengthConstraintComponent-maxLength(("MaxLengthConstraintComponent-maxLength")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#BlankNodeOrIRI((sh:BlankNodeOrIRI)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind))
+http://www.w3.org/ns/shacl#MaxCountConstraintComponent-maxCount(("MaxCountConstraintComponent-maxCount")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#NotConstraintComponent-not((sh:NotConstraintComponent-not)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#QualifiedMaxCountConstraintComponent-qualifiedValueShapesDisjoint(("QualifiedMaxCountConstraintComponent-qualifiedValueShapesDisjoint")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent-qualifiedValueShape((sh:QualifiedMinCountConstraintComponent-qualifiedValueShape)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#ClosedConstraintComponent(("Closed constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#LessThanConstraintComponent-lessThan((sh:LessThanConstraintComponent-lessThan)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#NodeConstraintComponent(("Node constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#MaxCountConstraintComponent((sh:MaxCountConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#NodeKindConstraintComponent-nodeKind(("NodeKindConstraintComponent-nodeKind")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#PropertyConstraintComponent-property((sh:PropertyConstraintComponent-property)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#BlankNodeOrLiteral(("Blank node or literal")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind(("Node kind"))
 
-http://www.w3.org/ns/shacl#UniqueLangConstraintComponent((sh:UniqueLangConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#MinLengthConstraintComponent-minLength(("MinLengthConstraintComponent-minLength")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#HasValueConstraintComponent-hasValue((sh:HasValueConstraintComponent-hasValue)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#SPARQLConstraintComponent-sparql(("SPARQLConstraintComponent-sparql")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#NotConstraintComponent((sh:NotConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#IRIOrLiteral(("IRI or literal")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind(("Node kind"))
 
-http://www.w3.org/ns/shacl#LessThanOrEqualsConstraintComponent((sh:LessThanOrEqualsConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#PatternConstraintComponent-flags(("PatternConstraintComponent-flags")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#LessThanOrEqualsConstraintComponent-lessThanOrEquals((sh:LessThanOrEqualsConstraintComponent-lessThanOrEquals)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#PropertyConstraintComponent(("Property constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#ClassConstraintComponent((sh:ClassConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent(("Max-inclusive constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#Violation((sh:Violation)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Severity((sh:Severity))
+http://www.w3.org/ns/shacl#AndConstraintComponent-and(("AndConstraintComponent-and")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#XoneConstraintComponent-xone((sh:XoneConstraintComponent-xone)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#QualifiedMaxCountConstraintComponent-qualifiedMaxCount(("QualifiedMaxCountConstraintComponent-qualifiedMaxCount")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#MinLengthConstraintComponent-minLength((sh:MinLengthConstraintComponent-minLength)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#QualifiedMaxCountConstraintComponent(("Qualified-max-count constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#QualifiedMaxCountConstraintComponent((sh:QualifiedMaxCountConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#LessThanOrEqualsConstraintComponent(("less-than-or-equals constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#BlankNode((sh:BlankNode)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind))
+http://www.w3.org/ns/shacl#InConstraintComponent(("In constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent-qualifiedValueShapesDisjoint((sh:QualifiedMinCountConstraintComponent-qualifiedValueShapesDisjoint)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#DatatypeConstraintComponent-datatype(("DatatypeConstraintComponent-datatype")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent((sh:MinInclusiveConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#MinExclusiveConstraintComponent-minExclusive(("MinExclusiveConstraintComponent-minExclusive")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#NodeKindConstraintComponent-nodeKind((sh:NodeKindConstraintComponent-nodeKind)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#OrConstraintComponent(("Or constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#QualifiedMaxCountConstraintComponent-qualifiedValueShapesDisjoint((sh:QualifiedMaxCountConstraintComponent-qualifiedValueShapesDisjoint)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#QualifiedMaxCountConstraintComponent-qualifiedValueShape(("QualifiedMaxCountConstraintComponent-qualifiedValueShape")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#Info((sh:Info)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Severity((sh:Severity))
+http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent-qualifiedValueShape(("QualifiedMinCountConstraintComponent-qualifiedValueShape")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#PatternConstraintComponent-flags((sh:PatternConstraintComponent-flags)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#LessThanConstraintComponent(("Less-than constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#JSConstraintComponent((sh:JSConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#NodeConstraintComponent-node(("NodeConstraintComponent-node")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#NodeConstraintComponent-node((sh:NodeConstraintComponent-node)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#ClassConstraintComponent-class(("ClassConstraintComponent-class")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#InConstraintComponent-in((sh:InConstraintComponent-in)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#XoneConstraintComponent-xone(("XoneConstraintComponent-xone")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#UniqueLangConstraintComponent-uniqueLang((sh:UniqueLangConstraintComponent-uniqueLang)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#LessThanConstraintComponent-lessThan(("LessThanConstraintComponent-lessThan")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#MaxCountConstraintComponent-maxCount((sh:MaxCountConstraintComponent-maxCount)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#MinCountConstraintComponent(("Min-count constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#InConstraintComponent((sh:InConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#NotConstraintComponent(("Not constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#ExpressionConstraintComponent-expression((sh:ExpressionConstraintComponent-expression)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#AndConstraintComponent(("And constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#MaxExclusiveConstraintComponent((sh:MaxExclusiveConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#PropertyConstraintComponent-property(("PropertyConstraintComponent-property")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent((sh:MaxInclusiveConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#MaxExclusiveConstraintComponent(("Max-exclusive constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#MaxLengthConstraintComponent-maxLength((sh:MaxLengthConstraintComponent-maxLength)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#PatternConstraintComponent(("Pattern constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#QualifiedMaxCountConstraintComponent-qualifiedMaxCount((sh:QualifiedMaxCountConstraintComponent-qualifiedMaxCount)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#MaxCountConstraintComponent(("Max-count constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#OrConstraintComponent-or((sh:OrConstraintComponent-or)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#ClosedConstraintComponent-ignoredProperties(("ClosedConstraintComponent-ignoredProperties")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent-maxInclusive((sh:MaxInclusiveConstraintComponent-maxInclusive)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#LanguageInConstraintComponent-languageIn(("LanguageInConstraintComponent-languageIn")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#AndConstraintComponent((sh:AndConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#NodeKindConstraintComponent(("Node-kind constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#MinCountConstraintComponent-minCount((sh:MinCountConstraintComponent-minCount)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#MaxLengthConstraintComponent(("Max-length constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#SPARQLConstraintComponent-sparql((sh:SPARQLConstraintComponent-sparql)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#Literal(("Literal")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind(("Node kind"))
 
-http://www.w3.org/ns/shacl#IRIOrLiteral((sh:IRIOrLiteral)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#NodeKind((sh:NodeKind))
+http://www.w3.org/ns/shacl#DatatypeConstraintComponent(("Datatype constraint component")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent(("Constraint component"))
 
-http://www.w3.org/ns/shacl#MaxExclusiveConstraintComponent-maxExclusive((sh:MaxExclusiveConstraintComponent-maxExclusive)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#MaxExclusiveConstraintComponent-maxExclusive(("MaxExclusiveConstraintComponent-maxExclusive")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#JSConstraint-js((sh:JSConstraint-js)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter((sh:Parameter))
+http://www.w3.org/ns/shacl#ClosedConstraintComponent-closed(("ClosedConstraintComponent-closed")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#NodeConstraintComponent((sh:NodeConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#JSConstraint-js(("JSConstraint-js")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#LanguageInConstraintComponent((sh:LanguageInConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#NotConstraintComponent-not(("NotConstraintComponent-not")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#XoneConstraintComponent((sh:XoneConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#ExpressionConstraintComponent-expression(("ExpressionConstraintComponent-expression")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#MinCountConstraintComponent((sh:MinCountConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#OrConstraintComponent-or(("OrConstraintComponent-or")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#LessThanConstraintComponent((sh:LessThanConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent-qualifiedMinCount(("QualifiedMinCountConstraintComponent-qualifiedMinCount")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 
-http://www.w3.org/ns/shacl#NodeKindConstraintComponent((sh:NodeKindConstraintComponent)) -- instanceOf --&gt; http://www.w3.org/ns/shacl#ConstraintComponent((sh:ConstraintComponent))
+http://www.w3.org/ns/shacl#MinCountConstraintComponent-minCount(("MinCountConstraintComponent-minCount")) -- instanceOf --&gt; http://www.w3.org/ns/shacl#Parameter(("Parameter"))
 </pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
