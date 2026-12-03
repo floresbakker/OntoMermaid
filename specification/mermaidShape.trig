@@ -399,13 +399,14 @@ select $this {
   
   filter not exists
   {     
-    ?subject sh:path ?path.
+    ?nodeShape a sh:NodeShape;
+               sh:property ?propertyShape.            
       
     filter not exists {
       ?node
         rdf:type mermaid:Fragment;
         mermaid:fragment [];
-        prov:wasDerivedFrom ?path.
+        prov:wasDerivedFrom ?propertyShape.
     }
     
     filter not exists {
@@ -524,7 +525,8 @@ select $this {
   }
  }
 }
-'''.
+''';
+    rdfs:isDefinedBy mermaid:.
 
 rule:SerializableShacl_path
     a sh:SPARQLRule;
@@ -587,7 +589,8 @@ CONSTRUCT {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(concat(?mermaidTarget, " -- ", ?pathFragment, " --> ", str(?propertyShape), "\\n") as ?fragment)
 }
-''' .
+''' ;
+    rdfs:isDefinedBy mermaid:.
 
 
 shp:SerializableShacl_predicatePath
@@ -622,7 +625,8 @@ select $this {
         prov:wasDerivedFrom $this,shp:SerializableShacl_predicatePath.
   }
 }
-'''.
+''';
+    rdfs:isDefinedBy mermaid:.
 
 rule:SerializableShacl_predicatePath
     a sh:SPARQLRule;
@@ -642,7 +646,8 @@ CONSTRUCT {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(function:getNotation($this) as ?fragment)
 }
-''' .
+''' ;
+    rdfs:isDefinedBy mermaid:.
 
 shp:SerializableShacl_sequencePath
     a sh:NodeShape;
@@ -683,7 +688,8 @@ select $this {
     }
   }
 }
-'''.
+''';
+    rdfs:isDefinedBy mermaid:.
 
 
 rule:SerializableShacl_sequencePath
@@ -691,7 +697,6 @@ rule:SerializableShacl_sequencePath
     sh:prefixes mermaid:;
     rdfs:comment 'Serializes a SHACL sequence path, represented directly as an RDF list.'@en;
     skos:prefLabel 'Mermaid serialization rule for SHACL sequence path'@en;
-    rdfs:isDefinedBy mermaid:;
     sh:construct '''
 CONSTRUCT {
   ?node
@@ -711,7 +716,8 @@ CONSTRUCT {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)  
 }
-''' .
+''' ;
+    rdfs:isDefinedBy mermaid:.
 
 
 shp:SerializableShacl_alternativePath
@@ -747,7 +753,8 @@ select $this {
     }
   }
 }
-'''.
+''';
+    rdfs:isDefinedBy mermaid:.
 
 rule:SerializableShacl_alternativePath
     a sh:SPARQLRule;
@@ -774,7 +781,8 @@ CONSTRUCT {
   bind(iri(concat(str(doc:), struuid())) as ?node)  
   bind("(", ?fragmentPath, ")" as ?fragment)
 }
-''' .
+''' ;
+    rdfs:isDefinedBy mermaid:.
 
 shp:SerializableShacl_inversePath
     a sh:NodeShape;
@@ -805,7 +813,8 @@ select $this {
      prov:wasDerivedFrom $this,shp:SerializableShacl_inversePath.
   }
 }
-'''.
+''';
+    rdfs:isDefinedBy mermaid:.
 
 rule:SerializableShacl_inversePath
     a sh:SPARQLRule;
@@ -826,7 +835,8 @@ CONSTRUCT {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(concat("inverseOf ", ?pathFragment) as ?fragment)
 }
-''' .
+''' ;
+    rdfs:isDefinedBy mermaid:.
 
 
 shp:SerializableShacl_zeroOrMorePath
@@ -858,7 +868,8 @@ select $this {
      prov:wasDerivedFrom $this,shp:SerializableShacl_zeroOrMorePath.
   }
 }
-'''.
+''';
+    rdfs:isDefinedBy mermaid:.
 
 rule:SerializableShacl_zeroOrMorePath
     a sh:SPARQLRule;
@@ -879,7 +890,8 @@ CONSTRUCT {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(concat(?pathFragment, "*") as ?fragment)
 }
-''' .
+''' ;
+    rdfs:isDefinedBy mermaid:.
 
 
 shp:SerializableShacl_oneOrMorePath
@@ -910,7 +922,8 @@ select $this {
         prov:wasDerivedFrom $this,shp:SerializableShacl_oneOrMorePath.
   }
 }
-'''.
+''';
+    rdfs:isDefinedBy mermaid:.
 
 rule:SerializableShacl_oneOrMorePath
     a sh:SPARQLRule;
@@ -931,7 +944,8 @@ CONSTRUCT {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(concat(?pathFragment, "+") as ?fragment)
 }
-''' .
+''' ;
+    rdfs:isDefinedBy mermaid:.
 
 
 shp:SerializableShacl_zeroOrOnePath
@@ -963,7 +977,8 @@ select $this {
         prov:wasDerivedFrom $this,shp:SerializableShacl_zeroOrOnePath.
   }
 }
-'''.
+''';
+    rdfs:isDefinedBy mermaid:.
 
 rule:SerializableShacl_zeroOrOnePath
     a sh:SPARQLRule;
@@ -984,7 +999,189 @@ CONSTRUCT {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(concat(?pathFragment, "(0|1)") as ?fragment)
 }
-''' .
+''' ;
+    rdfs:isDefinedBy mermaid:.
+
+shp:SerializableShacl_unnestedConstraint
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_unnestedConstraint;
+    sh:target target:SerializableShacl_unnestedConstraint;
+    skos:prefLabel 'Serializable SHACL unnested constraint shape'@en;
+    rdfs:isDefinedBy mermaid:.
+
+target:SerializableShacl_unnestedConstraint
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # An unnested constraint of either a nodeshape or a property shape
+  {$this sh:minCount [].}
+  union
+  {$this sh:maxCount [].}
+  union
+  {$this sh:minLength [].}
+  union
+  {$this sh:maxLength [].}
+  union
+  {$this sh:datatype [].}
+  union
+  {$this sh:class [].}
+  union
+  {$this sh:nodeKind [].}
+  union
+  {$this sh:minInclusive [].}
+  union
+  {$this sh:minExclusive [].}
+  union
+  {$this sh:maxInclusive [].}
+  union
+  {$this sh:maxExclusive [].}
+  union
+  {$this sh:equals [].}
+  union
+  {$this sh:disjoint [].}
+  union
+  {$this sh:lessThan [].}
+  union
+  {$this sh:lessThanOrEquals [].}
+  union
+  {$this sh:hasValue [].}
+  union
+  {$this sh:uniqueLang [].}
+  union
+  {$this sh:pattern [].}
+  union
+  {$this sh:flags [].}
+  union
+  {$this sh:qualifiedMinCount [].}
+  union
+  {$this sh:qualifiedMaxCount [].}
+  union
+  {$this sh:qualifiedValueShapesDisjoint [].}
+  
+  filter not exists {
+  ?node 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment [];
+     prov:wasDerivedFrom $this,shp:SerializableShacl_unnestedConstraint.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+rule:SerializableShacl_unnestedConstraint
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct of unnestested constraints.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL unnestested constraints'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-unnestedConstraint";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_unnestedConstraint.
+
+} WHERE {
+
+  {$this sh:minCount ?constraintValue.
+   bind(sh:minCount as ?property)
+   bind("minCount" as ?propertyLabel)}
+  union
+  {$this sh:maxCount ?constraintValue.
+   bind(sh:maxCount as ?property)
+   bind("maxCount" as ?propertyLabel)}
+  union
+  {$this sh:minLength ?constraintValue.
+   bind(sh:minLength as ?property)
+   bind("minLength" as ?propertyLabel)}
+  union
+  {$this sh:maxLength ?constraintValue.
+   bind(sh:maxLength as ?property)
+   bind("maxLength" as ?propertyLabel)}
+  union
+  {$this sh:datatype ?constraintValue.
+   bind(sh:datatype as ?property)
+   bind("datatype" as ?propertyLabel)}
+  union
+  {$this sh:class ?constraintValue.
+   bind(sh:class as ?property)
+   bind("class" as ?propertyLabel)}
+  union
+  {$this sh:nodeKind ?constraintValue.
+   bind(sh:nodeKind as ?property)
+   bind("nodeKind" as ?propertyLabel)}
+  union
+  {$this sh:minInclusive ?constraintValue.
+   bind(sh:minInclusive as ?property)
+   bind("minInclusive" as ?propertyLabel)}
+  union
+  {$this sh:minExclusive ?constraintValue.
+   bind(sh:minExclusive as ?property)
+   bind("minExclusive" as ?propertyLabel)}
+  union
+  {$this sh:maxInclusive ?constraintValue.
+   bind(sh:maxInclusive as ?property)
+   bind("maxInclusive" as ?propertyLabel)}
+  union
+  {$this sh:maxExclusive ?constraintValue.
+   bind(sh:maxExclusive as ?property)
+   bind("maxExclusive" as ?propertyLabel)}
+  union
+  {$this sh:equals ?constraintValue.
+   bind(sh:equals as ?property)
+   bind("equals" as ?propertyLabel)}
+  union
+  {$this sh:disjoint ?constraintValue.
+   bind(sh:disjoint as ?property)
+   bind("disjoint" as ?propertyLabel)}
+  union
+  {$this sh:lessThan ?constraintValue.
+   bind(sh:lessThan as ?property)
+   bind("lessThan" as ?propertyLabel)}
+  union
+  {$this sh:lessThanOrEquals ?constraintValue.
+   bind(sh:lessThanOrEquals as ?property)
+   bind("lessThanOrEquals" as ?propertyLabel)}
+  union
+  {$this sh:hasValue ?constraintValue.
+   bind(sh:hasValue as ?property)
+   bind("hasValue" as ?propertyLabel)}
+  union
+  {$this sh:uniqueLang ?constraintValue.
+   bind(sh:uniqueLang as ?property)
+   bind("uniqueLang" as ?propertyLabel)}
+  union
+  {$this sh:pattern ?constraintValue.
+   bind(sh:pattern as ?property)
+   bind("pattern" as ?propertyLabel)}
+  union
+  {$this sh:flags ?constraintValue.
+   bind(sh:flags as ?property)
+   bind("flags" as ?propertyLabel)}
+  union
+  {$this sh:qualifiedMinCount ?constraintValue.
+   bind(sh:qualifiedMinCount as ?property)
+   bind("qualifiedMinCount" as ?propertyLabel)}
+  union
+  {$this sh:qualifiedMaxCount ?constraintValue.
+   bind(sh:qualifiedMaxCount as ?property)
+   bind("qualifiedMaxCount" as ?propertyLabel)}
+  union
+  {$this sh:qualifiedValueShapesDisjoint ?constraintValue.
+   bind(sh:qualifiedValueShapesDisjoint as ?property)
+   bind("qualifiedValueShapesDisjoint" as ?propertyLabel)}   
+ 
+  bind(if(isIRI(?constraintValue), function:getNotation(?constraintValue), str(?constraintValue)) as ?valueFragment)
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  
+  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this), str($this)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",?valueFragment, "\\nend\\n") as ?fragment)
+  
+}
+''' ;
+    rdfs:isDefinedBy mermaid:.
 
 
 ### Functions
