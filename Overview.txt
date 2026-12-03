@@ -1,0 +1,22 @@
+
+graph LR
+subgraph ontology
+ontologyobject1(ontology object) 
+ontologyobject2(ontology object) 
+end
+
+subgraph htmldocument[HTML document]
+mermaiddiagram(Mermaid diagram)
+end
+
+htmldocument -- wasDerivedFrom --> HTMLvoc
+htmldocument -- wasDerivedFrom --> OntoMermaid
+htmldocument -- depicts --> ontology
+
+subgraph OntoMermaid
+SHACLshapesMermaid(SHACL shapes)
+end
+
+subgraph HTMLvoc
+SHACLshapesHTML(SHACL shapes)
+end

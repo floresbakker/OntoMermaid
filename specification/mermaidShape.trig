@@ -399,13 +399,13 @@ select $this {
   
   filter not exists
   {     
-    ?subject ?predicate ?object.
+    ?subject sh:path ?path.
       
     filter not exists {
       ?node
         rdf:type mermaid:Fragment;
         mermaid:fragment [];
-        prov:wasDerivedFrom ?modelComponent.
+        prov:wasDerivedFrom ?path.
     }
     
     filter not exists {
@@ -480,61 +480,544 @@ bind(iri(concat(str(?namespace), struuid())) as ?diagram)
     rdfs:isDefinedBy mermaid:.
 
 
-### Individual
+### Shapes
 
- shp:SerializableIndividual
+ shp:SerializableShacl_path
     a sh:NodeShape;
-    sh:rule rule:SerializeIndividual;
-    sh:target target:SerializableIndividual;
-    skos:prefLabel 'Serializable individual shape'@en.
-
-  target:SerializableIndividual
+    sh:rule rule:SerializableShacl_path;
+    sh:target target:SerializableShacl_path;
+    skos:prefLabel 'Serializable SHACL path shape'@en;
+    rdfs:isDefinedBy mermaid:.
+    
+target:SerializableShacl_path
     a sh:SPARQLTarget;
-    sh:prefixes mermaid:;    
+    sh:prefixes mermaid:;
     sh:select '''
 
 select $this {
-  # Any OWL or RDFS class that is not further expressed in class expression
+
+  # The entire property path
+  ?propertyShape sh:path $this.
+ 
+  # No mermaid artefacts 
+  filter not exists {
+  $this rdfs:isDefinedBy mermaid:.
+  }
   
-  $this ?p []
+  # The property path is yet to be processed 
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        dct:type "shacl-propertypath";
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_path.
+  }
+  
+  # The underlying tree of path elements should already have been processed
+  filter not exists {
+    filter not exists {
+     ?otherNode 
+        rdf:type mermaid:Fragment;
+        dct:type "shacl-path";
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this.
+  }
+ }
+}
+'''.
+
+rule:SerializableShacl_path
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:path.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL path'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-propertypath";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_path.
+
+} WHERE {
+  ?propertyShape sh:path $this.
+  
+  ?otherNode 
+    rdf:type mermaid:Fragment;
+    dct:type "shacl-path";
+    mermaid:fragment ?pathFragment;
+    prov:wasDerivedFrom $this.
+  
+  ?nodeShape sh:property ?propertyShape.
+ 
+  # TargetClass   
+  optional
+   {
+   
+   {?nodeShape sh:targetClass ?target.
+   bind(if(isBlank(?target), ?target, function:getNotation(?target)) as ?mermaidTarget)
+   }
+   
+  # TargetNode  
+  union
+   {?nodeShape sh:targetNode ?target.
+   bind(if(isBlank(?target), ?target, function:getNotation(?target)) as ?mermaidTarget)
+   }
+   
+  # sh:targetSubjectsOf
+  union
+   {?nodeShape sh:targetSubjectsOf ?target.
+   bind(if(isBlank(?target), ?target, function:getNotation(?target)) as ?mermaidTarget)
+   }
+   
+  # sh:targetObjectsOf
+  union
+   {?nodeShape sh:targetObjectsOf ?target.
+   bind(if(isBlank(?target), ?target, function:getNotation(?target)) as ?mermaidTarget)
+   }
+   
+  # ImplicitTarget
+  union
+   {?nodeShape a ?target.
+   filter (?target != sh:NodeShape)
+   bind(if(isBlank(?target), ?target, function:getNotation(?target)) as ?mermaidTarget)
+   }
+  }
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(?mermaidTarget, " -- ", ?pathFragment, " --> ", str(?propertyShape), "\\n") as ?fragment)
+}
+''' .
+
+
+shp:SerializableShacl_predicatePath
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_predicatePath;
+    sh:target target:SerializableShacl_predicatePath;
+    skos:prefLabel 'Serializable SHACL predicate path shape'@en;
+    rdfs:isDefinedBy mermaid:.
     
-  # The individual must not have an Mermaid diagram language string yet
+target:SerializableShacl_predicatePath
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # A predicate path
+  ?propertyShape sh:path/(rdf:rest*/rdf:first|sh:inversePath|sh:alternativePath|sh:zeroOrMorePath|sh:oneOrMorePath|sh:zeroOrOnePath)* $this.
+
+  # A predicate paths is not a blank node
+  filter(isIRI($this))
+  
+  # A predicate path is not a list
+  filter not exists {
+    $this rdf:first []  
+  }
   
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
         mermaid:fragment [];
-        prov:wasDerivedFrom $this, shp:SerializableIndividual.
+        prov:wasDerivedFrom $this,shp:SerializableShacl_predicatePath.
   }
 }
-  '''.
+'''.
 
-  rule:SerializeIndividual
+rule:SerializableShacl_predicatePath
     a sh:SPARQLRule;
     sh:prefixes mermaid:;
-    rdfs:comment 'A rule that creates a Mermaid diagram language label and definition for an individual.'@en;
-    skos:prefLabel 'Mermaid diagram language serialisation rule for an individual.'@en;
+    rdfs:comment 'Serializes the SHACL Core construct sh:path.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL path'@en;
     sh:construct '''
-    
-construct {
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-path";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_predicatePath.
 
-  # create the Mermaid diagram language for the individual to be serialized.
-  ?node 
-         rdf:type mermaid:Fragment;
-         mermaid:fragment ?mermaidLabel;
-         prov:wasDerivedFrom $this, shp:SerializableIndividual.
-  
-} where {
+} WHERE {
 
-  $this ?p ?o.
-  
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(if(isBlank($this), "Anonymous", function:getPrefixedIRI($this)) as ?subjectLabel)
-  bind(function:getPrefixedIRI(?p)) as ?predicateLabel)  
-  bind(if(isBlank(?o), "Anonymous", function:getPrefixedIRI(?o)) as ?objectLabel)
-  bind(concat(str($this), "((",?subjectLabel, ")) -- ", ?predicateLabel " --> ", str(?object), "((", ?objectLabel, "))\\n") as ?mermaidLabel)
+  bind(function:getNotation($this) as ?fragment)
+}
+''' .
+
+shp:SerializableShacl_sequencePath
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_sequencePath;
+    sh:target target:SerializableShacl_sequencePath;
+    skos:prefLabel 'Serializable SHACL sequence path shape'@en;
+    rdfs:isDefinedBy mermaid:.
+
+target:SerializableShacl_sequencePath
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # A sequence path is a list as part of a property path and can appear in any segment of the entire property path.
+  ?propertyShape sh:path/(sh:inversePath|sh:alternativePath|sh:zeroOrMorePath|sh:oneOrMorePath|sh:zeroOrOnePath)* $this.
+  $this rdf:first [].
+
+  # The sequence path itself is yet to be processed.  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_sequencePath.
+  }
+
+  # The list is not directly part of an alternative path, as the list indicates then the possible alternatives of an alternative path and not a sequence path.
+  filter not exists {
+  [] sh:alternativePath $this.
+  }
+  
+  # The underlying members of the sequence should already have a mermaid fragment
+  filter not exists {
+    $this rdf:rest*/rdf:first ?pathSequenceMember.
+    filter not exists {
+      ?pathSequenceMember mermaid:fragment [].  
+    }
+  }
 }
 '''.
+
+
+rule:SerializableShacl_sequencePath
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes a SHACL sequence path, represented directly as an RDF list.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL sequence path'@en;
+    rdfs:isDefinedBy mermaid:;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-path";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_sequencePath.
+
+} WHERE {
+  
+  {select $this (group_concat(?fragmentSequenceMember; separator=" / ") as ?fragment)
+   where {
+   $this rdf:rest*/rdf:first ?pathSequenceMember.
+   ?pathSequenceMember mermaid:fragment ?fragmentSequenceMember.
+   } group by $this
+  }
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)  
+}
+''' .
+
+
+shp:SerializableShacl_alternativePath
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_alternativePath;
+    sh:target target:SerializableShacl_alternativePath;
+    skos:prefLabel 'Serializable SHACL alternativePath shape'@en;
+    rdfs:isDefinedBy mermaid:.
+
+target:SerializableShacl_alternativePath
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # An alternative path as part of a property path
+  $this sh:alternativePath ?otherPath.
+  
+  # The alternative path itself is yet to be processed.
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_alternativePath.
+  }  
+  
+  # The underlying path alternatives should already have a mermaid fragment
+  filter not exists {
+    ?otherPath rdf:rest*/rdf:first ?pathAlternative.
+    filter not exists {
+      ?pathAlternative mermaid:fragment ?fragmentAlternative.  
+    }
+  }
+}
+'''.
+
+rule:SerializableShacl_alternativePath
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:alternativePath.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL alternativePath'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-path";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_alternativePath.
+
+} WHERE {
+  $this sh:alternativePath ?path.
+  {select ?path (group_concat(?fragmentAlternative; separator="|") as ?fragmentPath)
+   where {
+   ?path rdf:rest*/rdf:first ?pathAlternative.
+   ?pathAlternative mermaid:fragment ?fragmentAlternative.
+   } group by ?path
+  }
+  
+  bind(iri(concat(str(doc:), struuid())) as ?node)  
+  bind("(", ?fragmentPath, ")" as ?fragment)
+}
+''' .
+
+shp:SerializableShacl_inversePath
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_inversePath;
+    sh:target target:SerializableShacl_inversePath;
+    skos:prefLabel 'Serializable SHACL inversePath shape'@en;
+    rdfs:isDefinedBy mermaid:.
+
+target:SerializableShacl_inversePath
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # An inverse path as part of a property path
+
+  $this sh:inversePath ?path.
+  ?otherNode 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment [];
+     prov:wasDerivedFrom ?path.
+  
+  filter not exists {
+  ?node 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment [];
+     prov:wasDerivedFrom $this,shp:SerializableShacl_inversePath.
+  }
+}
+'''.
+
+rule:SerializableShacl_inversePath
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:inversePath.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL inversePath'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-path";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_inversePath.
+
+} WHERE {
+  $this sh:inversePath ?path.
+  ?path mermaid:fragment ?pathFragment.
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat("inverseOf ", ?pathFragment) as ?fragment)
+}
+''' .
+
+
+shp:SerializableShacl_zeroOrMorePath
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_zeroOrMorePath;
+    sh:target target:SerializableShacl_zeroOrMorePath;
+    skos:prefLabel 'Serializable SHACL zeroOrMorePath shape'@en;
+    rdfs:isDefinedBy mermaid:.
+
+target:SerializableShacl_zeroOrMorePath
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # An zero or more path as part of a property path
+
+  $this sh:zeroOrMorePath ?path.
+  ?otherNode 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment [];
+     prov:wasDerivedFrom ?path.
+  
+  filter not exists {
+  ?node 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment [];
+     prov:wasDerivedFrom $this,shp:SerializableShacl_zeroOrMorePath.
+  }
+}
+'''.
+
+rule:SerializableShacl_zeroOrMorePath
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:zeroOrMorePath.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL zeroOrMorePath'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-path";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_zeroOrMorePath.
+
+} WHERE {
+  $this sh:zeroOrMorePath ?path.
+  ?path mermaid:fragment ?pathFragment.
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(?pathFragment, "*") as ?fragment)
+}
+''' .
+
+
+shp:SerializableShacl_oneOrMorePath
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_oneOrMorePath;
+    sh:target target:SerializableShacl_oneOrMorePath;
+    skos:prefLabel 'Serializable SHACL oneOrMorePath shape'@en;
+    rdfs:isDefinedBy mermaid:.
+
+target:SerializableShacl_oneOrMorePath
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # An one or more path as part of a property path
+  $this sh:oneOrMorePath ?otherPath.
+  ?otherNode 
+        rdf:type mermaid:Fragment;
+        mermaid:fragment [];
+        prov:wasDerivedFrom ?otherPath.
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_oneOrMorePath.
+  }
+}
+'''.
+
+rule:SerializableShacl_oneOrMorePath
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:oneOrMorePath.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL oneOrMorePath'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-path";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_oneOrMorePath.
+
+} WHERE {
+  $this sh:oneOrMorePath ?path.
+  ?path mermaid:fragment ?pathFragment.
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(?pathFragment, "+") as ?fragment)
+}
+''' .
+
+
+shp:SerializableShacl_zeroOrOnePath
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_zeroOrOnePath;
+    sh:target target:SerializableShacl_zeroOrOnePath;
+    skos:prefLabel 'Serializable SHACL zeroOrOnePath shape'@en;
+    rdfs:isDefinedBy mermaid:.
+
+target:SerializableShacl_zeroOrOnePath
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # A zero or more path as part of a property path
+
+  $this sh:zeroOrOnePath ?path.
+  ?otherNode 
+        rdf:type mermaid:Fragment;
+        mermaid:fragment [];
+        prov:wasDerivedFrom ?path.
+  
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_zeroOrOnePath.
+  }
+}
+'''.
+
+rule:SerializableShacl_zeroOrOnePath
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:zeroOrOnePath.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL zeroOrOnePath'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-path";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_zeroOrOnePath.
+
+} WHERE {
+  $this sh:zeroOrOnePath ?path.
+  ?path mermaid:fragment ?pathFragment.
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(?pathFragment, "(0|1)") as ?fragment)
+}
+''' .
+
+
+### Functions
+
+function:getNotation
+    a sh:SPARQLFunction ;
+    sh:prefixes mermaid:;
+    rdfs:comment "Gets the preferred notation for a IRI." ;
+    sh:parameter [
+        sh:path function:IRI ;
+        sh:datatype xsd:anyURI ;
+        sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        rdfs:isDefinedBy mermaid:
+    ] ;    
+    sh:returnType xsd:string ;
+    sh:select """
+
+SELECT ?result WHERE {
+  
+  ?generation rdf:type mermaid:Generation;
+              mermaid:notationType ?notationType.
+  optional {
+  ?generation mermaid:language ?language.
+  }
+              
+  bind(if(?notationType = 'full IRI', str($IRI),
+       if(?notationType = 'prefixed IRI', function:getPrefixedIRI($IRI),
+       if(?notationType = 'label', function:getLabel($IRI, ?language),
+       str($IRI)))) as ?result)
+
+}
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
 function:getPrefixedIRI
     a sh:SPARQLFunction ;
@@ -545,12 +1028,13 @@ function:getPrefixedIRI
         sh:path function:IRI ;
         sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        rdfs:isDefinedBy mermaid:
     ] ;
     sh:returnType xsd:string ;
     sh:select """
 
 SELECT ?result WHERE {
-
+  
   # Establish the default full IRI of the resource, e.g. ex:Person would lead to http://example.org/Person.
   bind(str($IRI) as ?fullIRI)
 
@@ -592,8 +1076,78 @@ SELECT ?result WHERE {
   # Establish result, either a prefixed IRI or the full IRI, e.g. "ex:Person" or "http://example.org/Person"
   bind(coalesce(?prefixedIRI, ?fullIRI) as ?result)
 }
-""" .
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
+function:getLabel
+    a sh:SPARQLFunction ;
+    sh:prefixes mermaid:;    
+    rdfs:comment "Gets a label for a RDF resource." ;
+    sh:parameter [
+        sh:path function:resource ;
+        sh:datatype xsd:anyURI ;
+        sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        rdfs:isDefinedBy mermaid:
+    ] ;
+    sh:parameter [
+        sh:path function:someLanguage ;
+        sh:datatype xsd:string ;
+        sh:description "The language tag of a RDF resource as defined in an ontology." ;
+        rdfs:isDefinedBy mermaid:
+    ] ;    
+    sh:returnType xsd:string ;
+    sh:select """
+    
+  SELECT ?result WHERE {
+  
+  # Establish default value
+  BIND(STRLANG(REPLACE(STR($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
+  
+  # Establish preferred label
+  OPTIONAL
+  {$resource skos:prefLabel ?preferredLabel.
+  FILTER (LANG(?preferredLabel) = $someLanguage)}
+  
+  # Establish alternative label
+  OPTIONAL 
+  {$resource rdfs:label ?alternativeLabel.
+  FILTER (LANG(?alternativeLabel) = $someLanguage)}
+      
+  # Establish clean label
+  BIND(concat('"',function:escapeHTML(COALESCE(?preferredLabel, ?alternativeLabel, ?implicitLabel)),'"') as ?result)
+}
+""" ;
+    rdfs:isDefinedBy mermaid:.
+
+function:escapeHTML
+    a sh:SPARQLFunction ;
+    sh:prefixes mermaid:;    
+    rdfs:comment "Escapes HTML characters in the input string." ;
+    sh:parameter [
+        sh:path function:input ;
+        sh:datatype xsd:string ;
+        sh:description "The input string to escape HTML characters from." ;
+        rdfs:isDefinedBy mermaid:
+    ] ;
+    sh:returnType xsd:string ;
+    sh:select """
+       SELECT ?result WHERE {
+       BIND(replace(
+                    replace(
+                        replace(
+                            replace(
+                                replace(
+                                    $input,
+                                    '&', '&amp;'),
+                                '<', '&lt;'),
+                            '>', '&gt;'),
+                        '\"', '&quot;'),
+                    "\'", '&apos;')
+                AS ?result).
+        }
+        """ ;
+    rdfs:isDefinedBy mermaid:.
+        
 function:getNodeIRI
     a sh:SPARQLFunction ;
     sh:prefixes mermaid:;
@@ -605,22 +1159,28 @@ select ?result where {
 
   bind(iri(concat(str(doc:), struuid())) as ?result)
 }
-""" .
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
 parameter:IRILike
     a sh:Parameter;
     sh:or list:IRILike;
     sh:order 1;
-    sh:path parameter:IRI.
+    sh:path parameter:IRI;
+    rdfs:isDefinedBy mermaid:.
       
-list:IRILike rdf:type rdf:List;
-             rdf:first  [sh:class rdfs:Resource];
-             rdf:rest list:URILike.
+list:IRILike 
+    rdf:type rdf:List;
+    rdf:first  [sh:class rdfs:Resource];
+    rdf:rest list:URILike;
+    rdfs:isDefinedBy mermaid:.
 
-list:URILike rdf:type rdf:List;
-             rdf:first [sh:datatype xsd:anyuri];
-             rdf:rest  [rdf:first [sh:datatype xsd:string];
-                        rdf:rest rdf:nil].
+list:URILike 
+    rdf:type rdf:List;
+    rdf:first [sh:datatype xsd:anyuri];
+    rdf:rest  [rdf:first [sh:datatype xsd:string];
+               rdf:rest rdf:nil];
+    rdfs:isDefinedBy mermaid:.
 
 function:isBlank
     a sh:SPARQLFunction ;
@@ -632,6 +1192,7 @@ function:isBlank
         sh:path parameter:IRILike ;
         sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
+        rdfs:isDefinedBy mermaid:
     ] ;
     sh:returnType xsd:boolean ;
     sh:select """
@@ -647,6 +1208,7 @@ select ?result
 bind(if(isBlank($IRILike), true, contains(str($IRILike), '/.well-known/genid/')) as ?result)
 }
 
-""" .
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
 }
