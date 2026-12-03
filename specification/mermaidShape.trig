@@ -400,21 +400,14 @@ select $this {
   filter not exists
   {     
     ?nodeShape a sh:NodeShape;
-               sh:property ?propertyShape.            
+               sh:property ?propertyShape.
+    ?propertyShape sh:path ?path.               
       
     filter not exists {
       ?node
         rdf:type mermaid:Fragment;
         mermaid:fragment [];
-        prov:wasDerivedFrom ?propertyShape.
-    }
-    
-    filter not exists {
-      ?subject rdfs:isDefinedBy mermaid:   
-    }
-    
-    filter not exists {
-      ?object rdfs:isDefinedBy mermaid:   
+        prov:wasDerivedFrom ?path.
     }
   }
 }
