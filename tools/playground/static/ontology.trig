@@ -17,6 +17,7 @@ ex:nameShape
     sh:path ex:name;
     sh:minCount 1;
     sh:maxCount 1;
+    sh:not ex:fullNameShape;
     sh:datatype xsd:string.
 
 ex:ageShape
@@ -30,4 +31,12 @@ ex:relativeShape
    a sh:PropertyShape;
     sh:path ( rdf:type [ sh:zeroOrMorePath rdfs:subClassOf ] );
     sh:class ex:LivingBeing.
+    
+ex:fullNameShape
+    a sh:PropertyShape;
+    sh:path rdfs:label;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:datatype xsd:string.
+    
 }

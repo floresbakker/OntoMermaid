@@ -9,14 +9,6 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-subgraph http://example.org/shape/relativeShape["relativeShape"]
-http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#class[class] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#class"LivingBeing"["LivingBeing"]
-end
-
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive[minInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive0[0]
-end
-
 subgraph http://example.org/shape/ageShape["ageShape"]
 http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive[maxInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive150[150]
 end
@@ -25,8 +17,24 @@ subgraph http://example.org/shape/ageShape["ageShape"]
 http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatype"integer"["integer"]
 end
 
-subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount1[1]
+subgraph http://example.org/shape/ageShape["ageShape"]
+http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive[minInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive0[0]
+end
+
+subgraph http://example.org/shape/relativeShape["relativeShape"]
+http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#class[class] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#class"LivingBeing"["LivingBeing"]
+end
+
+subgraph http://example.org/shape/fullNameShape["fullNameShape"]
+http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#minCount1[1]
+end
+
+subgraph http://example.org/shape/fullNameShape["fullNameShape"]
+http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#maxCount1[1]
+end
+
+subgraph http://example.org/shape/fullNameShape["fullNameShape"]
+http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#datatype"string"["string"]
 end
 
 subgraph http://example.org/shape/nameShape["nameShape"]
@@ -36,6 +44,12 @@ end
 subgraph http://example.org/shape/nameShape["nameShape"]
 http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minCount1[1]
 end
+
+subgraph http://example.org/shape/nameShape["nameShape"]
+http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount1[1]
+end
+
+http://example.org/shape/Person(("Person")) -- "label" --&gt; http://example.org/shape/Personhttp://example.org/shape/fullNameShapeNOT((NOT)) --&gt; http://example.org/shape/fullNameShape
 
 http://example.org/shape/Person(("Person")) -- "age" --&gt; http://example.org/shape/ageShape
 

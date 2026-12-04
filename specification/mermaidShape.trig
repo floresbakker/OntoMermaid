@@ -1298,6 +1298,162 @@ CONSTRUCT {
 ''' ;
     rdfs:isDefinedBy mermaid:.
 
+ shp:SerializableShacl_not
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_not;
+    sh:target target:SerializableShacl_not;
+    skos:prefLabel 'Serializable SHACL not shape'@en;
+    rdfs:isDefinedBy mermaid:.
+    
+target:SerializableShacl_not
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # A shape having a negation as constraint
+  ?someShape sh:not $this.
+ 
+  # No mermaid artefacts 
+  filter not exists {
+    $this rdfs:isDefinedBy mermaid:.
+  }
+  
+  # The negation is yet to be processed 
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        dct:type "shacl-negation";
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_not.
+  }
+  
+  # The underlying shape should already have been processed
+  filter not exists {
+    filter not exists {
+     ?otherNode 
+        rdf:type mermaid:Fragment;
+        mermaid:fragment [];
+        dct:type ?type;
+        prov:wasDerivedFrom $this.
+        filter (?type != "shacl-negation")
+  }
+ }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+rule:SerializableShacl_not
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:not.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL negation'@en;
+    sh:construct '''
+    
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-negation";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_not.
+
+} WHERE {
+  ?someShape sh:not $this.
+  
+  optional{
+    $this sh:path ?path.
+  }
+    
+  # TargetClass   
+  optional
+   {
+   
+   {?someShape sh:property ?propertyShape.
+    ?someShape sh:targetClass ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # TargetNode  
+  optional
+   {?someShape sh:property ?propertyShape.
+    ?someShape sh:targetNode ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # sh:targetSubjectsOf
+  optional
+   {?someShape sh:property ?propertyShape.
+    ?someShape sh:targetSubjectsOf ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # sh:targetObjectsOf
+  optional
+   {?someShape sh:property ?propertyShape.
+    ?someShape sh:targetObjectsOf ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # ImplicitTarget
+  optional
+   {?someShape sh:property ?propertyShape.
+    ?someShape a ?target.
+    filter (?target != sh:someShape)
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+  }
+  
+  # A parent shape can contain a target as well that applies to the property shape
+  # TargetClass   
+  optional
+   {
+   
+   {?parentShape sh:property ?someShape.
+    ?parentShape sh:targetClass ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # TargetNode  
+  optional
+   {?parentShape sh:property ?someShape.
+    ?parentShape sh:targetNode ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # sh:targetSubjectsOf
+  optional
+   {?parentShape sh:property ?someShape.
+    ?parentShape sh:targetSubjectsOf ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # sh:targetObjectsOf
+  optional
+   {?parentShape sh:property ?someShape.
+    ?parentShape sh:targetObjectsOf ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # ImplicitTarget
+  optional
+   {?parentShape sh:property ?someShape.
+    ?parentShape a ?target.
+    filter (?target != sh:someShape)
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+  }
+
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(if(bound(?path), 
+       concat(str(?target), "((",?mermaidTarget, ")) -- ", '"', function:getNotation(?path, false), '"', " --> ", str(?target), str($this),"NOT((NOT)) --> ", str($this), "\\n"),
+       concat(str(?target), "((",?mermaidTarget, ")) --> ", str(?target), str($this),"NOT((NOT)) --> ", str($this), "\\n")) as ?fragment)
+
+}
+''' ;
+    rdfs:isDefinedBy mermaid:.
+
+
 
 ### Functions
 
