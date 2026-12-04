@@ -406,6 +406,7 @@ select $this {
     filter not exists {
       ?node
         rdf:type mermaid:Fragment;
+        dct:type "shacl-propertyPath";
         mermaid:fragment [];
         prov:wasDerivedFrom ?path.
     }
@@ -439,6 +440,9 @@ $this mermaid:documentNamespace ?namespace.
 # Get the Mermaid-snippets from all underlying nodes
  {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
   ?node mermaid:fragment ?mermaidNodeFragment.
+  filter not exists {
+    ?node dct:type "shacl-pathSegment".
+  }
   
    {select ?node
    where{
@@ -502,7 +506,7 @@ select $this {
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
-        dct:type "shacl-propertypath";
+        dct:type "shacl-propertyPath";
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableShacl_path.
   }
@@ -512,7 +516,7 @@ select $this {
     filter not exists {
      ?otherNode 
         rdf:type mermaid:Fragment;
-        dct:type "shacl-path";
+        dct:type "shacl-pathSegment";
         mermaid:fragment [];
         prov:wasDerivedFrom $this.
   }
@@ -530,7 +534,7 @@ rule:SerializableShacl_path
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-propertypath";
+    dct:type "shacl-propertyPath";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_path.
 
@@ -539,7 +543,7 @@ CONSTRUCT {
   
   ?otherNode 
     rdf:type mermaid:Fragment;
-    dct:type "shacl-path";
+    dct:type "shacl-pathSegment";
     mermaid:fragment ?pathFragment;
     prov:wasDerivedFrom $this.
   
@@ -550,37 +554,37 @@ CONSTRUCT {
    {
    
    {?nodeShape sh:targetClass ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target)) as ?mermaidTarget)
+   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # TargetNode  
   union
    {?nodeShape sh:targetNode ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target)) as ?mermaidTarget)
+   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetSubjectsOf
   union
    {?nodeShape sh:targetSubjectsOf ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target)) as ?mermaidTarget)
+   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetObjectsOf
   union
    {?nodeShape sh:targetObjectsOf ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target)) as ?mermaidTarget)
+   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # ImplicitTarget
   union
    {?nodeShape a ?target.
    filter (?target != sh:NodeShape)
-   bind(if(isBlank(?target), ?target, function:getNotation(?target)) as ?mermaidTarget)
+   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
   }
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(?mermaidTarget, " -- ", ?pathFragment, " --> ", str(?propertyShape), "\\n") as ?fragment)
+  bind(concat(str(?target), "((",?mermaidTarget, ")) -- ",'"', ?pathFragment, '"', " --> ", str(?propertyShape), "\\n") as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -611,6 +615,11 @@ select $this {
     $this rdf:first []  
   }
   
+  # No artefacts of Mermaid
+  filter not exists {
+  ?propertyShape rdfs:isDefinedBy mermaid:.
+  }
+  
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
@@ -630,14 +639,14 @@ rule:SerializableShacl_predicatePath
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-path";
+    dct:type "shacl-pathSegment";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_predicatePath.
 
 } WHERE {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(function:getNotation($this) as ?fragment)
+  bind(function:getNotation($this, false) as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -675,11 +684,20 @@ select $this {
   
   # The underlying members of the sequence should already have a mermaid fragment
   filter not exists {
-    $this rdf:rest*/rdf:first ?pathSequenceMember.
+    $this rdf:rest*/rdf:first ?pathSegment.
     filter not exists {
-      ?pathSequenceMember mermaid:fragment [].  
+      ?nodePathSegment 
+         rdf:type mermaid:Fragment;
+         mermaid:fragment [];
+         prov:wasDerivedFrom ?pathSegment. 
     }
   }
+  
+  # No artefacts of Mermaid
+  filter not exists {
+    ?propertyShape sh:path/(rdf:rest*/rdf:first|sh:inversePath|sh:alternativePath|sh:zeroOrMorePath|sh:oneOrMorePath|sh:zeroOrOnePath)* $this.
+    ?propertyShape rdfs:isDefinedBy mermaid:.
+  }  
 }
 ''';
     rdfs:isDefinedBy mermaid:.
@@ -694,16 +712,19 @@ rule:SerializableShacl_sequencePath
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-path";
+    dct:type "shacl-pathSegment";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_sequencePath.
 
 } WHERE {
   
-  {select $this (group_concat(?fragmentSequenceMember; separator=" / ") as ?fragment)
+  {select $this (group_concat(?pathSegmentFragment; separator=" / ") as ?fragment)
    where {
-   $this rdf:rest*/rdf:first ?pathSequenceMember.
-   ?pathSequenceMember mermaid:fragment ?fragmentSequenceMember.
+   $this rdf:rest*/rdf:first ?pathSegment.
+   ?nodePathSegment 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment ?pathSegmentFragment;
+     prov:wasDerivedFrom ?pathSegment.
    } group by $this
   }
 
@@ -740,10 +761,19 @@ select $this {
   
   # The underlying path alternatives should already have a mermaid fragment
   filter not exists {
-    ?otherPath rdf:rest*/rdf:first ?pathAlternative.
+    ?otherPath rdf:rest*/rdf:first ?pathSegment.
     filter not exists {
-      ?pathAlternative mermaid:fragment ?fragmentAlternative.  
+     ?nodeSegment 
+       rdf:type mermaid:Fragment;
+       mermaid:fragment [];
+       prov:wasDerivedFrom ?pathSegment.
     }
+  }
+  
+  # No artefacts of Mermaid
+  filter not exists {
+    ?propertyShape sh:path/(rdf:rest*/rdf:first|sh:inversePath|sh:alternativePath|sh:zeroOrMorePath|sh:oneOrMorePath|sh:zeroOrOnePath)* $this.
+    ?propertyShape rdfs:isDefinedBy mermaid:.
   }
 }
 ''';
@@ -758,16 +788,19 @@ rule:SerializableShacl_alternativePath
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-path";
+    dct:type "shacl-pathSegment";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_alternativePath.
 
 } WHERE {
   $this sh:alternativePath ?path.
-  {select ?path (group_concat(?fragmentAlternative; separator="|") as ?fragmentPath)
+  {select ?path (group_concat(?fragmentSegment; separator="|") as ?fragmentPath)
    where {
-   ?path rdf:rest*/rdf:first ?pathAlternative.
-   ?pathAlternative mermaid:fragment ?fragmentAlternative.
+   ?path rdf:rest*/rdf:first ?pathSegment.
+   ?nodeSegment 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment ?fragmentSegment;
+     prov:wasDerivedFrom ?pathSegment.
    } group by ?path
   }
   
@@ -792,19 +825,27 @@ target:SerializableShacl_inversePath
 select $this {
 
   # An inverse path as part of a property path
-
   $this sh:inversePath ?path.
+
+  # The underlying path segment should already have a mermaid fragment  
   ?otherNode 
      rdf:type mermaid:Fragment;
      mermaid:fragment [];
      prov:wasDerivedFrom ?path.
-  
+
+  # The inverse path itself is yet to be processed.  
   filter not exists {
   ?node 
      rdf:type mermaid:Fragment;
      mermaid:fragment [];
      prov:wasDerivedFrom $this,shp:SerializableShacl_inversePath.
   }
+  
+  # No artefacts of Mermaid
+  filter not exists {
+    ?propertyShape sh:path/(rdf:rest*/rdf:first|sh:inversePath|sh:alternativePath|sh:zeroOrMorePath|sh:oneOrMorePath|sh:zeroOrOnePath)* $this.
+    ?propertyShape rdfs:isDefinedBy mermaid:.
+  }  
 }
 ''';
     rdfs:isDefinedBy mermaid:.
@@ -818,13 +859,16 @@ rule:SerializableShacl_inversePath
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-path";
+    dct:type "shacl-pathSegment";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_inversePath.
 
 } WHERE {
   $this sh:inversePath ?path.
-  ?path mermaid:fragment ?pathFragment.
+  ?nodePath 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment ?pathFragment;
+     prov:wasDerivedFrom ?path.
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(concat("inverseOf ", ?pathFragment) as ?fragment)
 }
@@ -848,18 +892,26 @@ select $this {
 
   # An zero or more path as part of a property path
 
+  # The underlying path segment should already have a mermaid fragment  
   $this sh:zeroOrMorePath ?path.
   ?otherNode 
      rdf:type mermaid:Fragment;
      mermaid:fragment [];
      prov:wasDerivedFrom ?path.
-  
+
+  # The zero or more path itself is yet to be processed.    
   filter not exists {
   ?node 
      rdf:type mermaid:Fragment;
      mermaid:fragment [];
      prov:wasDerivedFrom $this,shp:SerializableShacl_zeroOrMorePath.
   }
+  
+  # No artefacts of Mermaid
+  filter not exists {
+    ?propertyShape sh:path/(rdf:rest*/rdf:first|sh:inversePath|sh:alternativePath|sh:zeroOrMorePath|sh:oneOrMorePath|sh:zeroOrOnePath)* $this.
+    ?propertyShape rdfs:isDefinedBy mermaid:.
+  }  
 }
 ''';
     rdfs:isDefinedBy mermaid:.
@@ -873,13 +925,16 @@ rule:SerializableShacl_zeroOrMorePath
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-path";
+    dct:type "shacl-pathSegment";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_zeroOrMorePath.
 
 } WHERE {
   $this sh:zeroOrMorePath ?path.
-  ?path mermaid:fragment ?pathFragment.
+  ?nodePath 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment ?pathFragment;
+     prov:wasDerivedFrom ?path.
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(concat(?pathFragment, "*") as ?fragment)
 }
@@ -902,18 +957,27 @@ target:SerializableShacl_oneOrMorePath
 select $this {
 
   # An one or more path as part of a property path
+  
+  # The underlying path segment should already have a mermaid fragment    
   $this sh:oneOrMorePath ?otherPath.
   ?otherNode 
         rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom ?otherPath.
-  
+
+  # The one or more path itself is yet to be processed.     
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableShacl_oneOrMorePath.
   }
+  
+  # No artefacts of Mermaid
+  filter not exists {
+    ?propertyShape sh:path/(rdf:rest*/rdf:first|sh:inversePath|sh:alternativePath|sh:zeroOrMorePath|sh:oneOrMorePath|sh:zeroOrOnePath)* $this.
+    ?propertyShape rdfs:isDefinedBy mermaid:.
+  }  
 }
 ''';
     rdfs:isDefinedBy mermaid:.
@@ -927,13 +991,16 @@ rule:SerializableShacl_oneOrMorePath
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-path";
+    dct:type "shacl-pathSegment";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_oneOrMorePath.
 
 } WHERE {
   $this sh:oneOrMorePath ?path.
-  ?path mermaid:fragment ?pathFragment.
+  ?nodePath 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment ?pathFragment;
+     prov:wasDerivedFrom ?path.
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(concat(?pathFragment, "+") as ?fragment)
 }
@@ -955,20 +1022,28 @@ target:SerializableShacl_zeroOrOnePath
 
 select $this {
 
-  # A zero or more path as part of a property path
+  # A zero or one path as part of a property path
 
+  # The underlying path segment should already have a mermaid fragment  
   $this sh:zeroOrOnePath ?path.
   ?otherNode 
         rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom ?path.
-  
+
+  # The zero or one path itself is yet to be processed.     
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableShacl_zeroOrOnePath.
   }
+  
+  # No artefacts of Mermaid
+  filter not exists {
+    ?propertyShape sh:path/(rdf:rest*/rdf:first|sh:inversePath|sh:alternativePath|sh:zeroOrMorePath|sh:oneOrMorePath|sh:zeroOrOnePath)* $this.
+    ?propertyShape rdfs:isDefinedBy mermaid:.
+  }  
 }
 ''';
     rdfs:isDefinedBy mermaid:.
@@ -982,13 +1057,16 @@ rule:SerializableShacl_zeroOrOnePath
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-path";
+    dct:type "shacl-pathSegment";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_zeroOrOnePath.
 
 } WHERE {
   $this sh:zeroOrOnePath ?path.
-  ?path mermaid:fragment ?pathFragment.
+  ?nodePath 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment ?pathFragment;
+     prov:wasDerivedFrom ?path.
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(concat(?pathFragment, "(0|1)") as ?fragment)
 }
@@ -1060,6 +1138,12 @@ select $this {
      mermaid:fragment [];
      prov:wasDerivedFrom $this,shp:SerializableShacl_unnestedConstraint.
   }
+  
+  # No artefacts of Mermaid
+  filter not exists {
+    ?shape (rdf:rest*/rdf:first)* $this.
+    ?shape rdfs:isDefinedBy mermaid:.
+  }  
 }
 ''';
     rdfs:isDefinedBy mermaid:.
@@ -1167,10 +1251,10 @@ CONSTRUCT {
    bind(sh:qualifiedValueShapesDisjoint as ?property)
    bind("qualifiedValueShapesDisjoint" as ?propertyLabel)}   
  
-  bind(if(isIRI(?constraintValue), function:getNotation(?constraintValue), str(?constraintValue)) as ?valueFragment)
+  bind(if(isIRI(?constraintValue), function:getNotation(?constraintValue, true), str(?constraintValue)) as ?valueFragment)
   bind(iri(concat(str(doc:), struuid())) as ?node)
   
-  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this), str($this)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",?valueFragment, "\\nend\\n") as ?fragment)
+  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str($this)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),?valueFragment,"[",?valueFragment,"]\\nend\\n") as ?fragment)
   
 }
 ''' ;
@@ -1187,6 +1271,14 @@ function:getNotation
         sh:path function:IRI ;
         sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:order 1;
+        rdfs:isDefinedBy mermaid:
+    ] ;
+    sh:parameter [
+        sh:path function:quotes ;
+        sh:datatype xsd:boolean ;
+        sh:description "Indicates whether quotes are needed to wrap the result." ;
+        sh:order 2;
         rdfs:isDefinedBy mermaid:
     ] ;    
     sh:returnType xsd:string ;
@@ -1202,7 +1294,7 @@ SELECT ?result WHERE {
               
   bind(if(?notationType = 'full IRI', str($IRI),
        if(?notationType = 'prefixed IRI', function:getPrefixedIRI($IRI),
-       if(?notationType = 'label', function:getLabel($IRI, ?language),
+       if(?notationType = 'label', function:getLabel($IRI, ?language, $quotes),
        str($IRI)))) as ?result)
 
 }
@@ -1218,6 +1310,7 @@ function:getPrefixedIRI
         sh:path function:IRI ;
         sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:order 1;
         rdfs:isDefinedBy mermaid:
     ] ;
     sh:returnType xsd:string ;
@@ -1277,14 +1370,23 @@ function:getLabel
         sh:path function:resource ;
         sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:order 1;
         rdfs:isDefinedBy mermaid:
     ] ;
     sh:parameter [
         sh:path function:someLanguage ;
         sh:datatype xsd:string ;
         sh:description "The language tag of a RDF resource as defined in an ontology." ;
+        sh:order 2;
         rdfs:isDefinedBy mermaid:
-    ] ;    
+    ] ;  
+    sh:parameter [
+        sh:path function:quotes ;
+        sh:datatype xsd:boolean ;
+        sh:description "Indicates whether quotes are needed to wrap the result." ;
+        sh:order 3;
+        rdfs:isDefinedBy mermaid:
+    ] ; 
     sh:returnType xsd:string ;
     sh:select """
     
@@ -1304,7 +1406,7 @@ function:getLabel
   FILTER (LANG(?alternativeLabel) = $someLanguage)}
       
   # Establish clean label
-  BIND(concat('"',function:escapeHTML(COALESCE(?preferredLabel, ?alternativeLabel, ?implicitLabel)),'"') as ?result)
+  BIND(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
 }
 """ ;
     rdfs:isDefinedBy mermaid:.
@@ -1317,6 +1419,7 @@ function:escapeHTML
         sh:path function:input ;
         sh:datatype xsd:string ;
         sh:description "The input string to escape HTML characters from." ;
+        sh:order 1;
         rdfs:isDefinedBy mermaid:
     ] ;
     sh:returnType xsd:string ;
@@ -1382,6 +1485,7 @@ function:isBlank
         sh:path parameter:IRILike ;
         sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
+        sh:order 1;
         rdfs:isDefinedBy mermaid:
     ] ;
     sh:returnType xsd:boolean ;
