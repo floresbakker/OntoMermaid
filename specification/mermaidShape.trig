@@ -547,39 +547,77 @@ CONSTRUCT {
     mermaid:fragment ?pathFragment;
     prov:wasDerivedFrom $this.
   
-  ?nodeShape sh:property ?propertyShape.
- 
+  # The property shape can contain a target itself  
   # TargetClass   
   optional
    {
-   
-   {?nodeShape sh:targetClass ?target.
+   {$this sh:targetClass ?target.
    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # TargetNode  
-  union
-   {?nodeShape sh:targetNode ?target.
+  optional
+   {$this sh:targetNode ?target.
    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetSubjectsOf
-  union
-   {?nodeShape sh:targetSubjectsOf ?target.
+  optional
+   {$this sh:targetSubjectsOf ?target.
    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetObjectsOf
-  union
-   {?nodeShape sh:targetObjectsOf ?target.
+  optional
+   {$this sh:targetObjectsOf ?target.
    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # ImplicitTarget
-  union
-   {?nodeShape a ?target.
-   filter (?target != sh:NodeShape)
+  optional
+   {$this a ?target.
+   filter (?target != sh:someShape)
    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+  }
+  
+  # A parent shape can contain a target as well that applies to the property shape
+  # TargetClass   
+  optional
+   {
+   
+   {?someShape sh:property ?propertyShape.
+    ?someShape sh:targetClass ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # TargetNode  
+  optional
+   {?someShape sh:property ?propertyShape.
+    ?someShape sh:targetNode ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # sh:targetSubjectsOf
+  optional
+   {?someShape sh:property ?propertyShape.
+    ?someShape sh:targetSubjectsOf ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # sh:targetObjectsOf
+  optional
+   {?someShape sh:property ?propertyShape.
+    ?someShape sh:targetObjectsOf ?target.
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # ImplicitTarget
+  optional
+   {?someShape sh:property ?propertyShape.
+    ?someShape a ?target.
+    filter (?target != sh:someShape)
+    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
   }
 
