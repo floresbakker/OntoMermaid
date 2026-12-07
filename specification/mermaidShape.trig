@@ -522,12 +522,6 @@ select $this {
   }
 
   optional
-  {$this sh:maxCount [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
   {$this sh:minLength [].
      filter not exists {
      $this sh:path [].
@@ -594,25 +588,7 @@ select $this {
     }
   }
   optional
-  {$this sh:lessThan [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:lessThanOrEquals [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
   {$this sh:hasValue [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:uniqueLang [].
      filter not exists {
      $this sh:path [].
     }
@@ -1565,7 +1541,7 @@ CONSTRUCT {
   bind(if(isIRI(?constraintValue), function:getNotation(?constraintValue, true), str(?constraintValue)) as ?valueFragment)
   bind(iri(concat(str(doc:), struuid())) as ?node)
   
-  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str($this)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),?valueFragment,"[",?valueFragment,"]\\nend\\n") as ?fragment)
+  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str("anonymous constraint")),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),?valueFragment,"[",?valueFragment,"]\\nend\\n") as ?fragment)
   
 }
 ''' ;
@@ -1802,14 +1778,563 @@ CONSTRUCT {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(if(bound(?path), 
-       concat(str(?target), "((",?mermaidTarget, ")) -- ", '"', function:getNotation(?path, false), '"', " --> ", str(?target), str($this),"NOT((NOT)) --> ", str($this), "\\n"),
-       concat(str(?target), "((",?mermaidTarget, ")) --> ", str(?target), str($this),"NOT((NOT)) --> ", str($this), "\\n")) as ?fragment)
+       concat(str(?target), "((",?mermaidTarget, ")) -- ", '"', function:getNotation(?path, false), '"', " --> ", str(?target), str($this),"NOT[NOT] --> ", str($this), "\\n"),
+       concat(str(?target), "((",?mermaidTarget, ")) --> ", str(?target), str($this),"NOT[NOT] --> ", str($this), "\\n")) as ?fragment)
 
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
 
+ shp:SerializableShacl_andNode
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_andNode;
+    sh:target target:SerializableShacl_andNode;
+    skos:prefLabel 'Serializable SHACL And (node) shape'@en;
+    rdfs:isDefinedBy mermaid:.
+    
+target:SerializableShacl_andNode
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
 
+select $this {
+
+  # Select an operand
+  ?someShape sh:and $this.
+ 
+  # No mermaid artefacts 
+  filter not exists {
+  $this rdfs:isDefinedBy mermaid:.
+  }
+  
+  # The union is yet to be processed 
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        dct:type "shacl-andNode";
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_andNode.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+ 
+rule:SerializableShacl_andNode
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:and (node).'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL and (node)'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-andNode";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_andNode.
+
+} WHERE {
+  ?someShape sh:and $this.
+   
+  bind(concat(str(?someShape), "-AND") as ?AND)
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(str(?someShape)," --> ", ?AND,"[AND]\\n") as ?fragment)
+}
+''' ;
+    rdfs:isDefinedBy mermaid:.
+
+shp:SerializableShacl_andOperand
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_andOperand;
+    sh:target target:SerializableShacl_andOperand;
+    skos:prefLabel 'Serializable SHACL And (operand) shape'@en;
+    rdfs:isDefinedBy mermaid:.
+    
+target:SerializableShacl_andOperand
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # Select an operand
+  ?someShape sh:and $this.
+ 
+  # No mermaid artefacts 
+  filter not exists {
+  $this rdfs:isDefinedBy mermaid:.
+  }
+  
+  # The union is yet to be processed 
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        dct:type "shacl-andOperand";
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_andOperand.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+  
+  
+rule:SerializableShacl_andOperand
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:and (operand).'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL and (operand)'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-andOperand";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_andOperand.
+
+} WHERE {
+  ?someShape sh:and $this.
+  $this rdf:rest*/rdf:first ?operand.
+  
+  # The operand could be a nodeshape with constraints on the node itself
+  optional {
+      {
+        filter not exists {
+          ?operand sh:path []
+          }   
+        filter exists {
+          ?operand sh:minLength [].
+          }
+        filter exists {
+          ?operand sh:maxLength [].
+          }
+        filter exists {
+          ?operand sh:datatype [].
+          }  
+        filter exists {
+          ?operand sh:class [].
+          }  
+        filter exists {
+          ?operand sh:nodeKind [].
+          }  
+        filter exists {
+          ?operand sh:minInclusive [].
+          }  
+        filter exists {
+          ?operand sh:minExclusive [].
+          }  
+        filter exists {
+          ?operand sh:maxInclusive [].
+          }  
+        filter exists {
+          ?operand sh:maxExclusive [].
+          }  
+        filter exists {
+          ?operand sh:equals [].
+          }  
+        filter exists {
+          ?operand sh:disjoint [].
+          }  
+        filter exists {
+          ?operand sh:hasValue [].
+          } 
+        filter exists {
+          ?operand sh:pattern [].
+          }    
+        filter exists {
+          ?operand sh:flags [].
+          }
+        filter exists {
+          ?operand sh:in [].
+          }
+        filter exists {
+          ?operand sh:languageIn [].
+          }
+       bind(?operand as ?shape)   
+       }
+    union {
+      ?operand sh:path [].
+      bind(?operand as ?shape)
+      }
+    
+    union {
+      ?operand sh:property ?shape.
+      ?shape sh:path []
+      }
+    }
+  
+  bind(concat(str(?someShape), "-AND") as ?AND)
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(?AND,"[AND]", " --> ", str(?shape), "\\n") as ?fragment)
+}
+''' ;
+    rdfs:isDefinedBy mermaid:.
+
+ shp:SerializableShacl_orNode
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_orNode;
+    sh:target target:SerializableShacl_orNode;
+    skos:prefLabel 'Serializable SHACL Or (node) shape'@en;
+    rdfs:isDefinedBy mermaid:.
+    
+target:SerializableShacl_orNode
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # Select an operand
+  ?someShape sh:or $this.
+ 
+  # No mermaid artefacts 
+  filter not exists {
+  $this rdfs:isDefinedBy mermaid:.
+  }
+  
+  # The union is yet to be processed 
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        dct:type "shacl-orNode";
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_orNode.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+ 
+rule:SerializableShacl_orNode
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:or (node).'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL or (node)'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-orNode";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_orNode.
+
+} WHERE {
+  ?someShape sh:or $this.
+   
+  bind(concat(str(?someShape), "-OR") as ?OR)
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(str(?someShape)," --> ", ?OR,"[OR]\\n") as ?fragment)
+}
+''' ;
+    rdfs:isDefinedBy mermaid:.
+
+shp:SerializableShacl_orOperand
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_orOperand;
+    sh:target target:SerializableShacl_orOperand;
+    skos:prefLabel 'Serializable SHACL Or (operand) shape'@en;
+    rdfs:isDefinedBy mermaid:.
+    
+target:SerializableShacl_orOperand
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # Select an operand
+  ?someShape sh:or $this.
+ 
+  # No mermaid artefacts 
+  filter not exists {
+  $this rdfs:isDefinedBy mermaid:.
+  }
+  
+  # The union is yet to be processed 
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        dct:type "shacl-orOperand";
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_orOperand.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+  
+  
+rule:SerializableShacl_orOperand
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:or (operand).'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL or (operand)'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-orOperand";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_orOperand.
+
+} WHERE {
+  ?someShape sh:or $this.
+  $this rdf:rest*/rdf:first ?operand.
+  
+  # The operand could be a nodeshape with constraints on the node itself
+  optional {
+      {
+        filter not exists {
+          ?operand sh:path []
+          }   
+        filter exists {
+          ?operand sh:minLength [].
+          }
+        filter exists {
+          ?operand sh:maxLength [].
+          }
+        filter exists {
+          ?operand sh:datatype [].
+          }  
+        filter exists {
+          ?operand sh:class [].
+          }  
+        filter exists {
+          ?operand sh:nodeKind [].
+          }  
+        filter exists {
+          ?operand sh:minInclusive [].
+          }  
+        filter exists {
+          ?operand sh:minExclusive [].
+          }  
+        filter exists {
+          ?operand sh:maxInclusive [].
+          }  
+        filter exists {
+          ?operand sh:maxExclusive [].
+          }  
+        filter exists {
+          ?operand sh:equals [].
+          }  
+        filter exists {
+          ?operand sh:disjoint [].
+          }  
+        filter exists {
+          ?operand sh:hasValue [].
+          } 
+        filter exists {
+          ?operand sh:pattern [].
+          }    
+        filter exists {
+          ?operand sh:flags [].
+          }
+        filter exists {
+          ?operand sh:in [].
+          }
+        filter exists {
+          ?operand sh:languageIn [].
+          }
+       bind(?operand as ?shape)   
+       }
+    union {
+      ?operand sh:path [].
+      bind(?operand as ?shape)
+      }
+    
+    union {
+      ?operand sh:property ?shape.
+      ?shape sh:path []
+      }
+    }
+  
+  bind(concat(str(?someShape), "-OR") as ?OR)
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(?OR,"[OR]", " --> ", str(?shape), "\\n") as ?fragment)
+}
+''' ;
+    rdfs:isDefinedBy mermaid:.
+
+ shp:SerializableShacl_xoneNode
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_xoneNode;
+    sh:target target:SerializableShacl_xoneNode;
+    skos:prefLabel 'Serializable SHACL xone (node) shape'@en;
+    rdfs:isDefinedBy mermaid:.
+    
+target:SerializableShacl_xoneNode
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # Select an operand
+  ?someShape sh:xone $this.
+ 
+  # No mermaid artefacts 
+  filter not exists {
+  $this rdfs:isDefinedBy mermaid:.
+  }
+  
+  # The union is yet to be processed 
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        dct:type "shacl-xoneNode";
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_xoneNode.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+ 
+rule:SerializableShacl_xoneNode
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL construct sh:xone (node).'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL xone (node)'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-xoneNode";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_xoneNode.
+
+} WHERE {
+  ?someShape sh:xone $this.
+   
+  bind(concat(str(?someShape), "-xone") as ?xone)
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(str(?someShape)," --> ", ?xone,"[xone]\\n") as ?fragment)
+}
+''' ;
+    rdfs:isDefinedBy mermaid:.
+
+shp:SerializableShacl_xoneOperand
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_xoneOperand;
+    sh:target target:SerializableShacl_xoneOperand;
+    skos:prefLabel 'Serializable SHACL xone (operand) shape'@en;
+    rdfs:isDefinedBy mermaid:.
+    
+target:SerializableShacl_xoneOperand
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # Select an operand
+  ?someShape sh:xone $this.
+ 
+  # No mermaid artefacts 
+  filter not exists {
+  $this rdfs:isDefinedBy mermaid:.
+  }
+  
+  # The union is yet to be processed 
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        dct:type "shacl-xoneOperand";
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_xoneOperand.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+  
+rule:SerializableShacl_xoneOperand
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct sh:xone (operand).'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL xone (operand)'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-xoneOperand";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_xoneOperand.
+
+} WHERE {
+  ?someShape sh:xone $this.
+  $this rdf:rest*/rdf:first ?operand.
+  
+  # The operand could be a nodeshape with constraints on the node itself
+  optional {
+      {
+        filter not exists {
+          ?operand sh:path []
+          }   
+        filter exists {
+          ?operand sh:minLength [].
+          }
+        filter exists {
+          ?operand sh:maxLength [].
+          }
+        filter exists {
+          ?operand sh:datatype [].
+          }  
+        filter exists {
+          ?operand sh:class [].
+          }  
+        filter exists {
+          ?operand sh:nodeKind [].
+          }  
+        filter exists {
+          ?operand sh:minInclusive [].
+          }  
+        filter exists {
+          ?operand sh:minExclusive [].
+          }  
+        filter exists {
+          ?operand sh:maxInclusive [].
+          }  
+        filter exists {
+          ?operand sh:maxExclusive [].
+          }  
+        filter exists {
+          ?operand sh:equals [].
+          }  
+        filter exists {
+          ?operand sh:disjoint [].
+          }  
+        filter exists {
+          ?operand sh:hasValue [].
+          } 
+        filter exists {
+          ?operand sh:pattern [].
+          }    
+        filter exists {
+          ?operand sh:flags [].
+          }
+        filter exists {
+          ?operand sh:in [].
+          }
+        filter exists {
+          ?operand sh:languageIn [].
+          }
+       bind(?operand as ?shape)   
+       }
+    union {
+      ?operand sh:path [].
+      bind(?operand as ?shape)
+      }
+    
+    union {
+      ?operand sh:property ?shape.
+      ?shape sh:path []
+      }
+    }
+  
+  bind(concat(str(?someShape), "-xone") as ?xone)
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(?xone,"[xone]", " --> ", str(?shape), "\\n") as ?fragment)
+}
+''' ;
+    rdfs:isDefinedBy mermaid:.
 
 ### Functions
 

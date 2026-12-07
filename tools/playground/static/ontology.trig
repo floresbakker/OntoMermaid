@@ -5,51 +5,70 @@ prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#>
 prefix xsd:         <http://www.w3.org/2001/XMLSchema#>
 
 ex: {
-ex:PersonShape
-    a sh:NodeShape;
-    sh:targetClass ex:Person;
-    sh:nodeKind sh:IRI;
-    sh:property ex:nameShape;
-    sh:property ex:ageShape;
-    sh:property ex:relativeShape;
-	sh:property [ 
-		sh:path ex:address ;
-		sh:minCount 1 ;
-                sh:node ex:AddressShape;
-	] .
+    ex:PersonShape
+        a sh:NodeShape;
+        sh:targetClass ex:Person;
+        sh:nodeKind sh:IRI;
+        sh:property ex:nameShape;
+        sh:property ex:ageShape;
+        sh:property ex:relativeShape;
+        sh:property [
+            sh:path ex:address;
+            sh:minCount 1;
+            sh:node ex:AddressShape;
+        ];
+        sh:and (
+            ex:AdultShape
+            ex:EmployeeShape
+        ).
 
-ex:nameShape
-    a sh:PropertyShape;
-    sh:path ex:name;
-    sh:minCount 1;
-    sh:maxCount 1;
-    sh:not ex:fullNameShape;
-    sh:datatype xsd:string.
+    ex:nameShape
+        a sh:PropertyShape;
+        sh:path ex:name;
+        sh:minCount 1;
+        sh:maxCount 1;
+        sh:not ex:fullNameShape;
+        sh:datatype xsd:string.
 
-ex:ageShape
-    a sh:PropertyShape;
-    sh:path ex:age;
-    sh:minInclusive 0;
-    sh:maxInclusive 150;
-    sh:datatype xsd:integer.
+    ex:ageShape
+        a sh:PropertyShape;
+        sh:path ex:age;
+        sh:minInclusive 0;
+        sh:maxInclusive 150;
+        sh:datatype xsd:integer.
 
-ex:relativeShape
-   a sh:PropertyShape;
-    sh:path ( rdf:type [ sh:zeroOrMorePath rdfs:subClassOf ] );
-    sh:class ex:LivingBeing.
-    
-ex:fullNameShape
-    a sh:PropertyShape;
-    sh:path rdfs:label;
-    sh:minCount 1;
-    sh:maxCount 1;
-    sh:datatype xsd:string.
-    
-ex:AddressShape
-	a sh:NodeShape ;
-	sh:property [
-		sh:path ex:postalCode ;
-		sh:datatype xsd:string ;
-		sh:maxCount 1 ;
-	] .
-}
+    ex:relativeShape
+        a sh:PropertyShape;
+        sh:path ( rdf:type [ sh:zeroOrMorePath rdfs:subClassOf ] );
+        sh:class ex:LivingBeing.
+
+    ex:fullNameShape
+        a sh:PropertyShape;
+        sh:path rdfs:label;
+        sh:minCount 1;
+        sh:maxCount 1;
+        sh:datatype xsd:string.
+
+    ex:AddressShape
+        a sh:NodeShape;
+        sh:property [
+            sh:path ex:postalCode;
+            sh:datatype xsd:string;
+            sh:maxCount 1;
+        ].
+
+    ex:AdultShape
+        a sh:NodeShape;
+        sh:property [
+            sh:path ex:age;
+            sh:minInclusive 18;
+            sh:datatype xsd:integer;
+        ].
+
+    ex:EmployeeShape
+        a sh:NodeShape;
+        sh:property [
+            sh:path ex:employmentStatus;
+            sh:hasValue ex:Employed;
+        ].
+}
