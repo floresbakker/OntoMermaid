@@ -8,9 +8,15 @@ ex: {
 ex:PersonShape
     a sh:NodeShape;
     sh:targetClass ex:Person;
+    sh:nodeKind sh:IRI;
     sh:property ex:nameShape;
     sh:property ex:ageShape;
-    sh:property ex:relativeShape.
+    sh:property ex:relativeShape;
+	sh:property [ 
+		sh:path ex:address ;
+		sh:minCount 1 ;
+                sh:node ex:AddressShape;
+	] .
 
 ex:nameShape
     a sh:PropertyShape;
@@ -39,4 +45,11 @@ ex:fullNameShape
     sh:maxCount 1;
     sh:datatype xsd:string.
     
+ex:AddressShape
+	a sh:NodeShape ;
+	sh:property [
+		sh:path ex:postalCode ;
+		sh:datatype xsd:string ;
+		sh:maxCount 1 ;
+	] .
 }

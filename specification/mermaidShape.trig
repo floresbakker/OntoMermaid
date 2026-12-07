@@ -480,14 +480,282 @@ bind(iri(concat(str(?namespace), struuid())) as ?diagram)
 
 ### Shapes
 
- shp:SerializableShacl_path
+shp:SerializableShacl_nodeShape
     a sh:NodeShape;
-    sh:rule rule:SerializableShacl_path;
-    sh:target target:SerializableShacl_path;
+    sh:rule rule:SerializableShacl_nodeShape;
+    sh:target target:SerializableShacl_nodeShape;
+    skos:prefLabel 'Serializable SHACL nodeShape shape'@en;
+    rdfs:isDefinedBy mermaid:.
+
+target:SerializableShacl_nodeShape
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # A nodeshape is a shape without sh:path
+
+  optional  
+  {$this sh:targetClass [];
+   filter not exists {
+     $this sh:path [].
+    }  
+  }
+  optional
+  {$this sh:targetNode [];
+   filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:targetObjectsOf [];
+   filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:targetSubjectsOf [];
+   filter not exists {
+     $this sh:path [].
+    }
+  }
+
+  optional
+  {$this sh:maxCount [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:minLength [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:maxLength [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:datatype [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:class [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:nodeKind [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:minInclusive [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:minExclusive [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:maxInclusive [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:maxExclusive [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:equals [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:disjoint [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:lessThan [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:lessThanOrEquals [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:hasValue [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:uniqueLang [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:pattern [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:flags [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:qualifiedMinCount [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:qualifiedMaxCount [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  optional
+  {$this sh:qualifiedValueShapesDisjoint [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+
+  optional
+  {$this sh:in [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+
+  optional
+  {$this sh:languageIn [].
+     filter not exists {
+     $this sh:path [].
+    }
+  }
+  
+  # No mermaid artefacts 
+  filter not exists {
+    ?shape (rdf:rest*/rdf:first)* $this.
+    ?shape rdfs:isDefinedBy mermaid:.
+  }
+  
+  # The NodeShape is yet to be processed 
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        dct:type "shacl-nodeShape";
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableShacl_nodeShape.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+
+rule:SerializableShacl_nodeShape
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes each SHACL NodeShape as an atomic Mermaid node.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL NodeShape'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-nodeShape";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_nodeShape.
+
+} WHERE {
+ 
+  # Get the target of the nodeclass if any
+  
+  # TargetClass   
+  optional {
+
+   {$this sh:targetClass ?target.
+   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # TargetNode  
+  union
+   {$this sh:targetNode ?target.
+   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # sh:targetSubjectsOf
+  union
+   {$this sh:targetSubjectsOf ?target.
+   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # sh:targetObjectsOf
+  union
+   {$this sh:targetObjectsOf ?target.
+   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+   
+  # ImplicitTarget
+  union
+   {$this a sh:NodeShape,
+            ?target.
+   filter (?target != sh:NodeShape)
+   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   }
+  
+  # Linked through sh:node
+  union
+   {?someShape sh:node $this.
+    bind(?someShape as ?target).
+    bind(if(isBlank(?someShape), str(?someShape), function:getNotation(?someShape, true)) as ?mermaidTarget)
+   }
+  } 
+  
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat(str($this), "[",if(!isBlank($this),function:getNotation($this, true), str($this)),"]\\n") as ?nodeFragment)
+  bind(coalesce(concat(str(?target), "((",?mermaidTarget, ")) --> ", str($this), "\\n"), "\\n") as ?targetFragment)
+  bind(concat(?nodeFragment, ?targetFragment) as ?fragment)
+
+}
+''' .
+
+
+ shp:SerializableShacl_propertyPath
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_propertyPath;
+    sh:target target:SerializableShacl_propertyPath;
     skos:prefLabel 'Serializable SHACL path shape'@en;
     rdfs:isDefinedBy mermaid:.
     
-target:SerializableShacl_path
+target:SerializableShacl_propertyPath
     a sh:SPARQLTarget;
     sh:prefixes mermaid:;
     sh:select '''
@@ -508,7 +776,7 @@ select $this {
         rdf:type mermaid:Fragment;
         dct:type "shacl-propertyPath";
         mermaid:fragment [];
-        prov:wasDerivedFrom $this,shp:SerializableShacl_path.
+        prov:wasDerivedFrom $this,shp:SerializableShacl_propertyPath.
   }
   
   # The underlying tree of path elements should already have been processed
@@ -525,7 +793,7 @@ select $this {
 ''';
     rdfs:isDefinedBy mermaid:.
 
-rule:SerializableShacl_path
+rule:SerializableShacl_propertyPath
     a sh:SPARQLRule;
     sh:prefixes mermaid:;
     rdfs:comment 'Serializes the SHACL Core construct sh:path.'@en;
@@ -536,7 +804,7 @@ CONSTRUCT {
     a mermaid:Fragment;
     dct:type "shacl-propertyPath";
     mermaid:fragment ?fragment;
-    prov:wasDerivedFrom $this, shp:SerializableShacl_path.
+    prov:wasDerivedFrom $this, shp:SerializableShacl_propertyPath.
 
 } WHERE {
   ?propertyShape sh:path $this.
@@ -547,82 +815,87 @@ CONSTRUCT {
     mermaid:fragment ?pathFragment;
     prov:wasDerivedFrom $this.
   
+   optional {
   # The property shape can contain a target itself  
   # TargetClass   
-  optional
-   {
    {$this sh:targetClass ?target.
    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # TargetNode  
-  optional
+  union
    {$this sh:targetNode ?target.
    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetSubjectsOf
-  optional
+  union
    {$this sh:targetSubjectsOf ?target.
    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetObjectsOf
-  optional
+  union
    {$this sh:targetObjectsOf ?target.
    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # ImplicitTarget
-  optional
-   {$this a ?target.
-   filter (?target != sh:someShape)
+  union
+   {$this a sh:NodeShape,
+            ?target.
+   filter (?target != sh:NodeShape)
    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
-  }
   
   # A parent shape can contain a target as well that applies to the property shape
   # TargetClass   
-  optional
-   {
-   
+  union
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetClass ?target.
     bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # TargetNode  
-  optional
+  union
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetNode ?target.
     bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetSubjectsOf
-  optional
+  union
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetSubjectsOf ?target.
     bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetObjectsOf
-  optional
+  union
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetObjectsOf ?target.
     bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # ImplicitTarget
-  optional
+  union
    {?someShape sh:property ?propertyShape.
-    ?someShape a ?target.
-    filter (?target != sh:someShape)
+    ?someShape a sh:NodeShape,
+                 ?target.
+    filter (?target != sh:NodeShape)
     bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
-  }
 
+  # Linked through sh:node
+  union
+   {?someShape sh:node/sh:property ?propertyShape.
+    bind(?someShape as ?target).
+    bind(if(isBlank(?someShape), str(?someShape), function:getNotation(?someShape, true)) as ?mermaidTarget)
+   }
+  }
+  
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(str(?target), "((",?mermaidTarget, ")) -- ",'"', ?pathFragment, '"', " --> ", str(?propertyShape), "\\n") as ?fragment)
+  bind(concat(coalesce(str(?target), concat(str(?propertyShape),"noTarget")), "((",coalesce(?mermaidTarget, " "), ")) -- ",'"', ?pathFragment, '"', " --> ", str(?propertyShape), "\\n") as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -1298,6 +1571,87 @@ CONSTRUCT {
 ''' ;
     rdfs:isDefinedBy mermaid:.
 
+shp:SerializableShacl_unnestedConstraintList
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_unnestedConstraintList;
+    sh:target target:SerializableShacl_unnestedConstraintList;
+    skos:prefLabel 'Serializable SHACL unnested constraint list shape'@en;
+    rdfs:isDefinedBy mermaid:.
+
+target:SerializableShacl_unnestedConstraintList
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # An unnested constraint in list form of either a nodeshape or a property shape
+  {$this sh:in [].}
+  union
+  {$this sh:languageIn [].}
+  
+  filter not exists {
+  ?node 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment [];
+     prov:wasDerivedFrom $this,shp:SerializableShacl_unnestedConstraint.
+  }
+  
+  # No artefacts of Mermaid
+  filter not exists {
+    ?shape (rdf:rest*/rdf:first)* $this.
+    ?shape rdfs:isDefinedBy mermaid:.
+  }  
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+rule:SerializableShacl_unnestedConstraintList
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct of unnestested constraints.'@en;
+    skos:prefLabel 'Mermaid serialization rule for SHACL unnestested constraints'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-unnestedConstraint";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_unnestedConstraint.
+
+} WHERE {
+
+  {$this sh:in ?constraintValue.
+   bind(sh:in as ?property)
+   bind("in" as ?propertyLabel)
+   {select $this (group_concat(?listFragment; separator=",") as ?valueFragment)
+    where {
+        $this sh:in ?constraintValue.
+        ?constraintValue rdf:rest*/rdf:list ?listElementValue.
+        bind(if(isIRI(?listElementValue), function:getNotation(?listElementValue, true), str(?listElementValue)) as ?listFragment)
+     } group by $this
+    }
+   }
+  
+  union
+  
+  {$this sh:languageIn ?constraintValue.
+   bind(sh:languageIn as ?property)
+   bind("languageIn" as ?propertyLabel)
+   {select $this (group_concat(?listFragment; separator=",") as ?valueFragment)
+    where {
+        $this sh:languageIn ?constraintValue.
+        ?constraintValue rdf:rest*/rdf:list ?listFragment.
+     } group by $this
+    }
+   }     
+  
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str($this)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),?valueFragment,"[",?valueFragment,"]\\nend\\n") as ?fragment)  
+}
+''' ;
+    rdfs:isDefinedBy mermaid:.
+
  shp:SerializableShacl_not
     a sh:NodeShape;
     sh:rule rule:SerializableShacl_not;
@@ -1398,8 +1752,9 @@ CONSTRUCT {
   # ImplicitTarget
   optional
    {?someShape sh:property ?propertyShape.
-    ?someShape a ?target.
-    filter (?target != sh:someShape)
+    ?someShape a sh:NodeShape,
+                 ?target.
+    filter (?target != sh:NodeShape)
     bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
   }
@@ -1438,8 +1793,9 @@ CONSTRUCT {
   # ImplicitTarget
   optional
    {?parentShape sh:property ?someShape.
-    ?parentShape a ?target.
-    filter (?target != sh:someShape)
+    ?parentShape a sh:NodeShape,
+                   ?target.
+    filter (?target != sh:NodeShape)
     bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
   }

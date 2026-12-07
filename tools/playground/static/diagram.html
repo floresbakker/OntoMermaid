@@ -9,20 +9,27 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive[maxInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive150[150]
-end
-
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatype"integer"["integer"]
-end
-
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive[minInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive0[0]
-end
+http://example.org/shape/PersonShape["PersonShape"]
+http://example.org/shape/Person(("Person")) --&gt; http://example.org/shape/PersonShape
 
 subgraph http://example.org/shape/relativeShape["relativeShape"]
 http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#class[class] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#class"LivingBeing"["LivingBeing"]
+end
+
+subgraph n36acbc4406e54b94b776a96b1a985534b5[n36acbc4406e54b94b776a96b1a985534b5]
+n36acbc4406e54b94b776a96b1a985534b5http://www.w3.org/ns/shacl#datatype[datatype] --- n36acbc4406e54b94b776a96b1a985534b5http://www.w3.org/ns/shacl#datatype"string"["string"]
+end
+
+subgraph n36acbc4406e54b94b776a96b1a985534b5[n36acbc4406e54b94b776a96b1a985534b5]
+n36acbc4406e54b94b776a96b1a985534b5http://www.w3.org/ns/shacl#maxCount[maxCount] --- n36acbc4406e54b94b776a96b1a985534b5http://www.w3.org/ns/shacl#maxCount1[1]
+end
+
+subgraph n36acbc4406e54b94b776a96b1a985534b1[n36acbc4406e54b94b776a96b1a985534b1]
+n36acbc4406e54b94b776a96b1a985534b1http://www.w3.org/ns/shacl#minCount[minCount] --- n36acbc4406e54b94b776a96b1a985534b1http://www.w3.org/ns/shacl#minCount1[1]
+end
+
+subgraph http://example.org/shape/fullNameShape["fullNameShape"]
+http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#datatype"string"["string"]
 end
 
 subgraph http://example.org/shape/fullNameShape["fullNameShape"]
@@ -33,8 +40,24 @@ subgraph http://example.org/shape/fullNameShape["fullNameShape"]
 http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#maxCount1[1]
 end
 
-subgraph http://example.org/shape/fullNameShape["fullNameShape"]
-http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#datatype"string"["string"]
+subgraph http://example.org/shape/ageShape["ageShape"]
+http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatype"integer"["integer"]
+end
+
+subgraph http://example.org/shape/ageShape["ageShape"]
+http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive[maxInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive150[150]
+end
+
+subgraph http://example.org/shape/ageShape["ageShape"]
+http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive[minInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive0[0]
+end
+
+subgraph http://example.org/shape/PersonShape["PersonShape"]
+http://example.org/shape/PersonShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/PersonShapehttp://www.w3.org/ns/shacl#nodeKind"IRI"["IRI"]
+end
+
+subgraph http://example.org/shape/nameShape["nameShape"]
+http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount1[1]
 end
 
 subgraph http://example.org/shape/nameShape["nameShape"]
@@ -45,15 +68,17 @@ subgraph http://example.org/shape/nameShape["nameShape"]
 http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minCount1[1]
 end
 
-subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount1[1]
-end
-
 http://example.org/shape/Person(("Person")) -- "label" --&gt; http://example.org/shape/Personhttp://example.org/shape/fullNameShapeNOT((NOT)) --&gt; http://example.org/shape/fullNameShape
+
+http://example.org/shape/Person(("Person")) -- "address" --&gt; n36acbc4406e54b94b776a96b1a985534b1
+
+n36acbc4406e54b94b776a96b1a985534b1((n36acbc4406e54b94b776a96b1a985534b1)) -- "postalCode" --&gt; n36acbc4406e54b94b776a96b1a985534b5
+
+http://example.org/shape/Person(("Person")) -- "name" --&gt; http://example.org/shape/nameShape
 
 http://example.org/shape/Person(("Person")) -- "age" --&gt; http://example.org/shape/ageShape
 
-http://example.org/shape/Person(("Person")) -- "name" --&gt; http://example.org/shape/nameShape
+http://example.org/shape/fullNameShapenoTarget(( )) -- "label" --&gt; http://example.org/shape/fullNameShape
 
 http://example.org/shape/Person(("Person")) -- "type / subClassOf*" --&gt; http://example.org/shape/relativeShape
 </pre><script type=module>
