@@ -12,97 +12,368 @@ classDef Datatype fill:#9c6,stroke:#9c6;
 http://example.org/shape/PersonShape["PersonShape"]
 http://example.org/shape/Person(("Person")) --&gt; http://example.org/shape/PersonShape
 
+http://example.org/shape/ReusableShapeA["ReusableShapeA"]
+
+
+http://example.org/shape/EmailValueShape["EmailValueShape"]
+
+
+http://example.org/shape/PhoneValueShape["PhoneValueShape"]
+
+
+http://example.org/shape/TargetNodeShape["TargetNodeShape"]
+http://example.org/shape/alice(("alice")) --&gt; http://example.org/shape/TargetNodeShape
+
+http://example.org/shape/TargetObjectsOfShape["TargetObjectsOfShape"]
+http://example.org/shape/worksFor(("worksFor")) --&gt; http://example.org/shape/TargetObjectsOfShape
+
+http://example.org/shape/ReusableShapeB["ReusableShapeB"]
+
+
+http://example.org/shape/TargetSubjectsOfShape["TargetSubjectsOfShape"]
+http://example.org/shape/worksFor(("worksFor")) --&gt; http://example.org/shape/TargetSubjectsOfShape
+
+subgraph http://example.org/shape/addressShape["addressShape"]
+http://example.org/shape/addressShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/addressShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
+
+subgraph http://example.org/shape/TargetNodeShape["TargetNodeShape"]
+http://example.org/shape/TargetNodeShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/TargetNodeShapehttp://www.w3.org/ns/shacl#nodeKindIRI["IRI"]
+end
+
+subgraph http://example.org/shape/employmentStatusShape["employmentStatusShape"]
+http://example.org/shape/employmentStatusShapehttp://www.w3.org/ns/shacl#hasValue[hasValue] --- http://example.org/shape/employmentStatusShapehttp://www.w3.org/ns/shacl#hasValueEmployed["Employed"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b12[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b12http://www.w3.org/ns/shacl#minCount[minCount] --- n373b13b9505044b29f01fd7e989822e8b12http://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b12[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b12http://www.w3.org/ns/shacl#datatype[datatype] --- n373b13b9505044b29f01fd7e989822e8b12http://www.w3.org/ns/shacl#datatypestring["string"]
+end
+
+subgraph http://example.org/shape/EmailValueShape["EmailValueShape"]
+http://example.org/shape/EmailValueShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/EmailValueShapehttp://www.w3.org/ns/shacl#datatypestring["string"]
+end
+
+subgraph http://example.org/shape/EmailValueShape["EmailValueShape"]
+http://example.org/shape/EmailValueShapehttp://www.w3.org/ns/shacl#pattern[pattern] --- http://example.org/shape/EmailValueShapehttp://www.w3.org/ns/shacl#pattern2da187bfbe5dd45c727793d51aa8928e["^[^@]+@[^@]+\.[^@]+$"]
+end
+
+subgraph http://example.org/shape/inversePathShape["inversePathShape"]
+http://example.org/shape/inversePathShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/inversePathShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
+
+subgraph http://example.org/shape/labelShape["labelShape"]
+http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#uniqueLang[uniqueLang] --- http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#uniqueLangb326b5062b2f0e69046810717534cb09["true"]
+end
+
+subgraph http://example.org/shape/labelShape["labelShape"]
+http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#datatypelangString["langString"]
+end
+
+subgraph http://example.org/shape/PhoneValueShape["PhoneValueShape"]
+http://example.org/shape/PhoneValueShapehttp://www.w3.org/ns/shacl#pattern[pattern] --- http://example.org/shape/PhoneValueShapehttp://www.w3.org/ns/shacl#pattern4c18f56c3ea139144c3722c889617244["^[0-9+() -]+$"]
+end
+
+subgraph http://example.org/shape/PhoneValueShape["PhoneValueShape"]
+http://example.org/shape/PhoneValueShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/PhoneValueShapehttp://www.w3.org/ns/shacl#datatypestring["string"]
+end
+
+subgraph http://example.org/shape/preferredNameShape["preferredNameShape"]
+http://example.org/shape/preferredNameShapehttp://www.w3.org/ns/shacl#equals[equals] --- http://example.org/shape/preferredNameShapehttp://www.w3.org/ns/shacl#equalsname["name"]
+end
+
 subgraph http://example.org/shape/PersonShape["PersonShape"]
-http://example.org/shape/PersonShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/PersonShapehttp://www.w3.org/ns/shacl#nodeKind"IRI"["IRI"]
+http://example.org/shape/PersonShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/PersonShapehttp://www.w3.org/ns/shacl#nodeKindIRI["IRI"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b20[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b20http://www.w3.org/ns/shacl#hasValue[hasValue] --- n373b13b9505044b29f01fd7e989822e8b20http://www.w3.org/ns/shacl#hasValueNaturalPerson["NaturalPerson"]
+end
+
+subgraph http://example.org/shape/ageShape["ageShape"]
+http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
+
+subgraph http://example.org/shape/ageShape["ageShape"]
+http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatypeinteger["integer"]
+end
+
+subgraph http://example.org/shape/ageShape["ageShape"]
+http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minExclusive[minExclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minExclusive6bb61e3b7bce0931da574d19d1d82c88["-1"]
+end
+
+subgraph http://example.org/shape/ageShape["ageShape"]
+http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
+
+subgraph http://example.org/shape/ageShape["ageShape"]
+http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxExclusive[maxExclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxExclusivea8f15eda80c50adb0e71943adc8015cf["151"]
+end
+
+subgraph http://example.org/shape/ageShape["ageShape"]
+http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive[minInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusivecfcd208495d565ef66e7dff9f98764da["0"]
+end
+
+subgraph http://example.org/shape/ageShape["ageShape"]
+http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive[maxInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive7ef605fc8dba5425d6965fbd4c8fbe1f["150"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b17[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b17http://www.w3.org/ns/shacl#hasValue[hasValue] --- n373b13b9505044b29f01fd7e989822e8b17http://www.w3.org/ns/shacl#hasValueEmployed["Employed"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b14[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b14http://www.w3.org/ns/shacl#datatype[datatype] --- n373b13b9505044b29f01fd7e989822e8b14http://www.w3.org/ns/shacl#datatypestring["string"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b14[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b14http://www.w3.org/ns/shacl#minCount[minCount] --- n373b13b9505044b29f01fd7e989822e8b14http://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
+
+subgraph http://example.org/shape/phoneShape["phoneShape"]
+http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#maxLength[maxLength] --- http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#maxLength98f13708210194c475687be6106a3b84["20"]
+end
+
+subgraph http://example.org/shape/phoneShape["phoneShape"]
+http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#minLength[minLength] --- http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#minLengthc9f0f895fb98ab9159f51fd0297e236d["8"]
+end
+
+subgraph http://example.org/shape/phoneShape["phoneShape"]
+http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#datatypestring["string"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b15[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b15http://www.w3.org/ns/shacl#hasValue[hasValue] --- n373b13b9505044b29f01fd7e989822e8b15http://www.w3.org/ns/shacl#hasValueTemporary["Temporary"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b19[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b19http://www.w3.org/ns/shacl#minCount[minCount] --- n373b13b9505044b29f01fd7e989822e8b19http://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b24[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b24http://www.w3.org/ns/shacl#maxInclusive[maxInclusive] --- n373b13b9505044b29f01fd7e989822e8b24http://www.w3.org/ns/shacl#maxInclusive70efdf2ec9b086079795c442636b55fb["17"]
+end
+
+subgraph http://example.org/shape/sequencePathShape["sequencePathShape"]
+http://example.org/shape/sequencePathShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/sequencePathShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
+
+subgraph http://example.org/shape/predicatePathShape["predicatePathShape"]
+http://example.org/shape/predicatePathShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/predicatePathShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
 subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minCount1[1]
+http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#datatypestring["string"]
 end
 
 subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#datatype"string"["string"]
+http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
 subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount1[1]
+http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#flags[flags] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#flags865c0c0b4ab0e063e5caa3387c1a8741["i"]
 end
 
-subgraph n3e388674556b47c4a1879738847183a1b7[anonymous constraint]
-n3e388674556b47c4a1879738847183a1b7http://www.w3.org/ns/shacl#maxCount[maxCount] --- n3e388674556b47c4a1879738847183a1b7http://www.w3.org/ns/shacl#maxCount1[1]
+subgraph http://example.org/shape/nameShape["nameShape"]
+http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxLength[maxLength] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxLengthf899139df5e1059396431415e770c6dd["100"]
 end
 
-subgraph n3e388674556b47c4a1879738847183a1b7[anonymous constraint]
-n3e388674556b47c4a1879738847183a1b7http://www.w3.org/ns/shacl#datatype[datatype] --- n3e388674556b47c4a1879738847183a1b7http://www.w3.org/ns/shacl#datatype"string"["string"]
+subgraph http://example.org/shape/nameShape["nameShape"]
+http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#pattern[pattern] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#pattern8200f92f4730d9e260765e4a4d89fef8["^[A-Za-z].*"]
 end
 
-subgraph n3e388674556b47c4a1879738847183a1b1[anonymous constraint]
-n3e388674556b47c4a1879738847183a1b1http://www.w3.org/ns/shacl#minCount[minCount] --- n3e388674556b47c4a1879738847183a1b1http://www.w3.org/ns/shacl#minCount1[1]
+subgraph http://example.org/shape/nameShape["nameShape"]
+http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
+
+subgraph http://example.org/shape/nameShape["nameShape"]
+http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minLength[minLength] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minLengthc81e728d9d4c2f636f067f89cc14862c["2"]
+end
+
+subgraph http://example.org/shape/TargetSubjectsOfShape["TargetSubjectsOfShape"]
+http://example.org/shape/TargetSubjectsOfShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/TargetSubjectsOfShapehttp://www.w3.org/ns/shacl#nodeKindIRI["IRI"]
 end
 
 subgraph http://example.org/shape/relativeShape["relativeShape"]
-http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#class[class] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#class"LivingBeing"["LivingBeing"]
+http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#lessThan[lessThan] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#lessThanbirthDate["birthDate"]
 end
 
-subgraph n3e388674556b47c4a1879738847183a1b8[anonymous constraint]
-n3e388674556b47c4a1879738847183a1b8http://www.w3.org/ns/shacl#datatype[datatype] --- n3e388674556b47c4a1879738847183a1b8http://www.w3.org/ns/shacl#datatype"integer"["integer"]
+subgraph http://example.org/shape/relativeShape["relativeShape"]
+http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#lessThanOrEquals[lessThanOrEquals] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#lessThanOrEqualsregistrationDate["registrationDate"]
 end
 
-subgraph n3e388674556b47c4a1879738847183a1b8[anonymous constraint]
-n3e388674556b47c4a1879738847183a1b8http://www.w3.org/ns/shacl#minInclusive[minInclusive] --- n3e388674556b47c4a1879738847183a1b8http://www.w3.org/ns/shacl#minInclusive18[18]
+subgraph http://example.org/shape/relativeShape["relativeShape"]
+http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#nodeKindIRI["IRI"]
 end
 
-subgraph http://example.org/shape/fullNameShape["fullNameShape"]
-http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#minCount1[1]
+subgraph http://example.org/shape/relativeShape["relativeShape"]
+http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#class[class] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#classLivingBeing["LivingBeing"]
 end
 
-subgraph http://example.org/shape/fullNameShape["fullNameShape"]
-http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#datatype"string"["string"]
+subgraph http://example.org/shape/emailShape["emailShape"]
+http://example.org/shape/emailShapehttp://www.w3.org/ns/shacl#pattern[pattern] --- http://example.org/shape/emailShapehttp://www.w3.org/ns/shacl#pattern2da187bfbe5dd45c727793d51aa8928e["^[^@]+@[^@]+\.[^@]+$"]
 end
 
-subgraph http://example.org/shape/fullNameShape["fullNameShape"]
-http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/fullNameShapehttp://www.w3.org/ns/shacl#maxCount1[1]
+subgraph http://example.org/shape/emailShape["emailShape"]
+http://example.org/shape/emailShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/emailShapehttp://www.w3.org/ns/shacl#datatypestring["string"]
 end
 
-subgraph n3e388674556b47c4a1879738847183a1b9[anonymous constraint]
-n3e388674556b47c4a1879738847183a1b9http://www.w3.org/ns/shacl#hasValue[hasValue] --- n3e388674556b47c4a1879738847183a1b9http://www.w3.org/ns/shacl#hasValue"Employed"["Employed"]
+subgraph n373b13b9505044b29f01fd7e989822e8b18[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b18http://www.w3.org/ns/shacl#minCount[minCount] --- n373b13b9505044b29f01fd7e989822e8b18http://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive[minInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive0[0]
+subgraph http://example.org/shape/childrenShape["childrenShape"]
+http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedValueShapesDisjoint[qualifiedValueShapesDisjoint] --- http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedValueShapesDisjointb326b5062b2f0e69046810717534cb09["true"]
 end
 
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatype"integer"["integer"]
+subgraph http://example.org/shape/childrenShape["childrenShape"]
+http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedMinCount[qualifiedMinCount] --- http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedMinCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive[maxInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive150[150]
+subgraph http://example.org/shape/childrenShape["childrenShape"]
+http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedMaxCount[qualifiedMaxCount] --- http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedMaxCounteccbc87e4b5ce2fe28308fd9f2a7baf3["3"]
 end
 
-http://example.org/shape/Person(("Person")) -- "label" --&gt; http://example.org/shape/Personhttp://example.org/shape/fullNameShapeNOT[NOT] --&gt; http://example.org/shape/fullNameShape
+subgraph n373b13b9505044b29f01fd7e989822e8b21[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b21http://www.w3.org/ns/shacl#hasValue[hasValue] --- n373b13b9505044b29f01fd7e989822e8b21http://www.w3.org/ns/shacl#hasValueLegalPerson["LegalPerson"]
+end
+
+subgraph http://example.org/shape/formerNameShape["formerNameShape"]
+http://example.org/shape/formerNameShapehttp://www.w3.org/ns/shacl#disjoint[disjoint] --- http://example.org/shape/formerNameShapehttp://www.w3.org/ns/shacl#disjointname["name"]
+end
+
+subgraph http://example.org/shape/TargetObjectsOfShape["TargetObjectsOfShape"]
+http://example.org/shape/TargetObjectsOfShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/TargetObjectsOfShapehttp://www.w3.org/ns/shacl#nodeKindIRI["IRI"]
+end
+
+subgraph http://example.org/shape/alternativePathShape["alternativePathShape"]
+http://example.org/shape/alternativePathShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/alternativePathShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b16[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b16http://www.w3.org/ns/shacl#minInclusive[minInclusive] --- n373b13b9505044b29f01fd7e989822e8b16http://www.w3.org/ns/shacl#minInclusive6f4922f45568161a8cdf4ad2299f6d23["18"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b16[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b16http://www.w3.org/ns/shacl#datatype[datatype] --- n373b13b9505044b29f01fd7e989822e8b16http://www.w3.org/ns/shacl#datatypeinteger["integer"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b13[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b13http://www.w3.org/ns/shacl#datatype[datatype] --- n373b13b9505044b29f01fd7e989822e8b13http://www.w3.org/ns/shacl#datatypestring["string"]
+end
+
+subgraph n373b13b9505044b29f01fd7e989822e8b13[anonymous constraint]
+n373b13b9505044b29f01fd7e989822e8b13http://www.w3.org/ns/shacl#maxCount[maxCount] --- n373b13b9505044b29f01fd7e989822e8b13http://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
+
+subgraph http://example.org/shape/labelShape["labelShape"]
+http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#languageIn[languageIn] --- http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#languageIn24a577c527d15ba17ede1e80764ea0a5["en,nl"]
+end
+
+subgraph http://example.org/shape/statusShape["statusShape"]
+http://example.org/shape/statusShapehttp://www.w3.org/ns/shacl#in[in] --- http://example.org/shape/statusShapehttp://www.w3.org/ns/shacl#in60ea1f9e013e79ee0a9115211be58baa["Active,Inactive,Pending"]
+end
 
 http://example.org/shape/PersonShape --&gt; http://example.org/shape/PersonShape-AND[AND]
 
-http://example.org/shape/PersonShape-AND[AND] --&gt; n3e388674556b47c4a1879738847183a1b8
+http://example.org/shape/ReusableShapeA --&gt; http://example.org/shape/ReusableShapeA-AND[AND]
 
-http://example.org/shape/PersonShape-AND[AND] --&gt; n3e388674556b47c4a1879738847183a1b9
+http://example.org/shape/ReusableShapeA-AND[AND] -- employmentStatus --&gt; n373b13b9505044b29f01fd7e989822e8b17
 
-n3e388674556b47c4a1879738847183a1b8noTarget(( )) -- "age" --&gt; n3e388674556b47c4a1879738847183a1b8
+http://example.org/shape/ReusableShapeA-AND[AND] -- age --&gt; n373b13b9505044b29f01fd7e989822e8b16
 
-http://example.org/shape/Person(("Person")) -- "age" --&gt; http://example.org/shape/ageShape
+http://example.org/shape/PersonShape-AND[AND] -- employmentStatus --&gt; n373b13b9505044b29f01fd7e989822e8b17
 
-http://example.org/shape/Person(("Person")) -- "address" --&gt; n3e388674556b47c4a1879738847183a1b1
+http://example.org/shape/PersonShape-AND[AND] -- age --&gt; n373b13b9505044b29f01fd7e989822e8b16
 
-http://example.org/shape/Person(("Person")) -- "name" --&gt; http://example.org/shape/nameShape
+http://example.org/shape/ReusableShapeB --&gt; http://example.org/shape/ReusableShapeB-OR[OR]
 
-http://example.org/shape/fullNameShapenoTarget(( )) -- "label" --&gt; http://example.org/shape/fullNameShape
+http://example.org/shape/contactShape --&gt; http://example.org/shape/contactShape-OR[OR]
 
-n3e388674556b47c4a1879738847183a1b9noTarget(( )) -- "employmentStatus" --&gt; n3e388674556b47c4a1879738847183a1b9
+http://example.org/shape/PersonShape --&gt; http://example.org/shape/PersonShape-OR[OR]
 
-n3e388674556b47c4a1879738847183a1b1((n3e388674556b47c4a1879738847183a1b1)) -- "postalCode" --&gt; n3e388674556b47c4a1879738847183a1b7
+http://example.org/shape/ReusableShapeB-OR[OR] -- age --&gt; n373b13b9505044b29f01fd7e989822e8b16
 
-http://example.org/shape/Person(("Person")) -- "type / subClassOf*" --&gt; http://example.org/shape/relativeShape
+http://example.org/shape/ReusableShapeB-OR[OR] -- email --&gt; n373b13b9505044b29f01fd7e989822e8b18
+
+http://example.org/shape/contactShape-OR[OR] --&gt; http://example.org/shape/EmailValueShape
+
+http://example.org/shape/contactShape-OR[OR] --&gt; http://example.org/shape/PhoneValueShape
+
+http://example.org/shape/PersonShape-OR[OR] -- email --&gt; n373b13b9505044b29f01fd7e989822e8b18
+
+http://example.org/shape/PersonShape-OR[OR] -- phone --&gt; n373b13b9505044b29f01fd7e989822e8b19
+
+http://example.org/shape/PersonShape --&gt; http://example.org/shape/PersonShape-xone[xone]
+
+http://example.org/shape/PersonShape-xone[XONE] -- personType --&gt; n373b13b9505044b29f01fd7e989822e8b21
+
+http://example.org/shape/PersonShape-xone[XONE] -- personType --&gt; n373b13b9505044b29f01fd7e989822e8b20
+
+http://example.org/shape/addressShape(("addressShape")) -- "city" --&gt; n373b13b9505044b29f01fd7e989822e8b14
+
+http://example.org/shape/Person(("Person")) -- "child" --&gt; http://example.org/shape/childrenShape["childrenShape"]
+
+http://example.org/shape/alternativePathShapenoTarget(( )) -- "(phone|email)" --&gt; http://example.org/shape/alternativePathShape["alternativePathShape"]
+
+http://example.org/shape/inversePathShapenoTarget(( )) -- "inverseOf memberOf" --&gt; http://example.org/shape/inversePathShape["inversePathShape"]
+
+http://example.org/shape/Person(("Person")) -- "formerName" --&gt; http://example.org/shape/formerNameShape["formerNameShape"]
+
+http://example.org/shape/Person(("Person")) -- "contact" --&gt; http://example.org/shape/contactShape["contactShape"]
+
+http://example.org/shape/Person(("Person")) -- "name" --&gt; http://example.org/shape/nameShape["nameShape"]
+
+http://example.org/shape/predicatePathShapenoTarget(( )) -- "parent" --&gt; http://example.org/shape/predicatePathShape["predicatePathShape"]
+
+http://example.org/shape/Person(("Person")) -- "preferredName" --&gt; http://example.org/shape/preferredNameShape["preferredNameShape"]
+
+n373b13b9505044b29f01fd7e989822e8b18noTarget(( )) -- "email" --&gt; n373b13b9505044b29f01fd7e989822e8b18
+
+http://example.org/shape/Person(("Person")) -- "email" --&gt; http://example.org/shape/emailShape["emailShape"]
+
+http://example.org/shape/Person(("Person")) -- "status" --&gt; http://example.org/shape/statusShape["statusShape"]
+
+http://example.org/shape/zeroOrOnePathShapenoTarget(( )) -- "spouse(0|1)" --&gt; http://example.org/shape/zeroOrOnePathShape["zeroOrOnePathShape"]
+
+http://example.org/shape/employmentStatusShapenoTarget(( )) -- "employmentStatus" --&gt; http://example.org/shape/employmentStatusShape["employmentStatusShape"]
+
+n373b13b9505044b29f01fd7e989822e8b17noTarget(( )) -- "employmentStatus" --&gt; n373b13b9505044b29f01fd7e989822e8b17
+
+http://example.org/shape/Person(("Person")) -- "address" --&gt; http://example.org/shape/addressShape["addressShape"]
+
+http://example.org/shape/sequencePathShapenoTarget(( )) -- "name / parent" --&gt; http://example.org/shape/sequencePathShape["sequencePathShape"]
+
+http://example.org/shape/zeroOrMorePathShapenoTarget(( )) -- "parent*" --&gt; http://example.org/shape/zeroOrMorePathShape["zeroOrMorePathShape"]
+
+http://example.org/shape/Person(("Person")) -- "age" --&gt; http://example.org/shape/ageShape["ageShape"]
+
+n373b13b9505044b29f01fd7e989822e8b16noTarget(( )) -- "age" --&gt; n373b13b9505044b29f01fd7e989822e8b16
+
+n373b13b9505044b29f01fd7e989822e8b24noTarget(( )) -- "age" --&gt; n373b13b9505044b29f01fd7e989822e8b24
+
+http://example.org/shape/oneOrMorePathShapenoTarget(( )) -- "parent+" --&gt; http://example.org/shape/oneOrMorePathShape["oneOrMorePathShape"]
+
+n373b13b9505044b29f01fd7e989822e8b21noTarget(( )) -- "personType" --&gt; n373b13b9505044b29f01fd7e989822e8b21
+
+n373b13b9505044b29f01fd7e989822e8b20noTarget(( )) -- "personType" --&gt; n373b13b9505044b29f01fd7e989822e8b20
+
+n373b13b9505044b29f01fd7e989822e8b19noTarget(( )) -- "phone" --&gt; n373b13b9505044b29f01fd7e989822e8b19
+
+http://example.org/shape/Person(("Person")) -- "phone" --&gt; http://example.org/shape/phoneShape["phoneShape"]
+
+http://example.org/shape/addressShape(("addressShape")) -- "street" --&gt; n373b13b9505044b29f01fd7e989822e8b12
+
+http://example.org/shape/addressShape(("addressShape")) -- "postalCode" --&gt; n373b13b9505044b29f01fd7e989822e8b13
+
+http://example.org/shape/Person(("Person")) -- "relative" --&gt; http://example.org/shape/relativeShape["relativeShape"]
+
+http://example.org/shape/Person(("Person")) -- "label" --&gt; http://example.org/shape/labelShape["labelShape"]
+
+n373b13b9505044b29f01fd7e989822e8b15noTarget(( )) -- "employmentType" --&gt; n373b13b9505044b29f01fd7e989822e8b15
 </pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999, maxTextSize : 99999999 });

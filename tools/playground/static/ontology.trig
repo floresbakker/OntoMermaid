@@ -1,74 +1,373 @@
-prefix sh:          <http://www.w3.org/ns/shacl#>
-prefix ex:          <http://example.org/shape/>
-prefix rdf:         <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#>
-prefix xsd:         <http://www.w3.org/2001/XMLSchema#>
+
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix ex:   <http://example.org/shape/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 ex: {
+
+    #################################################################
+    # 1. HOOFDSHAPE: NODE SHAPE, TARGETS EN LOGISCHE COMPOSITIE
+    #################################################################
+
     ex:PersonShape
-        a sh:NodeShape;
-        sh:targetClass ex:Person;
-        sh:nodeKind sh:IRI;
-        sh:property ex:nameShape;
-        sh:property ex:ageShape;
-        sh:property ex:relativeShape;
-        sh:property [
-            sh:path ex:address;
-            sh:minCount 1;
-            sh:node ex:AddressShape;
-        ];
+        a sh:NodeShape ;
+        sh:targetClass ex:Person ;
+        sh:nodeKind sh:IRI ;
+
+        sh:property
+            ex:nameShape ,
+            ex:ageShape ,
+            ex:emailShape ,
+            ex:phoneShape ,
+            ex:addressShape ,
+            ex:childrenShape ,
+            ex:statusShape ,
+            ex:labelShape ,
+            ex:preferredNameShape ,
+            ex:formerNameShape ,
+            ex:contactShape ,
+            ex:relativeShape ;
+
+        # AND: beide shapes moeten conformeren
         sh:and (
             ex:AdultShape
-            ex:EmployeeShape
-        ).
+            ex:EmployedShape
+        ) ;
+
+        # OR: minstens één van beide shapes moet conformeren
+        sh:or (
+            ex:HasEmailShape
+            ex:HasPhoneShape
+        ) ;
+
+        # XONE: precies één van beide shapes moet conformeren
+        sh:xone (
+            ex:NaturalPersonShape
+            ex:LegalPersonShape
+        ) .
+
+
+    #################################################################
+    # 2. PROPERTY SHAPES: BASISCONSTRAINTS
+    #################################################################
 
     ex:nameShape
-        a sh:PropertyShape;
-        sh:path ex:name;
-        sh:minCount 1;
-        sh:maxCount 1;
-        sh:not ex:fullNameShape;
-        sh:datatype xsd:string.
+        a sh:PropertyShape ;
+        sh:path ex:name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 2 ;
+        sh:maxLength 100 ;
+        sh:pattern "^[A-Za-z].*" ;
+        sh:flags "i" .
 
     ex:ageShape
-        a sh:PropertyShape;
-        sh:path ex:age;
-        sh:minInclusive 0;
-        sh:maxInclusive 150;
-        sh:datatype xsd:integer.
+        a sh:PropertyShape ;
+        sh:path ex:age ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 150 ;
+        sh:minExclusive -1 ;
+        sh:maxExclusive 151 .
+
+    ex:emailShape
+        a sh:PropertyShape ;
+        sh:path ex:email ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[^@]+@[^@]+\\.[^@]+$" .
+
+    ex:phoneShape
+        a sh:PropertyShape ;
+        sh:path ex:phone ;
+        sh:datatype xsd:string ;
+        sh:minLength 8 ;
+        sh:maxLength 20 .
+
+    ex:statusShape
+        a sh:PropertyShape ;
+        sh:path ex:status ;
+        sh:in (
+            ex:Active
+            ex:Inactive
+            ex:Pending
+        ) .
+
+    ex:labelShape
+        a sh:PropertyShape ;
+        sh:path rdfs:label ;
+        sh:datatype rdf:langString ;
+        sh:languageIn (
+            "en"
+            "nl"
+        ) ;
+        sh:uniqueLang true .
+
+    ex:preferredNameShape
+        a sh:PropertyShape ;
+        sh:path ex:preferredName ;
+        sh:equals ex:name .
+
+    ex:formerNameShape
+        a sh:PropertyShape ;
+        sh:path ex:formerName ;
+        sh:disjoint ex:name .
 
     ex:relativeShape
-        a sh:PropertyShape;
-        sh:path ( rdf:type [ sh:zeroOrMorePath rdfs:subClassOf ] );
-        sh:class ex:LivingBeing.
+        a sh:PropertyShape ;
+        sh:path ex:relative ;
+        sh:class ex:LivingBeing ;
+        sh:nodeKind sh:IRI ;
+        sh:lessThan ex:birthDate ;
+        sh:lessThanOrEquals ex:registrationDate .
 
-    ex:fullNameShape
-        a sh:PropertyShape;
-        sh:path rdfs:label;
-        sh:minCount 1;
-        sh:maxCount 1;
-        sh:datatype xsd:string.
+
+    #################################################################
+    # 3. NESTED SHAPES: SH:NODE
+    #################################################################
+
+    ex:addressShape
+        a sh:PropertyShape ;
+        sh:path ex:address ;
+        sh:minCount 1 ;
+        sh:node ex:AddressShape .
 
     ex:AddressShape
-        a sh:NodeShape;
+        a sh:NodeShape ;
         sh:property [
-            sh:path ex:postalCode;
-            sh:datatype xsd:string;
-            sh:maxCount 1;
-        ].
+            sh:path ex:street ;
+            sh:minCount 1 ;
+            sh:datatype xsd:string ;
+        ] ;
+        sh:property [
+            sh:path ex:postalCode ;
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+        ] ;
+        sh:property [
+            sh:path ex:city ;
+            sh:minCount 1 ;
+            sh:datatype xsd:string ;
+        ] .
+
+
+    #################################################################
+    # 4. NEGATION: SH:NOT
+    #################################################################
+
+    ex:NotTemporaryEmployeeShape
+        a sh:NodeShape ;
+        sh:not ex:TemporaryEmployeeShape .
+
+    ex:TemporaryEmployeeShape
+        a sh:NodeShape ;
+        sh:property [
+            sh:path ex:employmentType ;
+            sh:hasValue ex:Temporary ;
+        ] .
+
+
+    #################################################################
+    # 5. LOGISCHE SHAPES: AND, OR EN XONE
+    #################################################################
 
     ex:AdultShape
-        a sh:NodeShape;
+        a sh:NodeShape ;
         sh:property [
-            sh:path ex:age;
-            sh:minInclusive 18;
-            sh:datatype xsd:integer;
-        ].
+            sh:path ex:age ;
+            sh:minInclusive 18 ;
+            sh:datatype xsd:integer ;
+        ] .
 
-    ex:EmployeeShape
-        a sh:NodeShape;
+    ex:EmployedShape
+        a sh:NodeShape ;
         sh:property [
-            sh:path ex:employmentStatus;
-            sh:hasValue ex:Employed;
-        ].
+            sh:path ex:employmentStatus ;
+            sh:hasValue ex:Employed ;
+        ] .
+
+    ex:HasEmailShape
+        a sh:NodeShape ;
+        sh:property [
+            sh:path ex:email ;
+            sh:minCount 1 ;
+        ] .
+
+    ex:HasPhoneShape
+        a sh:NodeShape ;
+        sh:property [
+            sh:path ex:phone ;
+            sh:minCount 1 ;
+        ] .
+
+    ex:NaturalPersonShape
+        a sh:NodeShape ;
+        sh:property [
+            sh:path ex:personType ;
+            sh:hasValue ex:NaturalPerson ;
+        ] .
+
+    ex:LegalPersonShape
+        a sh:NodeShape ;
+        sh:property [
+            sh:path ex:personType ;
+            sh:hasValue ex:LegalPerson ;
+        ] .
+
+
+    #################################################################
+    # 6. LOGISCHE COMPOSITIE OP PROPERTY SHAPE
+    #################################################################
+
+    ex:contactShape
+        a sh:PropertyShape ;
+        sh:path ex:contact ;
+        sh:or (
+            ex:EmailValueShape
+            ex:PhoneValueShape
+        ) .
+
+    ex:EmailValueShape
+        a sh:NodeShape ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[^@]+@[^@]+\\.[^@]+$" .
+
+    ex:PhoneValueShape
+        a sh:NodeShape ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[0-9+() -]+$" .
+
+
+    #################################################################
+    # 7. QUALIFIED VALUE SHAPES
+    #################################################################
+
+    ex:childrenShape
+        a sh:PropertyShape ;
+        sh:path ex:child ;
+        sh:qualifiedValueShape ex:MinorShape ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 3 ;
+        sh:qualifiedValueShapesDisjoint true .
+
+    ex:MinorShape
+        a sh:NodeShape ;
+        sh:property [
+            sh:path ex:age ;
+            sh:maxInclusive 17 ;
+        ] .
+
+
+    #################################################################
+    # 8. HAS VALUE
+    #################################################################
+
+    ex:employmentStatusShape
+        a sh:PropertyShape ;
+        sh:path ex:employmentStatus ;
+        sh:hasValue ex:Employed .
+
+
+    #################################################################
+    # 9. PROPERTY PATHS
+    #################################################################
+
+    # 9a. Predicate path
+    ex:predicatePathShape
+        a sh:PropertyShape ;
+        sh:path ex:parent ;
+        sh:minCount 1 .
+
+    # 9b. Sequence path
+    ex:sequencePathShape
+        a sh:PropertyShape ;
+        sh:path (
+            ex:parent
+            ex:name
+        ) ;
+        sh:minCount 1 .
+
+    # 9c. Inverse path
+    ex:inversePathShape
+        a sh:PropertyShape ;
+        sh:path [
+            sh:inversePath ex:memberOf
+        ] ;
+        sh:minCount 1 .
+
+    # 9d. Alternative path
+    ex:alternativePathShape
+        a sh:PropertyShape ;
+        sh:path [
+            sh:alternativePath (
+                ex:email
+                ex:phone
+            )
+        ] ;
+        sh:minCount 1 .
+
+    # 9e. Zero or more path
+    ex:zeroOrMorePathShape
+        a sh:PropertyShape ;
+        sh:path [
+            sh:zeroOrMorePath ex:parent
+        ] .
+
+    # 9f. One or more path
+    ex:oneOrMorePathShape
+        a sh:PropertyShape ;
+        sh:path [
+            sh:oneOrMorePath ex:parent
+        ] .
+
+    # 9g. Zero or one path
+    ex:zeroOrOnePathShape
+        a sh:PropertyShape ;
+        sh:path [
+            sh:zeroOrOnePath ex:spouse
+        ] .
+
+
+    #################################################################
+    # 10. TARGETS
+    #################################################################
+
+    ex:TargetNodeShape
+        a sh:NodeShape ;
+        sh:targetNode ex:alice ;
+        sh:nodeKind sh:IRI .
+
+    ex:TargetSubjectsOfShape
+        a sh:NodeShape ;
+        sh:targetSubjectsOf ex:worksFor ;
+        sh:nodeKind sh:IRI .
+
+    ex:TargetObjectsOfShape
+        a sh:NodeShape ;
+        sh:targetObjectsOf ex:worksFor ;
+        sh:nodeKind sh:IRI .
+
+
+    #################################################################
+    # 11. HERGEBRUIK VAN DEZELFDE SHAPE
+    #################################################################
+
+    ex:ReusableShapeA
+        a sh:NodeShape ;
+        sh:and (
+            ex:AdultShape
+            ex:EmployedShape
+        ) .
+
+    ex:ReusableShapeB
+        a sh:NodeShape ;
+        sh:or (
+            ex:AdultShape
+            ex:HasEmailShape
+        ) .
+
 }

@@ -494,163 +494,51 @@ target:SerializableShacl_nodeShape
 
 select $this {
 
-  # A nodeshape is a shape without sh:path
+  # A nodeshape is a shape without sh:path. We are visually only interested in nodeshapes with node constraints
 
-  optional  
-  {$this sh:targetClass [];
-   filter not exists {
-     $this sh:path [].
-    }  
-  }
-  optional
-  {$this sh:targetNode [];
-   filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:targetObjectsOf [];
-   filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:targetSubjectsOf [];
-   filter not exists {
-     $this sh:path [].
-    }
-  }
-
-  optional
-  {$this sh:minLength [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:maxLength [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:datatype [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:class [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:nodeKind [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:minInclusive [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:minExclusive [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:maxInclusive [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:maxExclusive [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:equals [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:disjoint [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:hasValue [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:pattern [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:flags [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:qualifiedMinCount [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:qualifiedMaxCount [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  optional
-  {$this sh:qualifiedValueShapesDisjoint [].
-     filter not exists {
-     $this sh:path [].
+  {
+    select distinct $this where {
+      $this (
+        sh:minLength |
+        sh:maxLength |
+        sh:datatype |
+        sh:class |
+        sh:nodeKind |
+        sh:minInclusive |
+        sh:minExclusive |
+        sh:maxInclusive |
+        sh:maxExclusive |
+        sh:equals |
+        sh:disjoint |
+        sh:hasValue |
+        sh:pattern |
+        sh:flags |
+        sh:in |
+        sh:languageIn |
+        sh:and |
+        sh:or |
+        sh:xone
+      ) [] .
+      filter not exists {
+        $this sh:path []
+      }
     }
   }
 
-  optional
-  {$this sh:in [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-
-  optional
-  {$this sh:languageIn [].
-     filter not exists {
-     $this sh:path [].
-    }
-  }
-  
-  # No mermaid artefacts 
+  # No mermaid artefacts
   filter not exists {
     ?shape (rdf:rest*/rdf:first)* $this.
     ?shape rdfs:isDefinedBy mermaid:.
   }
-  
-  # The NodeShape is yet to be processed 
+
+  # The NodeShape is yet to be processed
   filter not exists {
-  ?node 
-        rdf:type mermaid:Fragment;
-        dct:type "shacl-nodeShape";
-        mermaid:fragment [];
-        prov:wasDerivedFrom $this,shp:SerializableShacl_nodeShape.
+    ?node
+      rdf:type mermaid:Fragment;
+      dct:type "shacl-nodeShape";
+      mermaid:fragment [];
+      prov:wasDerivedFrom $this,
+        shp:SerializableShacl_nodeShape.
   }
 }
 ''';
@@ -871,7 +759,7 @@ CONSTRUCT {
   }
   
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(coalesce(str(?target), concat(str(?propertyShape),"noTarget")), "((",coalesce(?mermaidTarget, " "), ")) -- ",'"', ?pathFragment, '"', " --> ", str(?propertyShape), "\\n") as ?fragment)
+  bind(concat(coalesce(str(?target), concat(str(?propertyShape),"noTarget")), "((",coalesce(?mermaidTarget, " "), ")) -- ",'"', ?pathFragment, '"', " --> ", str(?propertyShape), if(isBlank(?propertyShape), "", concat("[", function:getNotation(?propertyShape, true), "]")), "\\n") as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -1092,7 +980,7 @@ CONSTRUCT {
   }
   
   bind(iri(concat(str(doc:), struuid())) as ?node)  
-  bind("(", ?fragmentPath, ")" as ?fragment)
+  bind(concat("(", ?fragmentPath, ")") as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -1538,10 +1426,11 @@ CONSTRUCT {
    bind(sh:qualifiedValueShapesDisjoint as ?property)
    bind("qualifiedValueShapesDisjoint" as ?propertyLabel)}   
  
-  bind(if(isIRI(?constraintValue), function:getNotation(?constraintValue, true), str(?constraintValue)) as ?valueFragment)
+  bind(if(isIRI(?constraintValue), function:getNotation(?constraintValue, false), md5(str(?constraintValue))) as ?valueFragmentID)
+  bind(concat('"',if(isIRI(?constraintValue), function:getNotation(?constraintValue, false), str(?constraintValue)),'"') as ?valueFragment)
   bind(iri(concat(str(doc:), struuid())) as ?node)
   
-  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str("anonymous constraint")),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),?valueFragment,"[",?valueFragment,"]\\nend\\n") as ?fragment)
+  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str("anonymous constraint")),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),?valueFragmentID,'[',?valueFragment,']\\nend\\n') as ?fragment)
   
 }
 ''' ;
@@ -1569,8 +1458,9 @@ select $this {
   filter not exists {
   ?node 
      rdf:type mermaid:Fragment;
+     dct:type "shacl-unnestedConstraintList";
      mermaid:fragment [];
-     prov:wasDerivedFrom $this,shp:SerializableShacl_unnestedConstraint.
+     prov:wasDerivedFrom $this,shp:SerializableShacl_unnestedConstraintList.
   }
   
   # No artefacts of Mermaid
@@ -1591,9 +1481,9 @@ rule:SerializableShacl_unnestedConstraintList
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-unnestedConstraint";
+    dct:type "shacl-unnestedConstraintList";
     mermaid:fragment ?fragment;
-    prov:wasDerivedFrom $this, shp:SerializableShacl_unnestedConstraint.
+    prov:wasDerivedFrom $this, shp:SerializableShacl_unnestedConstraintList.
 
 } WHERE {
 
@@ -1603,8 +1493,8 @@ CONSTRUCT {
    {select $this (group_concat(?listFragment; separator=",") as ?valueFragment)
     where {
         $this sh:in ?constraintValue.
-        ?constraintValue rdf:rest*/rdf:list ?listElementValue.
-        bind(if(isIRI(?listElementValue), function:getNotation(?listElementValue, true), str(?listElementValue)) as ?listFragment)
+        ?constraintValue rdf:rest*/rdf:first ?listElementValue.
+        bind(if(isIRI(?listElementValue), function:getNotation(?listElementValue, false), str(?listElementValue)) as ?listFragment)
      } group by $this
     }
    }
@@ -1617,13 +1507,13 @@ CONSTRUCT {
    {select $this (group_concat(?listFragment; separator=",") as ?valueFragment)
     where {
         $this sh:languageIn ?constraintValue.
-        ?constraintValue rdf:rest*/rdf:list ?listFragment.
+        ?constraintValue rdf:rest*/rdf:first ?listFragment.
      } group by $this
     }
    }     
   
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str($this)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),?valueFragment,"[",?valueFragment,"]\\nend\\n") as ?fragment)  
+  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str($this)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),md5(?valueFragment),'["',?valueFragment,'"]\\nend\\n') as ?fragment)  
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -1897,74 +1787,58 @@ CONSTRUCT {
   
   # The operand could be a nodeshape with constraints on the node itself
   optional {
-      {
+    # 1. NodeShape with node constraints
+
+    {
+      select distinct ?operand ?shape where {
+        ?operand (
+          sh:minLength |
+          sh:maxLength |
+          sh:datatype |
+          sh:class |
+          sh:nodeKind |
+          sh:minInclusive |
+          sh:minExclusive |
+          sh:maxInclusive |
+          sh:maxExclusive |
+          sh:equals |
+          sh:disjoint |
+          sh:hasValue |
+          sh:pattern |
+          sh:flags |
+          sh:in |
+          sh:languageIn |
+          sh:and |
+          sh:or |
+          sh:xone
+        ) [] .
         filter not exists {
           ?operand sh:path []
-          }   
-        filter exists {
-          ?operand sh:minLength [].
-          }
-        filter exists {
-          ?operand sh:maxLength [].
-          }
-        filter exists {
-          ?operand sh:datatype [].
-          }  
-        filter exists {
-          ?operand sh:class [].
-          }  
-        filter exists {
-          ?operand sh:nodeKind [].
-          }  
-        filter exists {
-          ?operand sh:minInclusive [].
-          }  
-        filter exists {
-          ?operand sh:minExclusive [].
-          }  
-        filter exists {
-          ?operand sh:maxInclusive [].
-          }  
-        filter exists {
-          ?operand sh:maxExclusive [].
-          }  
-        filter exists {
-          ?operand sh:equals [].
-          }  
-        filter exists {
-          ?operand sh:disjoint [].
-          }  
-        filter exists {
-          ?operand sh:hasValue [].
-          } 
-        filter exists {
-          ?operand sh:pattern [].
-          }    
-        filter exists {
-          ?operand sh:flags [].
-          }
-        filter exists {
-          ?operand sh:in [].
-          }
-        filter exists {
-          ?operand sh:languageIn [].
-          }
-       bind(?operand as ?shape)   
-       }
-    union {
-      ?operand sh:path [].
-      bind(?operand as ?shape)
-      }
-    
-    union {
-      ?operand sh:property ?shape.
-      ?shape sh:path []
+        }        
+        bind(?operand as ?shape)
       }
     }
+
+    union
+
+    # 2. PropertyShape
+    {
+      ?operand sh:path ?path .
+      bind(?operand as ?shape)
+    }
+
+    union
+
+    # 3. NodeShape containing PropertyShapes
+    {
+      ?operand sh:property ?shape .
+      ?shape sh:path ?path .
+    }
+  }
   
   bind(concat(str(?someShape), "-AND") as ?AND)
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(?AND,"[AND]", " --> ", str(?shape), "\\n") as ?fragment)
+  bind(concat(?AND,"[AND]", if(bound(?path), concat(" -- ", function:getNotation(?path, false)),"")," --> ", str(?shape), "\\n") as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -2081,74 +1955,58 @@ CONSTRUCT {
   
   # The operand could be a nodeshape with constraints on the node itself
   optional {
-      {
+    # 1. NodeShape with node constraints
+
+    {
+      select distinct ?operand ?shape where {
+        ?operand (
+          sh:minLength |
+          sh:maxLength |
+          sh:datatype |
+          sh:class |
+          sh:nodeKind |
+          sh:minInclusive |
+          sh:minExclusive |
+          sh:maxInclusive |
+          sh:maxExclusive |
+          sh:equals |
+          sh:disjoint |
+          sh:hasValue |
+          sh:pattern |
+          sh:flags |
+          sh:in |
+          sh:languageIn |
+          sh:and |
+          sh:or |
+          sh:xone
+        ) [] .
         filter not exists {
           ?operand sh:path []
-          }   
-        filter exists {
-          ?operand sh:minLength [].
-          }
-        filter exists {
-          ?operand sh:maxLength [].
-          }
-        filter exists {
-          ?operand sh:datatype [].
-          }  
-        filter exists {
-          ?operand sh:class [].
-          }  
-        filter exists {
-          ?operand sh:nodeKind [].
-          }  
-        filter exists {
-          ?operand sh:minInclusive [].
-          }  
-        filter exists {
-          ?operand sh:minExclusive [].
-          }  
-        filter exists {
-          ?operand sh:maxInclusive [].
-          }  
-        filter exists {
-          ?operand sh:maxExclusive [].
-          }  
-        filter exists {
-          ?operand sh:equals [].
-          }  
-        filter exists {
-          ?operand sh:disjoint [].
-          }  
-        filter exists {
-          ?operand sh:hasValue [].
-          } 
-        filter exists {
-          ?operand sh:pattern [].
-          }    
-        filter exists {
-          ?operand sh:flags [].
-          }
-        filter exists {
-          ?operand sh:in [].
-          }
-        filter exists {
-          ?operand sh:languageIn [].
-          }
-       bind(?operand as ?shape)   
-       }
-    union {
-      ?operand sh:path [].
-      bind(?operand as ?shape)
-      }
-    
-    union {
-      ?operand sh:property ?shape.
-      ?shape sh:path []
+        }        
+        bind(?operand as ?shape)
       }
     }
-  
+
+    union
+
+    # 2. PropertyShape
+    {
+      ?operand sh:path ?path .
+      bind(?operand as ?shape)
+    }
+
+    union
+
+    # 3. NodeShape containing PropertyShapes
+    {
+      ?operand sh:property ?shape .
+      ?shape sh:path ?path .
+    }
+  }
+
   bind(concat(str(?someShape), "-OR") as ?OR)
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(?OR,"[OR]", " --> ", str(?shape), "\\n") as ?fragment)
+  bind(concat(?OR,"[OR]", if(bound(?path), concat(" -- ", function:getNotation(?path, false)),"")," --> ", str(?shape), "\\n") as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -2264,74 +2122,58 @@ CONSTRUCT {
   
   # The operand could be a nodeshape with constraints on the node itself
   optional {
-      {
+    # 1. NodeShape with node constraints
+
+    {
+      select distinct ?operand ?shape where {
+        ?operand (
+          sh:minLength |
+          sh:maxLength |
+          sh:datatype |
+          sh:class |
+          sh:nodeKind |
+          sh:minInclusive |
+          sh:minExclusive |
+          sh:maxInclusive |
+          sh:maxExclusive |
+          sh:equals |
+          sh:disjoint |
+          sh:hasValue |
+          sh:pattern |
+          sh:flags |
+          sh:in |
+          sh:languageIn |
+          sh:and |
+          sh:or |
+          sh:xone
+        ) [] .
         filter not exists {
           ?operand sh:path []
-          }   
-        filter exists {
-          ?operand sh:minLength [].
-          }
-        filter exists {
-          ?operand sh:maxLength [].
-          }
-        filter exists {
-          ?operand sh:datatype [].
-          }  
-        filter exists {
-          ?operand sh:class [].
-          }  
-        filter exists {
-          ?operand sh:nodeKind [].
-          }  
-        filter exists {
-          ?operand sh:minInclusive [].
-          }  
-        filter exists {
-          ?operand sh:minExclusive [].
-          }  
-        filter exists {
-          ?operand sh:maxInclusive [].
-          }  
-        filter exists {
-          ?operand sh:maxExclusive [].
-          }  
-        filter exists {
-          ?operand sh:equals [].
-          }  
-        filter exists {
-          ?operand sh:disjoint [].
-          }  
-        filter exists {
-          ?operand sh:hasValue [].
-          } 
-        filter exists {
-          ?operand sh:pattern [].
-          }    
-        filter exists {
-          ?operand sh:flags [].
-          }
-        filter exists {
-          ?operand sh:in [].
-          }
-        filter exists {
-          ?operand sh:languageIn [].
-          }
-       bind(?operand as ?shape)   
-       }
-    union {
-      ?operand sh:path [].
-      bind(?operand as ?shape)
-      }
-    
-    union {
-      ?operand sh:property ?shape.
-      ?shape sh:path []
+        }        
+        bind(?operand as ?shape)
       }
     }
+
+    union
+
+    # 2. PropertyShape
+    {
+      ?operand sh:path ?path .
+      bind(?operand as ?shape)
+    }
+
+    union
+
+    # 3. NodeShape containing PropertyShapes
+    {
+      ?operand sh:property ?shape .
+      ?shape sh:path ?path .
+    }
+  }
   
   bind(concat(str(?someShape), "-xone") as ?xone)
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(?xone,"[xone]", " --> ", str(?shape), "\\n") as ?fragment)
+  bind(concat(?xone,"[XONE]", if(bound(?path), concat(" -- ", function:getNotation(?path, false)),"")," --> ", str(?shape), "\\n") as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
