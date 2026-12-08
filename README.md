@@ -1,6 +1,6 @@
 # About
 
-A family of RDF-based vocabularies to express OWL ontologies, SKOS concepts, and graphs of RDF triples into Mermaid diagram language. Simply input your OWL ontology, SKOS concepts and graphs and let the SHACL-based OntoMermaid generate a HTML document with a visual depiction of your input.
+A family of RDF-based vocabularies to express OWL ontologies, SKOS concepts, SHACL shapes and graphs of RDF triples into Mermaid diagram language. Simply input your OWL ontology, SKOS concepts, SHACL shapes and graphs and let the SHACL-based OntoMermaid generate a HTML document with a visual depiction of your input.
 
 ![overview](/Overview.jpg)
 
@@ -10,9 +10,9 @@ Unstable, no release yet. Permanent beta. Work in progress.
 
 ## Abstract
 
-The RDF-based vocabularies of OntoMermaid can express OWL ontologies, SKOS concepts, and graphs of RDF triples into the visual language of Mermaid diagram language. Simply input your OWL ontology, SKOS concepts and graphs and let the SHACL-based OntoMermaid generate a HTML document with a visual depiction of your input.
+The RDF-based vocabularies of OntoMermaid can express OWL ontologies, SKOS concepts, SHACL shapes and graphs of RDF triples into the visual language of Mermaid diagram language. Simply input your OWL ontology, SKOS concepts and graphs and let the SHACL-based OntoMermaid generate a HTML document with a visual depiction of your input.
 
-OntoMermaid is able to show complex logical structures in OWL and SKOS, making them more accessible to a wider audience. It is also able to show any triple when presented with a graph containing RDF.
+OntoMermaid is able to show complex logical structures in OWL, SKOS and SHACL, making them more accessible to a wider audience. It is also able to show any triple when presented with a graph containing RDF.
 
 ![An example of a Mermaid diagram of an owl ontology](/examples/ExampleMermaid.JPG)
 
@@ -23,7 +23,7 @@ Ontologies play a vital role in knowledge representation and reasoning within va
 The development of ontologies has grown in significance across diverse fields, from bioinformatics to the semantic web, due to their capacity to model and organize complex knowledge structures. OWL, as a semantic web standard, offers a robust framework for defining ontological concepts, relationships, and axioms. On the other hand, Mermaid is a versatile diagramming language renowned for its capacity to create visually engaging and easily interpretable diagrams. The fusion of these two paradigms aims to harness the formal power of OWL for ontology engineering while making it more user-friendly through visualization in Mermaid diagrams. This innovation stands at the intersection of knowledge representation, ontology engineering, and visual communication, promising to enhance the efficiency and accessibility of ontology development and application.
 
 ## Objective
-The primary objective of the RDF-based OntoMermaid vocabulary is to facilitate the translation of OWL ontologies into Mermaid diagrams, resulting in a visually comprehensible representation of complex knowledge structures. By doing so, it aims to address the challenge of making ontological knowledge accessible to a broader audience, including domain experts, decision-makers, and non-experts. Furthermore, this vocabulary seeks to enhance the semantic richness of Mermaid diagrams by embedding RDF metadata, thus enabling semantic annotation and enabling the integration of ontological knowledge with the broader Semantic Web ecosystem. This research endeavors to promote efficient ontology representation, fostering knowledge sharing, and supporting various applications where ontologies play a crucial role.
+The primary objective of the RDF-based OntoMermaid vocabulary is to facilitate the translation of OWL ontologies, SKOS concepts, SHACL shapes and RDF-based graphs into Mermaid diagrams, resulting in a visually comprehensible representation of complex knowledge structures. By doing so, it aims to address the challenge of making ontological knowledge accessible to a broader audience, including domain experts, decision-makers, and non-experts. Furthermore, this vocabulary seeks to enhance the semantic richness of Mermaid diagrams by embedding RDF metadata, thus enabling semantic annotation and enabling the integration of ontological knowledge with the broader Semantic Web ecosystem. This research endeavors to promote efficient ontology representation, fostering knowledge sharing, and supporting various applications where ontologies play a crucial role.
 
 ## Audience
 This work is intended for a diverse audience, encompassing ontology engineers, domain experts, data scientists, knowledge managers, and anyone interested in knowledge representation and visualization. Ontology engineers will find in this vocabulary a novel tool for translating complex ontological structures into visually intuitive diagrams. Domain experts and decision-makers will benefit from the enhanced accessibility and clarity of knowledge representations, aiding in informed decision-making. Data scientists and knowledge managers can use this approach to bridge the gap between domain-specific ontologies and data visualization, improving data integration and interpretation. In summary, this research addresses a wide range of stakeholders and contributes to the democratization of ontology usage and understanding across different fields.
@@ -59,6 +59,8 @@ It has NodeShapes for the following ontology components:
 23. A concept scheme (skos:ConceptScheme)
 24. A property between a concept and another concept (any property)
 25. A property between a concept and a concept scheme (any property)
+26. A NodeShape in SHACL
+27. A PropertyShape in SHACL
 
 ### To do:
 
@@ -68,8 +70,6 @@ It has NodeShapes for the following ontology components:
 25. owl:InverseFunctionalProperty
 26. AnnotationProperty
 27. owl:Axiom
-28. NodeShape
-29. PropertyShape
 
 And testing and solving the many expected issues when processing other ontologies. Work in progress.
 
@@ -194,12 +194,12 @@ python playground.py
 
 C. Go to localhost:5000 in your browser. 
 
-D. You are now ready to use the application. 
+D. You are now ready to use the application. You can choose to process OWL ontologies, SKOS concepts, SHACL shapes or RDF-based graphs.
 
 
 ## OntoMermaid.py
 
-The tool OntoMermaid.py is used to read OWL ontologies and express them in the Mermaid diagram language.
+The tool OntoMermaid.py is used to read OWL ontologies and express them in the Mermaid diagram language. If you want to process SKOS concepts, SHACL shapes or RDF-based graphs, then you have to modify the script and pass the right parameter (see inline comments in script).
 
 ### How to use OntoMermaid.py
 
@@ -209,7 +209,9 @@ A. Install all necessary libraries:
 	1. pip install pyshacl
 	2. pip install rdflib
 
-B. Place one or more OWL-ontologies (as *.trig files) in the input folder in \mermaid\Tools\Input. 
+B. Place one or more OWL-ontologies (as *.trig files) in the input folder in \mermaid\Tools\Input.
+
+If you want to process SKOS concepts, SHACL shapes or RDF-based graphs you can place them here as well as a *.TRIG file but make sure to modify the script by setting the correct parameter. 
 
 C. Run the script in the command prompt by typing: 
 
