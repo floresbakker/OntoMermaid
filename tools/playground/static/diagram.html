@@ -9,371 +9,537 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://example.org/shape/PersonShape["PersonShape"]
-http://example.org/shape/Person(("Person")) --&gt; http://example.org/shape/PersonShape
-
-http://example.org/shape/ReusableShapeA["ReusableShapeA"]
-
-
-http://example.org/shape/EmailValueShape["EmailValueShape"]
-
-
-http://example.org/shape/PhoneValueShape["PhoneValueShape"]
-
-
-http://example.org/shape/TargetNodeShape["TargetNodeShape"]
-http://example.org/shape/alice(("alice")) --&gt; http://example.org/shape/TargetNodeShape
-
-http://example.org/shape/TargetObjectsOfShape["TargetObjectsOfShape"]
-http://example.org/shape/worksFor(("worksFor")) --&gt; http://example.org/shape/TargetObjectsOfShape
-
-http://example.org/shape/ReusableShapeB["ReusableShapeB"]
-
-
-http://example.org/shape/TargetSubjectsOfShape["TargetSubjectsOfShape"]
-http://example.org/shape/worksFor(("worksFor")) --&gt; http://example.org/shape/TargetSubjectsOfShape
-
-subgraph http://example.org/shape/addressShape["addressShape"]
-http://example.org/shape/addressShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/addressShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetter["beperkingsregel begrotingsbrief"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetterhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetterhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/TargetNodeShape["TargetNodeShape"]
-http://example.org/shape/TargetNodeShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/TargetNodeShapehttp://www.w3.org/ns/shacl#nodeKindIRI["IRI"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetter["beperkingsregel begrotingsbrief"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetterhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetterhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/employmentStatusShape["employmentStatusShape"]
-http://example.org/shape/employmentStatusShapehttp://www.w3.org/ns/shacl#hasValue[hasValue] --- http://example.org/shape/employmentStatusShapehttp://www.w3.org/ns/shacl#hasValueEmployed["Employed"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetter["beperkingsregel begrotingsbrief"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetterhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetterhttp://www.w3.org/ns/shacl#class551a12a20a666133b15ebe5c709f69b1["Begrotingsbrief"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b12[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b12http://www.w3.org/ns/shacl#minCount[minCount] --- n373b13b9505044b29f01fd7e989822e8b12http://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetter["beperkingsregel begrotingsbrief"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetterhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetterhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b12[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b12http://www.w3.org/ns/shacl#datatype[datatype] --- n373b13b9505044b29f01fd7e989822e8b12http://www.w3.org/ns/shacl#datatypestring["string"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumber["beperkingsregel begrotingsmutatienummer"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumberhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumberhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/EmailValueShape["EmailValueShape"]
-http://example.org/shape/EmailValueShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/EmailValueShapehttp://www.w3.org/ns/shacl#datatypestring["string"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumber["beperkingsregel begrotingsmutatienummer"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumberhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumberhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/EmailValueShape["EmailValueShape"]
-http://example.org/shape/EmailValueShapehttp://www.w3.org/ns/shacl#pattern[pattern] --- http://example.org/shape/EmailValueShapehttp://www.w3.org/ns/shacl#pattern2da187bfbe5dd45c727793d51aa8928e["^[^@]+@[^@]+\.[^@]+$"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumber["beperkingsregel begrotingsmutatienummer"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumberhttp://www.w3.org/ns/shacl#datatype[datatype] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumberhttp://www.w3.org/ns/shacl#datatype2aeef4d4f936d0da7bddf7649d68fbc6["integer"]
 end
 
-subgraph http://example.org/shape/inversePathShape["inversePathShape"]
-http://example.org/shape/inversePathShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/inversePathShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumber["beperkingsregel begrotingsmutatienummer"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumberhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumberhttp://www.w3.org/ns/shacl#nodeKind55252a5dc5254deb3e69ac328077d023["Literal"]
 end
 
-subgraph http://example.org/shape/labelShape["labelShape"]
-http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#uniqueLang[uniqueLang] --- http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#uniqueLangb326b5062b2f0e69046810717534cb09["true"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPosition["beperkingsregel standpunt"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/labelShape["labelShape"]
-http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#datatypelangString["langString"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPosition["beperkingsregel standpunt"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/PhoneValueShape["PhoneValueShape"]
-http://example.org/shape/PhoneValueShapehttp://www.w3.org/ns/shacl#pattern[pattern] --- http://example.org/shape/PhoneValueShapehttp://www.w3.org/ns/shacl#pattern4c18f56c3ea139144c3722c889617244["^[0-9+() -]+$"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPosition["beperkingsregel standpunt"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph http://example.org/shape/PhoneValueShape["PhoneValueShape"]
-http://example.org/shape/PhoneValueShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/PhoneValueShapehttp://www.w3.org/ns/shacl#datatypestring["string"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPosition["beperkingsregel standpunt"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#classa53b56d6c9e02d7a7ac691c6e164d2c7["Standpunt van Ministerie van Financiën"]
 end
 
-subgraph http://example.org/shape/preferredNameShape["preferredNameShape"]
-http://example.org/shape/preferredNameShapehttp://www.w3.org/ns/shacl#equals[equals] --- http://example.org/shape/preferredNameShapehttp://www.w3.org/ns/shacl#equalsname["name"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPosition["beperkingsregel standpunt"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#class5c38ad0c4ea2c56ba60f3ab969c28608["Standpunt van departement"]
 end
 
-subgraph http://example.org/shape/PersonShape["PersonShape"]
-http://example.org/shape/PersonShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/PersonShapehttp://www.w3.org/ns/shacl#nodeKindIRI["IRI"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecord["beperkingsregel begrotingsmutatiecategorie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecordhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecordhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b20[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b20http://www.w3.org/ns/shacl#hasValue[hasValue] --- n373b13b9505044b29f01fd7e989822e8b20http://www.w3.org/ns/shacl#hasValueNaturalPerson["NaturalPerson"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecord["beperkingsregel begrotingsmutatiecategorie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecordhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecordhttp://www.w3.org/ns/shacl#classa49ef0b23f8b859c8d00e5fb345fcd7b["Categorie van begrotingsmutatie"]
 end
 
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecord["beperkingsregel begrotingsmutatiecategorie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecordhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecordhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#datatypeinteger["integer"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecord["beperkingsregel begrotingsmutatiecategorie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecordhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecordhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minExclusive[minExclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minExclusive6bb61e3b7bce0931da574d19d1d82c88["-1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordType["beperkingsregel begrotingsmutatietype"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordTypehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordTypehttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordType["beperkingsregel begrotingsmutatietype"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordTypehttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordTypehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxExclusive[maxExclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxExclusivea8f15eda80c50adb0e71943adc8015cf["151"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordType["beperkingsregel begrotingsmutatietype"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordTypehttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordTypehttp://www.w3.org/ns/shacl#classeea8b6b29ccfa681a3bea7af89e7fbb2["Begrotingsrecordtype"]
 end
 
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusive[minInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#minInclusivecfcd208495d565ef66e7dff9f98764da["0"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordType["beperkingsregel begrotingsmutatietype"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordTypehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordTypehttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/ageShape["ageShape"]
-http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive[maxInclusive] --- http://example.org/shape/ageShapehttp://www.w3.org/ns/shacl#maxInclusive7ef605fc8dba5425d6965fbd4c8fbe1f["150"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSector["beperkingsregel budgetdisciplinesector"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSectorhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSectorhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b17[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b17http://www.w3.org/ns/shacl#hasValue[hasValue] --- n373b13b9505044b29f01fd7e989822e8b17http://www.w3.org/ns/shacl#hasValueEmployed["Employed"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSector["beperkingsregel budgetdisciplinesector"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSectorhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSectorhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b14[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b14http://www.w3.org/ns/shacl#datatype[datatype] --- n373b13b9505044b29f01fd7e989822e8b14http://www.w3.org/ns/shacl#datatypestring["string"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSector["beperkingsregel budgetdisciplinesector"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSectorhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSectorhttp://www.w3.org/ns/shacl#class68b9ec6ac0e6f37823cd64a581e73fc1["Budgetdisciplinesector"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b14[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b14http://www.w3.org/ns/shacl#minCount[minCount] --- n373b13b9505044b29f01fd7e989822e8b14http://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSector["beperkingsregel budgetdisciplinesector"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSectorhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSectorhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/phoneShape["phoneShape"]
-http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#maxLength[maxLength] --- http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#maxLength98f13708210194c475687be6106a3b84["20"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionType["beperkingsregel transactietype"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionTypehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionTypehttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph http://example.org/shape/phoneShape["phoneShape"]
-http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#minLength[minLength] --- http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#minLengthc9f0f895fb98ab9159f51fd0297e236d["8"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionType["beperkingsregel transactietype"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionTypehttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionTypehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/phoneShape["phoneShape"]
-http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/phoneShapehttp://www.w3.org/ns/shacl#datatypestring["string"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionType["beperkingsregel transactietype"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionTypehttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionTypehttp://www.w3.org/ns/shacl#class5603c51e1ec08f44cb392b65846a1570["Begrote transactietype"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b15[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b15http://www.w3.org/ns/shacl#hasValue[hasValue] --- n373b13b9505044b29f01fd7e989822e8b15http://www.w3.org/ns/shacl#hasValueTemporary["Temporary"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionType["beperkingsregel transactietype"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionTypehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionTypehttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b19[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b19http://www.w3.org/ns/shacl#minCount[minCount] --- n373b13b9505044b29f01fd7e989822e8b19http://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecord["beperkingsregel oorzaak van begrotingsmutatie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecordhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecordhttp://www.w3.org/ns/shacl#class7f5caba231c82445a2bdf181e48c40d9["Oorzaak begrotingsmutatie"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b24[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b24http://www.w3.org/ns/shacl#maxInclusive[maxInclusive] --- n373b13b9505044b29f01fd7e989822e8b24http://www.w3.org/ns/shacl#maxInclusive70efdf2ec9b086079795c442636b55fb["17"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecord["beperkingsregel oorzaak van begrotingsmutatie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecordhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecordhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/sequencePathShape["sequencePathShape"]
-http://example.org/shape/sequencePathShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/sequencePathShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecord["beperkingsregel oorzaak van begrotingsmutatie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecordhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecordhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/predicatePathShape["predicatePathShape"]
-http://example.org/shape/predicatePathShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/predicatePathShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecord["beperkingsregel oorzaak van begrotingsmutatie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecordhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecordhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#datatypestring["string"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClustering["beperkingsregel clustering"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClustering["beperkingsregel clustering"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#classb0f18a083db49b65ff03e7c80c66107c["BVM clustering Ministerie van Financiën"]
 end
 
-subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#flags[flags] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#flags865c0c0b4ab0e063e5caa3387c1a8741["i"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClustering["beperkingsregel clustering"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxLength[maxLength] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxLengthf899139df5e1059396431415e770c6dd["100"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClustering["beperkingsregel clustering"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#pattern[pattern] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#pattern8200f92f4730d9e260765e4a4d89fef8["^[A-Za-z].*"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClustering["beperkingsregel clustering"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#class65464ba22d7d84801ba0dcdc5a580d84["BVM clustering departement"]
 end
 
-subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffect["beperkingsregel budgettair verwerkingseffect"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffecthttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffecthttp://www.w3.org/ns/shacl#class686fba7c021fbaacfd0533274bd07de5["Budgettair verwerkingseffect"]
 end
 
-subgraph http://example.org/shape/nameShape["nameShape"]
-http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minLength[minLength] --- http://example.org/shape/nameShapehttp://www.w3.org/ns/shacl#minLengthc81e728d9d4c2f636f067f89cc14862c["2"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffect["beperkingsregel budgettair verwerkingseffect"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffecthttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffecthttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph http://example.org/shape/TargetSubjectsOfShape["TargetSubjectsOfShape"]
-http://example.org/shape/TargetSubjectsOfShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/TargetSubjectsOfShapehttp://www.w3.org/ns/shacl#nodeKindIRI["IRI"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffect["beperkingsregel budgettair verwerkingseffect"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffecthttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffecthttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/relativeShape["relativeShape"]
-http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#lessThan[lessThan] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#lessThanbirthDate["birthDate"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffect["beperkingsregel budgettair verwerkingseffect"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffecthttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffecthttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/relativeShape["relativeShape"]
-http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#lessThanOrEquals[lessThanOrEquals] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#lessThanOrEqualsregistrationDate["registrationDate"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandum["beperkingsregel budgettaire nota"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandumhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandumhttp://www.w3.org/ns/shacl#classdbc6fc6d7dd20c6a928ae53f1d1a0fb1["Budgettaire nota"]
 end
 
-subgraph http://example.org/shape/relativeShape["relativeShape"]
-http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#nodeKindIRI["IRI"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandum["beperkingsregel budgettaire nota"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandumhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandumhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph http://example.org/shape/relativeShape["relativeShape"]
-http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#class[class] --- http://example.org/shape/relativeShapehttp://www.w3.org/ns/shacl#classLivingBeing["LivingBeing"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandum["beperkingsregel budgettaire nota"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandumhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandumhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/emailShape["emailShape"]
-http://example.org/shape/emailShapehttp://www.w3.org/ns/shacl#pattern[pattern] --- http://example.org/shape/emailShapehttp://www.w3.org/ns/shacl#pattern2da187bfbe5dd45c727793d51aa8928e["^[^@]+@[^@]+\.[^@]+$"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandum["beperkingsregel budgettaire nota"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandumhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandumhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/emailShape["emailShape"]
-http://example.org/shape/emailShapehttp://www.w3.org/ns/shacl#datatype[datatype] --- http://example.org/shape/emailShapehttp://www.w3.org/ns/shacl#datatypestring["string"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescription["beperkingsregel begrotingsmutatieomschrijving"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescriptionhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescriptionhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b18[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b18http://www.w3.org/ns/shacl#minCount[minCount] --- n373b13b9505044b29f01fd7e989822e8b18http://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescription["beperkingsregel begrotingsmutatieomschrijving"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescriptionhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescriptionhttp://www.w3.org/ns/shacl#nodeKind55252a5dc5254deb3e69ac328077d023["Literal"]
 end
 
-subgraph http://example.org/shape/childrenShape["childrenShape"]
-http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedValueShapesDisjoint[qualifiedValueShapesDisjoint] --- http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedValueShapesDisjointb326b5062b2f0e69046810717534cb09["true"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescription["beperkingsregel begrotingsmutatieomschrijving"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescriptionhttp://www.w3.org/ns/shacl#datatype[datatype] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescriptionhttp://www.w3.org/ns/shacl#datatype4e598fd1b2c9ef9bd360334e0ef7610a["string"]
 end
 
-subgraph http://example.org/shape/childrenShape["childrenShape"]
-http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedMinCount[qualifiedMinCount] --- http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedMinCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescription["beperkingsregel begrotingsmutatieomschrijving"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescriptionhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescriptionhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/childrenShape["childrenShape"]
-http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedMaxCount[qualifiedMaxCount] --- http://example.org/shape/childrenShapehttp://www.w3.org/ns/shacl#qualifiedMaxCounteccbc87e4b5ce2fe28308fd9f2a7baf3["3"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatus["beperkingsregel mutatiestatus"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatushttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatushttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b21[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b21http://www.w3.org/ns/shacl#hasValue[hasValue] --- n373b13b9505044b29f01fd7e989822e8b21http://www.w3.org/ns/shacl#hasValueLegalPerson["LegalPerson"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatus["beperkingsregel mutatiestatus"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatushttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatushttp://www.w3.org/ns/shacl#class19b4e84e6bd04db18b1a055711c9af2c["Status"]
 end
 
-subgraph http://example.org/shape/formerNameShape["formerNameShape"]
-http://example.org/shape/formerNameShapehttp://www.w3.org/ns/shacl#disjoint[disjoint] --- http://example.org/shape/formerNameShapehttp://www.w3.org/ns/shacl#disjointname["name"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatus["beperkingsregel mutatiestatus"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatushttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatushttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph http://example.org/shape/TargetObjectsOfShape["TargetObjectsOfShape"]
-http://example.org/shape/TargetObjectsOfShapehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- http://example.org/shape/TargetObjectsOfShapehttp://www.w3.org/ns/shacl#nodeKindIRI["IRI"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatus["beperkingsregel mutatiestatus"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatushttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatushttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/alternativePathShape["alternativePathShape"]
-http://example.org/shape/alternativePathShapehttp://www.w3.org/ns/shacl#minCount[minCount] --- http://example.org/shape/alternativePathShapehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocument["beperkingsregel begrotingsstuk"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocumenthttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocumenthttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b16[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b16http://www.w3.org/ns/shacl#minInclusive[minInclusive] --- n373b13b9505044b29f01fd7e989822e8b16http://www.w3.org/ns/shacl#minInclusive6f4922f45568161a8cdf4ad2299f6d23["18"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocument["beperkingsregel begrotingsstuk"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocumenthttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocumenthttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b16[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b16http://www.w3.org/ns/shacl#datatype[datatype] --- n373b13b9505044b29f01fd7e989822e8b16http://www.w3.org/ns/shacl#datatypeinteger["integer"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocument["beperkingsregel begrotingsstuk"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocumenthttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocumenthttp://www.w3.org/ns/shacl#classacf7c0a75dee22612d6c4b8ef7db8592["Begrotingsstuk"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b13[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b13http://www.w3.org/ns/shacl#datatype[datatype] --- n373b13b9505044b29f01fd7e989822e8b13http://www.w3.org/ns/shacl#datatypestring["string"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocument["beperkingsregel begrotingsstuk"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocumenthttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocumenthttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph n373b13b9505044b29f01fd7e989822e8b13[anonymous constraint]
-n373b13b9505044b29f01fd7e989822e8b13http://www.w3.org/ns/shacl#maxCount[maxCount] --- n373b13b9505044b29f01fd7e989822e8b13http://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifier["beperkingsregel volgnummer"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifierhttp://www.w3.org/ns/shacl#datatype[datatype] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifierhttp://www.w3.org/ns/shacl#datatype2aeef4d4f936d0da7bddf7649d68fbc6["integer"]
 end
 
-subgraph http://example.org/shape/labelShape["labelShape"]
-http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#languageIn[languageIn] --- http://example.org/shape/labelShapehttp://www.w3.org/ns/shacl#languageIn24a577c527d15ba17ede1e80764ea0a5["en,nl"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifier["beperkingsregel volgnummer"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifierhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifierhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-subgraph http://example.org/shape/statusShape["statusShape"]
-http://example.org/shape/statusShapehttp://www.w3.org/ns/shacl#in[in] --- http://example.org/shape/statusShapehttp://www.w3.org/ns/shacl#in60ea1f9e013e79ee0a9115211be58baa["Active,Inactive,Pending"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifier["beperkingsregel volgnummer"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifierhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifierhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
 end
 
-http://example.org/shape/PersonShape --&gt; http://example.org/shape/PersonShape-AND[AND]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifier["beperkingsregel volgnummer"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifierhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifierhttp://www.w3.org/ns/shacl#nodeKind55252a5dc5254deb3e69ac328077d023["Literal"]
+end
 
-http://example.org/shape/ReusableShapeA --&gt; http://example.org/shape/ReusableShapeA-AND[AND]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYear["beperkingsregel miljoenennotajaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYearhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYearhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/ReusableShapeA-AND[AND] -- employmentStatus --&gt; n373b13b9505044b29f01fd7e989822e8b17
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYear["beperkingsregel miljoenennotajaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYearhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYearhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/ReusableShapeA-AND[AND] -- age --&gt; n373b13b9505044b29f01fd7e989822e8b16
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYear["beperkingsregel miljoenennotajaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYearhttp://www.w3.org/ns/shacl#pattern[pattern] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYearhttp://www.w3.org/ns/shacl#pattern0c7f570d381ac1a67f181c1dc6b7bb20["^https://data.rijksfinancien\.nl/budgetadministration/structure/id/MMY"]
+end
 
-http://example.org/shape/PersonShape-AND[AND] -- employmentStatus --&gt; n373b13b9505044b29f01fd7e989822e8b17
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYear["beperkingsregel miljoenennotajaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYearhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYearhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
+end
 
-http://example.org/shape/PersonShape-AND[AND] -- age --&gt; n373b13b9505044b29f01fd7e989822e8b16
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordComments["beperkingsregel begrotingsmutatietoelichting"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordCommentshttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordCommentshttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/ReusableShapeB --&gt; http://example.org/shape/ReusableShapeB-OR[OR]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordComments["beperkingsregel begrotingsmutatietoelichting"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordCommentshttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordCommentshttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/contactShape --&gt; http://example.org/shape/contactShape-OR[OR]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordComments["beperkingsregel begrotingsmutatietoelichting"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordCommentshttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordCommentshttp://www.w3.org/ns/shacl#nodeKind55252a5dc5254deb3e69ac328077d023["Literal"]
+end
 
-http://example.org/shape/PersonShape --&gt; http://example.org/shape/PersonShape-OR[OR]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordComments["beperkingsregel begrotingsmutatietoelichting"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordCommentshttp://www.w3.org/ns/shacl#datatype[datatype] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordCommentshttp://www.w3.org/ns/shacl#datatype4e598fd1b2c9ef9bd360334e0ef7610a["string"]
+end
 
-http://example.org/shape/ReusableShapeB-OR[OR] -- age --&gt; n373b13b9505044b29f01fd7e989822e8b16
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYear["beperkingsregel begrotingsjaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYearhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYearhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/ReusableShapeB-OR[OR] -- email --&gt; n373b13b9505044b29f01fd7e989822e8b18
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYear["beperkingsregel begrotingsjaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYearhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYearhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
+end
 
-http://example.org/shape/contactShape-OR[OR] --&gt; http://example.org/shape/EmailValueShape
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYear["beperkingsregel begrotingsjaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYearhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYearhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/contactShape-OR[OR] --&gt; http://example.org/shape/PhoneValueShape
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYear["beperkingsregel begrotingsjaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYearhttp://www.w3.org/ns/shacl#pattern[pattern] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYearhttp://www.w3.org/ns/shacl#patternad6e6be2fe67323f4f1980a2806de383["^https://data.rijksfinancien\.nl/budgetadministration/structure/id/NBY"]
+end
 
-http://example.org/shape/PersonShape-OR[OR] -- email --&gt; n373b13b9505044b29f01fd7e989822e8b18
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElement["beperkingsregel begrotingsstructuurverwijzing"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElementhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElementhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
+end
 
-http://example.org/shape/PersonShape-OR[OR] -- phone --&gt; n373b13b9505044b29f01fd7e989822e8b19
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElement["beperkingsregel begrotingsstructuurverwijzing"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElementhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElementhttp://www.w3.org/ns/shacl#class9b3c57e2c92cd7d1ed920eab51e58ada["BudgetStructureElements"]
+end
 
-http://example.org/shape/PersonShape --&gt; http://example.org/shape/PersonShape-xone[xone]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElement["beperkingsregel begrotingsstructuurverwijzing"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElementhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElementhttp://www.w3.org/ns/shacl#maxCount1679091c5a880faf6fb5e6087eb1b2dc["6"]
+end
 
-http://example.org/shape/PersonShape-xone[XONE] -- personType --&gt; n373b13b9505044b29f01fd7e989822e8b21
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElement["beperkingsregel begrotingsstructuurverwijzing"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElementhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElementhttp://www.w3.org/ns/shacl#minCount1679091c5a880faf6fb5e6087eb1b2dc["6"]
+end
 
-http://example.org/shape/PersonShape-xone[XONE] -- personType --&gt; n373b13b9505044b29f01fd7e989822e8b20
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasAmountSpecification["beperkingsregel bedragspecificatie van een begrotingsmutatie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasAmountSpecificationhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasAmountSpecificationhttp://www.w3.org/ns/shacl#classfd96eb062d717276624a36d6d1b670e8["Bedragspecificatie"]
+end
 
-http://example.org/shape/addressShape(("addressShape")) -- "city" --&gt; n373b13b9505044b29f01fd7e989822e8b14
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasAmountSpecification["beperkingsregel bedragspecificatie van een begrotingsmutatie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasAmountSpecificationhttp://www.w3.org/ns/shacl#pattern[pattern] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasAmountSpecificationhttp://www.w3.org/ns/shacl#patterndbf8b5bd5bec3532bad8ee5636aaae9a["^https://data.rijksfinancien\.nl/budgetadministration/budget/id/AS"]
+end
 
-http://example.org/shape/Person(("Person")) -- "child" --&gt; http://example.org/shape/childrenShape["childrenShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasAmountSpecification["beperkingsregel bedragspecificatie van een begrotingsmutatie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasAmountSpecificationhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasAmountSpecificationhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/alternativePathShapenoTarget(( )) -- "(phone|email)" --&gt; http://example.org/shape/alternativePathShape["alternativePathShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/CentralGroupCode["beperkingsregel centrale groepscode"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/CentralGroupCodehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/CentralGroupCodehttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
+end
 
-http://example.org/shape/inversePathShapenoTarget(( )) -- "inverseOf memberOf" --&gt; http://example.org/shape/inversePathShape["inversePathShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/CentralGroupCode["beperkingsregel centrale groepscode"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/CentralGroupCodehttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/CentralGroupCodehttp://www.w3.org/ns/shacl#classc761581b2438c7d7d0e7a48d6d0ce94a["CGroep"]
+end
 
-http://example.org/shape/Person(("Person")) -- "formerName" --&gt; http://example.org/shape/formerNameShape["formerNameShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEquality["beperkingsregel kas=verplichting"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEqualityhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEqualityhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/Person(("Person")) -- "contact" --&gt; http://example.org/shape/contactShape["contactShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEquality["beperkingsregel kas=verplichting"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEqualityhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEqualityhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
+end
 
-http://example.org/shape/Person(("Person")) -- "name" --&gt; http://example.org/shape/nameShape["nameShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEquality["beperkingsregel kas=verplichting"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEqualityhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEqualityhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/predicatePathShapenoTarget(( )) -- "parent" --&gt; http://example.org/shape/predicatePathShape["predicatePathShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEquality["beperkingsregel kas=verplichting"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEqualityhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEqualityhttp://www.w3.org/ns/shacl#class79a3cf1fce5d4546b17ccd81f9c1e3a2["kas=verplichting"]
+end
 
-http://example.org/shape/Person(("Person")) -- "preferredName" --&gt; http://example.org/shape/preferredNameShape["preferredNameShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmount["beperkingsregel begrotingsbedrag"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmounthttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmounthttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-n373b13b9505044b29f01fd7e989822e8b18noTarget(( )) -- "email" --&gt; n373b13b9505044b29f01fd7e989822e8b18
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmount["beperkingsregel begrotingsbedrag"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmounthttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmounthttp://www.w3.org/ns/shacl#nodeKind55252a5dc5254deb3e69ac328077d023["Literal"]
+end
 
-http://example.org/shape/Person(("Person")) -- "email" --&gt; http://example.org/shape/emailShape["emailShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmount["beperkingsregel begrotingsbedrag"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmounthttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmounthttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/Person(("Person")) -- "status" --&gt; http://example.org/shape/statusShape["statusShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmount["beperkingsregel begrotingsbedrag"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmounthttp://www.w3.org/ns/shacl#datatype[datatype] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmounthttp://www.w3.org/ns/shacl#datatype2aeef4d4f936d0da7bddf7649d68fbc6["integer"]
+end
 
-http://example.org/shape/zeroOrOnePathShapenoTarget(( )) -- "spouse(0|1)" --&gt; http://example.org/shape/zeroOrOnePathShape["zeroOrOnePathShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYear["beperkingsregel begrotingsstukjaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYearhttp://www.w3.org/ns/shacl#pattern[pattern] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYearhttp://www.w3.org/ns/shacl#pattern88e2819c0d3f7b5cc360458b08185df2["^https://data.rijksfinancien\.nl/budgetadministration/structure/id/BDY"]
+end
 
-http://example.org/shape/employmentStatusShapenoTarget(( )) -- "employmentStatus" --&gt; http://example.org/shape/employmentStatusShape["employmentStatusShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYear["beperkingsregel begrotingsstukjaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYearhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYearhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-n373b13b9505044b29f01fd7e989822e8b17noTarget(( )) -- "employmentStatus" --&gt; n373b13b9505044b29f01fd7e989822e8b17
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYear["beperkingsregel begrotingsstukjaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYearhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYearhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/Person(("Person")) -- "address" --&gt; http://example.org/shape/addressShape["addressShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYear["beperkingsregel begrotingsstukjaar"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYearhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYearhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
+end
 
-http://example.org/shape/sequencePathShapenoTarget(( )) -- "name / parent" --&gt; http://example.org/shape/sequencePathShape["sequencePathShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethod["beperkingsregel presentatiewijze"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethodhttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethodhttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/zeroOrMorePathShapenoTarget(( )) -- "parent*" --&gt; http://example.org/shape/zeroOrMorePathShape["zeroOrMorePathShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethod["beperkingsregel presentatiewijze"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethodhttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethodhttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
+end
 
-http://example.org/shape/Person(("Person")) -- "age" --&gt; http://example.org/shape/ageShape["ageShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethod["beperkingsregel presentatiewijze"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethodhttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethodhttp://www.w3.org/ns/shacl#class60accf2cf91e846dc30c4c7c21fe401f["Presentatiewijze"]
+end
 
-n373b13b9505044b29f01fd7e989822e8b16noTarget(( )) -- "age" --&gt; n373b13b9505044b29f01fd7e989822e8b16
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethod["beperkingsregel presentatiewijze"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethodhttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethodhttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-n373b13b9505044b29f01fd7e989822e8b24noTarget(( )) -- "age" --&gt; n373b13b9505044b29f01fd7e989822e8b24
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSource["beperkingsregel mutatiebron"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSourcehttp://www.w3.org/ns/shacl#maxCount[maxCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSourcehttp://www.w3.org/ns/shacl#maxCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-http://example.org/shape/oneOrMorePathShapenoTarget(( )) -- "parent+" --&gt; http://example.org/shape/oneOrMorePathShape["oneOrMorePathShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSource["beperkingsregel mutatiebron"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSourcehttp://www.w3.org/ns/shacl#minCount[minCount] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSourcehttp://www.w3.org/ns/shacl#minCountc4ca4238a0b923820dcc509a6f75849b["1"]
+end
 
-n373b13b9505044b29f01fd7e989822e8b21noTarget(( )) -- "personType" --&gt; n373b13b9505044b29f01fd7e989822e8b21
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSource["beperkingsregel mutatiebron"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSourcehttp://www.w3.org/ns/shacl#nodeKind[nodeKind] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSourcehttp://www.w3.org/ns/shacl#nodeKind0f7b9a5ee09ee18671d44a79acee95eb["IRI"]
+end
 
-n373b13b9505044b29f01fd7e989822e8b20noTarget(( )) -- "personType" --&gt; n373b13b9505044b29f01fd7e989822e8b20
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSource["beperkingsregel mutatiebron"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSourcehttp://www.w3.org/ns/shacl#class[class] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSourcehttp://www.w3.org/ns/shacl#classd034ba09ded9c646f9465baa21a23831["Mutatiebron"]
+end
 
-n373b13b9505044b29f01fd7e989822e8b19noTarget(( )) -- "phone" --&gt; n373b13b9505044b29f01fd7e989822e8b19
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetter["beperkingsregel begrotingsbrief"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetterhttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetterhttp://www.w3.org/ns/shacl#in8b9b203a42816308b46d6589dc577d83["Startbrief,Najaarsbrief,Voorjaarsbrief,Kaderbrief,Julibrief,Augustusbrief,Financieel jaarverslag Rijk brief,Incidentele suppletoire begroting brief,Voorlopige Rekening Brief,Zeven november brief,Begrotingsakkoord 2013,Cijfermatige afstemmingsbrief,Hangpuntenbrief,Miljoenennotabrief,Brief onbekend,Niet van toepassing"]
+end
 
-http://example.org/shape/Person(("Person")) -- "phone" --&gt; http://example.org/shape/phoneShape["phoneShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecord["beperkingsregel oorzaak van begrotingsmutatie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecordhttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecordhttp://www.w3.org/ns/shacl#in904314fd61ab6d1d5c3b6d96e6f7ad78["Beleidsmatig,Autonoom,Technisch,Niet van toepassing"]
+end
 
-http://example.org/shape/addressShape(("addressShape")) -- "street" --&gt; n373b13b9505044b29f01fd7e989822e8b12
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatus["beperkingsregel mutatiestatus"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatushttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatushttp://www.w3.org/ns/shacl#inca7e1099a9749492ceb1ff4e8e9e6f23["(Nog) onbekend,Akkoord"]
+end
 
-http://example.org/shape/addressShape(("addressShape")) -- "postalCode" --&gt; n373b13b9505044b29f01fd7e989822e8b13
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocument["beperkingsregel begrotingsstuk"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocumenthttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocumenthttp://www.w3.org/ns/shacl#inf70d21be3170dcb41cd2b58823d8f14c["Ontwerpbegroting - begrotingsvoorstel,Eerste suppletoire wet - begrotingsvoorstel,Tweede suppletoire wet - begrotingsvoorstel,Slotwet - begrotingsvoorstel,Ontwerpbegroting - amendement,Ontwerpbegroting - nota van wijziging,Incidentele suppletoire wet - begrotingsvoorstel,Incidentele suppletoire wet voor de eerste suppletoire wet - begrotingsvoorstel,Incidentele suppletoire wet voor de tweede suppletoire wet - begrotingsvoorstel,Incidentele suppletoire wet voor de slotwet - begrotingsvoorstel,Incidentele suppletoire wet voor de eerste suppletoire wet - amendement,Incidentele suppletoire wet voor de tweede suppletoire wet- amendement,Incidentele suppletoire wet voor de slotwet - amendement,Incidentele suppletoire wet voor de eerste suppletoire wet - nota van wijziging,Incidentele suppletoire wet voor de tweede suppletoire wet - nota van wijziging,Incidentele suppletoire wet voor de slotwet - nota van wijziging,Eerste suppletoire wet - amendement,Eerste suppletoire wet - nota van wijziging,Tweede suppletoire wet - amendement,Tweede suppletoire wet - nota van wijziging,Slotwet - amendement,Slotwet - nota van wijziging"]
+end
 
-http://example.org/shape/Person(("Person")) -- "relative" --&gt; http://example.org/shape/relativeShape["relativeShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSector["beperkingsregel budgetdisciplinesector"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSectorhttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSectorhttp://www.w3.org/ns/shacl#infa4e48dcb7b6d86ad9f7972d3edb37fb["Rijksbegroting in enge zin,Sociale zekerheid,Zorg,Niet behorend tot enige ijklijn,Conversie,Investeringen"]
+end
 
-http://example.org/shape/Person(("Person")) -- "label" --&gt; http://example.org/shape/labelShape["labelShape"]
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffect["beperkingsregel budgettair verwerkingseffect"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffecthttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffecthttp://www.w3.org/ns/shacl#in04c901fdb8e1c4fcc6136f048240e446["Desaldering,Generaal,Overboeking,Specifiek,Niet van toepassing"]
+end
 
-n373b13b9505044b29f01fd7e989822e8b15noTarget(( )) -- "employmentType" --&gt; n373b13b9505044b29f01fd7e989822e8b15
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecord["beperkingsregel begrotingsmutatiecategorie"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecordhttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecordhttp://www.w3.org/ns/shacl#ine8952554f1e282a9ef961a3a2de540d0["Relevant voor het feitelijk financieringstekort en niet internationale samenwerking,Internationale samenwerking-Non-ODA,Niet-relevant (voor het feitelijk financieringstekort),Grote-stedenbeleid,Conversie,Stimuleringspakket,Nationaal Groeifonds,Internationale samenwerking-ODA,Oekraine - Relevant voor het feitelijk financieringstekort en niet internationale samenwerking,Oekraine - Internationale samenwerking-Non-ODA,Oekraine - Internationale samenwerking-ODA"]
+end
+
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPosition["beperkingsregel standpunt"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPositionhttp://www.w3.org/ns/shacl#in05802e34f1579275b407195233908981["Klad,Gemandateerd akkoord,Voorstel,Akkoord,Ingetrokken,Niet-akkoord,(Nog) onbekend"]
+end
+
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClustering["beperkingsregel clustering"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClusteringhttp://www.w3.org/ns/shacl#in9864f6b8bacd340b59fb6225bb6983a2["Meevaller,Tegenvaller,Ombuiging,Intensivering,Overig,Kasschuif,Mutaties op generale dossiers,Reeds toe besloten,Plafondcorrecties,Niet-plafondrelevante mutaties,Overhevelingen van de AP,Garanties/Risicoregelingen,Prijsbijstelling,Loonbijstelling,Eindejaarsmarge,Kasschuiven uit jaar t-1,Plafondcorrectie nominale ontwikkeling,Plafondcorrectie werkloosheiduitgaven,Extrapolatie,Macromutaties,Overboekingen met andere departementen,Specifieke mutaties,Overig administratief,Overboekingen over ijklijnen,Overboekingen met HGIS,Overboekingen met Provinciefonds,Overboekingen met Gemeentefonds"]
+end
+
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordType["beperkingsregel begrotingsmutatietype"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordTypehttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordTypehttp://www.w3.org/ns/shacl#inb7d52a3a927d13fdb541680ba7a17b61["Begrotingsmutatie,Basisstand,Omsleuteling"]
+end
+
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/CentralGroupCode["beperkingsregel centrale groepscode"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/CentralGroupCodehttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/CentralGroupCodehttp://www.w3.org/ns/shacl#in4893192e05b932816480bdeea1314c59["Kasschuiven,Prijsbijstelling,Euro,Agentschapsconversie,Rentecompensatie agentschappen,RGD: Servicecontracten,Incidenteel,Loonbijstelling,PEMBA-compensatie,Salarisherstructurering,WAGGS,Kleine efficiency,Kinderopvang/RAS,ABP/ZFW-reeks,Aanpassing studiefinanciering,Oorlogsgetroffenen,Overboeking tussen plafonds,Aanpassing plafond,Financieringsverschuiving,Aanpassing plafond nominale ontwikkeling,Aanpassing plafond werkloosheidsuitgaven,Kaderaanpassing regeerakkoord,Koppeling uitkeringen,Flankerend beleid,Taakstelling t.b.v. zorg,Taakstelling t.b.v. restproblematiek,Additionele vacaturekorting,Budget betalingsverkeer,Asielzoekers,GOB,Middelenafspraak,Extrapolatie,Comptabel bestel,Mutaties tussen HGIS en niet-HGIS,Verkoop staatsdeelnemingen,Loon/prijs/contributie-compensatie HGIS,Macromutaties,Aardgas,Vervroegde woningwet aflossingen,NBO-regels,Conversie begroting V&amp;W en ISF,Ombuigingen,Compensatie overschrijdingen 1994,Clustergelden,Taakstelling ziekteverzuim,Grote efficiency,Waterschade,Fraudetaakstelling,Boete en transacties,Invulling 3,2 miljard pakket,Invulling 6 miljard pakket,Eindejaarsmarge,Verdeling enveloppen,Coalitieakkoord,Regeerakkoord,Millennium,FES,Besluitvormingsmemorandum,Kasschuiven bij BVM,Regeerakkoord,Maartbrief,Woonakkoord,Afboeking RA als gevolg van MA,Mondriaan akkoord,RGD: Huisvestingsbudgetten"]
+end
+
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethod["beperkingsregel presentatiewijze"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethodhttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethodhttp://www.w3.org/ns/shacl#in05a798ee2c66d21ceac3c9fdc59c9f05["Niet van toepassing,Diversen,Mutatieomschrijving"]
+end
+
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionType["beperkingsregel transactietype"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionTypehttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionTypehttp://www.w3.org/ns/shacl#in7ab2d134bb7126eae6ecd288d9c159d0["Uitgave,Ontvangst,Verplichting"]
+end
+
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSource["beperkingsregel mutatiebron"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSourcehttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSourcehttp://www.w3.org/ns/shacl#in6c846146d051e248ca326a33c6d75e0b["Financiën,Departement"]
+end
+
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEquality["beperkingsregel kas=verplichting"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEqualityhttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEqualityhttp://www.w3.org/ns/shacl#incd69025dd42105972f0088db752f060f["Kas=verplichting,Geen kas=verplichting"]
+end
+
+subgraph https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandum["beperkingsregel budgettaire nota"]
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandumhttp://www.w3.org/ns/shacl#in[in] --- https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandumhttp://www.w3.org/ns/shacl#in506086c63220da0a09de518f35724b67["Basisstand (Miljoenennota),Regeerakkoord - Startnota,Najaarsnota,Voorjaarsnota,Miljoenennota,Financieel jaarverslag Rijk nota,Incidentele suppletoire begrotingsnota,Voorlopige rekening nota,Onbekende begrotingsnota,Niet van toepassing"]
+end
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "aangekondigd in begrotingsbrief" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/announcedInBudgetLetter["beperkingsregel begrotingsbrief"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft begrotingsmutatiecategorie" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCategoryOfBudgetRecord["beperkingsregel begrotingsmutatiecategorie"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft bedragspecificatie" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasAmountSpecification["beperkingsregel bedragspecificatie van een begrotingsmutatie"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft Financiën standpunt" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPosition["beperkingsregel standpunt"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/AmountSpecification(("Bedragspecificatie")) -- "heeft begrotingsbedrag" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetAmount["beperkingsregel begrotingsbedrag"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft Miljoenennotajaar" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMillionsMemorandumYear["beperkingsregel miljoenennotajaar"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft status" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasStatus["beperkingsregel mutatiestatus"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft departementale clustering" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClustering["beperkingsregel clustering"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft kas=verplichting" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasCashCommitmentEquality["beperkingsregel kas=verplichting"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft begrotingsmutatienummer" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordNumber["beperkingsregel begrotingsmutatienummer"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft omschrijving" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordDescription["beperkingsregel begrotingsmutatieomschrijving"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft begrotingsstukjaar" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDocumentYear["beperkingsregel begrotingsstukjaar"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/AmountSpecification(("Bedragspecificatie")) -- "heeft transactie type" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasTransactionType["beperkingsregel transactietype"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "referencesBudgetStructureElement" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/referencesBudgetStructureElement["beperkingsregel begrotingsstructuurverwijzing"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft toelichting" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordComments["beperkingsregel begrotingsmutatietoelichting"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/CentralGroupCodenoTarget(( )) -- "refereert aan een CGroep" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/CentralGroupCode["beperkingsregel centrale groepscode"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft budgettairverwerkingseffect" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetApplicationEffect["beperkingsregel budgettair verwerkingseffect"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/AmountSpecification(("Bedragspecificatie")) -- "heeft begrotingsjaar" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasNationalBudgetYear["beperkingsregel begrotingsjaar"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft mutatie bron" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasMutationSource["beperkingsregel mutatiebron"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft begrotingsrecordtype" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordType["beperkingsregel begrotingsmutatietype"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "gepresenteerd in budgettaire nota" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/presentedInBudgetMemorandum["beperkingsregel budgettaire nota"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft oorzaak van begrotingsmutatie" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasReasonForBudgetRecord["beperkingsregel oorzaak van begrotingsmutatie"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft budgetdisciplinesector" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetDomainSector["beperkingsregel budgetdisciplinesector"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft departementale standpunt" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPosition["beperkingsregel standpunt"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft Financiën clustering" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasClustering["beperkingsregel clustering"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft volgnummer" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasBudgetRecordIdentifier["beperkingsregel volgnummer"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "heeft presentatiewijze" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/hasPresentationMethod["beperkingsregel presentatiewijze"]
+
+https://data.rijksfinancien.nl/budgetadministration/budget/model/def/Record(("Begrotingsrecord")) -- "voorgelegd in begrotingsstuk" --&gt; https://data.rijksfinancien.nl/budgetadministration/budget/model/shp/submittedInBudgetDocument["beperkingsregel begrotingsstuk"]
 </pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
                    mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999, maxTextSize : 99999999 });

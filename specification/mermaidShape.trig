@@ -1426,7 +1426,7 @@ CONSTRUCT {
    bind(sh:qualifiedValueShapesDisjoint as ?property)
    bind("qualifiedValueShapesDisjoint" as ?propertyLabel)}   
  
-  bind(if(isIRI(?constraintValue), function:getNotation(?constraintValue, false), md5(str(?constraintValue))) as ?valueFragmentID)
+  bind(md5(str(?constraintValue)) as ?valueFragmentID)
   bind(concat('"',if(isIRI(?constraintValue), function:getNotation(?constraintValue, false), str(?constraintValue)),'"') as ?valueFragment)
   bind(iri(concat(str(doc:), struuid())) as ?node)
   
@@ -2311,8 +2311,13 @@ function:getLabel
   
   # Establish default value
   BIND(STRLANG(REPLACE(STR($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
+ 
+  # Establish preferred label (shacl shapes)
+  OPTIONAL
+  {$resource sh:name ?preferredLabel_Shacl.
+  FILTER (LANG(?preferredLabel_Shacl) = $someLanguage)}
   
-  # Establish preferred label
+  # Establish preferred label (other resources)
   OPTIONAL
   {$resource skos:prefLabel ?preferredLabel.
   FILTER (LANG(?preferredLabel) = $someLanguage)}
@@ -2323,7 +2328,7 @@ function:getLabel
   FILTER (LANG(?alternativeLabel) = $someLanguage)}
       
   # Establish clean label
-  BIND(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
+  BIND(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel_Shacl, ?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
 }
 """ ;
     rdfs:isDefinedBy mermaid:.
