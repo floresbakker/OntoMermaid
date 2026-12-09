@@ -506,7 +506,7 @@ construct {
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  BIND(CONCAT(STR($this),"[",function:getNotation($this, false), "]:::Scheme") as ?mermaidLabel)
+  bind(concat(STR($this),"[",function:getNotation($this, false), "]:::Scheme") as ?mermaidLabel)
 }
 '''.
 
@@ -527,35 +527,58 @@ construct {
 construct {
 
   # create the Mermaid diagram language for the OWL class to be serialized.
-  
-  ?node 
-         rdf:type mermaid:Fragment;
-         mermaid:fragment ?mermaidLabel;
-         prov:wasDerivedFrom $this, shp:SerializableConcept.
-         
+
+  ?node
+    rdf:type mermaid:Fragment;
+    mermaid:fragment ?mermaidLabel;
+    prov:wasDerivedFrom $this,
+      shp:SerializableConcept.
+
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
+
+  {
+    filter not exists {
+      $this skos:inScheme ?scheme.
+    }
   
-  {BIND(CONCAT(STR($this),"[",function:getNotation($this), "]:::Concept") as ?mermaidLabel)}
+   bind(concat(str($this),"[",function:getNotation($this, false), "]:::Concept\\n") as ?mermaidLabel)
+  }
+  
+  union
+  {
+    $this skos:inScheme ?scheme.
+    bind(function:getNotation(?scheme, false) as ?schemeLabel)
+    bind(concat(str($this),"[",function:getNotation($this, false), "]:::Concept\\n") as ?conceptLabel)
+    bind(concat(if(bound(?schemeLabel), concat("subgraph ",str(?scheme), "\\n"), ""), ?conceptLabel, if(bound(?schemeLabel), "\\nend\\n", "")) as ?mermaidLabel)
+  }
+
+  union
+  {
+    $this ?someProperty ?someConcept.
+    ?someConcept rdf:type skos:Concept.
+    bind(function:getNotation(?someProperty, false) as ?propertyLabel)
+    bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConcept)) as ?mermaidLabel)
     
-  UNION
-  {$this ?someProperty ?someConcept.
-  ?someConcept rdf:type skos:Concept.  
-  BIND(function:getNotation(?someProperty, false) as ?propertyLabel)  
-  BIND(CONCAT(STR($this), " -- ", ?propertyLabel," --> ", STR(?someConcept)) as ?mermaidLabel)}
-  
-  UNION
-  {$this ?someProperty ?someConceptScheme.
-  ?someConceptScheme rdf:type skos:ConceptScheme.     
-  BIND(function:getNotation(?someProperty, false) as ?propertyLabel)
-  BIND(CONCAT(STR($this), " -- ", ?propertyLabel," --> ", STR(?someConceptScheme)) as ?mermaidLabel)}
-  
-  UNION
-  {?someConceptScheme ?someProperty $this  .
-  ?someConceptScheme rdf:type skos:ConceptScheme.     
-  BIND(function:getNotation(?someProperty, false) as ?propertyLabel)
-  BIND(CONCAT(STR(?someConceptScheme), " -- ", ?propertyLabel," --> ", STR($this)) as ?mermaidLabel)}  
+  }
+
+  union
+  {
+    $this ?someProperty ?someConceptScheme.
+    filter (?someProperty != skos:inScheme)
+    ?someConceptScheme rdf:type skos:ConceptScheme.
+    bind(function:getNotation(?someProperty, false) as ?propertyLabel)
+    bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConceptScheme)) as ?mermaidLabel)
+  }
+
+  union
+  {
+    ?someConceptScheme ?someProperty $this  .
+    ?someConceptScheme rdf:type skos:ConceptScheme.
+    bind(function:getNotation(?someProperty, false) as ?propertyLabel)
+    bind(concat(str(?someConceptScheme), " -- ", ?propertyLabel," --> ", str($this)) as ?mermaidLabel)
+  }
 }
 '''.
 
@@ -691,7 +714,7 @@ function:getLabel
   SELECT ?result WHERE {
   
   # Establish default value
-  BIND(STRLANG(REPLACE(STR($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
+  bind(STRLANG(REPLACE(STR($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
  
   # Establish preferred label (shacl shapes)
   OPTIONAL
@@ -709,7 +732,7 @@ function:getLabel
   FILTER (LANG(?alternativeLabel) = $someLanguage)}
       
   # Establish clean label
-  BIND(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel_Shacl, ?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
+  bind(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel_Shacl, ?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
 }
 """ ;
     rdfs:isDefinedBy mermaid:.
@@ -728,7 +751,7 @@ function:escapeHTML
     sh:returnType xsd:string ;
     sh:select """
        SELECT ?result WHERE {
-       BIND(replace(
+       bind(replace(
                     replace(
                         replace(
                             replace(

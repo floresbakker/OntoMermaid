@@ -9,89 +9,89 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-http://www.w3.org/ns/org#Head["head"]:::Concept
-http://www.w3.org/ns/org#Site(("Site"))
-http://www.w3.org/ns/org#Membership(("Membership"))
-http://www.w3.org/ns/org#Post(("Post"))
-subgraph n5650b9a94ef84564932f6ee3144b1fd7b21[Restriction ∀ R C]
-n5650b9a94ef84564932f6ee3144b1fd7b21thing((thing)) --&gt; n5650b9a94ef84564932f6ee3144b1fd7b21http://www.w3.org/ns/org#hasMember["has member"]
+http://www.w3.org/ns/org#Head[head]:::Concept
+http://www.w3.org/ns/org#Membership((Membership))
+http://www.w3.org/ns/org#Site((Site))
+http://www.w3.org/ns/org#Post((Post))
+subgraph nf112bc64199f46338e71a04f49013152b21[Restriction ∀ R C]
+nf112bc64199f46338e71a04f49013152b21thing((thing)) --&gt; nf112bc64199f46338e71a04f49013152b21http://www.w3.org/ns/org#hasMember[has member]
 
-n5650b9a94ef84564932f6ee3144b1fd7b21http://www.w3.org/ns/org#hasMember["has member"]
- -- only --&gt; n5650b9a94ef84564932f6ee3144b1fd7b21http://www.w3.org/ns/org#Organization(("Organization"))
+nf112bc64199f46338e71a04f49013152b21http://www.w3.org/ns/org#hasMember[has member]
+ -- only --&gt; nf112bc64199f46338e71a04f49013152b21http://www.w3.org/ns/org#Organization((Organization))
 
 end
 
-http://www.w3.org/ns/org#OrganizationalCollaboration(("Endeavour")) -- subClassOf --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
+http://www.w3.org/ns/org#Organization((Organization)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent((Agent))
 
-http://www.w3.org/ns/org#Role(("Role")) -- subClassOf --&gt; http://www.w3.org/2004/02/skos/core#Concept(("Concept"))
+http://www.w3.org/ns/org#FormalOrganization((Formal Organization)) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Organization((Organization))
 
-http://purl.org/goodrelations/v1#BusinessEntity(("BusinessEntity")) -- subClassOf --&gt; http://www.w3.org/ns/org#FormalOrganization(("Formal Organization"))
+http://www.w3.org/ns/org#FormalOrganization((Formal Organization)) -- subClassOf --&gt; http://www.w3.org/ns/org#Organization((Organization))
 
-http://www.w3.org/ns/org#OrganizationalUnit(("OrganizationalUnit")) -- subClassOf --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
+http://www.w3.org/ns/org#ChangeEvent((Change Event)) -- subClassOf --&gt; http://www.w3.org/ns/prov#Activity((Activity))
 
-http://www.w3.org/ns/org#FormalOrganization(("Formal Organization")) -- subClassOf --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
+http://www.w3.org/ns/org#OrganizationalCollaboration((Endeavour)) -- subClassOf --&gt; http://www.w3.org/ns/org#Organization((Organization))
 
-http://www.w3.org/ns/org#FormalOrganization(("Formal Organization")) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Organization(("Organization"))
+http://www.w3.org/ns/org#Role((Role)) -- subClassOf --&gt; http://www.w3.org/2004/02/skos/core#Concept((Concept))
 
-http://www.w3.org/ns/org#Organization(("Organization")) -- subClassOf --&gt; http://xmlns.com/foaf/0.1/Agent(("Agent"))
+http://www.w3.org/ns/org#OrganizationalUnit((OrganizationalUnit)) -- subClassOf --&gt; http://www.w3.org/ns/org#Organization((Organization))
 
-http://www.w3.org/ns/org#ChangeEvent(("Change Event")) -- subClassOf --&gt; http://www.w3.org/ns/prov#Activity(("Activity"))
+http://purl.org/goodrelations/v1#BusinessEntity((BusinessEntity)) -- subClassOf --&gt; http://www.w3.org/ns/org#FormalOrganization((Formal Organization))
 
-http://www.w3.org/ns/org#OrganizationalCollaboration(("Endeavour")) -- equivalentTo --&gt; n5650b9a94ef84564932f6ee3144b1fd7b20((Anonymous class))
+http://www.w3.org/ns/org#Organization((Organization)) -- equivalentTo --&gt; http://xmlns.com/foaf/0.1/Organization((Organization))
 
-http://www.w3.org/ns/org#Organization(("Organization")) -- equivalentTo --&gt; http://xmlns.com/foaf/0.1/Organization(("Organization"))
+http://www.w3.org/ns/org#OrganizationalCollaboration((Endeavour)) -- equivalentTo --&gt; nf112bc64199f46338e71a04f49013152b20((Anonymous class))
 
-subgraph n5650b9a94ef84564932f6ee3144b1fd7b14[Union C ∪ D]
-n5650b9a94ef84564932f6ee3144b1fd7b14http://xmlns.com/foaf/0.1/Agent(("Agent")) -- or --- n5650b9a94ef84564932f6ee3144b1fd7b14http://www.w3.org/ns/org#Post(("Post"))
+subgraph nf112bc64199f46338e71a04f49013152b11[Union C ∪ D]
+nf112bc64199f46338e71a04f49013152b11http://xmlns.com/foaf/0.1/Agent((Agent)) -- or --- nf112bc64199f46338e71a04f49013152b11http://www.w3.org/ns/org#Post((Post))
 end
 
-subgraph n5650b9a94ef84564932f6ee3144b1fd7b11[Union C ∪ D]
-n5650b9a94ef84564932f6ee3144b1fd7b11http://xmlns.com/foaf/0.1/Agent(("Agent")) -- or --- n5650b9a94ef84564932f6ee3144b1fd7b11http://www.w3.org/ns/org#Post(("Post"))
+subgraph nf112bc64199f46338e71a04f49013152b14[Union C ∪ D]
+nf112bc64199f46338e71a04f49013152b14http://xmlns.com/foaf/0.1/Agent((Agent)) -- or --- nf112bc64199f46338e71a04f49013152b14http://www.w3.org/ns/org#Post((Post))
 end
 
-subgraph n5650b9a94ef84564932f6ee3144b1fd7b17[Union C ∪ D]
-n5650b9a94ef84564932f6ee3144b1fd7b17http://www.w3.org/ns/org#Membership(("Membership")) -- or --- n5650b9a94ef84564932f6ee3144b1fd7b17http://www.w3.org/ns/org#Post(("Post"))
+subgraph nf112bc64199f46338e71a04f49013152b17[Union C ∪ D]
+nf112bc64199f46338e71a04f49013152b17http://www.w3.org/ns/org#Membership((Membership)) -- or --- nf112bc64199f46338e71a04f49013152b17http://www.w3.org/ns/org#Post((Post))
 end
 
-subgraph n5650b9a94ef84564932f6ee3144b1fd7b20[Intersection C ∩ D]
-n5650b9a94ef84564932f6ee3144b1fd7b20http://www.w3.org/ns/org#Organization(("Organization")) -- and --- n5650b9a94ef84564932f6ee3144b1fd7b21
+subgraph nf112bc64199f46338e71a04f49013152b20[Intersection C ∩ D]
+nf112bc64199f46338e71a04f49013152b20http://www.w3.org/ns/org#Organization((Organization)) -- and --- nf112bc64199f46338e71a04f49013152b21
 end
 
-http://www.w3.org/ns/org#Membership(("Membership")) -- "organization" --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
-http://www.w3.org/ns/org#FormalOrganization(("Formal Organization")) -- "registered Site" --&gt; http://www.w3.org/ns/org#Site(("Site"))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "post" --&gt; http://www.w3.org/ns/org#Post(("Post"))
-http://xmlns.com/foaf/0.1/Person(("Person")) -- "based At" --&gt; http://www.w3.org/ns/org#Site(("Site"))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "resulted from" --&gt; http://www.w3.org/ns/org#ChangeEvent(("Change Event"))
-http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "member of" --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "subOrganization of" --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
-http://www.w3.org/ns/org#ChangeEvent(("Change Event")) -- "original organization" --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
-http://www.w3.org/ns/org#Site(("Site")) -- "site Address" --&gt; http://www.w3.org/ns/org#siteAddressrange(( ))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "classification" --&gt; http://www.w3.org/2004/02/skos/core#Concept(("Concept"))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "has member" --&gt; http://xmlns.com/foaf/0.1/Agent(("Agent"))
-http://www.w3.org/ns/org#FormalOrganization(("Formal Organization")) -- "has Unit" --&gt; http://www.w3.org/ns/org#OrganizationalUnit(("OrganizationalUnit"))
-http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "holds" --&gt; http://www.w3.org/ns/org#Post(("Post"))
-http://www.w3.org/ns/org#Role(("Role")) -- "remuneration" --&gt; http://www.w3.org/ns/org#remunerationrange(( ))
-n5650b9a94ef84564932f6ee3144b1fd7b11((n5650b9a94ef84564932f6ee3144b1fd7b11)) -- "reports to" --&gt; n5650b9a94ef84564932f6ee3144b1fd7b14((n5650b9a94ef84564932f6ee3144b1fd7b14))
-http://www.w3.org/ns/org#Post(("Post")) -- "post in" --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
-http://www.w3.org/ns/org#Site(("Site")) -- "site Of" --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
-n5650b9a94ef84564932f6ee3144b1fd7b17((n5650b9a94ef84564932f6ee3144b1fd7b17)) -- "role" --&gt; http://www.w3.org/ns/org#Role(("Role"))
-http://www.w3.org/ns/org#Membership(("Membership")) -- "member During" --&gt; http://www.w3.org/ns/org#memberDuringrange(( ))
-http://www.w3.org/ns/org#Post(("Post")) -- "held by" --&gt; http://xmlns.com/foaf/0.1/Agent(("Agent"))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "changed by" --&gt; http://www.w3.org/ns/org#ChangeEvent(("Change Event"))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "has site" --&gt; http://www.w3.org/ns/org#Site(("Site"))
-http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "head of" --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
-http://www.w3.org/ns/org#OrganizationalUnit(("OrganizationalUnit")) -- "unit Of" --&gt; http://www.w3.org/ns/org#FormalOrganization(("Formal Organization"))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "linked to" --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
-http://www.w3.org/ns/org#ChangeEvent(("Change Event")) -- "resulted in" --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
-http://xmlns.com/foaf/0.1/Agent(("Agent")) -- "membership" --&gt; http://www.w3.org/ns/org#Membership(("Membership"))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "primary Site" --&gt; http://www.w3.org/ns/org#Site(("Site"))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "has SubOrganization" --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "transitive sub-organization" --&gt; http://www.w3.org/ns/org#Organization(("Organization"))
-http://www.w3.org/ns/org#Membership(("Membership")) -- "member" --&gt; http://xmlns.com/foaf/0.1/Agent(("Agent"))
-http://xmlns.com/foaf/0.1/Person(("Person")) -- "location" --&gt; http://www.w3.org/2001/XMLSchema#string(("string")):::Datatype
-http://www.w3.org/ns/org#Organization(("Organization")) -- "identifier" --&gt; http://www.w3.org/ns/org#identifierrange(( ))
-http://www.w3.org/ns/org#Role(("Role")) -- "role (property)" --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property(("Property"))
-http://www.w3.org/ns/org#Organization(("Organization")) -- "purpose" --&gt; http://www.w3.org/ns/org#purposerange(( ))</pre><script type=module>
+http://xmlns.com/foaf/0.1/Agent((Agent)) -- membership --&gt; http://www.w3.org/ns/org#Membership((Membership))
+http://www.w3.org/ns/org#Membership((Membership)) -- organization --&gt; http://www.w3.org/ns/org#Organization((Organization))
+http://xmlns.com/foaf/0.1/Agent((Agent)) -- head of --&gt; http://www.w3.org/ns/org#Organization((Organization))
+http://www.w3.org/ns/org#Site((Site)) -- site Address --&gt; http://www.w3.org/ns/org#siteAddressrange(( ))
+http://www.w3.org/ns/org#Post((Post)) -- post in --&gt; http://www.w3.org/ns/org#Organization((Organization))
+nf112bc64199f46338e71a04f49013152b11((nf112bc64199f46338e71a04f49013152b11)) -- reports to --&gt; nf112bc64199f46338e71a04f49013152b14((nf112bc64199f46338e71a04f49013152b14))
+http://www.w3.org/ns/org#Organization((Organization)) -- primary Site --&gt; http://www.w3.org/ns/org#Site((Site))
+http://www.w3.org/ns/org#Organization((Organization)) -- post --&gt; http://www.w3.org/ns/org#Post((Post))
+http://www.w3.org/ns/org#Organization((Organization)) -- linked to --&gt; http://www.w3.org/ns/org#Organization((Organization))
+http://www.w3.org/ns/org#Membership((Membership)) -- member --&gt; http://xmlns.com/foaf/0.1/Agent((Agent))
+http://xmlns.com/foaf/0.1/Person((Person)) -- based At --&gt; http://www.w3.org/ns/org#Site((Site))
+http://www.w3.org/ns/org#Organization((Organization)) -- resulted from --&gt; http://www.w3.org/ns/org#ChangeEvent((Change Event))
+http://www.w3.org/ns/org#FormalOrganization((Formal Organization)) -- registered Site --&gt; http://www.w3.org/ns/org#Site((Site))
+nf112bc64199f46338e71a04f49013152b17((nf112bc64199f46338e71a04f49013152b17)) -- role --&gt; http://www.w3.org/ns/org#Role((Role))
+http://www.w3.org/ns/org#Site((Site)) -- site Of --&gt; http://www.w3.org/ns/org#Organization((Organization))
+http://www.w3.org/ns/org#FormalOrganization((Formal Organization)) -- has Unit --&gt; http://www.w3.org/ns/org#OrganizationalUnit((OrganizationalUnit))
+http://www.w3.org/ns/org#ChangeEvent((Change Event)) -- resulted in --&gt; http://www.w3.org/ns/org#Organization((Organization))
+http://www.w3.org/ns/org#Organization((Organization)) -- subOrganization of --&gt; http://www.w3.org/ns/org#Organization((Organization))
+http://xmlns.com/foaf/0.1/Agent((Agent)) -- holds --&gt; http://www.w3.org/ns/org#Post((Post))
+http://www.w3.org/ns/org#Organization((Organization)) -- has member --&gt; http://xmlns.com/foaf/0.1/Agent((Agent))
+http://www.w3.org/ns/org#Organization((Organization)) -- has site --&gt; http://www.w3.org/ns/org#Site((Site))
+http://xmlns.com/foaf/0.1/Agent((Agent)) -- member of --&gt; http://www.w3.org/ns/org#Organization((Organization))
+http://www.w3.org/ns/org#Organization((Organization)) -- classification --&gt; http://www.w3.org/2004/02/skos/core#Concept((Concept))
+http://www.w3.org/ns/org#Post((Post)) -- held by --&gt; http://xmlns.com/foaf/0.1/Agent((Agent))
+http://www.w3.org/ns/org#OrganizationalUnit((OrganizationalUnit)) -- unit Of --&gt; http://www.w3.org/ns/org#FormalOrganization((Formal Organization))
+http://www.w3.org/ns/org#Role((Role)) -- remuneration --&gt; http://www.w3.org/ns/org#remunerationrange(( ))
+http://www.w3.org/ns/org#Membership((Membership)) -- member During --&gt; http://www.w3.org/ns/org#memberDuringrange(( ))
+http://www.w3.org/ns/org#Organization((Organization)) -- changed by --&gt; http://www.w3.org/ns/org#ChangeEvent((Change Event))
+http://www.w3.org/ns/org#Organization((Organization)) -- has SubOrganization --&gt; http://www.w3.org/ns/org#Organization((Organization))
+http://www.w3.org/ns/org#ChangeEvent((Change Event)) -- original organization --&gt; http://www.w3.org/ns/org#Organization((Organization))
+http://www.w3.org/ns/org#Organization((Organization)) -- transitive sub-organization --&gt; http://www.w3.org/ns/org#Organization((Organization))
+http://www.w3.org/ns/org#Organization((Organization)) -- identifier --&gt; http://www.w3.org/ns/org#identifierrange(( ))
+http://xmlns.com/foaf/0.1/Person((Person)) -- location --&gt; http://www.w3.org/2001/XMLSchema#string((string)):::Datatype
+http://www.w3.org/ns/org#Role((Role)) -- role (property) --&gt; http://www.w3.org/1999/02/22-rdf-syntax-ns#Property((Property))
+http://www.w3.org/ns/org#Organization((Organization)) -- purpose --&gt; http://www.w3.org/ns/org#purposerange(( ))</pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999, maxEdges: 99999999 });
 </script></div></body></html>

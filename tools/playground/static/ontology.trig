@@ -1,0 +1,149 @@
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ex:   <https://example.org/it/> .
+
+#################################################
+# CONCEPT SCHEMES
+#################################################
+
+ex:ITInfrastructure
+    a skos:ConceptScheme ;
+    skos:prefLabel "IT-infrastructuur"@nl ;
+    skos:prefLabel "IT Infrastructure"@en .
+
+ex:ITSecurity
+    a skos:ConceptScheme ;
+    skos:prefLabel "IT-beveiliging"@nl ;
+    skos:prefLabel "IT Security"@en .
+
+#################################################
+# SCHEME A: IT INFRASTRUCTURE
+#################################################
+
+ex:server
+    a skos:Concept ;
+    skos:inScheme ex:ITInfrastructure ;
+    skos:prefLabel "Server"@nl ;
+    skos:prefLabel "Server"@en ;
+    skos:definition
+        "Een computersysteem dat diensten levert aan andere systemen."@nl ;
+    skos:definition
+        "A computer system that provides services to other systems."@en ;
+    skos:narrower ex:webServer ;
+    skos:related ex:backup .
+
+ex:webServer
+    a skos:Concept ;
+    skos:inScheme ex:ITInfrastructure ;
+    skos:prefLabel "Webserver"@nl ;
+    skos:prefLabel "Web server"@en ;
+    skos:broader ex:server .
+
+ex:network
+    a skos:Concept ;
+    skos:inScheme ex:ITInfrastructure ;
+    skos:prefLabel "Netwerk"@nl ;
+    skos:prefLabel "Network"@en ;
+    skos:definition
+        "Een systeem van verbonden computers en apparaten."@nl ;
+    skos:definition
+        "A system of interconnected computers and devices."@en .
+
+ex:cloudComputing
+    a skos:Concept ;
+    skos:inScheme ex:ITInfrastructure ;
+    skos:prefLabel "Cloud computing"@nl ;
+    skos:prefLabel "Cloud computing"@en ;
+    skos:related ex:dataStorage .
+
+ex:dataStorage
+    a skos:Concept ;
+    skos:inScheme ex:ITInfrastructure ;
+    skos:prefLabel "Gegevensopslag"@nl ;
+    skos:prefLabel "Data storage"@en .
+
+ex:backup
+    a skos:Concept ;
+    skos:inScheme ex:ITInfrastructure ;
+    skos:prefLabel "Back-up"@nl ;
+    skos:prefLabel "Backup"@en .
+
+#################################################
+# SCHEME B: IT SECURITY
+#################################################
+
+ex:networkSecurity
+    a skos:Concept ;
+    skos:inScheme ex:ITSecurity ;
+    skos:prefLabel "Netwerkbeveiliging"@nl ;
+    skos:prefLabel "Network security"@en ;
+    skos:narrower ex:firewall ;
+    skos:related ex:accessControl .
+
+ex:firewall
+    a skos:Concept ;
+    skos:inScheme ex:ITSecurity ;
+    skos:prefLabel "Firewall"@nl ;
+    skos:prefLabel "Firewall"@en ;
+    skos:broader ex:networkSecurity .
+
+ex:cloudSecurity
+    a skos:Concept ;
+    skos:inScheme ex:ITSecurity ;
+    skos:prefLabel "Cloudbeveiliging"@nl ;
+    skos:prefLabel "Cloud security"@en .
+
+ex:dataProtection
+    a skos:Concept ;
+    skos:inScheme ex:ITSecurity ;
+    skos:prefLabel "Gegevensbescherming"@nl ;
+    skos:prefLabel "Data protection"@en ;
+    skos:narrower ex:encryption .
+
+ex:encryption
+    a skos:Concept ;
+    skos:inScheme ex:ITSecurity ;
+    skos:prefLabel "Encryptie"@nl ;
+    skos:prefLabel "Encryption"@en ;
+    skos:broader ex:dataProtection .
+
+ex:accessControl
+    a skos:Concept ;
+    skos:inScheme ex:ITSecurity ;
+    skos:prefLabel "Toegangsbeheer"@nl ;
+    skos:prefLabel "Access control"@en .
+
+#################################################
+# INTERNAL ASSOCIATIVE RELATIONS
+#################################################
+
+ex:server
+    skos:related ex:backup .
+
+ex:backup
+    skos:related ex:server .
+
+ex:networkSecurity
+    skos:related ex:accessControl .
+
+ex:accessControl
+    skos:related ex:networkSecurity .
+
+#################################################
+# CROSS-SCHEME RELATIONS
+# Only two cross-scheme mappings
+#################################################
+
+# 1. Exact match
+# Access control is considered equivalent
+# in both concept schemes.
+
+ex:network
+    skos:exactMatch ex:networkSecurity .
+
+# 2. Related match
+# Cloud computing and cloud security
+# are associated concepts.
+
+ex:cloudComputing
+    skos:relatedMatch ex:cloudSecurity .

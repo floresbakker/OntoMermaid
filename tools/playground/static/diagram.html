@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head></head><body><div><pre class=mermaid>%%{
+                  init: {
+                  "flowchart":{
+                  "useMaxWidth": 0
+                  }
+                  }
+}%%
+graph TB
+classDef Datatype fill:#9c6,stroke:#9c6;
+
+
+https://example.org/it/ITInfrastructure[IT Infrastructure]:::Scheme
+https://example.org/it/ITSecurity[IT Security]:::Scheme
+subgraph https://example.org/it/ITSecurity
+https://example.org/it/dataProtection[Data protection]:::Concept
+
+end
+
+https://example.org/it/dataProtection -- narrower --&gt; https://example.org/it/encryption
+subgraph https://example.org/it/ITSecurity
+https://example.org/it/encryption[Encryption]:::Concept
+
+end
+
+https://example.org/it/encryption -- broader --&gt; https://example.org/it/dataProtection
+subgraph https://example.org/it/ITSecurity
+https://example.org/it/cloudSecurity[Cloud security]:::Concept
+
+end
+
+https://example.org/it/network -- exactMatch --&gt; https://example.org/it/networkSecurity
+subgraph https://example.org/it/ITInfrastructure
+https://example.org/it/network[Network]:::Concept
+
+end
+
+https://example.org/it/cloudComputing -- relatedMatch --&gt; https://example.org/it/cloudSecurity
+subgraph https://example.org/it/ITInfrastructure
+https://example.org/it/cloudComputing[Cloud computing]:::Concept
+
+end
+
+https://example.org/it/cloudComputing -- related --&gt; https://example.org/it/dataStorage
+https://example.org/it/server -- related --&gt; https://example.org/it/backup
+https://example.org/it/server -- narrower --&gt; https://example.org/it/webServer
+subgraph https://example.org/it/ITInfrastructure
+https://example.org/it/server[Server]:::Concept
+
+end
+
+https://example.org/it/backup -- related --&gt; https://example.org/it/server
+subgraph https://example.org/it/ITInfrastructure
+https://example.org/it/backup[Backup]:::Concept
+
+end
+
+subgraph https://example.org/it/ITSecurity
+https://example.org/it/firewall[Firewall]:::Concept
+
+end
+
+https://example.org/it/firewall -- broader --&gt; https://example.org/it/networkSecurity
+https://example.org/it/networkSecurity -- narrower --&gt; https://example.org/it/firewall
+subgraph https://example.org/it/ITSecurity
+https://example.org/it/networkSecurity[Network security]:::Concept
+
+end
+
+https://example.org/it/networkSecurity -- related --&gt; https://example.org/it/accessControl
+subgraph https://example.org/it/ITSecurity
+https://example.org/it/accessControl[Access control]:::Concept
+
+end
+
+https://example.org/it/accessControl -- related --&gt; https://example.org/it/networkSecurity
+https://example.org/it/webServer -- broader --&gt; https://example.org/it/server
+subgraph https://example.org/it/ITInfrastructure
+https://example.org/it/webServer[Web server]:::Concept
+
+end
+
+subgraph https://example.org/it/ITInfrastructure
+https://example.org/it/dataStorage[Data storage]:::Concept
+
+end
+</pre><script type=module>
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+</script></div></body></html>
