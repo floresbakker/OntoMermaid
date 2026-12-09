@@ -1273,8 +1273,6 @@ select $this {
   union
   {$this sh:datatype [].}
   union
-  {$this sh:class [].}
-  union
   {$this sh:nodeKind [].}
   union
   {$this sh:minInclusive [].}
@@ -1357,10 +1355,6 @@ CONSTRUCT {
   {$this sh:datatype ?constraintValue.
    bind(sh:datatype as ?property)
    bind("datatype" as ?propertyLabel)}
-  union
-  {$this sh:class ?constraintValue.
-   bind(sh:class as ?property)
-   bind("class" as ?propertyLabel)}
   union
   {$this sh:nodeKind ?constraintValue.
    bind(sh:nodeKind as ?property)
@@ -1514,6 +1508,68 @@ CONSTRUCT {
   
   bind(iri(concat(str(doc:), struuid())) as ?node)
   bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str($this)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),md5(?valueFragment),'["',?valueFragment,'"]\\nend\\n') as ?fragment)  
+}
+''' ;
+    rdfs:isDefinedBy mermaid:.
+
+shp:SerializableShacl_unnestedConstraint_Class
+    a sh:NodeShape;
+    sh:rule rule:SerializableShacl_unnestedConstraint_Class;
+    sh:target target:SerializableShacl_unnestedConstraint_Class;
+    skos:prefLabel 'Serializable SHACL unnested constraint class shape'@en;
+    rdfs:isDefinedBy mermaid:.
+
+target:SerializableShacl_unnestedConstraint_Class
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # An unnested constraint of either a nodeshape or a property shape
+  
+  $this sh:class [].
+ 
+  filter not exists {
+  ?node 
+     rdf:type mermaid:Fragment;
+     mermaid:fragment [];
+     prov:wasDerivedFrom $this,shp:SerializableShacl_unnestedConstraint_Class.
+  }
+  
+  # No artefacts of Mermaid
+  filter not exists {
+    ?shape (rdf:rest*/rdf:first)* $this.
+    ?shape rdfs:isDefinedBy mermaid:.
+  }  
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+
+rule:SerializableShacl_unnestedConstraint_Class
+    a sh:SPARQLRule;
+    sh:prefixes mermaid:;
+    rdfs:comment 'Serializes the SHACL Core construct of the unnestested constraint "class".'@en;
+    skos:prefLabel 'Mermaid serialization rule for the SHACL unnestested constraint "class".'@en;
+    sh:construct '''
+CONSTRUCT {
+  ?node
+    a mermaid:Fragment;
+    dct:type "shacl-unnestedConstraintClass";
+    mermaid:fragment ?fragment;
+    prov:wasDerivedFrom $this, shp:SerializableShacl_unnestedConstraint_Class.
+
+} WHERE {
+
+  $this sh:class ?constraintValue.
+  bind(sh:class as ?property)
+  bind("class" as ?propertyLabel)
+ 
+  bind(concat('"',if(isIRI(?constraintValue), function:getNotation(?constraintValue, false), str(?constraintValue)),'"') as ?valueFragment)
+  bind(iri(concat(str(doc:), struuid())) as ?node)
+  
+  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str("anonymous constraint")),"]","\\n",str($this), str(?property),"[",?propertyLabel, "]\\nend\\n", str($this), str(?property), " --- ", str(?constraintValue), "((",?valueFragment,"))\\n") as ?fragment)
+  
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.

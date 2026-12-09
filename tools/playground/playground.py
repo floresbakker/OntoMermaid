@@ -170,6 +170,7 @@ def runOntoMermaid():
     generationGraph.add((doc[generation_iri], mermaid.graph, URIRef(graph)))  
     generationGraph.add((doc[generation_iri], mermaid.notationType, Literal(notationType)))      
     generationGraph.add((doc[generation_iri], mermaid.language, Literal(language)))      
+    generationGraph.add((doc[generation_iri], mermaid.object, Literal(visualizedObject)))        
       
     #2 Establish which components of the ontology need to be specified in the document
     if conceptSchemes:
