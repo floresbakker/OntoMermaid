@@ -284,6 +284,24 @@
             color: var(--accent-dark);
         }
 
+        .github-link-wrap {
+            grid-column: 1 / -1;
+            margin-top: 2px;
+            text-align: right;
+        }
+
+        .github-link {
+            color: var(--muted);
+            font-size: 12px;
+            text-decoration: none;
+            transition: color 0.18s ease;
+        }
+
+        .github-link:hover {
+            color: var(--accent-dark);
+            text-decoration: underline;
+        }
+
         @media (max-width: 980px) {
             .mermaidContainer {
                 min-height: 0;
@@ -483,6 +501,9 @@
         <div>
             <a href="/static/diagram.html" download="diagram.html"><button class="download-button">Download Diagram HTML</button></a><br>
             <a href="/static/diagram.trig" download="html.trig"><button class="download-button">Download Diagram RDF</button></a>
+            <div class="github-link-wrap">
+                <a class="github-link" href="https://github.com/floresbakker/ontomermaid" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
+            </div>
         </div>
     </div>
 </div>

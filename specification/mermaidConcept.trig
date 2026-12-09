@@ -182,25 +182,25 @@ mermaid: {
 
 mermaid:Diagram
     a owl:Class;
-    skos:definition 'A mermaid Diagram of an ontology.'@en;
-    skos:prefLabel 'Mermaid-diagram'@en;
+    skos:definition 'A mermaid diagram of an ontology.'@en;
+    skos:prefLabel 'Mermaid diagram'@en;
     rdfs:isDefinedBy mermaid:.
 
-mermaid:Code
+mermaid:Fragment
     a owl:Class;
     skos:definition 'A mermaid fragment for a component of an ontology.'@en;
-    skos:prefLabel 'Mermaid-code'@en;
+    skos:prefLabel 'Mermaid fragment'@en;
     rdfs:isDefinedBy mermaid:.
     
 mermaid:fragment
     a owl:DatatypeProperty;
-    rdfs:domain mermaid:Code;
+    rdfs:domain mermaid:Fragment;
     rdfs:range xsd:string;
     skos:definition 'Property that contains a fragment of mermaid code.'@en;
-    skos:prefLabel 'fragment'@en;
+    skos:prefLabel 'has fragment'@en;
     rdfs:isDefinedBy mermaid:.    
 
-### HTML-document containing a Mermaid-diagram
+### HTML document containing a Mermaid diagram
 
 shp:Document
     a sh:NodeShape;
@@ -230,8 +230,8 @@ select $this {
 rule:Document
     a sh:SPARQLRule;
     sh:prefixes mermaid:;
-    rdfs:comment 'A rule that creates a HTML-document containing a Mermaid-diagram for an ontology or part of an ontology.'@en;
-    skos:prefLabel 'HTML-document with Mermaid-diagram serialisation rule'@en;
+    rdfs:comment 'A rule that creates a HTML document containing a Mermaid diagram for an ontology or part of an ontology.'@en;
+    skos:prefLabel 'HTML document with Mermaid diagram serialisation rule'@en;
     sh:construct '''
 
 CONSTRUCT {
@@ -342,13 +342,13 @@ select $this {
 rule:DiagramMember
     a sh:SPARQLRule;
     sh:prefixes mermaid:;
-    rdfs:comment 'A rule that connects a Mermaid diagram for an ontology with the underlying snippets of Mermaid-code.'@en;
+    rdfs:comment 'A rule that connects a Mermaid diagram for an ontology with the underlying snippets of Mermaid code.'@en;
     skos:prefLabel 'Mermaid diagram member rule'@en;
     sh:construct '''
 
 CONSTRUCT {
 
-# Connect the snippets of Mermaid-code with the Mermaid-diagram
+# Connect the snippets of Mermaid code with the Mermaid diagram
 
 $this ?member ?node.
   
@@ -409,7 +409,7 @@ select $this {
 
     filter not exists {
       ?node
-        rdf:type mermaid:Code;
+        rdf:type mermaid:Fragment;
         mermaid:fragment [];
         prov:wasDerivedFrom ?modelComponent.
     }
@@ -444,7 +444,7 @@ where {
 
 $this mermaid:documentNamespace ?namespace.
 
-# Get the Mermaid-snippets from all underlying nodes
+# Get the Mermaid snippets from all underlying nodes
  {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
   ?node mermaid:fragment ?mermaidNodeFragment.
   
@@ -506,7 +506,7 @@ construct {
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  BIND(CONCAT(STR($this),"[",function:getPrefixedIRI($this), "]:::Scheme") as ?mermaidLabel)
+  BIND(CONCAT(STR($this),"[",function:getNotation($this, false), "]:::Scheme") as ?mermaidLabel)
 }
 '''.
 
@@ -537,21 +537,67 @@ construct {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
   
-  {BIND(CONCAT(STR($this),"[",function:getPrefixedIRI($this), "]:::Concept") as ?mermaidLabel)}
+  {BIND(CONCAT(STR($this),"[",function:getNotation($this), "]:::Concept") as ?mermaidLabel)}
     
   UNION
   {$this ?someProperty ?someConcept.
   ?someConcept rdf:type skos:Concept.  
-  BIND(function:getPrefixedIRI(?someProperty) as ?propertyLabel)  
+  BIND(function:getNotation(?someProperty, false) as ?propertyLabel)  
   BIND(CONCAT(STR($this), " -- ", ?propertyLabel," --> ", STR(?someConcept)) as ?mermaidLabel)}
   
   UNION
   {$this ?someProperty ?someConceptScheme.
   ?someConceptScheme rdf:type skos:ConceptScheme.     
-  BIND(function:getPrefixedIRI(?someProperty) as ?propertyLabel)
+  BIND(function:getNotation(?someProperty, false) as ?propertyLabel)
   BIND(CONCAT(STR($this), " -- ", ?propertyLabel," --> ", STR(?someConceptScheme)) as ?mermaidLabel)}
+  
+  UNION
+  {?someConceptScheme ?someProperty $this  .
+  ?someConceptScheme rdf:type skos:ConceptScheme.     
+  BIND(function:getNotation(?someProperty, false) as ?propertyLabel)
+  BIND(CONCAT(STR(?someConceptScheme), " -- ", ?propertyLabel," --> ", STR($this)) as ?mermaidLabel)}  
 }
 '''.
+
+### Functions
+
+function:getNotation
+    a sh:SPARQLFunction ;
+    sh:prefixes mermaid:;
+    rdfs:comment "Gets the preferred notation for a IRI." ;
+    sh:parameter [
+        sh:path function:IRI ;
+        sh:datatype xsd:anyURI ;
+        sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:order 1;
+        rdfs:isDefinedBy mermaid:
+    ] ;
+    sh:parameter [
+        sh:path function:quotes ;
+        sh:datatype xsd:boolean ;
+        sh:description "Indicates whether quotes are needed to wrap the result." ;
+        sh:order 2;
+        rdfs:isDefinedBy mermaid:
+    ] ;    
+    sh:returnType xsd:string ;
+    sh:select """
+
+SELECT ?result WHERE {
+  
+  ?generation rdf:type mermaid:Generation;
+              mermaid:notationType ?notationType.
+  optional {
+  ?generation mermaid:language ?language.
+  }
+              
+  bind(if(?notationType = 'full IRI', str($IRI),
+       if(?notationType = 'prefixed IRI', function:getPrefixedIRI($IRI),
+       if(?notationType = 'label', function:getLabel($IRI, ?language, $quotes),
+       str($IRI)))) as ?result)
+
+}
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
 function:getPrefixedIRI
     a sh:SPARQLFunction ;
@@ -562,12 +608,14 @@ function:getPrefixedIRI
         sh:path function:IRI ;
         sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:order 1;
+        rdfs:isDefinedBy mermaid:
     ] ;
     sh:returnType xsd:string ;
     sh:select """
 
 SELECT ?result WHERE {
-
+  
   # Establish the default full IRI of the resource, e.g. ex:Person would lead to http://example.org/Person.
   bind(str($IRI) as ?fullIRI)
 
@@ -609,8 +657,93 @@ SELECT ?result WHERE {
   # Establish result, either a prefixed IRI or the full IRI, e.g. "ex:Person" or "http://example.org/Person"
   bind(coalesce(?prefixedIRI, ?fullIRI) as ?result)
 }
-""" .
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
+function:getLabel
+    a sh:SPARQLFunction ;
+    sh:prefixes mermaid:;    
+    rdfs:comment "Gets a label for a RDF resource." ;
+    sh:parameter [
+        sh:path function:resource ;
+        sh:datatype xsd:anyURI ;
+        sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:order 1;
+        rdfs:isDefinedBy mermaid:
+    ] ;
+    sh:parameter [
+        sh:path function:someLanguage ;
+        sh:datatype xsd:string ;
+        sh:description "The language tag of a RDF resource as defined in an ontology." ;
+        sh:order 2;
+        rdfs:isDefinedBy mermaid:
+    ] ;  
+    sh:parameter [
+        sh:path function:quotes ;
+        sh:datatype xsd:boolean ;
+        sh:description "Indicates whether quotes are needed to wrap the result." ;
+        sh:order 3;
+        rdfs:isDefinedBy mermaid:
+    ] ; 
+    sh:returnType xsd:string ;
+    sh:select """
+    
+  SELECT ?result WHERE {
+  
+  # Establish default value
+  BIND(STRLANG(REPLACE(STR($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
+ 
+  # Establish preferred label (shacl shapes)
+  OPTIONAL
+  {$resource sh:name ?preferredLabel_Shacl.
+  FILTER (LANG(?preferredLabel_Shacl) = $someLanguage)}
+  
+  # Establish preferred label (other resources)
+  OPTIONAL
+  {$resource skos:prefLabel ?preferredLabel.
+  FILTER (LANG(?preferredLabel) = $someLanguage)}
+  
+  # Establish alternative label
+  OPTIONAL 
+  {$resource rdfs:label ?alternativeLabel.
+  FILTER (LANG(?alternativeLabel) = $someLanguage)}
+      
+  # Establish clean label
+  BIND(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel_Shacl, ?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
+}
+""" ;
+    rdfs:isDefinedBy mermaid:.
+
+function:escapeHTML
+    a sh:SPARQLFunction ;
+    sh:prefixes mermaid:;    
+    rdfs:comment "Escapes HTML characters in the input string." ;
+    sh:parameter [
+        sh:path function:input ;
+        sh:datatype xsd:string ;
+        sh:description "The input string to escape HTML characters from." ;
+        sh:order 1;
+        rdfs:isDefinedBy mermaid:
+    ] ;
+    sh:returnType xsd:string ;
+    sh:select """
+       SELECT ?result WHERE {
+       BIND(replace(
+                    replace(
+                        replace(
+                            replace(
+                                replace(
+                                    $input,
+                                    '&', '&amp;'),
+                                '<', '&lt;'),
+                            '>', '&gt;'),
+                        '\"', '&quot;'),
+                    "\'", '&apos;')
+                AS ?result).
+        }
+        """ ;
+    rdfs:isDefinedBy mermaid:.
+        
 function:getNodeIRI
     a sh:SPARQLFunction ;
     sh:prefixes mermaid:;
@@ -622,22 +755,28 @@ select ?result where {
 
   bind(iri(concat(str(doc:), struuid())) as ?result)
 }
-""" .
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
 parameter:IRILike
     a sh:Parameter;
     sh:or list:IRILike;
     sh:order 1;
-    sh:path parameter:IRI.
+    sh:path parameter:IRI;
+    rdfs:isDefinedBy mermaid:.
       
-list:IRILike rdf:type rdf:List;
-             rdf:first  [sh:class rdfs:Resource];
-             rdf:rest list:URILike.
+list:IRILike 
+    rdf:type rdf:List;
+    rdf:first  [sh:class rdfs:Resource];
+    rdf:rest list:URILike;
+    rdfs:isDefinedBy mermaid:.
 
-list:URILike rdf:type rdf:List;
-             rdf:first [sh:datatype xsd:anyuri];
-             rdf:rest  [rdf:first [sh:datatype xsd:string];
-                        rdf:rest rdf:nil].
+list:URILike 
+    rdf:type rdf:List;
+    rdf:first [sh:datatype xsd:anyuri];
+    rdf:rest  [rdf:first [sh:datatype xsd:string];
+               rdf:rest rdf:nil];
+    rdfs:isDefinedBy mermaid:.
 
 function:isBlank
     a sh:SPARQLFunction ;
@@ -649,6 +788,8 @@ function:isBlank
         sh:path parameter:IRILike ;
         sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
+        sh:order 1;
+        rdfs:isDefinedBy mermaid:
     ] ;
     sh:returnType xsd:boolean ;
     sh:select """
@@ -664,6 +805,7 @@ select ?result
 bind(if(isBlank($IRILike), true, contains(str($IRILike), '/.well-known/genid/')) as ?result)
 }
 
-""" .
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
 }

@@ -182,14 +182,14 @@ mermaid: {
 
 mermaid:Diagram
     a owl:Class;
-    skos:definition 'A mermaid Diagram of an ontology.'@en;
-    skos:prefLabel 'Mermaid-diagram'@en;
+    skos:definition 'A mermaid diagram of an ontology.'@en;
+    skos:prefLabel 'Mermaid diagram'@en;
     rdfs:isDefinedBy mermaid:.
 
 mermaid:Fragment
     a owl:Class;
     skos:definition 'A mermaid fragment for a component of an ontology.'@en;
-    skos:prefLabel 'Mermaid-code'@en;
+    skos:prefLabel 'Mermaid fragment'@en;
     rdfs:isDefinedBy mermaid:.
     
 mermaid:fragment
@@ -197,10 +197,10 @@ mermaid:fragment
     rdfs:domain mermaid:Fragment;
     rdfs:range xsd:string;
     skos:definition 'Property that contains a fragment of mermaid code.'@en;
-    skos:prefLabel 'fragment'@en;
+    skos:prefLabel 'has fragment'@en;
     rdfs:isDefinedBy mermaid:.    
 
-### HTML-document containing a Mermaid-diagram
+### HTML document containing a mermaid diagram
 
 shp:Document
     a sh:NodeShape;
@@ -230,8 +230,8 @@ select $this {
 rule:Document
     a sh:SPARQLRule;
     sh:prefixes mermaid:;
-    rdfs:comment 'A rule that creates a HTML-document containing a Mermaid-diagram for an ontology or part of an ontology.'@en;
-    skos:prefLabel 'HTML-document with Mermaid-diagram serialisation rule'@en;
+    rdfs:comment 'A rule that creates a HTML document containing a mermaid diagram for an ontology or part of an ontology.'@en;
+    skos:prefLabel 'HTML document with mermaid diagram serialisation rule'@en;
     sh:construct '''
 
 CONSTRUCT {
@@ -342,13 +342,13 @@ select $this {
 rule:DiagramMember
     a sh:SPARQLRule;
     sh:prefixes mermaid:;
-    rdfs:comment 'A rule that connects a Mermaid diagram for an ontology with the underlying snippets of Mermaid-code.'@en;
+    rdfs:comment 'A rule that connects a Mermaid diagram for an ontology with the underlying snippets of mermaid code.'@en;
     skos:prefLabel 'Mermaid diagram member rule'@en;
     sh:construct '''
 
 CONSTRUCT {
 
-# Connect the snippets of Mermaid-code with the Mermaid-diagram
+# Connect the snippets of mermaid code with the mermaid diagram
 
 $this ?member ?node.
   
@@ -547,7 +547,7 @@ where {
 
 $this mermaid:documentNamespace ?namespace.
 
-# Get the Mermaid-snippets from all underlying nodes as one Mermaid-fragment
+# Get the mermaid snippets from all underlying nodes as one mermaid fragment
  {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) 
   where {
   ?node mermaid:fragment ?mermaidNodeFragment;
@@ -662,7 +662,7 @@ construct {
   
 } where {
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(if(isBlank($this),str($this),concat(str($this),"((",function:getNotation($this), "))")) as ?mermaidLabel)
+  bind(if(isBlank($this),str($this),concat(str($this),"((",function:getNotation($this, false), "))")) as ?mermaidLabel)
 }
 '''.
 
@@ -720,8 +720,8 @@ construct {
         owl:onProperty ?someProperty.
 		
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someClass), str(?someClass), function:getNotation(?someClass)) as ?mermaidLabelClass)
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), str(?someClass), function:getNotation(?someClass, false)) as ?mermaidLabelClass)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty, false)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someClass)   ,CONCAT(?mermaidLabelClass   , "\\n"),CONCAT(str($this),str(?someClass)   , "((", ?mermaidLabelClass,   "))\\n")) as ?mermaidClass)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
@@ -729,7 +729,7 @@ construct {
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- only --> ", ?mermaidClass) as ?mermaidDefinition)
    
   # Establish label and identifier for the outer OWL logic
-  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
@@ -792,8 +792,8 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someClass), str(?someClass), function:getNotation(?someClass)) as ?mermaidLabelClass)
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), str(?someClass), function:getNotation(?someClass, false)) as ?mermaidLabelClass)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty, false)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someClass)   ,CONCAT(?mermaidLabelClass   , "\\n"),CONCAT(str($this),str(?someClass)   , "((", ?mermaidLabelClass,   "))\\n")) as ?mermaidClass)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
@@ -801,7 +801,7 @@ construct {
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- some --> ", ?mermaidClass) as ?mermaidDefinition)
    
   # Establish label and identifier for the outer OWL logic
-  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
@@ -862,8 +862,8 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someIndividual), str(?someIndividual),function:getNotation(?someIndividual)) as ?mermaidLabelIndividual)
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someIndividual), str(?someIndividual),function:getNotation(?someIndividual, false)) as ?mermaidLabelIndividual)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty, false)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someIndividual),CONCAT(?mermaidLabelIndividual, "\\n"),CONCAT(str($this),str(?someIndividual), "((", ?mermaidLabelIndividual,"))\\n")) as ?mermaidIndividual)
   BIND(IF(isBlank(?someProperty)  ,CONCAT(?mermaidLabelProperty,   "\\n"),CONCAT(str($this),str(?someProperty),   "[",  ?mermaidLabelProperty  ,"]\\n"))  as ?mermaidProperty)
 
@@ -871,7 +871,7 @@ construct {
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- value --> ", ?mermaidIndividual) as ?mermaidDefinition)
     
   # Establish label and identifier for the outer OWL logic
-  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
@@ -931,14 +931,14 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty, false)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- exactly --> ", str(?n)) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic 
-  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic  
@@ -1000,14 +1000,14 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty, false)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- max --> ", str(?n)) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic  
-  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic  
@@ -1068,14 +1068,14 @@ construct {
         owl:onProperty ?someProperty.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty, false)) as ?mermaidLabelProperty)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
   
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty, " -- min --> ", str(?n)) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic  
-  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic  
@@ -1137,15 +1137,15 @@ construct {
 		owl:onClass ?someClass.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(isBlank(?someClass), "Anonymous class", function:getNotation(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty, false)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), "Anonymous class", function:getNotation(?someClass, false)) as ?qualifyingClassLabel)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
 
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- exactly ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic    
-  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic    
@@ -1208,15 +1208,15 @@ construct {
 		owl:onClass ?someClass.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(isBlank(?someClass), "Anonymous class", function:getNotation(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty, false)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), "Anonymous class", function:getNotation(?someClass, false)) as ?qualifyingClassLabel)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
 
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- max ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic    
-  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
 
   # Establish the outer OWL logic   
@@ -1280,15 +1280,15 @@ construct {
 		owl:onClass ?someClass.
   
   # Establish the label and identifier for the inner OWL logic
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
-  BIND(IF(isBlank(?someClass), "Anonymous class", function:getNotation(?someClass)) as ?qualifyingClassLabel)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty, false)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someClass), "Anonymous class", function:getNotation(?someClass, false)) as ?qualifyingClassLabel)
   BIND(IF(isBlank(?someProperty),CONCAT(?mermaidLabelProperty, "\\n"),CONCAT(str($this),str(?someProperty), "[",  ?mermaidLabelProperty,"]\\n"))  as ?mermaidProperty)
 
   # Establish the inner OWL logic 
   BIND(CONCAT(STR($this),"thing((thing)) --> ", ?mermaidProperty, "\\n", ?mermaidProperty,  " -- min ", str(?n), " --> ", ?qualifyingClassLabel) as ?mermaidDefinition)
   
   # Establish label and identifier for the outer OWL logic    
-  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic    
@@ -1345,8 +1345,8 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this rdfs:subClassOf ?superClass.
     
-  BIND(IF(isBlank($this), "Anonymous class", function:getNotation($this)) as ?classLabel)
-  BIND(IF(isBlank(?superClass), "Anonymous class", function:getNotation(?superClass)) as ?superClassLabel)
+  BIND(IF(isBlank($this), "Anonymous class", function:getNotation($this, false)) as ?classLabel)
+  BIND(IF(isBlank(?superClass), "Anonymous class", function:getNotation(?superClass, false)) as ?superClassLabel)
   
   BIND(CONCAT(STR($this), "((",?classLabel,")) -- subClassOf --> ", str(?superClass), "((", ?superClassLabel, "))\\n") as ?mermaidLabel)
 
@@ -1415,8 +1415,8 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this owl:equivalentClass ?superClass.
     
-  BIND(IF(isBlank($this), "Anonymous class", function:getNotation($this)) as ?classLabel)
-  BIND(IF(isBlank(?superClass), "Anonymous class", function:getNotation(?superClass)) as ?superClassLabel)
+  BIND(IF(isBlank($this), "Anonymous class", function:getNotation($this, false)) as ?classLabel)
+  BIND(IF(isBlank(?superClass), "Anonymous class", function:getNotation(?superClass, false)) as ?superClassLabel)
   
   BIND(CONCAT(STR($this), "((",?classLabel,")) -- equivalentTo --> ", str(?superClass), "((", ?superClassLabel, "))\\n") as ?mermaidLabel)
 
@@ -1488,12 +1488,12 @@ construct {
   {select (group_concat(str(?mermaidClass);separator=' -- or --- ') as ?mermaidDefinition) where {
            $this owl:unionOf/rdf:rest*/rdf:first ?someClass.
 		   
-          BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass), "))")) as ?mermaidClass)
+          BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass, false), "))")) as ?mermaidClass)
     }
   }
    
 
-  BIND(IF(isBlank($this),"Union &cup;",function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this),"Union &cup;",function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Union C &cup; D]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Union C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
@@ -1555,12 +1555,12 @@ construct {
   {select (group_concat(str(?mermaidClass);separator=' -- and --- ') as ?mermaidDefinition) where {
            $this owl:intersectionOf/rdf:rest*/rdf:first ?someClass.
 		   
-		  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass), "))")) as ?mermaidClass)
+		  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass, false), "))")) as ?mermaidClass)
 		  
     }		   
   }
   
-  BIND(IF(isBlank($this),"Intersection &cap;",function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this),"Intersection &cap;",function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Intersection C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n"),
                           CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Intersection C &cap; D]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
@@ -1623,13 +1623,13 @@ construct {
   {select (group_concat(str(?mermaidIndividual);separator='\\n') as ?mermaidDefinition) where {
            $this owl:oneOf/rdf:rest*/rdf:first ?someIndividual.
 		   
-          BIND(function:getNotation(?someIndividual) as ?mermaidLabelIndividual)
+          BIND(function:getNotation(?someIndividual, false) as ?mermaidLabelIndividual)
 		  BIND(CONCAT(STR($this), STR(?someIndividual),"((",?mermaidLabelIndividual, "))") as ?mermaidIndividual)
 		  
     }	   
   }
   
-  BIND(IF(isBlank($this),"Enumeration x &cap; y",function:getNotation($this)) as ?classLabel)  
+  BIND(IF(isBlank($this),"Enumeration x &cap; y",function:getNotation($this, false)) as ?classLabel)  
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
@@ -1684,8 +1684,8 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this owl:complementOf ?someClass.
 		   
-  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass), "))")) as ?mermaidDefinition)
-  BIND(IF(isBlank($this),"Negation &not; C",function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass, false), "))")) as ?mermaidDefinition)
+  BIND(IF(isBlank($this),"Negation &not; C",function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Negation &not; C]\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, " [Negation &not; C]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)
@@ -1742,12 +1742,12 @@ construct {
   {select (group_concat(str(?mermaidClass);separator='\\n') as ?mermaidDefinition) where {
            $this owl:members/rdf:rest*/rdf:first ?someClass.
 		   
-		  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass), "))")) as ?mermaidClass)
+		  BIND(IF(isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass, false), "))")) as ?mermaidClass)
 		  
     }		   
   }
   
-  BIND(IF(isBlank($this),"DisjointClasses",function:getNotation($this)) as ?classLabel)
+  BIND(IF(isBlank($this),"DisjointClasses",function:getNotation($this, false)) as ?classLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[DisjointClasses]\\n", ?mermaidDefinition, "\\nend\\n"),
                           CONCAT(STR($this),"((", ?classLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Disjoint]\\n", ?mermaidDefinition, "\\nend\\n")) as ?mermaidLabel)  
@@ -1809,19 +1809,19 @@ construct {
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(function:getNotation($this) as ?propertyLabel)
+  bind(function:getNotation($this, false) as ?propertyLabel)
 
   # Domain   
   optional
    {$this rdfs:domain ?domain.
-   bind(if(isBlank(?domain), ?domain, function:getNotation(?domain)) as ?domainClass)
+   bind(if(isBlank(?domain), ?domain, function:getNotation(?domain, false)) as ?domainClass)
    }
   bind(coalesce(str(?domainClass), "rdfs:Resource") as ?mermaidDomain)
 
   # Range   
   optional
    {$this rdfs:range ?range.
-   bind(if(isBlank(?range), ?range, function:getNotation(?range)) as ?rangeClass)
+   bind(if(isBlank(?range), ?range, function:getNotation(?range, false)) as ?rangeClass)
    }
   bind(coalesce(str(?rangeClass), "rdfs:Resource") as ?mermaidRange)
 
@@ -1881,19 +1881,19 @@ construct {
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)  
-  bind(function:getNotation($this) as ?propertyLabel)
+  bind(function:getNotation($this, false) as ?propertyLabel)
   
   # Domain   
   optional
    {$this rdfs:domain ?domain.
-   bind(if(isBlank(?domain), ?domain, function:getNotation(?domain)) as ?domainClass)
+   bind(if(isBlank(?domain), ?domain, function:getNotation(?domain, false)) as ?domainClass)
    }
   bind(coalesce(str(?domainClass), "rdfs:Resource") as ?mermaidDomain)
 
   # Range   
   optional
    {$this rdfs:range ?range.
-   bind(if(isBlank(?range), ?range, function:getNotation(?range)) as ?rangeDatatype)
+   bind(if(isBlank(?range), ?range, function:getNotation(?range, false)) as ?rangeDatatype)
    }
   bind(coalesce(str(?rangeDatatype), "rdfs:Resource") as ?mermaidRange)
   
@@ -1948,19 +1948,19 @@ construct {
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(function:getNotation($this) as ?propertyLabel)
+  bind(function:getNotation($this, false) as ?propertyLabel)
   
   # Domain   
   optional
    {$this rdfs:domain ?domain.
-   bind(if(isBlank(?domain), ?domain, function:getNotation(?domain)) as ?domainClass)
+   bind(if(isBlank(?domain), ?domain, function:getNotation(?domain, false)) as ?domainClass)
    }
   bind(coalesce(str(?domainClass), "rdfs:Resource") as ?mermaidDomain)
 
   # Range   
   optional
    {$this rdfs:range ?range.
-   bind(if(isBlank(?range), ?range, function:getNotation(?range)) as ?rangeClass)
+   bind(if(isBlank(?range), ?range, function:getNotation(?range, false)) as ?rangeClass)
    }
   bind(coalesce(str(?rangeClass), "rdfs:Resource") as ?mermaidRange)
   
@@ -2123,7 +2123,7 @@ construct {
   $this owl:inverseOf ?someProperty.
   
   
-  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty)) as ?mermaidLabelProperty)
+  BIND(IF(isBlank(?someProperty), str(?someProperty), function:getNotation(?someProperty, false)) as ?mermaidLabelProperty)
   BIND(CONCAT("subgraph ", STR($this), "[inverseOf]", "\\n",STR($this), ?mermaidLabelProperty,"[",?mermaidLabelProperty, "]\\nend\\n") as ?mermaidLabel)
    
 }  
@@ -2193,7 +2193,7 @@ construct {
   bind(iri(concat(str(doc:), struuid())) as ?node)
   $this rdf:type rdfs:Datatype.
     
-  BIND(IF(isBlank($this),STR($this),CONCAT(STR($this),"[",function:getNotation($this), "]:::Datatype")) as ?mermaidLabel)
+  BIND(IF(isBlank($this),STR($this),CONCAT(STR($this),"[",function:getNotation($this, false), "]:::Datatype")) as ?mermaidLabel)
 
 } '''.
 
@@ -2248,12 +2248,12 @@ construct {
   {select (group_concat(str(?mermaidDatatype);separator=' -- or --- ') as ?mermaidDefinition) where {
            $this owl:unionOf/rdf:rest*/rdf:first ?someDatatype.
 		   
-		  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getNotation(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
+		  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getNotation(?someDatatype, false), "))", ":::Datatype")) as ?mermaidDatatype)
     }
   }
    
 
-  BIND(IF(isBlank($this),"Union &cup;",function:getNotation($this)) as ?datatypeLabel)
+  BIND(IF(isBlank($this),"Union &cup;",function:getNotation($this, false)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Union C &cup; D]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"[", ?datatypeLabel, "] -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Union C &cap; D]\\n", ?mermaidDefinition,"\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
@@ -2312,12 +2312,12 @@ construct {
   {select (group_concat(str(?mermaidDatatype);separator=' -- and --- ') as ?mermaidDefinition) where {
            $this owl:intersectionOf/rdf:rest*/rdf:first ?someDatatype.
 		   
-		  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getNotation(?someDatatype), "))", ":::Datatype")) as ?mermaidDatatype)
+		  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getNotation(?someDatatype, false), "))", ":::Datatype")) as ?mermaidDatatype)
 		  
     }		   
   }
   
-  BIND(IF(isBlank($this),"Intersection &cap;",function:getNotation($this)) as ?datatypeLabel)
+  BIND(IF(isBlank($this),"Intersection &cap;",function:getNotation($this, false)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Intersection C &cap; D]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                           CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Intersection C &cap; D]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
@@ -2376,13 +2376,13 @@ construct {
   {select (group_concat(str(?mermaidLiteral);separator='\\n') as ?mermaidDefinition) where {
            $this owl:oneOf/rdf:rest*/rdf:first ?someLiteral.
 		   
-          BIND(function:getNotation(?someLiteral) as ?mermaidLabelLiteral)
+          BIND(function:getNotation(?someLiteral, false) as ?mermaidLabelLiteral)
 		  BIND(CONCAT(STR($this), STR(?someLiteral),"((",?mermaidLabelLiteral, ")):::Datatype") as ?mermaidLiteral)
 		  
     }	   
   }
   
-  BIND(IF(isBlank($this),"Enumeration x &cap; y",function:getNotation($this)) as ?datatypeLabel)  
+  BIND(IF(isBlank($this),"Enumeration x &cap; y",function:getNotation($this, false)) as ?datatypeLabel)  
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Enumeration x &cap; y]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256," [Enumeration x &cap; y]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
@@ -2438,8 +2438,8 @@ construct {
   
   $this owl:datatypeComplementOf ?someDatatype.
 		   
-  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getNotation(?someDatatype), ")):::Datatype")) as ?mermaidDefinition)
-  BIND(IF(isBlank($this),"Negation &not; C",function:getNotation($this)) as ?datatypeLabel)
+  BIND(IF(isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getNotation(?someDatatype, false), ")):::Datatype")) as ?mermaidDefinition)
+  BIND(IF(isBlank($this),"Negation &not; C",function:getNotation($this, false)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   BIND(IF(isBlank($this),CONCAT("subgraph ",STR($this), "[Negation &not; C]\\n","style ", str($this), " fill:#d8f1b3,stroke:#9c6\\n", ?mermaidDefinition, "\\nend\\n"),
                          CONCAT(STR($this),"((", ?datatypeLabel, ")) -- equivalentTo --> ",STR($this),?mermaidDefinition_SHA256,"\\n","subgraph ",STR($this),?mermaidDefinition_SHA256, " [Negation &not; C]\\n", ?mermaidDefinition, "\\n style ", str($this), " fill:#d8f1b3,stroke:#9c6\\nend\\n")) as ?mermaidLabel)
@@ -2522,12 +2522,12 @@ construct {
              BIND(xsd:pattern as ?property)}             
 	
     # Establish the inner OWL logic	   
-	BIND(CONCAT(STR($this), STR(?someRestriction),'thing((thing)) --> ', STR($this), STR(?someRestriction),function:getNotation(?property), '\\n', STR($this), STR(?someRestriction),function:getNotation(?property), '[',function:getNotation(?property), '] --> ', STR($this), STR(?someRestriction), '(("',?restriction, '")):::Datatype') as ?mermaidDatatype)
+	BIND(CONCAT(STR($this), STR(?someRestriction),'thing((thing)) --> ', STR($this), STR(?someRestriction),function:getNotation(?property, false), '\\n', STR($this), STR(?someRestriction),function:getNotation(?property), '[',function:getNotation(?property, false), '] --> ', STR($this), STR(?someRestriction), '(("',?restriction, '")):::Datatype') as ?mermaidDatatype)
     }		   
   }
   
   # Establish the label & identifier for the outer OWL logic
-  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this)) as ?datatypeLabel)
+  BIND(IF(isBlank($this), ?unboundDummy, function:getNotation($this, false)) as ?datatypeLabel)
   BIND(SHA256(?mermaidDefinition) as ?mermaidDefinition_SHA256)
   
   # Establish the outer OWL logic
@@ -2562,7 +2562,7 @@ construct {
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  BIND(CONCAT(STR($this),"[",function:getNotation($this), "]:::Scheme") as ?mermaidLabel)
+  BIND(CONCAT(STR($this),"[",function:getNotation($this, false), "]:::Scheme") as ?mermaidLabel)
 }
 '''.
 
@@ -2594,18 +2594,18 @@ construct {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
   
-  {BIND(CONCAT(STR($this),"[",function:getNotation($this), "]:::Concept") as ?mermaidLabel)}
+  {BIND(CONCAT(STR($this),"[",function:getNotation($this, false), "]:::Concept") as ?mermaidLabel)}
     
   UNION
   {$this ?someProperty ?someConcept.
   ?someConcept rdf:type skos:Concept.  
-  BIND(function:getNotation(?someProperty) as ?propertyLabel)  
+  BIND(function:getNotation(?someProperty, false) as ?propertyLabel)  
   BIND(CONCAT(STR($this), " -- ", ?propertyLabel," --> ", STR(?someConcept)) as ?mermaidLabel)}
   
   UNION
   {$this ?someProperty ?someConceptScheme.
   ?someConceptScheme rdf:type skos:ConceptScheme.     
-  BIND(function:getNotation(?someProperty) as ?propertyLabel)
+  BIND(function:getNotation(?someProperty, false) as ?propertyLabel)
   BIND(CONCAT(STR($this), " -- ", ?propertyLabel," --> ", STR(?someConceptScheme)) as ?mermaidLabel)}
 }
 '''.
@@ -2668,8 +2668,8 @@ construct {
   filter (?someOntology not in (owl:, rdfs:))
   
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(str($this),"((",function:getNotation($this), "))") as ?individualLabel)
-  bind(if(isBlank(?class), "Anonymous class", function:getNotation(?class)) as ?classLabel)
+  bind(concat(str($this),"((",function:getNotation($this, false), "))") as ?individualLabel)
+  bind(if(isBlank(?class), "Anonymous class", function:getNotation(?class, false)) as ?classLabel)
   bind(concat(?individualLabel, " -- instanceOf --> ", str(?class), "((", ?classLabel, "))\\n") as ?mermaidLabel)
 }
 '''.
@@ -2685,6 +2685,15 @@ function:getNotation
         sh:path function:IRI ;
         sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:order 1;
+        rdfs:isDefinedBy mermaid:
+    ] ;
+    sh:parameter [
+        sh:path function:quotes ;
+        sh:datatype xsd:boolean ;
+        sh:description "Indicates whether quotes are needed to wrap the result." ;
+        sh:order 2;
+        rdfs:isDefinedBy mermaid:
     ] ;    
     sh:returnType xsd:string ;
     sh:select """
@@ -2699,11 +2708,12 @@ SELECT ?result WHERE {
               
   bind(if(?notationType = 'full IRI', str($IRI),
        if(?notationType = 'prefixed IRI', function:getPrefixedIRI($IRI),
-       if(?notationType = 'label', function:getLabel($IRI, ?language),
+       if(?notationType = 'label', function:getLabel($IRI, ?language, $quotes),
        str($IRI)))) as ?result)
 
 }
-""" .
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
 function:getPrefixedIRI
     a sh:SPARQLFunction ;
@@ -2714,6 +2724,8 @@ function:getPrefixedIRI
         sh:path function:IRI ;
         sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:order 1;
+        rdfs:isDefinedBy mermaid:
     ] ;
     sh:returnType xsd:string ;
     sh:select """
@@ -2761,7 +2773,8 @@ SELECT ?result WHERE {
   # Establish result, either a prefixed IRI or the full IRI, e.g. "ex:Person" or "http://example.org/Person"
   bind(coalesce(?prefixedIRI, ?fullIRI) as ?result)
 }
-""" .
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
 function:getLabel
     a sh:SPARQLFunction ;
@@ -2771,12 +2784,23 @@ function:getLabel
         sh:path function:resource ;
         sh:datatype xsd:anyURI ;
         sh:description "The full IRI of a RDF resource as defined in an ontology." ;
+        sh:order 1;
+        rdfs:isDefinedBy mermaid:
     ] ;
     sh:parameter [
         sh:path function:someLanguage ;
         sh:datatype xsd:string ;
         sh:description "The language tag of a RDF resource as defined in an ontology." ;
-    ] ;    
+        sh:order 2;
+        rdfs:isDefinedBy mermaid:
+    ] ;  
+    sh:parameter [
+        sh:path function:quotes ;
+        sh:datatype xsd:boolean ;
+        sh:description "Indicates whether quotes are needed to wrap the result." ;
+        sh:order 3;
+        rdfs:isDefinedBy mermaid:
+    ] ; 
     sh:returnType xsd:string ;
     sh:select """
     
@@ -2784,8 +2808,13 @@ function:getLabel
   
   # Establish default value
   BIND(STRLANG(REPLACE(STR($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
+ 
+  # Establish preferred label (shacl shapes)
+  OPTIONAL
+  {$resource sh:name ?preferredLabel_Shacl.
+  FILTER (LANG(?preferredLabel_Shacl) = $someLanguage)}
   
-  # Establish preferred label
+  # Establish preferred label (other resources)
   OPTIONAL
   {$resource skos:prefLabel ?preferredLabel.
   FILTER (LANG(?preferredLabel) = $someLanguage)}
@@ -2796,9 +2825,10 @@ function:getLabel
   FILTER (LANG(?alternativeLabel) = $someLanguage)}
       
   # Establish clean label
-  BIND(concat('"',function:escapeHTML(COALESCE(?preferredLabel, ?alternativeLabel, ?implicitLabel)),'"') as ?result)
+  BIND(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel_Shacl, ?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
 }
-""" .
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
 function:escapeHTML
     a sh:SPARQLFunction ;
@@ -2808,6 +2838,8 @@ function:escapeHTML
         sh:path function:input ;
         sh:datatype xsd:string ;
         sh:description "The input string to escape HTML characters from." ;
+        sh:order 1;
+        rdfs:isDefinedBy mermaid:
     ] ;
     sh:returnType xsd:string ;
     sh:select """
@@ -2825,7 +2857,8 @@ function:escapeHTML
                     "\'", '&apos;')
                 AS ?result).
         }
-        """ .
+        """ ;
+    rdfs:isDefinedBy mermaid:.
         
 function:getNodeIRI
     a sh:SPARQLFunction ;
@@ -2838,22 +2871,28 @@ select ?result where {
 
   bind(iri(concat(str(doc:), struuid())) as ?result)
 }
-""" .
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
 parameter:IRILike
     a sh:Parameter;
     sh:or list:IRILike;
     sh:order 1;
-    sh:path parameter:IRI.
+    sh:path parameter:IRI;
+    rdfs:isDefinedBy mermaid:.
       
-list:IRILike rdf:type rdf:List;
-             rdf:first  [sh:class rdfs:Resource];
-             rdf:rest list:URILike.
+list:IRILike 
+    rdf:type rdf:List;
+    rdf:first  [sh:class rdfs:Resource];
+    rdf:rest list:URILike;
+    rdfs:isDefinedBy mermaid:.
 
-list:URILike rdf:type rdf:List;
-             rdf:first [sh:datatype xsd:anyuri];
-             rdf:rest  [rdf:first [sh:datatype xsd:string];
-                        rdf:rest rdf:nil].
+list:URILike 
+    rdf:type rdf:List;
+    rdf:first [sh:datatype xsd:anyuri];
+    rdf:rest  [rdf:first [sh:datatype xsd:string];
+               rdf:rest rdf:nil];
+    rdfs:isDefinedBy mermaid:.
 
 function:isBlank
     a sh:SPARQLFunction ;
@@ -2865,6 +2904,8 @@ function:isBlank
         sh:path parameter:IRILike ;
         sh:datatype xsd:anyURI ;
         sh:description "An IRI-like pattern." ;
+        sh:order 1;
+        rdfs:isDefinedBy mermaid:
     ] ;
     sh:returnType xsd:boolean ;
     sh:select """
@@ -2880,6 +2921,7 @@ select ?result
 bind(if(isBlank($IRILike), true, contains(str($IRILike), '/.well-known/genid/')) as ?result)
 }
 
-""" .
+""" ;
+    rdfs:isDefinedBy mermaid:.
 
 }

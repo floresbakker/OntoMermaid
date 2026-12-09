@@ -182,14 +182,14 @@ mermaid: {
 
 mermaid:Diagram
     a owl:Class;
-    skos:definition 'A mermaid Diagram of an ontology.'@en;
-    skos:prefLabel 'Mermaid-diagram'@en;
+    skos:definition 'A mermaid diagram of an ontology.'@en;
+    skos:prefLabel 'Mermaid diagram'@en;
     rdfs:isDefinedBy mermaid:.
 
 mermaid:Fragment
     a owl:Class;
     skos:definition 'A mermaid fragment for a component of an ontology.'@en;
-    skos:prefLabel 'Mermaid-code'@en;
+    skos:prefLabel 'Mermaid fragment'@en;
     rdfs:isDefinedBy mermaid:.
     
 mermaid:fragment
@@ -197,10 +197,10 @@ mermaid:fragment
     rdfs:domain mermaid:Fragment;
     rdfs:range xsd:string;
     skos:definition 'Property that contains a fragment of mermaid code.'@en;
-    skos:prefLabel 'fragment'@en;
+    skos:prefLabel 'has fragment'@en;
     rdfs:isDefinedBy mermaid:.    
 
-### HTML-document containing a Mermaid-diagram
+### HTML document containing a Mermaid diagram
 
 shp:Document
     a sh:NodeShape;
@@ -230,8 +230,8 @@ select $this {
 rule:Document
     a sh:SPARQLRule;
     sh:prefixes mermaid:;
-    rdfs:comment 'A rule that creates a HTML-document containing a Mermaid-diagram for an ontology or part of an ontology.'@en;
-    skos:prefLabel 'HTML-document with Mermaid-diagram serialisation rule'@en;
+    rdfs:comment 'A rule that creates a HTML document containing a Mermaid diagram for an ontology or part of an ontology.'@en;
+    skos:prefLabel 'HTML document with Mermaid diagram serialisation rule'@en;
     sh:construct '''
 
 CONSTRUCT {
@@ -342,13 +342,13 @@ select $this {
 rule:DiagramMember
     a sh:SPARQLRule;
     sh:prefixes mermaid:;
-    rdfs:comment 'A rule that connects a Mermaid diagram for an ontology with the underlying snippets of Mermaid-code.'@en;
+    rdfs:comment 'A rule that connects a Mermaid diagram for an ontology with the underlying snippets of Mermaid code.'@en;
     skos:prefLabel 'Mermaid diagram member rule'@en;
     sh:construct '''
 
 CONSTRUCT {
 
-# Connect the snippets of Mermaid-code with the Mermaid-diagram
+# Connect the snippets of Mermaid code with the Mermaid diagram
 
 $this ?member ?node.
   
@@ -437,7 +437,7 @@ where {
 
 $this mermaid:documentNamespace ?namespace.
 
-# Get the Mermaid-snippets from all underlying nodes
+# Get the Mermaid snippets from all underlying nodes
  {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
   ?node mermaid:fragment ?mermaidNodeFragment.
   filter not exists {

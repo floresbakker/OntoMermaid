@@ -16,7 +16,7 @@ Usage:
 
 """
 import os
-from rdflib import Namespace, Dataset, RDF, Literal
+from rdflib import Namespace, Dataset, RDF, Literal, URIRef
 from pyshacl import shacl_rules
 import datetime
 import contextlib
@@ -77,7 +77,7 @@ html_result_query     = readStringFromFile(directory_path + "/tools/playground/s
 documentNamespace = "https://example.org/mermaid/id/"
 documentLanguage = 'en' # or 'nl'
 notationType = "label" #  Choose from "full IRI", "prefixed IRI" or "label" .
-# graph = "https://example.org/mermaid/graph/" # When you want to visualize a graph, then add the graph IRI.
+graph = "https://example.org/mermaid/graph" # When you want to visualize a graph, then add the graph IRI.
 doc = Namespace(documentNamespace)
 
 # Function to write a graph to a file
@@ -166,7 +166,7 @@ for filename in os.listdir(directory_path+"/tools/input"):
         serializable_graph.add((doc[generation_iri], mermaid.language, Literal(documentLanguage)))        
         serializable_graph.add((doc[generation_iri], mermaid.documentNamespace, Literal(documentNamespace))) 
         serializable_graph.add((doc[generation_iri], mermaid.notationType, Literal(notationType)))      
-#       serializable_graph.add((doc[generation_iri], mermaid.graph, URIRef(graph)))  
+        serializable_graph.add((doc[generation_iri], mermaid.graph, URIRef(graph)))  
         # Establish which components of the ontology need to be specified in the document
         serializable_graph.add((doc[generation_iri], mermaid.include, Literal("conceptscheme")))
         serializable_graph.add((doc[generation_iri], mermaid.include, Literal("concept")))
