@@ -275,13 +275,6 @@
         .download-button {
             width: 100%;
             margin: 0;
-            background: var(--accent-soft);
-            color: var(--accent-dark);
-        }
-
-        .download-button:hover {
-            background: #d8ebdf;
-            color: var(--accent-dark);
         }
 
         .github-link-wrap {
@@ -351,7 +344,7 @@
             }
 
             .output-section > div:last-child {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .output-box {
@@ -377,13 +370,13 @@
         {% endif %}
     </div>
     <!-- Container for the form and its output box -->
-    <div class="container">
+    <div class="mermaidContainer">
         <!-- Input section -->
         <div class="input-section">
             <div class="form">
                 <div class="section-title">Input</div>
                 <br>
-                <form action="http://localhost:5000/runOntoMermaid" method="post">
+                <form action="{{ url_for('run') }}" method="post">
                     <!-- Upper table body -->
                     <div class="upper-table">
                         <div class="column">
@@ -470,13 +463,14 @@
                             <option value="prefixed IRI">prefixed IRI</option>
                             <option value="label">label</option>
                         </select><br>  
-                        <div id="languageInput" style="display: none;">
+                        <div id="languageField" style="display: none;">
                         <label for="languageInput">Language</label><br>
                         <select id="languageInput" name="language">
                             <option value="en">English</option>
                             <option value="nl">Dutch</option>
                         </select><br>                          
                       </div>
+                    </div>
                     </div>
                     <button type="submit">Generate Mermaid Diagram</button>
                 </form>
@@ -499,8 +493,8 @@
             {% endif %}
         </div>
         <div>
-            <a href="/static/diagram.html" download="diagram.html"><button class="download-button">Download Diagram HTML</button></a><br>
-            <a href="/static/diagram.trig" download="html.trig"><button class="download-button">Download Diagram RDF</button></a>
+            <a class="download-button" href="/static/diagram.html" download="diagram.html">Download Diagram HTML</a>
+            <a class="download-button" href="/static/diagram.trig" download="html.trig">Download Diagram RDF</a>
             <div class="github-link-wrap">
                 <a class="github-link" href="https://github.com/floresbakker/ontomermaid" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
             </div>
@@ -514,8 +508,38 @@
     });
     
     document.getElementById('notationTypeInput').addEventListener('change', function() {
-        document.getElementById('languageInput').style.display =
+        document.getElementById('languageField').style.display =
             this.value === 'label' ? 'block' : 'none';
+    });  
+    
+    const form = document.querySelector('form');
+    const button = form.querySelector('button[type="submit"]');
+    const statusBox = document.querySelector('.status');
+    let timer;
+
+    form.addEventListener('submit', function() {
+        const start = Date.now();
+        button.disabled = true;   // voorkomt dubbel klikken
+
+        const output = document.querySelector('.output-box > div:last-child');
+        output.className = 'mermaid';
+        output.textContent = 'Generating diagram…';
+
+        const update = () => {
+            const seconds = Math.round((Date.now() - start) / 1000);
+            statusBox.textContent = `Processing… ${seconds} s`;
+        };
+        update();
+        timer = setInterval(update, 1000);
+    });
+
+    // netjes herstellen als iemand met de terugknop terugkomt
+    window.addEventListener('pageshow', function(event) {
+        if (event.persisted) {
+            clearInterval(timer);
+            button.disabled = false;
+            statusBox.textContent = 'Ready';
+        }
     });    
 </script>
 </body>

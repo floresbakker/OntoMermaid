@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ontomermaid"
+version = "0.1.0"
+description = "Generate Mermaid diagrams to visualize OWL ontologies, SKOS concepts, SHACL shapes and graphs of RDF triples."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE-CC-BY-4.0"]
+authors = [{ name = "Flores Bakker" }, { name = "Wouter Beek" }]
+dependencies = [
+    "rdflib[html]>=7.6.0",
+    "pyshacl>=0.40.2",
+]
+
+[project.optional-dependencies]
+web = ["flask>=3.0"]
+dev = ["build", "twine"]
+
+[project.scripts]
+ontomermaid = "ontomermaid.cli:main"
+ontomermaid-playground = "ontomermaid.web:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ontomermaid"]

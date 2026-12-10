@@ -1,0 +1,12 @@
+prefix html:    <https://www.w3.org/html/model/def/>
+prefix mermaid: <https://mermaid.org/ontomermaid/model/def/>
+prefix prov:    <http://www.w3.org/ns/prov#>
+
+
+select ?fragment
+where {
+  ?diagram 
+    a html:Document;
+    html:fragment ?fragment;
+    prov:wasDerivedFrom mermaid:.
+  }
