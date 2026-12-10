@@ -2257,7 +2257,7 @@ function:getNotation
     sh:returnType xsd:string ;
     sh:select """
 
-SELECT ?result WHERE {
+select ?result where {
   
   ?generation rdf:type mermaid:Generation;
               mermaid:notationType ?notationType.
@@ -2289,7 +2289,7 @@ function:getPrefixedIRI
     sh:returnType xsd:string ;
     sh:select """
 
-SELECT ?result WHERE {
+select ?result where {
   
   # Establish the default full IRI of the resource, e.g. ex:Person would lead to http://example.org/Person.
   bind(str($IRI) as ?fullIRI)
@@ -2363,28 +2363,35 @@ function:getLabel
     sh:returnType xsd:string ;
     sh:select """
     
-  SELECT ?result WHERE {
+  select ?result where {
   
   # Establish default value
-  BIND(STRLANG(REPLACE(STR($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
- 
+    bind(
+      if(
+        strlen(replace(str($resource) , '.*[/#]', '')) > 0,
+        strlang(replace(str($resource), '.*[/#]', ''), $someLanguage),
+        strlang(str($resource), $someLanguage)
+      )
+      AS ?implicitLabel
+    )
+     
   # Establish preferred label (shacl shapes)
-  OPTIONAL
+  optional
   {$resource sh:name ?preferredLabel_Shacl.
-  FILTER (LANG(?preferredLabel_Shacl) = $someLanguage)}
+  filter (lang(?preferredLabel_Shacl) = $someLanguage)}
   
   # Establish preferred label (other resources)
-  OPTIONAL
+  optional
   {$resource skos:prefLabel ?preferredLabel.
-  FILTER (LANG(?preferredLabel) = $someLanguage)}
+  filter (lang(?preferredLabel) = $someLanguage)}
   
   # Establish alternative label
-  OPTIONAL 
+  optional 
   {$resource rdfs:label ?alternativeLabel.
-  FILTER (LANG(?alternativeLabel) = $someLanguage)}
+  filter (lang(?alternativeLabel) = $someLanguage)}
       
   # Establish clean label
-  BIND(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel_Shacl, ?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
+  bind(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel_Shacl, ?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
 }
 """ ;
     rdfs:isDefinedBy mermaid:.
@@ -2402,8 +2409,8 @@ function:escapeHTML
     ] ;
     sh:returnType xsd:string ;
     sh:select """
-       SELECT ?result WHERE {
-       BIND(replace(
+       select ?result where {
+       bind(replace(
                     replace(
                         replace(
                             replace(
@@ -2414,7 +2421,7 @@ function:escapeHTML
                             '>', '&gt;'),
                         '\"', '&quot;'),
                     "\'", '&apos;')
-                AS ?result).
+                as ?result).
         }
         """ ;
     rdfs:isDefinedBy mermaid:.

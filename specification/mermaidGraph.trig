@@ -432,8 +432,7 @@ select $this {
       
       filter not exists {
         ?object rdfs:isDefinedBy mermaid:   
-      }
-    
+      }  
     }  
  
     filter not exists {  
@@ -515,13 +514,13 @@ bind(iri(concat(str(?namespace), struuid())) as ?diagram)
     rdfs:isDefinedBy mermaid:.
 
 
-### Individual
+### Triple
 
  shp:SerializableTriple
     a sh:NodeShape;
-    sh:rule rule:SerializeIndividual;
+    sh:rule rule:SerializableTriple;
     sh:target target:SerializableTriple;
-    skos:prefLabel 'Serializable individual shape'@en;
+    skos:prefLabel 'Serializable triple shape'@en;
     rdfs:isDefinedBy mermaid:.
 
   target:SerializableTriple
@@ -557,16 +556,16 @@ select $this {
   ''';
   rdfs:isDefinedBy mermaid:.
 
-  rule:SerializeIndividual
+  rule:SerializableTriple
     a sh:SPARQLRule;
     sh:prefixes mermaid:;
-    rdfs:comment 'A rule that creates a Mermaid diagram language label and definition for an individual.'@en;
-    skos:prefLabel 'Mermaid diagram language serialisation rule for an individual.'@en;
+    rdfs:comment 'A rule that creates a Mermaid diagram language label and definition for a triple.'@en;
+    skos:prefLabel 'Mermaid diagram language serialisation rule for a triple.'@en;
     sh:construct '''
     
 construct {
 
-  # create the Mermaid diagram language for the individual to be serialized.
+  # create the Mermaid diagram language for the triple to be serialized.
 
   ?statement 
      a rdf:Statement;
@@ -626,7 +625,7 @@ function:getNotation
     sh:returnType xsd:string ;
     sh:select """
 
-SELECT ?result WHERE {
+select ?result where {
   
   ?generation rdf:type mermaid:Generation;
               mermaid:notationType ?notationType.
@@ -658,7 +657,7 @@ function:getPrefixedIRI
     sh:returnType xsd:string ;
     sh:select """
 
-SELECT ?result WHERE {
+select ?result where {
   
   # Establish the default full IRI of the resource, e.g. ex:Person would lead to http://example.org/Person.
   bind(str($IRI) as ?fullIRI)
@@ -735,22 +734,29 @@ function:getLabel
   select ?result where {
   
   # Establish default value
-  bind(strlang(replace(str($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
- 
+    bind(
+      if(
+        strlen(replace(str($resource) , '.*[/#]', '')) > 0,
+        strlang(replace(str($resource), '.*[/#]', ''), $someLanguage),
+        strlang(str($resource), $someLanguage)
+      )
+      AS ?implicitLabel
+    )
+     
   # Establish preferred label (shacl shapes)
   optional
   {$resource sh:name ?preferredLabel_Shacl.
-  filter (lang(?preferredLabel_Shacl) = $somelanguage)}
+  filter (lang(?preferredLabel_Shacl) = $someLanguage)}
   
   # Establish preferred label (other resources)
   optional
   {$resource skos:prefLabel ?preferredLabel.
-  filter (lang(?preferredLabel) = $somelanguage)}
+  filter (lang(?preferredLabel) = $someLanguage)}
   
   # Establish alternative label
   optional 
   {$resource rdfs:label ?alternativeLabel.
-  filter (lang(?alternativeLabel) = $somelanguage)}
+  filter (lang(?alternativeLabel) = $someLanguage)}
       
   # Establish clean label
   bind(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel_Shacl, ?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
@@ -771,8 +777,8 @@ function:escapeHTML
     ] ;
     sh:returnType xsd:string ;
     sh:select """
-       SELECT ?result WHERE {
-       BIND(replace(
+       select ?result where {
+       bind(replace(
                     replace(
                         replace(
                             replace(
@@ -783,7 +789,7 @@ function:escapeHTML
                             '>', '&gt;'),
                         '\"', '&quot;'),
                     "\'", '&apos;')
-                AS ?result).
+                as ?result).
         }
         """ ;
     rdfs:isDefinedBy mermaid:.

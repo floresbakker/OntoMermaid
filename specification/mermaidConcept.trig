@@ -629,7 +629,7 @@ function:getNotation
     sh:returnType xsd:string ;
     sh:select """
 
-SELECT ?result WHERE {
+select ?result where {
   
   ?generation rdf:type mermaid:Generation;
               mermaid:notationType ?notationType.
@@ -738,8 +738,15 @@ function:getLabel
   select ?result where {
   
   # Establish default value
-  bind(strlang(replace(str($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
- 
+    bind(
+      if(
+        strlen(replace(str($resource) , '.*[/#]', '')) > 0,
+        strlang(replace(str($resource), '.*[/#]', ''), $someLanguage),
+        strlang(str($resource), $someLanguage)
+      )
+      AS ?implicitLabel
+    )
+     
   # Establish preferred label (shacl shapes)
   optional
   {$resource sh:name ?preferredLabel_Shacl.
@@ -786,7 +793,7 @@ function:escapeHTML
                             '>', '&gt;'),
                         '\"', '&quot;'),
                     "\'", '&apos;')
-                AS ?result).
+                as ?result).
         }
         """ ;
     rdfs:isDefinedBy mermaid:.

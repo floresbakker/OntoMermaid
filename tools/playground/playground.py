@@ -1,5 +1,5 @@
 from flask import Flask, request, render_template, url_for
-from rdflib import Namespace, Literal, RDF, URIRef, Dataset
+from rdflib import Namespace, Literal, RDF, URIRef, Dataset, BNode
 from pyshacl import shacl_rules
 import datetime
 import os
@@ -44,6 +44,17 @@ def readStringFromFile(file_path):
 def writeGraph(graph, name):
     graph.serialize(destination=directory_path + "/tools/playground/static/" + name + ".trig", format="trig")
 
+def createGraphIdentifier(graph):
+    if graph.startswith("_:"):
+        raise ValueError(
+            "Blank nodes are not supported as graph identifiers. "
+            "Please provide a valid IRI."
+        )
+
+    graph_identifier = URIRef(graph)
+
+    return graph_identifier
+    
 # Get the vocabularies and place it in a string
 mermaid_ontology      = readStringFromFile(directory_path + "/specification/mermaidOntology.trig")
 mermaid_graph         = readStringFromFile(directory_path + "/specification/mermaidGraph.trig")
@@ -150,6 +161,28 @@ def runOntoMermaid():
     nodeshapes = request.form.get('nodeshapes') == 'true'
     namedIndividuals = request.form.get('namedIndividuals') == 'true'
     
+    # Validate graph identifier
+    try:
+        graph_identifier = createGraphIdentifier(graph)
+    
+    except ValueError as e:
+        return render_template(
+            'index.html',
+            ontology=ontology,
+            conceptSchemes=conceptSchemes,
+            concepts=concepts,
+            classes=classes,
+            objectProperties=objectProperties,
+            datatypeProperties=datatypeProperties,
+            rdfProperties=rdfProperties,
+            nodeshapes=nodeshapes,
+            namedIndividuals=namedIndividuals,
+            subProperties=subProperties,
+            equivalentProperties=equivalentProperties,
+            datatypes=datatypes,
+            status=f'Error: {e}'
+        )
+    
     # Write ontology to file
     ontology_filepath = directory_path + "/tools/playground/static/ontology.trig"  
     with open(ontology_filepath, 'w', encoding='utf-8') as file:
@@ -167,7 +200,7 @@ def runOntoMermaid():
     #1 Add content from user
     generationGraph.add((doc[generation_iri], RDF.type, mermaid.Generation))
     generationGraph.add((doc[generation_iri], mermaid.documentNamespace, Literal(documentNamespace)))  
-    generationGraph.add((doc[generation_iri], mermaid.graph, URIRef(graph)))  
+    generationGraph.add((doc[generation_iri], mermaid.graph, graph_identifier))
     generationGraph.add((doc[generation_iri], mermaid.notationType, Literal(notationType)))      
     generationGraph.add((doc[generation_iri], mermaid.language, Literal(language)))      
     generationGraph.add((doc[generation_iri], mermaid.object, Literal(visualizedObject)))        
