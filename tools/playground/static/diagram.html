@@ -9,81 +9,44 @@ graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
 
-https://example.org/it/ITInfrastructure[IT Infrastructure]:::Scheme
-https://example.org/it/ITSecurity[IT Security]:::Scheme
-subgraph https://example.org/it/ITSecurity
-https://example.org/it/dataProtection[Data protection]:::Concept
+https://example.org/status#Status(("Status")) -- "isDefinedBy" --&gt; https://example.org/status#someOntology(("someOntology"))
 
-end
+https://example.org/status#inProgress(("inProgress")) -- "prefLabel" --&gt; https://example.org/doc/http://www.w3.org/2004/02/skos/core#prefLabelb6e0b0c90cfbddfe767f137f8066d1df((In progress))
 
-https://example.org/it/dataProtection -- narrower --&gt; https://example.org/it/encryption
-subgraph https://example.org/it/ITSecurity
-https://example.org/it/encryption[Encryption]:::Concept
+https://example.org/status#someOntology(("someOntology")) -- "type" --&gt; http://www.w3.org/2002/07/owl#Ontology(("Ontology"))
 
-end
+https://example.org/status#pending(("pending")) -- "isDefinedBy" --&gt; https://example.org/status#someOntology(("someOntology"))
 
-https://example.org/it/encryption -- broader --&gt; https://example.org/it/dataProtection
-subgraph https://example.org/it/ITSecurity
-https://example.org/it/cloudSecurity[Cloud security]:::Concept
+https://example.org/status#completed(("completed")) -- "isDefinedBy" --&gt; https://example.org/status#someOntology(("someOntology"))
 
-end
+https://example.org/status#inProgress(("inProgress")) -- "type" --&gt; https://example.org/status#Status(("Status"))
 
-https://example.org/it/network -- exactMatch --&gt; https://example.org/it/networkSecurity
-subgraph https://example.org/it/ITInfrastructure
-https://example.org/it/network[Network]:::Concept
+https://example.org/status#someOntology(("someOntology")) -- "label" --&gt; https://example.org/doc/http://www.w3.org/2000/01/rdf-schema#labelb0c758e7c60d06675ca9e229bca9aa3e((Status ontology))
 
-end
+https://example.org/status#pending(("pending")) -- "type" --&gt; https://example.org/status#Status(("Status"))
 
-https://example.org/it/cloudComputing -- relatedMatch --&gt; https://example.org/it/cloudSecurity
-subgraph https://example.org/it/ITInfrastructure
-https://example.org/it/cloudComputing[Cloud computing]:::Concept
+https://example.org/status#completed(("completed")) -- "type" --&gt; https://example.org/status#Status(("Status"))
 
-end
+https://example.org/status#Status(("Status")) -- "type" --&gt; http://www.w3.org/2002/07/owl#Class(("Class"))
 
-https://example.org/it/cloudComputing -- related --&gt; https://example.org/it/dataStorage
-https://example.org/it/server -- related --&gt; https://example.org/it/backup
-https://example.org/it/server -- narrower --&gt; https://example.org/it/webServer
-subgraph https://example.org/it/ITInfrastructure
-https://example.org/it/server[Server]:::Concept
+https://example.org/status#link(("link")) -- "type" --&gt; http://www.w3.org/2002/07/owl#ObjectProperty(("ObjectProperty"))
 
-end
+https://example.org/status#Status(("Status")) -- "prefLabel" --&gt; https://example.org/doc/http://www.w3.org/2004/02/skos/core#prefLabelec53a8c4f07baed5d8825072c89799be((Status))
 
-https://example.org/it/backup -- related --&gt; https://example.org/it/server
-subgraph https://example.org/it/ITInfrastructure
-https://example.org/it/backup[Backup]:::Concept
+https://example.org/status#link(("link")) -- "domain" --&gt; https://example.org/status#Status(("Status"))
 
-end
+https://example.org/status#inProgress(("inProgress")) -- "isDefinedBy" --&gt; https://example.org/status#someOntology(("someOntology"))
 
-subgraph https://example.org/it/ITSecurity
-https://example.org/it/firewall[Firewall]:::Concept
+https://example.org/status#link(("link")) -- "isDefinedBy" --&gt; https://example.org/status#someOntology(("someOntology"))
 
-end
+https://example.org/status#completed(("completed")) -- "prefLabel" --&gt; https://example.org/doc/http://www.w3.org/2004/02/skos/core#prefLabel07ca5050e697392c9ed47e6453f1453f((Completed))
 
-https://example.org/it/firewall -- broader --&gt; https://example.org/it/networkSecurity
-https://example.org/it/networkSecurity -- narrower --&gt; https://example.org/it/firewall
-subgraph https://example.org/it/ITSecurity
-https://example.org/it/networkSecurity[Network security]:::Concept
+https://example.org/status#someOntology(("someOntology")) -- "preferredNamespacePrefix" --&gt; https://example.org/doc/http://purl.org/vocab/vann/preferredNamespacePrefix54d54a126a783bc9cba8c06137136943((ex))
 
-end
+https://example.org/status#someOntology(("someOntology")) -- "preferredNamespaceUri" --&gt; https://example.org/doc/http://purl.org/vocab/vann/preferredNamespaceUri4f14c059f0e0491bbb2957f82d7366f5((https://example.org/status#))
 
-https://example.org/it/networkSecurity -- related --&gt; https://example.org/it/accessControl
-subgraph https://example.org/it/ITSecurity
-https://example.org/it/accessControl[Access control]:::Concept
-
-end
-
-https://example.org/it/accessControl -- related --&gt; https://example.org/it/networkSecurity
-https://example.org/it/webServer -- broader --&gt; https://example.org/it/server
-subgraph https://example.org/it/ITInfrastructure
-https://example.org/it/webServer[Web server]:::Concept
-
-end
-
-subgraph https://example.org/it/ITInfrastructure
-https://example.org/it/dataStorage[Data storage]:::Concept
-
-end
+https://example.org/status#pending(("pending")) -- "prefLabel" --&gt; https://example.org/doc/http://www.w3.org/2004/02/skos/core#prefLabel2d13df6f8b5e4c5af9f87e0dc39df69d((Pending))
 </pre><script type=module>
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';;
-                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999 });
+                   mermaid.initialize({ startOnLoad: true, maxTextSize : 99999999, maxTextSize : 99999999 });
 </script></div></body></html>

@@ -590,9 +590,9 @@ construct {
   
   bind(iri(concat(str(doc:), struuid())) as ?statement)
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(if(isBlank(?subject), "Anonymous", function:getNotation(?subject, false)) as ?subjectLabel)
-  bind(function:getNotation?predicate, false) as ?predicateLabel)  
-  bind(if(isBlank(?object), "Anonymous", function:getNotation(?object, false)) as ?objectLabel)
+  bind(if(isBlank(?subject), "Anonymous", function:getNotation(?subject, true)) as ?subjectLabel)
+  bind(function:getNotation(?predicate, true) as ?predicateLabel)  
+  bind(if(isBlank(?object), "Anonymous", if(isIRI(?object), function:getNotation(?object, true), str(?object))) as ?objectLabel)
   bind(if(isLiteral(?object), concat(str($this), str(?predicate), md5(str(?object))), ?object) as ?objectMermaid)
   bind(concat(str(?subject), "((",?subjectLabel, ")) -- ", ?predicateLabel, " --> ", str(?objectMermaid), "((", ?objectLabel, "))\\n") as ?mermaidLabel)
 }
@@ -728,28 +728,28 @@ function:getLabel
     sh:returnType xsd:string ;
     sh:select """
     
-  SELECT ?result WHERE {
+  select ?result where {
   
   # Establish default value
-  BIND(STRLANG(REPLACE(STR($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
+  bind(strlang(replace(str($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
  
   # Establish preferred label (shacl shapes)
-  OPTIONAL
+  optional
   {$resource sh:name ?preferredLabel_Shacl.
-  FILTER (LANG(?preferredLabel_Shacl) = $someLanguage)}
+  filter (lang(?preferredLabel_Shacl) = $somelanguage)}
   
   # Establish preferred label (other resources)
-  OPTIONAL
+  optional
   {$resource skos:prefLabel ?preferredLabel.
-  FILTER (LANG(?preferredLabel) = $someLanguage)}
+  filter (lang(?preferredLabel) = $somelanguage)}
   
   # Establish alternative label
-  OPTIONAL 
+  optional 
   {$resource rdfs:label ?alternativeLabel.
-  FILTER (LANG(?alternativeLabel) = $someLanguage)}
+  filter (lang(?alternativeLabel) = $somelanguage)}
       
   # Establish clean label
-  BIND(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel_Shacl, ?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
+  bind(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel_Shacl, ?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
 }
 """ ;
     rdfs:isDefinedBy mermaid:.
