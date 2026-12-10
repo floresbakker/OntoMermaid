@@ -502,6 +502,7 @@ bind("""
 }%%
 graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
+classDef Class fill:#9cf,stroke:#36c,stroke-width:2px;
 
 """ as ?mermaidPreFragment)
 
@@ -594,7 +595,10 @@ construct {
   bind(function:getNotation(?predicate, true) as ?predicateLabel)  
   bind(if(isBlank(?object), "Anonymous", if(isIRI(?object), function:getNotation(?object, true), str(?object))) as ?objectLabel)
   bind(if(isLiteral(?object), concat(str($this), str(?predicate), md5(str(?object))), ?object) as ?objectMermaid)
-  bind(concat(str(?subject), "((",?subjectLabel, ")) -- ", ?predicateLabel, " --> ", str(?objectMermaid), "((", ?objectLabel, "))\\n") as ?mermaidLabel)
+  bind(if(isLiteral(?object), ":::Datatype", if(?predicate=rdf:type,":::Class","")) as ?type)
+  bind(if(isLiteral(?object), "[","((") as ?bracketsOpen)
+  bind(if(isLiteral(?object), "]","))") as ?bracketsClose)
+  bind(concat(str(?subject), "((",?subjectLabel, ")) -- ", ?predicateLabel, " --> ", str(?objectMermaid), ?bracketsOpen, ?objectLabel, ?bracketsClose, ?type,"\\n") as ?mermaidLabel)
 }
 ''';
   rdfs:isDefinedBy mermaid:.

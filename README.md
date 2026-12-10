@@ -2,9 +2,24 @@
 
 A family of RDF-based vocabularies to express OWL ontologies, SKOS concepts, SHACL shapes and graphs of RDF triples into Mermaid diagram language. Simply input your OWL ontology, SKOS concepts, SHACL shapes and graphs and let the SHACL-based OntoMermaid generate a HTML document with a visual depiction of your input.
 
-![overview](/Overview.jpg)
 
-# Status
+## Ontology
+
+![An example of a Mermaid diagram of an owl ontology](/examples/ExampleOntology.jpg)
+
+## Concept
+
+![An example of a Mermaid diagram of a RDF-based graph](/examples/ExampleConcept.jpg)
+
+## Graph
+
+![An example of a Mermaid diagram of a RDF-based graph](/examples/ExampleGraph.jpg)
+
+## Shape
+
+![An example of a Mermaid diagram of an owl ontology](/examples/ExampleShape.jpg)
+
+## Status
 
 Unstable, no release yet. Permanent beta. Work in progress.
 
@@ -14,7 +29,7 @@ The RDF-based vocabularies of OntoMermaid can express OWL ontologies, SKOS conce
 
 OntoMermaid is able to show complex logical structures in OWL, SKOS, SHACL and RDF-based graphs, making them more accessible to a wider audience. It does so through a number of RDF-based vocabularies, which contain both OWL classes and properties as well as SHACL rules. The idea is that software, with its code, logic, GUI and the like, is just as well data that can be expressed in an interoperable and semantic way. No vendor lock-in and no expert lock-in for some random programming language, just RDF and SPARQL. Maintenance and further development of the software become less cumbersome and more joyful.
 
-![An example of a Mermaid diagram of an owl ontology](/examples/ExampleMermaid.JPG)
+![overview](/Overview.jpg)
 
 ## Introduction
 Ontologies play a vital role in knowledge representation and reasoning within various domains. OWL, a standard ontology language, offers a powerful and expressive framework for defining ontological structures. SKOS offers a vocabulary to model concept schemes and concepts. SHACL offers both validation models as well as execution models. Data can reside in complex graphs. However, the complexity of these ontologies can be a barrier to comprehension for many stakeholders, especially those without a deep understanding of formal logic or ontology engineering. This challenge has inspired the development of an RDF-based vocabulary that translates these ontologies into Mermaid diagrams, known for their intuitive and visually appealing representation of complex relationships. In this readme, we introduce this innovative approach and discuss its potential to bridge the gap between ontology experts and non-experts, making ontological knowledge more accessible and comprehensible.

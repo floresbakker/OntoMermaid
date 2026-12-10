@@ -398,24 +398,18 @@ select $this {
   }
   
   filter not exists
-  { 
-     {  
-      ?modelComponent a skos:Concept.          
-     }
-     union
-     {
-      ?modelComponent a skos:ConceptScheme.
-     }
-
+  {   
+    ?concept a skos:Concept.          
+     
     filter not exists {
       ?node
         rdf:type mermaid:Fragment;
         mermaid:fragment [];
-        prov:wasDerivedFrom ?modelComponent.
+        prov:wasDerivedFrom ?concept.
     }
     
     filter not exists {
-    ?modelComponent rdfs:isDefinedBy mermaid:   
+    ?concept rdfs:isDefinedBy mermaid:   
     }
   }
 }
@@ -481,43 +475,40 @@ bind(iri(concat(str(?namespace), struuid())) as ?diagram)
 ''';
     rdfs:isDefinedBy mermaid:.
 
-shp:SerializableScheme
-    a sh:NodeShape;
-    sh:rule rule:SerializeScheme;
-    sh:targetClass skos:ConceptScheme;
-    skos:prefLabel 'Serializable SKOS Scheme shape'@en.
-
-  rule:SerializeScheme
-    a sh:SPARQLRule;
-    sh:prefixes mermaid:;
-    rdfs:comment 'A rule that creates a Mermaid diagram language label and definition for a SKOS scheme.'@en;
-    skos:prefLabel 'Mermaid diagram language serialisation rule for SKOS scheme'@en;
-    sh:construct '''
-
-construct {
-
-  # create the Mermaid diagram language for the OWL class to be serialized.
-  
-  ?node 
-         rdf:type mermaid:Fragment;
-         mermaid:fragment ?mermaidLabel;
-         prov:wasDerivedFrom $this,shp:SerializableScheme.
-         
-} where {
-
-  bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(STR($this),"[",function:getNotation($this, false), "]:::Scheme") as ?mermaidLabel)
-}
-'''.
-
 
  shp:SerializableConcept
     a sh:NodeShape;
-    sh:rule rule:SerializeConcept;
-    sh:targetClass skos:Concept;
+    sh:rule rule:SerializableConcept;
+    sh:target target:SerializableConcept;
     skos:prefLabel 'Serializable SKOS Concept shape'@en.
 
-  rule:SerializeConcept
+ target:SerializableConcept
+    a sh:SPARQLTarget;
+    sh:prefixes mermaid:;
+    sh:select '''
+
+select $this {
+
+  # Select a concept
+  $this a skos:Concept.
+ 
+  # No mermaid artefacts 
+  filter not exists {
+  $this rdfs:isDefinedBy mermaid:.
+  }
+  
+  # The concept is yet to be processed 
+  filter not exists {
+  ?node 
+        rdf:type mermaid:Fragment;
+        mermaid:fragment [];
+        prov:wasDerivedFrom $this,shp:SerializableConcept.
+  }
+}
+''';
+    rdfs:isDefinedBy mermaid:.
+    
+ rule:SerializableConcept
     a sh:SPARQLRule;
     sh:prefixes mermaid:;
     rdfs:comment 'A rule that creates a Mermaid diagram language label and definition for a SKOS concept.'@en;
@@ -538,6 +529,7 @@ construct {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
 
+  # Concepts without concept schemes
   {
     filter not exists {
       $this skos:inScheme ?scheme.
@@ -546,38 +538,70 @@ construct {
    bind(concat(str($this),"[",function:getNotation($this, false), "]:::Concept\\n") as ?mermaidLabel)
   }
   
+  # Concept with a concept scheme
   union
   {
     $this skos:inScheme ?scheme.
     bind(function:getNotation(?scheme, false) as ?schemeLabel)
     bind(concat(str($this),"[",function:getNotation($this, false), "]:::Concept\\n") as ?conceptLabel)
-    bind(concat(if(bound(?schemeLabel), concat("subgraph ",str(?scheme), "\\n"), ""), ?conceptLabel, if(bound(?schemeLabel), "\\nend\\n", "")) as ?mermaidLabel)
+    bind(concat("subgraph ",str(?scheme), "[", ?schemeLabel ,"]\\n", ?conceptLabel, "end\\n") as ?mermaidLabel)
   }
 
+  # Relationship between two concepts (excluding symmetrical relationships)
   union
   {
     $this ?someProperty ?someConcept.
     ?someConcept rdf:type skos:Concept.
+    filter(?someProperty not in ( skos:related, skos:exactMatch, skos:closeMatch, skos:relatedMatch))
     bind(function:getNotation(?someProperty, false) as ?propertyLabel)
-    bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConcept)) as ?mermaidLabel)
-    
+    bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConcept), "\\n") as ?mermaidLabel) 
   }
+  
+  # Symmetrical semantic/mapping relationship between two concepts
+  union
+  {
+    $this ?someProperty ?someConcept.
+    ?someConcept rdf:type skos:Concept.
+    filter(?someProperty in ( skos:related, skos:exactMatch, skos:closeMatch, skos:relatedMatch))
+    # Symmetrical relation
+    ?someConcept ?someProperty $this.
+    # We only want one manifestation of this symmetrical relation. Hence we use a heuristic to chose one of the concepts
+    # from where the relation starts.
+    filter(str($this)< str(?someConcept))
+    bind(function:getNotation(?someProperty, false) as ?propertyLabel)
+    bind(concat(str($this), " <-- ", ?propertyLabel," --> ", str(?someConcept), "\\n") as ?mermaidLabel)
+  }  
+  
+  # Symmetrical semantic/mapping relationship between two concepts that lack reciprocity
+  union
+  {
+    $this ?someProperty ?someConcept.
+    ?someConcept rdf:type skos:Concept.
+    filter(?someProperty in ( skos:related, skos:exactMatch, skos:closeMatch, skos:relatedMatch))
+    # Symmetrical relation
+    filter not exists {
+    ?someConcept ?someProperty $this.}
+    bind(function:getNotation(?someProperty, false) as ?propertyLabel)
+    bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConcept), "\\n") as ?mermaidLabel)
+  }    
 
+  # Relationship between a concept and a concept scheme
   union
   {
     $this ?someProperty ?someConceptScheme.
     filter (?someProperty != skos:inScheme)
     ?someConceptScheme rdf:type skos:ConceptScheme.
     bind(function:getNotation(?someProperty, false) as ?propertyLabel)
-    bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConceptScheme)) as ?mermaidLabel)
+    bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConceptScheme), "\\n") as ?mermaidLabel)
   }
 
+  # Relationship between a concept scheme and a concept
   union
   {
     ?someConceptScheme ?someProperty $this  .
     ?someConceptScheme rdf:type skos:ConceptScheme.
     bind(function:getNotation(?someProperty, false) as ?propertyLabel)
-    bind(concat(str(?someConceptScheme), " -- ", ?propertyLabel," --> ", str($this)) as ?mermaidLabel)
+    bind(concat(str(?someConceptScheme), " -- ", ?propertyLabel," --> ", str($this), "\\n") as ?mermaidLabel)
   }
 }
 '''.
@@ -637,7 +661,7 @@ function:getPrefixedIRI
     sh:returnType xsd:string ;
     sh:select """
 
-SELECT ?result WHERE {
+select ?result where {
   
   # Establish the default full IRI of the resource, e.g. ex:Person would lead to http://example.org/Person.
   bind(str($IRI) as ?fullIRI)
@@ -711,25 +735,25 @@ function:getLabel
     sh:returnType xsd:string ;
     sh:select """
     
-  SELECT ?result WHERE {
+  select ?result where {
   
   # Establish default value
-  bind(STRLANG(REPLACE(STR($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
+  bind(strlang(replace(str($resource),'.*[/#]',''),$someLanguage) as ?implicitLabel)
  
   # Establish preferred label (shacl shapes)
-  OPTIONAL
+  optional
   {$resource sh:name ?preferredLabel_Shacl.
-  FILTER (LANG(?preferredLabel_Shacl) = $someLanguage)}
+  filter (lang(?preferredLabel_Shacl) = $someLanguage)}
   
   # Establish preferred label (other resources)
-  OPTIONAL
+  optional
   {$resource skos:prefLabel ?preferredLabel.
-  FILTER (LANG(?preferredLabel) = $someLanguage)}
+  filter (lang(?preferredLabel) = $someLanguage)}
   
   # Establish alternative label
-  OPTIONAL 
+  optional 
   {$resource rdfs:label ?alternativeLabel.
-  FILTER (LANG(?alternativeLabel) = $someLanguage)}
+  filter (lang(?alternativeLabel) = $someLanguage)}
       
   # Establish clean label
   bind(concat(if($quotes,'"', ""),function:escapeHTML(COALESCE(?preferredLabel_Shacl, ?preferredLabel, ?alternativeLabel, ?implicitLabel)),if($quotes,'"', "")) as ?result)
@@ -750,7 +774,7 @@ function:escapeHTML
     ] ;
     sh:returnType xsd:string ;
     sh:select """
-       SELECT ?result WHERE {
+       select ?result where {
        bind(replace(
                     replace(
                         replace(
