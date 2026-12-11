@@ -1,6 +1,10 @@
 # About
 
-A family of RDF-based vocabularies to express OWL ontologies, SKOS concepts, SHACL shapes and graphs of RDF triples into Mermaid diagram language. Simply input your OWL ontology, SKOS concepts, SHACL shapes and graphs and let the SHACL-based OntoMermaid generate a HTML document with a visual depiction of your input.
+**OntoMermaid**: *see what your ontology is saying*.
+
+A family of RDF-based vocabularies for translating OWL ontologies, SKOS concepts, SHACL shapes, and RDF triple graphs into the Mermaid diagram language. Simply provide your semantic models as input, and the SHACL-based OntoMermaid engine will generate an HTML document containing a visual depiction of your data.
+
+It includes a Python package to generate diagrams locally. Alternatively, you can integrate the OntoMermaid vocabularies directly into your preferred triple store and SHACL engine to generate diagrams within your existing semantic web stack.
 
 
 ## Ontology
