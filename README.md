@@ -229,6 +229,11 @@ ontomermaid my-ontology.ttl
 Processes a single `.ttl` or `.trig` file.
 
 ```bash
+ontomermaid first.ttl second.trig -o diagrams
+```
+Processes several files in one run.
+
+```bash
 ontomermaid --type shape
 ```
 Visualizes SHACL shapes. Other types are `ontology` (default), `concept` and `graph`.
