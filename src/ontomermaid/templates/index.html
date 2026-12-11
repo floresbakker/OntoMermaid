@@ -1,546 +1,170 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OntoMermaid</title>
-    <style>
-
-        :root {
-            --page: #f4f7f6;
-            --surface: #ffffff;
-            --surface-soft: #f7faf8;
-            --text: #20312b;
-            --muted: #718078;
-            --border: #dce6e0;
-            --accent: #237a57;
-            --accent-dark: #195d42;
-            --accent-soft: #e8f3ed;
-            --shadow: 0 8px 24px rgba(27, 55, 42, 0.06);
-            --radius: 16px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            padding: 24px 28px;
-            background: var(--page);
-            color: var(--text);
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 15px;
-            line-height: 1.5;
-        }
-
-        h1 {
-            width: 100%;
-            margin: 0 auto 26px;
-            padding: 0 0 18px;
-            border-bottom: 1px solid var(--border);
-            color: var(--text);
-            font-size: clamp(26px, 3vw, 34px);
-            font-weight: 700;
-            letter-spacing: -0.8px;
-        }
-
-        .status {
-            width: 100%;
-            margin: -12px auto 18px;
-            color: var(--accent);
-            text-align: right;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .mermaidContainer {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 22px;
-            width: 100%;
-            margin: 0 auto;
-            align-items: stretch;
-            min-height: calc(100vh - 145px);
-        }
-
-        .input-section,
-        .output-section {
-            min-width: 0;
-        }
-
-        .input-section,
-        .output-section {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .input-section .form,
-        .output-section .output-box {
-            flex: 1;
-        }
-
-
-        .form,
-        .output-box {
-            min-width: 0;
-            padding: 25px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            background: var(--surface);
-            box-shadow: var(--shadow);
-        }
-
-        .section-title {
-            margin: 0 0 18px;
-            color: var(--text);
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: -0.2px;
-        }
-
-        .upper-table,
-        .lower-table {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-            margin-bottom: 22px;
-        }
-
-        .column {
-            min-width: 0;
-            flex-basis: auto;
-        }
-
-        .column > div:first-child {
-            min-height: 24px;
-        }
-
-        .column table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .column table tr {
-            border-bottom: 1px solid #edf1ee;
-        }
-
-        .column table tr:last-child {
-            border-bottom: 0;
-        }
-
-        .column table td {
-            padding: 7px 4px;
-            vertical-align: middle;
-        }
-
-        .column table td:last-child {
-            width: 34px;
-            text-align: right;
-        }
-
-        label,
-        .column i {
-            color: #43544b;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: var(--accent);
-            cursor: pointer;
-        }
-
-        textarea,
-        select {
-            display: block;
-            width: 100%;
-            min-width: 0;
-            margin: 6px 0 14px;
-            padding: 11px 12px;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            outline: none;
-            background: #fff;
-            color: var(--text);
-            font: inherit;
-            font-size: 13px;
-            transition: border-color 0.18s ease, box-shadow 0.18s ease;
-        }
-
-        textarea {
-            min-height: 42px;
-            resize: vertical;
-        }
-
-        #ontologyInput {
-            min-height: 230px;
-            font-family: Consolas, Monaco, monospace;
-            line-height: 1.55;
-        }
-
-        textarea:focus,
-        select:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(35, 122, 87, 0.12);
-        }
-
-        button[type="submit"],
-        .download-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 44px;
-            padding: 11px 18px;
-            border: 0;
-            border-radius: 9px;
-            background: var(--accent);
-            color: #fff;
-            font: inherit;
-            font-size: 14px;
-            font-weight: 700;
-            text-align: center;
-            text-decoration: none;
-            cursor: pointer;
-            transition: background 0.18s ease, transform 0.18s ease;
-        }
-
-        button[type="submit"] {
-            width: 100%;
-            margin-top: 2px;
-        }
-
-        button[type="submit"]:hover,
-        .download-button:hover {
-            background: var(--accent-dark);
-            transform: translateY(-1px);
-        }
-
-        .output-box {
-            display: flex;
-            flex-direction: column;
-            min-height: calc(100vh - 190px);
-            overflow: auto;
-            resize: vertical;
-        }
-
-        .output-container {
-            display: flex;
-            flex: 1;
-            min-height: calc(100vh - 270px);
-            overflow: auto;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--surface-soft);
-        }
-
-        .output-container iframe {
-            display: block;
-            flex: 1;
-            width: 100%;
-            min-height: calc(100vh - 270px);
-            border: 0;
-        }
-
-        .mermaid {
-            display: flex;
-            flex: 1;
-            min-height: calc(100vh - 270px);
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            border: 1px dashed var(--border);
-            border-radius: 10px;
-            background: var(--surface-soft);
-            color: var(--muted);
-            text-align: center;
-        }
-
-        .output-section > div:last-child {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            margin-top: 14px;
-        }
-
-        .output-section > div:last-child a {
-            display: block;
-            min-width: 0;
-            text-decoration: none;
-        }
-
-        .download-button {
-            width: 100%;
-            margin: 0;
-        }
-
-        .github-link-wrap {
-            grid-column: 1 / -1;
-            margin-top: 2px;
-            text-align: right;
-        }
-
-        .github-link {
-            color: var(--muted);
-            font-size: 12px;
-            text-decoration: none;
-            transition: color 0.18s ease;
-        }
-
-        .github-link:hover {
-            color: var(--accent-dark);
-            text-decoration: underline;
-        }
-
-        @media (max-width: 980px) {
-            .mermaidContainer {
-                min-height: 0;
-            }
-
-            .input-section .form,
-            .output-section .output-box {
-                flex: initial;
-            }
-
-            body {
-                padding: 24px;
-            }
-
-            .mermaidContainer {
-                grid-template-columns: 1fr;
-            }
-
-            .output-box {
-                min-height: 460px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 16px;
-            }
-
-            h1 {
-                margin-bottom: 20px;
-            }
-
-            .form,
-            .output-box {
-                padding: 18px;
-                border-radius: 13px;
-            }
-
-            .upper-table,
-            .lower-table {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .column > div:first-child {
-                min-height: 0;
-            }
-
-            .output-section > div:last-child {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .output-box {
-                min-height: 400px;
-                resize: vertical;
-            }
-
-            .output-container,
-            .output-container iframe,
-            .mermaid {
-                min-height: 320px;
-            }
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OntoMermaid</title>
+<style>
+:root { --page:#f4f7f6; --surface:#fff; --soft:#f7faf8; --text:#20312b; --muted:#718078;
+        --border:#dce6e0; --accent:#237a57; --accent-dark:#195d42; }
+* { box-sizing:border-box; }
+body { margin:0; padding:24px 28px; background:var(--page); color:var(--text);
+       font:15px/1.5 Arial, Helvetica, sans-serif; }
+h1 { margin:0 0 26px; padding-bottom:18px; border-bottom:1px solid var(--border);
+     font-size:clamp(26px,3vw,34px); }
+.status { margin:-12px 0 18px; color:var(--accent); text-align:right; font-size:14px; font-weight:600; }
+.mermaidContainer { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; }
+.input-section, .output-section { display:flex; flex-direction:column; min-width:0; }
+.box { flex:1; padding:25px; background:var(--surface); border:1px solid var(--border);
+       border-radius:16px; box-shadow:0 8px 24px rgba(27,55,42,.06); }
+.section-title { margin-bottom:18px; font-size:18px; font-weight:700; }
+.columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+label, legend { color:#43544b; font-size:13px; font-weight:600; }
+textarea, select, input[type=text] { display:block; width:100%; margin:6px 0 14px; padding:11px 12px;
+       border:1px solid var(--border); border-radius:9px; background:#fff; color:var(--text);
+       font:13px Arial, Helvetica, sans-serif; }
+#ontology { min-height:240px; resize:vertical; font-family:Consolas, Monaco, monospace; }
+:focus-visible { outline:3px solid rgba(35,122,87,.4); }
+fieldset { margin:6px 0 22px; padding:0; border:0; columns:2; column-gap:18px; }
+fieldset label { display:flex; justify-content:space-between; padding:7px 4px;
+       border-bottom:1px solid #edf1ee; break-inside:avoid; }
+input[type=checkbox] { width:16px; height:16px; accent-color:var(--accent); }
+[hidden] { display:none !important; }
+button, .download-button { display:flex; align-items:center; justify-content:center; width:100%;
+       min-height:44px; border:0; border-radius:9px; background:var(--accent); color:#fff;
+       font:700 14px Arial, Helvetica, sans-serif; text-decoration:none; cursor:pointer; }
+button:hover, .download-button:hover { background:var(--accent-dark); }
+button:disabled { opacity:.6; cursor:wait; }
+.output-box { display:flex; flex-direction:column; min-height:calc(100vh - 190px); overflow:auto; resize:vertical; }
+.output-container, .mermaid { display:flex; flex:1; min-height:calc(100vh - 270px);
+       border:1px solid var(--border); border-radius:10px; background:var(--soft); }
+.mermaid { align-items:center; justify-content:center; color:var(--muted); border-style:dashed; }
+.output-container iframe { flex:1; width:100%; border:0; }
+.downloads { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+.github-link { grid-column:1 / -1; text-align:right; color:var(--muted); font-size:12px; }
+@media (max-width:980px) { .mermaidContainer { grid-template-columns:1fr; } .output-box { min-height:460px; } }
+@media (max-width:600px) { body { padding:16px; } .columns { grid-template-columns:1fr; } fieldset { columns:1; } }
+.tagline { margin-left:14px; color:var(--muted); font-size:16px; font-weight:400; font-style:italic; white-space:nowrap; }
+@media (max-width:600px) { .tagline { display:block; margin-left:0; white-space:normal; } }
+</style>
 </head>
 <body>
-    <h1>OntoMermaid</h1>
-    <div class="status">
-        {% if status %}
-            {{ status }}
-        {% endif %}
-    </div>
-    <!-- Container for the form and its output box -->
-    <div class="mermaidContainer">
-        <!-- Input section -->
-        <div class="input-section">
-            <div class="form">
-                <div class="section-title">Input</div>
-                <br>
-                <form action="{{ url_for('run') }}" method="post">
-                    <!-- Upper table body -->
-                    <div class="upper-table">
-                        <div class="column">
-                            <div><i>Ontology components:</i></div>
-                            <br>
-                            <table>
-                            <tr>
-                                <td><label for="conceptSchemeCheckbox">Concept schemes</label></td>
-                                <td><input type="checkbox" id="conceptSchemeCheckbox" name="conceptSchemes" value="true" {% if conceptSchemes %}checked{% endif %}></td>
-                            </tr>
-                            <tr>
-                                <td><label for="conceptCheckbox">Concepts</label></td>
-                                <td><input type="checkbox" id="conceptCheckbox" name="concepts" value="true" {% if concepts %}checked{% endif %}></td>
-                            </tr>
-                            <tr>
-                                <td><label for="classCheckbox">Classes</label></td>
-                                <td><input type="checkbox" id="classCheckbox" name="classes" value="true" {% if classes %}checked{% endif %}></td>
-                            </tr>                        
-                            <tr>
-                                <td><label for="objectPropertyCheckbox">Object properties</label></td>
-                                <td><input type="checkbox" id="objectPropertyCheckbox" name="objectProperties" value="true" {% if objectProperties %}checked{% endif %}></td>
-                            </tr>  
-                            <tr>
-                                <td><label for="datatypePropertyCheckbox">Datatype properties</label></td>
-                                <td><input type="checkbox" id="datatypePropertyCheckbox" name="datatypeProperties" value="true" {% if datatypeProperties %}checked{% endif %}></td>
-                            </tr>
-                            <tr>
-                                <td><label for="rdfPropertyCheckbox">RDF properties</label></td>
-                                <td><input type="checkbox" id="rdfPropertyCheckbox" name="rdfProperties" value="true" {% if rdfProperties %}checked{% endif %}></td>
-                            </tr> 
-                            </table>
-                        </div>
-                        <div class="column">
-                            <div>&nbsp;</div>
-                            <br>
-                            <table>
-                             <tr>
-                                <td><label for="subPropertyCheckbox">Subproperties</label></td>
-                                <td><input type="checkbox" id="subPropertyCheckbox" name="subProperties" value="true" {% if subProperties %}checked{% endif %}></td>
-                            </tr>
-                            <tr>
-                                <td><label for="equivalentPropertyCheckbox">Equivalent properties</label></td>
-                                <td><input type="checkbox" id="equivalentPropertyCheckbox" name="equivalentProperties" value="true" {% if equivalentProperties %}checked{% endif %}></td>
-                            </tr>
-                            <tr>
-                                <td><label for="datatypeCheckbox">Datatypes</label></td>
-                                <td><input type="checkbox" id="datatypeCheckbox" name="datatypes" value="true" {% if datatypes %}checked{% endif %}></td>
-                            </tr>
-                            <tr>
-                                <td><label for="nodeshapeCheckbox">Nodeshapes</label></td>
-                                <td><input type="checkbox" id="nodeshapeCheckbox" name="nodeshapes" value="true" {% if nodeshapes %}checked{% endif %}></td>
-                            </tr>
-                            <tr>
-                                <td><label for="namedIndividualCheckbox">Named individuals</label></td>
-                                <td><input type="checkbox" id="namedIndividualCheckbox" name="namedIndividuals" value="true" {% if namedIndividuals %}checked{% endif %}></td>
-                            </tr>
-                            </table>
-                        </div>
-                    </div>
-                    <!-- Lower table body -->
-                    <div class="lower-table">
-                        <div class="column">
-                            <label for="ontologyInput">Ontology</label><br>
-                            <textarea id="ontologyInput" name="ontology" rows="5" cols="50">{{ontology}}</textarea><br>
-                        </div>
-                    <div class="column">
-                        <label for="documentNamespaceInput">Document Namespace</label><br>
-                        <textarea id="documentNamespaceInput" name="documentNamespace" rows="1" cols="30">https://example.org/doc/</textarea><br>
-
-                        <label for="visualizedObjectInput">Visualized object</label><br>
-                        <select id="visualizedObjectInput" name="visualizedObject">
-                            <option value="ontology">ontology</option>
-                            <option value="graph">graph</option>
-                            <option value="concept">concept</option>
-                            <option value="shape">shape</option>
-                        </select><br>
-                        <div id="graphField" style="display: none;">
-                            <label for="graphInput">Graph (IRI)</label><br>
-                            <textarea id="graphInput" name="graph" rows="1" cols="30"></textarea><br>
-                        </div>
-                        <label for="notationTypeInput">Notation type</label><br>
-                        <select id="notationTypeInput" name="notationType">
-                            <option value="full IRI">full IRI</option>
-                            <option value="prefixed IRI">prefixed IRI</option>
-                            <option value="label">label</option>
-                        </select><br>  
-                        <div id="languageField" style="display: none;">
-                        <label for="languageInput">Language</label><br>
-                        <select id="languageInput" name="language">
-                            <option value="en">English</option>
-                            <option value="nl">Dutch</option>
-                        </select><br>                          
-                      </div>
-                    </div>
-                    </div>
-                    <button type="submit">Generate Mermaid Diagram</button>
-                </form>
+<h1>OntoMermaid <span class="tagline">See what your ontology is saying.</span></h1>
+<div class="status">{{ status }}</div>
+{% set object = form.get('visualizedObject', 'ontology') %}
+{% set notation = form.get('notationType', 'full IRI') %}
+<div class="mermaidContainer">
+  <div class="input-section">
+    <div class="box">
+      <div class="section-title">Input</div>
+      <form action="{{ url_for('run') }}" method="post">
+        <div class="columns">
+          <div>
+            <label for="ontology">Ontology</label>
+            <textarea id="ontology" name="ontology" placeholder="Place your ontology in Turtle code here" required>{{ form.get('ontology', '') }}</textarea>
+          </div>
+          <div>
+            <label for="namespace">Document namespace</label>
+            <input type="text" id="namespace" name="documentNamespace" value="{{ form.get('documentNamespace', 'https://example.org/doc/') }}">
+            <label for="object">Visualized object</label>
+            <select id="object" name="visualizedObject">
+              {% for value in ['ontology', 'graph', 'concept', 'shape'] %}
+              <option value="{{ value }}" {% if value == object %}selected{% endif %}>{{ value }}</option>
+              {% endfor %}
+            </select>
+            <div id="graphField">
+              <label for="graph">Graph (IRI)</label>
+              <input type="text" id="graph" name="graph" value="{{ form.get('graph', '') }}">
             </div>
+            <label for="notation">Notation type</label>
+            <select id="notation" name="notationType">
+              {% for value in ['full IRI', 'prefixed IRI', 'label'] %}
+              <option value="{{ value }}" {% if value == notation %}selected{% endif %}>{{ value }}</option>
+              {% endfor %}
+            </select>
+            <div id="languageField">
+              <label for="language">Language</label>
+              <select id="language" name="language">
+                <option value="en">English</option>
+                <option value="nl" {% if form.get('language') == 'nl' %}selected{% endif %}>Dutch</option>
+              </select>
+            </div>
+          </div>
         </div>
 
-    <!-- Output section -->
-    <div class="output-section">
-        <div class="output-box">
-            <div class="section-title">Output</div>
-            <br>
-            {% if htmlOutput %}
-            <div class="output-container">
-                {{ htmlOutput | safe }}
-            </div>
-            {% else %}
-            <div class="mermaid">
-                Mermaid diagram is rendered here
-            </div>
-            {% endif %}
+        {% for name, items in components.items() %}
+        <div data-object="{{ name }}">
+          <legend>Components</legend>
+          <fieldset>
+            {% for value, text in items.items() %}
+            <label>{{ text }}
+              <input type="checkbox" name="include" value="{{ value }}"
+                {% if not form or name != object or value in form.getlist('include') %}checked{% endif %}>
+            </label>
+            {% endfor %}
+          </fieldset>
         </div>
-        <div>
-            <a class="download-button" href="/static/diagram.html" download="diagram.html">Download Diagram HTML</a>
-            <a class="download-button" href="/static/diagram.trig" download="html.trig">Download Diagram RDF</a>
-            <div class="github-link-wrap">
-                <a class="github-link" href="https://github.com/floresbakker/ontomermaid" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
-            </div>
-        </div>
+        {% endfor %}
+        <button type="submit">Generate Mermaid diagram</button>
+      </form>
     </div>
+  </div>
+
+  <div class="output-section">
+    <div class="box output-box">
+      <div class="section-title">Output</div>
+      {% if htmlOutput %}
+      <div id="result" class="output-container">{{ htmlOutput | safe }}</div>
+      {% else %}
+      <div id="result" class="mermaid">Mermaid diagram is rendered here</div>
+      {% endif %}
+    </div>
+    <div class="downloads">
+      <a class="download-button" href="/static/diagram.html" download="diagram.html">Download diagram HTML</a>
+      <a class="download-button" href="/static/diagram.trig" download="diagram.trig">Download diagram RDF</a>
+      <a class="github-link" href="https://github.com/floresbakker/ontomermaid" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
+    </div>
+  </div>
 </div>
 <script>
-    document.getElementById('visualizedObjectInput').addEventListener('change', function() {
-        document.getElementById('graphField').style.display =
-            this.value === 'graph' ? 'block' : 'none';
-    });
-    
-    document.getElementById('notationTypeInput').addEventListener('change', function() {
-        document.getElementById('languageField').style.display =
-            this.value === 'label' ? 'block' : 'none';
-    });  
-    
-    const form = document.querySelector('form');
-    const button = form.querySelector('button[type="submit"]');
-    const statusBox = document.querySelector('.status');
-    let timer;
+const byId = id => document.getElementById(id);
+const form = document.querySelector('form');
+const button = form.querySelector('button');
+const statusBox = document.querySelector('.status');
+let timer;
 
-    form.addEventListener('submit', function() {
-        const start = Date.now();
-        button.disabled = true;   // voorkomt dubbel klikken
+function updateFields() {
+  const object = byId('object').value;
+  document.querySelectorAll('[data-object]').forEach(group => {
+    const active = group.dataset.object === object;
+    group.hidden = !active;
+    // uitgeschakelde velden worden niet meegestuurd
+    group.querySelector('fieldset').disabled = !active;
+  });
+  byId('graphField').hidden = object !== 'graph';
+  byId('languageField').hidden = byId('notation').value !== 'label';
+}
+byId('object').addEventListener('change', updateFields);
+byId('notation').addEventListener('change', updateFields);
+updateFields();
 
-        const output = document.querySelector('.output-box > div:last-child');
-        output.className = 'mermaid';
-        output.textContent = 'Generating diagram…';
+form.addEventListener('submit', () => {
+  const start = Date.now();
+  button.disabled = true;
+  byId('result').className = 'mermaid';
+  byId('result').textContent = 'Generating diagram…';
+  const tick = () => statusBox.textContent = `Processing… ${Math.round((Date.now() - start) / 1000)} s`;
+  tick();
+  timer = setInterval(tick, 1000);
+});
 
-        const update = () => {
-            const seconds = Math.round((Date.now() - start) / 1000);
-            statusBox.textContent = `Processing… ${seconds} s`;
-        };
-        update();
-        timer = setInterval(update, 1000);
-    });
-
-    // netjes herstellen als iemand met de terugknop terugkomt
-    window.addEventListener('pageshow', function(event) {
-        if (event.persisted) {
-            clearInterval(timer);
-            button.disabled = false;
-            statusBox.textContent = 'Ready';
-        }
-    });    
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    clearInterval(timer);
+    button.disabled = false;
+    statusBox.textContent = 'Ready';
+  }
+});
 </script>
 </body>
 </html>

@@ -2,13 +2,8 @@
 import argparse
 from pathlib import Path
 
+from .components import COMPONENTS
 from .generator import generate
-
-COMPONENTS = [
-    "conceptscheme", "concept", "class", "object property", "datatype property",
-    "rdf property", "subproperty", "equivalent property", "datatype",
-    "nodeshape", "named individual",
-]
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="ontomermaid", description=__doc__)
@@ -21,6 +16,7 @@ def main(argv=None):
     parser.add_argument("--language", default="en")
     parser.add_argument("--namespace", default="https://example.org/mermaid/id/")
     parser.add_argument("--graph", default="https://example.org/mermaid/graph")
+
     args = parser.parse_args(argv)
 
     if not args.input.is_dir():
@@ -40,7 +36,7 @@ def main(argv=None):
                 visualized_object=args.type,
                 notation_type=args.notation,
                 language=args.language,
-                include=COMPONENTS,
+                include=list(COMPONENTS[args.type]),
             )
 
             stem = path.stem + ("-ttl" if path.suffix.lower() == ".ttl" else "")
