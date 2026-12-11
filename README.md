@@ -198,6 +198,8 @@ For command-line use only, `pip install -e .` is enough.
 
 ## Web playground
 
+![An example of the OntoMermaid playground](/examples/ExamplePlayground.jpg)
+
 ```bash
 ontomermaid-playground
 ```
