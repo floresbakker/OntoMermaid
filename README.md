@@ -224,6 +224,11 @@ ontomermaid my-ontologies -o diagrams
 Reads from `my-ontologies` and writes to `diagrams`.
 
 ```bash
+ontomermaid my-ontology.ttl
+```
+Processes a single `.ttl` or `.trig` file.
+
+```bash
 ontomermaid --type shape
 ```
 Visualizes SHACL shapes. Other types are `ontology` (default), `concept` and `graph`.

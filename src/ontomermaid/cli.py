@@ -19,12 +19,18 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
 
-    if not args.input.is_dir():
-        parser.error(f"folder not found: {args.input}")
+    if args.input.is_file():
+        if args.input.suffix.lower() not in (".trig", ".ttl"):
+            parser.error(f"geen .ttl- of .trig-bestand: {args.input}")
+        paths = [args.input]
+    elif args.input.is_dir():
+        paths = sorted(args.input.iterdir())
+    else:
+        parser.error(f"bestand of map niet gevonden: {args.input}")
     args.output.mkdir(parents=True, exist_ok=True)
 
     failed = 0
-    for path in sorted(args.input.iterdir()):
+    for path in paths:
         if path.suffix.lower() not in (".trig", ".ttl"):
             continue
         print(f"Processing: {path.name}")
