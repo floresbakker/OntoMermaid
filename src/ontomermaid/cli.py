@@ -1,5 +1,6 @@
 """Process multiple files"""
 import argparse
+import glob
 from pathlib import Path
 
 from .components import COMPONENTS
@@ -7,7 +8,8 @@ from .generator import generate
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="ontomermaid", description=__doc__)
-    parser.add_argument("input", nargs="?", type=Path, default=Path("."))
+    parser.add_argument("input", nargs="*", type=Path, default=[Path(".")],
+                        help="files and/or folders to process")
     parser.add_argument("-o", "--output", type=Path, default=Path("output"))
     parser.add_argument("--type", default="ontology",
                         choices=["ontology", "graph", "concept", "shape"])
@@ -19,14 +21,16 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
 
-    if args.input.is_file():
-        if args.input.suffix.lower() not in (".trig", ".ttl"):
-            parser.error(f"geen .ttl- of .trig-bestand: {args.input}")
-        paths = [args.input]
-    elif args.input.is_dir():
-        paths = sorted(args.input.iterdir())
-    else:
-        parser.error(f"bestand of map niet gevonden: {args.input}")
+    args.input = [Path(match) for item in args.input
+                  for match in (sorted(glob.glob(str(item))) or [str(item)])]
+    paths = []
+    for item in args.input:
+        if item.is_dir():
+            paths.extend(sorted(item.iterdir()))
+        elif item.is_file() and item.suffix.lower() in (".trig", ".ttl"):
+            paths.append(item)
+        else:
+            parser.error(f"not a folder or .ttl/.trig file: {item}")
     args.output.mkdir(parents=True, exist_ok=True)
 
     failed = 0
