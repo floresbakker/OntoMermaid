@@ -7,17 +7,19 @@ name = "ontomermaid"
 version = "0.1.0"
 description = "Generate Mermaid diagrams to visualize OWL ontologies, SKOS concepts, SHACL shapes and graphs of RDF triples."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = "MIT AND CC-BY-4.0"
 license-files = ["LICENSE", "LICENSE-CC-BY-4.0"]
 authors = [{ name = "Flores Bakker" }, { name = "Wouter Beek" }]
 dependencies = [
     "rdflib[html]>=7.6.0",
-    "pyshacl>=0.40.2",
+    "rdflib-turbo>=0.2.0a71",
+    "pyshacl-turbo>=0.10.26",
 ]
 
 [project.optional-dependencies]
 web = ["flask>=3.0"]
+classic = ["pyshacl>=0.40.2"]
 dev = ["build", "twine"]
 
 [project.scripts]

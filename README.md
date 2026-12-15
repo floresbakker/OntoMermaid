@@ -13,7 +13,7 @@ It includes a Python package to generate diagrams locally. Alternatively, you ca
 
 ## Concept
 
-![An example of a Mermaid diagram of a RDF-based graph](/examples/ExampleConcept.jpg)
+![An example of a Mermaid diagram of SKOS concepts](/examples/ExampleConcept.jpg)
 
 ## Graph
 
@@ -21,7 +21,7 @@ It includes a Python package to generate diagrams locally. Alternatively, you ca
 
 ## Shape
 
-![An example of a Mermaid diagram of an owl ontology](/examples/ExampleShape.jpg)
+![An example of a Mermaid diagram of SHACL shapes](/examples/ExampleShape.jpg)
 
 ## Status
 
@@ -53,45 +53,49 @@ The ontology of OntoMermaid consists of rules to visualize ontology components, 
 
 It has NodeShapes for the following ontology components:
 
-1. An atomic class (owl:Class or rdfs:Class);
+1. An atomic class (owl:Class or rdfs:Class)
 2. A restriction class with the property owl:allValuesFrom
 3. A restriction class with the property owl:someValuesFrom
 4. A restriction class with the property owl:hasValue
 5. A restriction class with the property owl:cardinality
 6. A restriction class with the property owl:maxCardinality
-7. A restriction class with the property owl:cardinality
-8. A restriction class with the property owl:minCardinality
-9. A subclass of some other class (rdfs:SubClassOf)
-10. An equivalent class of some other class (owl:equivalentClass)
-11. A class that is the union of other classes (owl:unionOf)
-12. A class that is the intersection of other classes (owl:intersectionOf)
-13. A class that consists of the enumeration of individuals (owl:oneOf)
-14. A class that is the complement of another class (owl:complementOf)
-15. A class that is the collection of all disjoint classes (owl:AllDisjointClasses)
-16. A property that is a RDF property (rdf:Property)
-17. A property that is an object property (owl:ObjectProperty)
-18. A property that is a datatype property (owl:DatatypeProperty)
-19. A property that is a subPropertyOf another property (rdfs:subPropertyOf)
-20. A property that is an equivalentProperty to another property (owl:equivalentProperty)
-21. A datatype (rdfs:Datatype)
-22. A concept (skos:Concept)
-23. A concept scheme (skos:ConceptScheme)
-24. A property between a concept and another concept (any property)
-25. A property between a concept and a concept scheme (any property)
-26. A node shape in SHACL
-27. A property shape in SHACL
+7. A restriction class with the property owl:minCardinality
+8. A restriction class with the property owl:qualifiedCardinality
+9. A restriction class with the property owl:maxQualifiedCardinality
+10. A restriction class with the property owl:minQualifiedCardinality
+11. A subclass of some other class (rdfs:subClassOf)
+12. An equivalent class of some other class (owl:equivalentClass)
+13. A class that is the union of other classes (owl:unionOf)
+14. A class that is the intersection of other classes (owl:intersectionOf)
+15. A class that consists of the enumeration of individuals (owl:oneOf)
+16. A class that is the complement of another class (owl:complementOf)
+17. A class that is the collection of all disjoint classes (owl:AllDisjointClasses)
+18. A property that is a RDF property (rdf:Property)
+19. A property that is an object property (owl:ObjectProperty)
+20. A property that is a datatype property (owl:DatatypeProperty)
+21. An anonymous inverse property (owl:inverseOf)
+22. A datatype (rdfs:Datatype)
+23. A datatype that is the union, intersection, enumeration or complement of other datatypes
+24. A datatype restriction (owl:onDatatype / owl:withRestrictions)
+25. A named individual
+26. A concept (skos:Concept)
+27. A concept scheme (skos:ConceptScheme)
+28. A property between a concept and another concept (any property)
+29. A property between a concept and a concept scheme (any property)
+30. A node shape in SHACL
+31. A property shape in SHACL
 
 ### To do:
 
-22. A complex datatype restriction (owl:onDatatype / owl:withRestrictions)
-23. owl:AllDisjointProperties
-24. owl:FunctionalProperty
-25. owl:InverseFunctionalProperty
-26. owl:AnnotationProperty
-27. owl:Axiom
-28. SPARQL rule
-29. SPARQL function
-30. SHACL Parameter
+- rdfs:subPropertyOf and owl:equivalentProperty (the rules exist, but are currently disabled)
+- owl:AllDisjointProperties
+- owl:FunctionalProperty
+- owl:InverseFunctionalProperty
+- owl:AnnotationProperty
+- owl:Axiom
+- SPARQL rule
+- SPARQL function
+- SHACL Parameter
 
 And testing and solving the many expected issues when processing other ontologies. Work in progress.
 
@@ -147,24 +151,31 @@ This translates to the following Mermaid diagram:
 graph TB
 classDef Datatype fill:#9c6,stroke:#9c6;
 
+http://www.w3.org/ns/org#Organization((org:Organization)) -- org:hasMember --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+subgraph b1[Restriction ∀ R C]
+b1thing((thing)) --> b1http://www.w3.org/ns/org#hasMember[org:hasMember]
+
+                                                                  
+                                                                                                                                            
+b1http://www.w3.org/ns/org#hasMember[org:hasMember]
+ -- only --> b1http://www.w3.org/ns/org#Organization((org:Organization))
+
+end
+
 http://www.w3.org/ns/org#Site((org:Site))
+http://www.w3.org/ns/org#Organization((org:Organization)) -- subClassOf --> http://xmlns.com/foaf/0.1/Agent((foaf:Agent))
+
+subgraph b2[Intersection C ∩ D]
+b2http://www.w3.org/ns/org#Organization((org:Organization)) -- and --- b1
+end
+
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- org:location --> http://www.w3.org/2001/XMLSchema#string((xsd:string)):::Datatype
+http://xmlns.com/foaf/0.1/Person((foaf:Person)) -- org:basedAt --> http://www.w3.org/ns/org#Site((org:Site))
+http://www.w3.org/ns/org#OrganizationalCollaboration((org:OrganizationalCollaboration)) -- equivalentTo --> b2((Anonymous class))
+
 http://www.w3.org/ns/org#OrganizationalCollaboration((org:OrganizationalCollaboration)) -- subClassOf --> http://www.w3.org/ns/org#Organization((org:Organization))
-http://www.w3.org/ns/org#OrganizationalCollaboration((org:OrganizationalCollaboration)) -- equivalentTo --> nf5ac6820d1194bff983c543b264ea91cb20((Anonymous class))
 
-subgraph nf5ac6820d1194bff983c543b264ea91cb21[Restriction ∀ R C]
-nf5ac6820d1194bff983c543b264ea91cb21thing((thing)) --> nf5ac6820d1194bff983c543b264ea91cb21http://www.w3.org/ns/org#hasMember[org:hasMember]
-nf5ac6820d1194bff983c543b264ea91cb21http://www.w3.org/ns/org#hasMember[org:hasMember]
- -- only --> nf5ac6820d1194bff983c543b264ea91cb21http://www.w3.org/ns/org#Organization((org:Organization))
-end
-
-subgraph nf5ac6820d1194bff983c543b264ea91cb20[Intersection C ∩ D]
-nf5ac6820d1194bff983c543b264ea91cb20http://www.w3.org/ns/org#Organization((org:Organization)) -- and --- nf5ac6820d1194bff983c543b264ea91cb21
-end
-
-foaf:Person -- org:location --> xsd:string:::Datatype
-foaf:Person -- org:basedAt --> http://www.w3.org/ns/org#Site
-http://www.w3.org/ns/org#Site -- org:siteOf --> http://www.w3.org/ns/org#Organization
-
+http://www.w3.org/ns/org#Organization((org:Organization)) -- equivalentTo --> http://xmlns.com/foaf/0.1/Organization((foaf:Organization))
 ```
 This Mermaid code is generated by the OntoMermaid Vocabulary as described in this repository. For your comfort, a Python tool was added that outputs an HTML file containing this diagram code and which can be rendered by just opening the file in any browser. Here is the example result:
 
@@ -188,13 +199,26 @@ Diagram of the [SKOS ontology](/examples/skos-diagram.html)
 
 ## Installation
 
-Run this from the project root:
+OntoMermaid needs Python 3.11 or higher. Run this from the project root:
 
 ```bash
 pip install -e ".[web]"
 ```
 
 For command-line use only, `pip install -e .` is enough.
+
+### SHACL engine
+
+OntoMermaid runs on the turbo versions of rdflib and pySHACL (`rdflib-turbo` and `pyshacl-turbo`, currently pre-releases). They are installed automatically and make `import rdflib` and `import pyshacl` load the turbo versions. Blank nodes are replaced by IRIs before the rules run, so that both engines give the same diagrams.
+
+To use classic pySHACL instead, install it next to the turbo packages and switch the turbo alias off:
+
+```bash
+pip install -e ".[classic]"
+TURBO_ALIAS=0 ontomermaid
+```
+
+In PowerShell, use `$env:TURBO_ALIAS = "0"` and remove it again with `Remove-Item Env:TURBO_ALIAS` in case you want to switch back to the turbo variant.
 
 ## Web playground
 
@@ -210,10 +234,16 @@ flask --app ontomermaid.web run --port 8000
 ```
 Starts the playground on another port.
 
+With the **Components** checkboxes you choose what is shown, for example which SKOS relation types appear in a concept diagram. The command line always shows all components.
+
+### Labels and languages
+
+The arrows of a concept diagram are labelled with the relation's label in the chosen language. These labels are in `src/ontomermaid/specification/skos-labels.trig`, in English and in Dutch (the terms of [NL-SBB](https://github.com/Geonovum/NL-SBB/blob/main/concepts/thesaurus.ttl)). A relation without a label in the chosen language is shown with its local name, for example `broader`. To add a language, add its labels to that file.
+
 ## Bulk processing
 
-The `ontomermaid` command processes all `.ttl` and `.trig` files in a folder
-(subfolders are skipped). For each file it writes an HTML diagram and a TriG file.
+The `ontomermaid` command processes `.ttl` and `.trig` files. Give it files, folders or glob patterns;
+folders are not searched recursively. For each file it writes an HTML diagram and a TriG file.
 
 ```bash
 ontomermaid
@@ -236,6 +266,11 @@ ontomermaid first.ttl second.trig -o diagrams
 Processes several files in one run.
 
 ```bash
+ontomermaid "ontologies/*.ttl"
+```
+Processes all files that match a glob pattern.
+
+```bash
 ontomermaid --type shape
 ```
 Visualizes SHACL shapes. Other types are `ontology` (default), `concept` and `graph`.
@@ -253,7 +288,7 @@ Sets how resources are named: `label` (default), `"prefixed IRI"` or `"full IRI"
 ```bash
 ontomermaid --language nl
 ```
-Uses Dutch labels where available. The default is English.
+Uses Dutch labels where available (for SKOS relations: the terms of NL-SBB). The default is English.
 
 ```bash
 ontomermaid --namespace https://example.org/id/
@@ -264,3 +299,7 @@ Sets the namespace for resources created during generation.
 ontomermaid --help
 ```
 Shows all options.
+
+## License
+
+The code is licensed under the [MIT License](LICENSE). The documentation and the vocabularies are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0).
