@@ -29,15 +29,15 @@ def _read(folder, name):
     return files("ontomermaid").joinpath(folder, name).read_text(encoding="utf-8")
 
 
-def _is_turbo():
-    return shacl_rules.__module__.startswith("pyshacl_turbo")
-
-
 def _skolemize(data):
     """Replace blank nodes in every graph (default and named) by IRIs.
 
-    Turbo follows the SPARQL spec: STR() of a blank node is an error, so
-    BIND(STR(?bnode) ...) stays unbound and the rules never converge.
+    Needed for both engines:
+    - turbo follows the SPARQL spec: STR() of a blank node is an error, so
+      BIND(STR(?bnode) ...) stays unbound and the rules never converge;
+    - classic pySHACL fails on blank nodes as SPARQL function parameters
+      (https://github.com/RDFLib/pySHACL/issues/344).
+    function:isBlank() recognises the resulting well-known genid IRIs.
     Dataset.skolemize() flattens all graphs into one, so we do it per graph.
     """
     for graph in list(data.graphs()):
@@ -83,8 +83,7 @@ def generate(ontology, *, document_namespace, graph, visualized_object="ontology
 
     data.parse(data=vocabulary, format="trig")
     data.parse(data=ontology, format="trig")
-    if _is_turbo():
-        _skolemize(data)
+    _skolemize(data)
     for result in data.query(_read("queries", "ontologyQuery.rq")):
         data.add((generation, DCT.subject, URIRef(result.ontology)))
 

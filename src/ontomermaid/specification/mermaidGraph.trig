@@ -590,9 +590,9 @@ construct {
   
   bind(iri(concat(str(doc:), struuid())) as ?statement)
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(if(isBlank(?subject), "Anonymous", function:getNotation(?subject, true)) as ?subjectLabel)
+  bind(if(function:isBlank(?subject), "Anonymous", function:getNotation(?subject, true)) as ?subjectLabel)
   bind(function:getNotation(?predicate, true) as ?predicateLabel)  
-  bind(if(isBlank(?object), "Anonymous", if(isIRI(?object), function:getNotation(?object, true), str(?object))) as ?objectLabel)
+  bind(if(function:isBlank(?object), "Anonymous", if(isIRI(?object), function:getNotation(?object, true), str(?object))) as ?objectLabel)
   bind(if(isLiteral(?object), concat(str($this), str(?predicate), md5(str(?object))), ?object) as ?objectMermaid)
   bind(if(isLiteral(?object), ":::Datatype", if(?predicate=rdf:type,":::Class","")) as ?type)
   bind(if(isLiteral(?object), "[","((") as ?bracketsOpen)

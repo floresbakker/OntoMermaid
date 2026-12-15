@@ -566,25 +566,25 @@ CONSTRUCT {
   optional {
 
    {$this sh:targetClass ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # TargetNode  
   union
    {$this sh:targetNode ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetSubjectsOf
   union
    {$this sh:targetSubjectsOf ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetObjectsOf
   union
    {$this sh:targetObjectsOf ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # ImplicitTarget
@@ -592,19 +592,19 @@ CONSTRUCT {
    {$this a sh:NodeShape,
             ?target.
    filter (?target != sh:NodeShape)
-   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
   
   # Linked through sh:node
   union
    {?someShape sh:node $this.
     bind(?someShape as ?target).
-    bind(if(isBlank(?someShape), str(?someShape), function:getNotation(?someShape, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?someShape), str(?someShape), function:getNotation(?someShape, true)) as ?mermaidTarget)
    }
   } 
   
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(str($this), "[",if(!isBlank($this),function:getNotation($this, true), str($this)),"]\\n") as ?nodeFragment)
+  bind(concat(str($this), "[",if(!function:isBlank($this),function:getNotation($this, true), str($this)),"]\\n") as ?nodeFragment)
   bind(coalesce(concat(str(?target), "((",?mermaidTarget, ")) --> ", str($this), "\\n"), "\\n") as ?targetFragment)
   bind(concat(?nodeFragment, ?targetFragment) as ?fragment)
 
@@ -683,25 +683,25 @@ CONSTRUCT {
   # The property shape can contain a target itself  
   # TargetClass   
    {$this sh:targetClass ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # TargetNode  
   union
    {$this sh:targetNode ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetSubjectsOf
   union
    {$this sh:targetSubjectsOf ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetObjectsOf
   union
    {$this sh:targetObjectsOf ?target.
-   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # ImplicitTarget
@@ -709,7 +709,7 @@ CONSTRUCT {
    {$this a sh:NodeShape,
             ?target.
    filter (?target != sh:NodeShape)
-   bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+   bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
   
   # A parent shape can contain a target as well that applies to the property shape
@@ -717,28 +717,28 @@ CONSTRUCT {
   union
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetClass ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # TargetNode  
   union
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetNode ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetSubjectsOf
   union
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetSubjectsOf ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetObjectsOf
   union
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetObjectsOf ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # ImplicitTarget
@@ -747,19 +747,19 @@ CONSTRUCT {
     ?someShape a sh:NodeShape,
                  ?target.
     filter (?target != sh:NodeShape)
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
 
   # Linked through sh:node
   union
    {?someShape sh:node/sh:property ?propertyShape.
     bind(?someShape as ?target).
-    bind(if(isBlank(?someShape), str(?someShape), function:getNotation(?someShape, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?someShape), str(?someShape), function:getNotation(?someShape, true)) as ?mermaidTarget)
    }
   }
   
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(coalesce(str(?target), concat(str(?propertyShape),"noTarget")), "((",coalesce(?mermaidTarget, " "), ")) -- ",'"', ?pathFragment, '"', " --> ", str(?propertyShape), if(isBlank(?propertyShape), "", concat("[", function:getNotation(?propertyShape, true), "]")), "\\n") as ?fragment)
+  bind(concat(coalesce(str(?target), concat(str(?propertyShape),"noTarget")), "((",coalesce(?mermaidTarget, " "), ")) -- ",'"', ?pathFragment, '"', " --> ", str(?propertyShape), if(function:isBlank(?propertyShape), "", concat("[", function:getNotation(?propertyShape, true), "]")), "\\n") as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -783,7 +783,7 @@ select $this {
   ?propertyShape sh:path/(rdf:rest*/rdf:first|sh:inversePath|sh:alternativePath|sh:zeroOrMorePath|sh:oneOrMorePath|sh:zeroOrOnePath)* $this.
 
   # A predicate paths is not a blank node
-  filter(isIRI($this))
+  filter(!function:isBlank($this))
   
   # A predicate path is not a list
   filter not exists {
@@ -1424,7 +1424,7 @@ CONSTRUCT {
   bind(concat('"',if(isIRI(?constraintValue), function:getNotation(?constraintValue, false), str(?constraintValue)),'"') as ?valueFragment)
   bind(iri(concat(str(doc:), struuid())) as ?node)
   
-  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str("anonymous constraint")),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),?valueFragmentID,'[',?valueFragment,']\\nend\\n') as ?fragment)
+  bind(concat("subgraph ", str($this),"[",if(function:isBlank($this), str("anonymous constraint"),function:getNotation($this, true)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),?valueFragmentID,'[',?valueFragment,']\\nend\\n') as ?fragment)
   
 }
 ''' ;
@@ -1568,7 +1568,7 @@ CONSTRUCT {
   bind(concat('"',if(isIRI(?constraintValue), function:getNotation(?constraintValue, false), str(?constraintValue)),'"') as ?valueFragment)
   bind(iri(concat(str(doc:), struuid())) as ?node)
   
-  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str("anonymous constraint")),"]","\\n",str($this), str(?property),"[",?propertyLabel, "]\\nend\\n", str($this), str(?property), " --- ", str(?constraintValue), "((",?valueFragment,"))\\n") as ?fragment)
+  bind(concat("subgraph ", str($this),"[",if(function:isBlank($this), str("anonymous constraint"), function:getNotation($this, true)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "]\\nend\\n", str($this), str(?property), " --- ", str(?constraintValue), "((",?valueFragment,"))\\n") as ?fragment)
   
 }
 ''' ;
@@ -1647,28 +1647,28 @@ CONSTRUCT {
    
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetClass ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # TargetNode  
   optional
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetNode ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetSubjectsOf
   optional
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetSubjectsOf ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetObjectsOf
   optional
    {?someShape sh:property ?propertyShape.
     ?someShape sh:targetObjectsOf ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # ImplicitTarget
@@ -1677,7 +1677,7 @@ CONSTRUCT {
     ?someShape a sh:NodeShape,
                  ?target.
     filter (?target != sh:NodeShape)
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
   }
   
@@ -1688,28 +1688,28 @@ CONSTRUCT {
    
    {?parentShape sh:property ?someShape.
     ?parentShape sh:targetClass ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # TargetNode  
   optional
    {?parentShape sh:property ?someShape.
     ?parentShape sh:targetNode ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetSubjectsOf
   optional
    {?parentShape sh:property ?someShape.
     ?parentShape sh:targetSubjectsOf ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # sh:targetObjectsOf
   optional
    {?parentShape sh:property ?someShape.
     ?parentShape sh:targetObjectsOf ?target.
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
    
   # ImplicitTarget
@@ -1718,7 +1718,7 @@ CONSTRUCT {
     ?parentShape a sh:NodeShape,
                    ?target.
     filter (?target != sh:NodeShape)
-    bind(if(isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
+    bind(if(function:isBlank(?target), ?target, function:getNotation(?target, true)) as ?mermaidTarget)
    }
   }
 
