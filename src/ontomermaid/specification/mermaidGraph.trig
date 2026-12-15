@@ -477,7 +477,9 @@ $this mermaid:documentNamespace ?namespace.
 
 # Get the Mermaid snippets from all underlying nodes
  {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
-  ?node mermaid:fragment ?mermaidNodeFragment.
+  ?node mermaid:fragment ?mermaidNodeFragment;
+        dct:type ?includedType.
+  $this mermaid:include ?includedType.
   
    {select ?node
    where{
@@ -576,6 +578,7 @@ construct {
   
   ?node 
      rdf:type mermaid:Fragment;
+     dct:type ?component;
      mermaid:fragment ?mermaidLabel;
      prov:wasDerivedFrom ?statement, shp:SerializableTriple.
   
@@ -590,6 +593,9 @@ construct {
   
   bind(iri(concat(str(doc:), struuid())) as ?statement)
   bind(iri(concat(str(doc:), struuid())) as ?node)
+  
+  # The component the user can select in the front-end
+  bind(if(?predicate = rdf:type, "rdf type", "other predicate") as ?component)
   bind(if(function:isBlank(?subject), "Anonymous", function:getNotation(?subject, true)) as ?subjectLabel)
   bind(function:getNotation(?predicate, true) as ?predicateLabel)  
   bind(if(function:isBlank(?object), "Anonymous", if(isIRI(?object), function:getNotation(?object, true), str(?object))) as ?objectLabel)

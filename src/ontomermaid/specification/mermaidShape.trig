@@ -406,7 +406,7 @@ select $this {
     filter not exists {
       ?node
         rdf:type mermaid:Fragment;
-        dct:type "shacl-propertyPath";
+        dct:type "property shape";
         mermaid:fragment [];
         prov:wasDerivedFrom ?path.
     }
@@ -439,10 +439,11 @@ $this mermaid:documentNamespace ?namespace.
 
 # Get the Mermaid snippets from all underlying nodes
  {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
-  ?node mermaid:fragment ?mermaidNodeFragment.
-  filter not exists {
-    ?node dct:type "shacl-pathSegment".
-  }
+  ?node mermaid:fragment ?mermaidNodeFragment;
+        dct:type ?includedType.
+  $this mermaid:include ?includedType.
+  # Path segments (dct:type "shacl-pathSegment") are no component and are only part of a property path fragment.
+   
   
    {select ?node
    where{
@@ -535,7 +536,7 @@ select $this {
   filter not exists {
     ?node
       rdf:type mermaid:Fragment;
-      dct:type "shacl-nodeShape";
+      dct:type "nodeshape";
       mermaid:fragment [];
       prov:wasDerivedFrom $this,
         shp:SerializableShacl_nodeShape.
@@ -554,7 +555,7 @@ rule:SerializableShacl_nodeShape
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-nodeShape";
+    dct:type "nodeshape";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_nodeShape.
 
@@ -638,7 +639,7 @@ select $this {
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
-        dct:type "shacl-propertyPath";
+        dct:type "property shape";
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableShacl_propertyPath.
   }
@@ -666,7 +667,7 @@ rule:SerializableShacl_propertyPath
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-propertyPath";
+    dct:type "property shape";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_propertyPath.
 
@@ -1330,7 +1331,7 @@ rule:SerializableShacl_unnestedConstraint
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-unnestedConstraint";
+    dct:type "constraint";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_unnestedConstraint.
 
@@ -1452,7 +1453,7 @@ select $this {
   filter not exists {
   ?node 
      rdf:type mermaid:Fragment;
-     dct:type "shacl-unnestedConstraintList";
+     dct:type "constraint";
      mermaid:fragment [];
      prov:wasDerivedFrom $this,shp:SerializableShacl_unnestedConstraintList.
   }
@@ -1475,7 +1476,7 @@ rule:SerializableShacl_unnestedConstraintList
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-unnestedConstraintList";
+    dct:type "constraint";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_unnestedConstraintList.
 
@@ -1507,7 +1508,7 @@ CONSTRUCT {
    }     
   
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat("subgraph ", str($this),"[",if(isIRI($this), function:getNotation($this, true), str($this)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),md5(?valueFragment),'["',?valueFragment,'"]\\nend\\n') as ?fragment)  
+  bind(concat("subgraph ", str($this),"[",if(function:isBlank($this), "anonymous constraint", function:getNotation($this, true)),"]","\\n",str($this), str(?property),"[",?propertyLabel, "] --- ",str($this),str(?property),md5(?valueFragment),'["',?valueFragment,'"]\\nend\\n') as ?fragment)  
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -1555,7 +1556,7 @@ rule:SerializableShacl_unnestedConstraint_Class
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-unnestedConstraintClass";
+    dct:type "constraint";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_unnestedConstraint_Class.
 
@@ -1600,7 +1601,7 @@ select $this {
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
-        dct:type "shacl-negation";
+        dct:type "constraint";
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableShacl_not.
   }
@@ -1611,9 +1612,11 @@ select $this {
      ?otherNode 
         rdf:type mermaid:Fragment;
         mermaid:fragment [];
-        dct:type ?type;
+                       
         prov:wasDerivedFrom $this.
-        filter (?type != "shacl-negation")
+        filter not exists {
+          ?otherNode prov:wasDerivedFrom shp:SerializableShacl_not.
+        }
   }
  }
 }
@@ -1630,7 +1633,7 @@ rule:SerializableShacl_not
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-negation";
+    dct:type "constraint";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_not.
 
@@ -1757,7 +1760,7 @@ select $this {
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
-        dct:type "shacl-andNode";
+        dct:type "constraint";
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableShacl_andNode.
   }
@@ -1775,7 +1778,7 @@ rule:SerializableShacl_andNode
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-andNode";
+    dct:type "constraint";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_andNode.
 
@@ -1815,7 +1818,7 @@ select $this {
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
-        dct:type "shacl-andOperand";
+        dct:type "constraint";
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableShacl_andOperand.
   }
@@ -1833,7 +1836,7 @@ rule:SerializableShacl_andOperand
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-andOperand";
+    dct:type "constraint";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_andOperand.
 
@@ -1925,7 +1928,7 @@ select $this {
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
-        dct:type "shacl-orNode";
+        dct:type "constraint";
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableShacl_orNode.
   }
@@ -1943,7 +1946,7 @@ rule:SerializableShacl_orNode
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-orNode";
+    dct:type "constraint";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_orNode.
 
@@ -1983,7 +1986,7 @@ select $this {
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
-        dct:type "shacl-orOperand";
+        dct:type "constraint";
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableShacl_orOperand.
   }
@@ -2001,7 +2004,7 @@ rule:SerializableShacl_orOperand
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-orOperand";
+    dct:type "constraint";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_orOperand.
 
@@ -2093,7 +2096,7 @@ select $this {
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
-        dct:type "shacl-xoneNode";
+        dct:type "constraint";
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableShacl_xoneNode.
   }
@@ -2111,7 +2114,7 @@ rule:SerializableShacl_xoneNode
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-xoneNode";
+    dct:type "constraint";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_xoneNode.
 
@@ -2151,7 +2154,7 @@ select $this {
   filter not exists {
   ?node 
         rdf:type mermaid:Fragment;
-        dct:type "shacl-xoneOperand";
+        dct:type "constraint";
         mermaid:fragment [];
         prov:wasDerivedFrom $this,shp:SerializableShacl_xoneOperand.
   }
@@ -2168,7 +2171,7 @@ rule:SerializableShacl_xoneOperand
 CONSTRUCT {
   ?node
     a mermaid:Fragment;
-    dct:type "shacl-xoneOperand";
+    dct:type "constraint";
     mermaid:fragment ?fragment;
     prov:wasDerivedFrom $this, shp:SerializableShacl_xoneOperand.
 

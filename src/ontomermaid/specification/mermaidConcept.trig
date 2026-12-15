@@ -440,7 +440,9 @@ $this mermaid:documentNamespace ?namespace.
 
 # Get the Mermaid snippets from all underlying nodes
  {select (group_concat(str(?mermaidNodeFragment);separator='\\n') as ?mermaidContentFragment) where {
-  ?node mermaid:fragment ?mermaidNodeFragment.
+  ?node mermaid:fragment ?mermaidNodeFragment;
+        dct:type ?includedType.
+  $this mermaid:include ?includedType.
   
    {select ?node
    where{
@@ -521,13 +523,14 @@ construct {
 
   ?node
     rdf:type mermaid:Fragment;
+    dct:type ?type;
     mermaid:fragment ?mermaidLabel;
     prov:wasDerivedFrom $this,
       shp:SerializableConcept.
 
 } where {
 
-  bind(iri(concat(str(doc:), struuid())) as ?node)
+                                                  
 
   # Concepts without concept schemes
   {
@@ -535,6 +538,7 @@ construct {
       $this skos:inScheme ?scheme.
     }
   
+   bind("Concept" as ?type)
    bind(concat(str($this),"[",function:getNotation($this, false), "]:::Concept\\n") as ?mermaidLabel)
   }
   
@@ -544,7 +548,11 @@ construct {
     $this skos:inScheme ?scheme.
     bind(function:getNotation(?scheme, false) as ?schemeLabel)
     bind(concat(str($this),"[",function:getNotation($this, false), "]:::Concept\\n") as ?conceptLabel)
-    bind(concat("subgraph ",str(?scheme), "[", ?schemeLabel ,"]\\n", ?conceptLabel, "end\\n") as ?mermaidLabel)
+    bind("Concept" as ?type)
+    # The concept scheme is only drawn (as a subgraph around the concept) if the user selected it
+    bind(if(exists {[] a mermaid:Generation; mermaid:include "ConceptScheme"},
+            concat("subgraph ",str(?scheme), "[", ?schemeLabel ,"]\\n", ?conceptLabel, "end\\n"),
+            ?conceptLabel) as ?mermaidLabel)
   }
 
   # Relationship between two concepts (excluding symmetrical relationships)
@@ -553,6 +561,7 @@ construct {
     $this ?someProperty ?someConcept.
     ?someConcept rdf:type skos:Concept.
     filter(?someProperty not in ( skos:related, skos:exactMatch, skos:closeMatch, skos:relatedMatch))
+    bind(strafter(str(?someProperty), str(skos:)) as ?type)
     bind(function:getNotation(?someProperty, false) as ?propertyLabel)
     bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConcept), "\\n") as ?mermaidLabel) 
   }
@@ -563,6 +572,7 @@ construct {
     $this ?someProperty ?someConcept.
     ?someConcept rdf:type skos:Concept.
     filter(?someProperty in ( skos:related, skos:exactMatch, skos:closeMatch, skos:relatedMatch))
+    bind(strafter(str(?someProperty), str(skos:)) as ?type)
     # Symmetrical relation
     ?someConcept ?someProperty $this.
     # We only want one manifestation of this symmetrical relation. Hence we use a heuristic to chose one of the concepts
@@ -578,6 +588,7 @@ construct {
     $this ?someProperty ?someConcept.
     ?someConcept rdf:type skos:Concept.
     filter(?someProperty in ( skos:related, skos:exactMatch, skos:closeMatch, skos:relatedMatch))
+    bind(strafter(str(?someProperty), str(skos:)) as ?type)
     # Symmetrical relation
     filter not exists {
     ?someConcept ?someProperty $this.}
@@ -591,6 +602,7 @@ construct {
     $this ?someProperty ?someConceptScheme.
     filter (?someProperty != skos:inScheme)
     ?someConceptScheme rdf:type skos:ConceptScheme.
+    bind("ConceptScheme" as ?type)
     bind(function:getNotation(?someProperty, false) as ?propertyLabel)
     bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConceptScheme), "\\n") as ?mermaidLabel)
   }
@@ -600,9 +612,13 @@ construct {
   {
     ?someConceptScheme ?someProperty $this  .
     ?someConceptScheme rdf:type skos:ConceptScheme.
+    bind("ConceptScheme" as ?type)
     bind(function:getNotation(?someProperty, false) as ?propertyLabel)
     bind(concat(str(?someConceptScheme), " -- ", ?propertyLabel," --> ", str($this), "\\n") as ?mermaidLabel)
   }
+
+  # Every fragment gets a node of its own. This bind must stay after the unions, so that each solution (and thus each type) gets a new IRI.
+  bind(iri(concat(str(doc:), struuid())) as ?node)
 }
 '''.
 

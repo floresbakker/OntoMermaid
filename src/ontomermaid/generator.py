@@ -83,6 +83,9 @@ def generate(ontology, *, document_namespace, graph, visualized_object="ontology
 
     data.parse(data=vocabulary, format="trig")
     data.parse(data=ontology, format="trig")
+    if visualized_object == "concept":
+        # Labels (per language) of the SKOS relations, shown on the arrows
+        data.parse(data=_read("specification", "skos-labels.trig"), format="trig")
     _skolemize(data)
     for result in data.query(_read("queries", "ontologyQuery.rq")):
         data.add((generation, DCT.subject, URIRef(result.ontology)))

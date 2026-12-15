@@ -1,0 +1,25 @@
+# Labels for the SKOS relations that OntoMermaid shows on the arrows of a concept diagram.
+#
+# The generator reads the label in the chosen language (function:getLabel). If a label is missing
+# for that language, the local name of the property is shown (e.g. "broader").
+#
+# English: short forms of the SKOS labels. Dutch: terms of NL-SBB (Geonovum, Standaard voor het
+# beschrijven van begrippen), https://github.com/Geonovum/NL-SBB/blob/main/concepts/thesaurus.ttl,
+# without the leading verb ("heeft", "is") to keep the arrows short.
+
+prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> 
+prefix skos:      <http://www.w3.org/2004/02/skos/core#> 
+prefix skosLabel: <https://mermaid.org/ontomermaid/model/skosl/>
+
+skosLabel: {
+
+skos:broader      rdfs:label "broader"@en,        "bovenliggend"@nl .
+skos:narrower     rdfs:label "narrower"@en,       "onderliggend"@nl .
+skos:related      rdfs:label "related"@en,        "gerelateerd aan"@nl .
+skos:broadMatch   rdfs:label "broad match"@en,    "overeenkomstig bovenliggend"@nl .
+skos:narrowMatch  rdfs:label "narrow match"@en,   "overeenkomstig onderliggend"@nl .
+skos:relatedMatch rdfs:label "related match"@en,  "overeenkomstig verwant"@nl .
+skos:closeMatch   rdfs:label "close match"@en,    "vrijwel overeenkomstig"@nl .
+skos:exactMatch   rdfs:label "exact match"@en,    "exact overeenkomstig"@nl .
+
+}

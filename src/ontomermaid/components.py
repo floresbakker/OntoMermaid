@@ -1,4 +1,4 @@
-"""Kiesbare componenten per object: waarde voor mermaid:include -> label."""
+"""Components that can be visualized in OntoMermaid"""
 
 
 def _same(*names):
@@ -13,11 +13,13 @@ COMPONENTS = {
         "equivalent property": "Equivalent property", "datatype": "Datatype",
         "named individual": "Named individual",
     },
+    # Keys are the local names of the SKOS terms; the vocabulary matches them on these keys.
     "concept": {
-        "conceptscheme": "Concept scheme", "concept": "Concept",
-        **_same("broader", "narrower", "related", "broader transitive",
-                "narrower transitive", "broad match", "narrow match",
-                "related match", "close match", "exact match"),
+        "ConceptScheme": "Concept scheme", "Concept": "Concept",
+        "broader": "Broader", "narrower": "Narrower", "related": "Related",
+        "broaderTransitive": "Broader transitive", "narrowerTransitive": "Narrower transitive",
+        "broadMatch": "Broad match", "narrowMatch": "Narrow match",
+        "relatedMatch": "Related match", "closeMatch": "Close match", "exactMatch": "Exact match",
     },
     "graph": {"rdf type": "rdf:type", "other predicate": "Other predicates"},
     "shape": {
