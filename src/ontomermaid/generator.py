@@ -1,9 +1,13 @@
+"""The core of OntoMermaid, independent of Flask."""
 import datetime
 import logging
 from importlib.resources import files
 
-from pyshacl import shacl_rules
 from rdflib import RDF, Dataset, Literal, Namespace, URIRef
+from pyshacl import shacl_rules
+
+# With pyshacl-turbo + rdflib-turbo installed, these imports load the turbo
+# versions automatically. Set TURBO_ALIAS=0 to force classic pySHACL.
 
 # html5rdf triggers unnecessary warnings
 logging.getLogger("html5rdf").setLevel(logging.CRITICAL)
@@ -25,18 +29,36 @@ def _read(folder, name):
     return files("ontomermaid").joinpath(folder, name).read_text(encoding="utf-8")
 
 
+def _is_turbo():
+    return shacl_rules.__module__.startswith("pyshacl_turbo")
+
+
+def _skolemize(data):
+    """Replace blank nodes in every graph (default and named) by IRIs.
+
+    Turbo follows the SPARQL spec: STR() of a blank node is an error, so
+    BIND(STR(?bnode) ...) stays unbound and the rules never converge.
+    Dataset.skolemize() flattens all graphs into one, so we do it per graph.
+    """
+    for graph in list(data.graphs()):
+        skolemized = graph.skolemize()
+        graph.remove((None, None, None))
+        graph += skolemized
+
+
 def _apply_rules(data, shapes, status_query, **options):
+    """Apply the SHACL rules until the ASK query returns True."""
     for _ in range(MAX_ITERATIONS):
         shacl_rules(data_graph=data, shacl_graph=shapes, shacl_graph_format="trig",
                     advanced=True, inplace=True, inference=None, **options)
         if data.query(status_query).askAnswer:
             return
-    raise RuntimeError(f"Not finished processing after {MAX_ITERATIONS} iterations")
+    raise RuntimeError(f"Not finished after {MAX_ITERATIONS} iterations")
 
 
 def generate(ontology, *, document_namespace, graph, visualized_object="ontology",
              notation_type="", language="en", include=()):
-
+    """Return (html, dataset) for an ontology in Turtle/TriG."""
     if graph.startswith("_:"):
         raise ValueError("Blank nodes are not supported as graph identifiers. "
                          "Please provide a valid IRI.")
@@ -61,6 +83,8 @@ def generate(ontology, *, document_namespace, graph, visualized_object="ontology
 
     data.parse(data=vocabulary, format="trig")
     data.parse(data=ontology, format="trig")
+    if _is_turbo():
+        _skolemize(data)
     for result in data.query(_read("queries", "ontologyQuery.rq")):
         data.add((generation, DCT.subject, URIRef(result.ontology)))
 
@@ -74,4 +98,4 @@ def generate(ontology, *, document_namespace, graph, visualized_object="ontology
 
     for row in data.query(_read("queries", "htmlResultQuery.rq")):
         return str(row.fragment), data
-    raise RuntimeError("No HTML document containing a Mermaid diagram could be generated.")
+    raise RuntimeError("No HTML was generated")
