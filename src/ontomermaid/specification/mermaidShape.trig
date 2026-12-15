@@ -1897,7 +1897,7 @@ CONSTRUCT {
   
   bind(concat(str(?someShape), "-AND") as ?AND)
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(?AND,"[AND]", if(bound(?path), concat(" -- ", function:getNotation(?path, false)),"")," --> ", str(?shape), "\\n") as ?fragment)
+  bind(concat(?AND,"[AND]", if(bound(?path), concat(" -- ", function:getNotation(?path, true)),"")," --> ", str(?shape), "\\n") as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -2065,7 +2065,7 @@ CONSTRUCT {
 
   bind(concat(str(?someShape), "-OR") as ?OR)
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(?OR,"[OR]", if(bound(?path), concat(" -- ", function:getNotation(?path, false)),"")," --> ", str(?shape), "\\n") as ?fragment)
+  bind(concat(?OR,"[OR]", if(bound(?path), concat(" -- ", function:getNotation(?path, true)),"")," --> ", str(?shape), "\\n") as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.
@@ -2232,7 +2232,7 @@ CONSTRUCT {
   
   bind(concat(str(?someShape), "-xone") as ?xone)
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  bind(concat(?xone,"[XONE]", if(bound(?path), concat(" -- ", function:getNotation(?path, false)),"")," --> ", str(?shape), "\\n") as ?fragment)
+  bind(concat(?xone,"[XONE]", if(bound(?path), concat(" -- ", function:getNotation(?path, true)),"")," --> ", str(?shape), "\\n") as ?fragment)
 }
 ''' ;
     rdfs:isDefinedBy mermaid:.

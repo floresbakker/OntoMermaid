@@ -539,15 +539,15 @@ construct {
     }
   
    bind("Concept" as ?type)
-   bind(concat(str($this),"[",function:getNotation($this, false), "]:::Concept\\n") as ?mermaidLabel)
+   bind(concat(str($this),"[",function:getNotation($this, true), "]:::Concept\\n") as ?mermaidLabel)
   }
   
   # Concept with a concept scheme
   union
   {
     $this skos:inScheme ?scheme.
-    bind(function:getNotation(?scheme, false) as ?schemeLabel)
-    bind(concat(str($this),"[",function:getNotation($this, false), "]:::Concept\\n") as ?conceptLabel)
+    bind(function:getNotation(?scheme, true) as ?schemeLabel)
+    bind(concat(str($this),"[",function:getNotation($this, true), "]:::Concept\\n") as ?conceptLabel)
     bind("Concept" as ?type)
     # The concept scheme is only drawn (as a subgraph around the concept) if the user selected it
     bind(if(exists {[] a mermaid:Generation; mermaid:include "ConceptScheme"},
@@ -562,7 +562,7 @@ construct {
     ?someConcept rdf:type skos:Concept.
     filter(?someProperty not in ( skos:related, skos:exactMatch, skos:closeMatch, skos:relatedMatch))
     bind(strafter(str(?someProperty), str(skos:)) as ?type)
-    bind(function:getNotation(?someProperty, false) as ?propertyLabel)
+    bind(function:getNotation(?someProperty, true) as ?propertyLabel)
     bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConcept), "\\n") as ?mermaidLabel) 
   }
   
@@ -578,7 +578,7 @@ construct {
     # We only want one manifestation of this symmetrical relation. Hence we use a heuristic to chose one of the concepts
     # from where the relation starts.
     filter(str($this)< str(?someConcept))
-    bind(function:getNotation(?someProperty, false) as ?propertyLabel)
+    bind(function:getNotation(?someProperty, true) as ?propertyLabel)
     bind(concat(str($this), " <-- ", ?propertyLabel," --> ", str(?someConcept), "\\n") as ?mermaidLabel)
   }  
   
@@ -592,7 +592,7 @@ construct {
     # Symmetrical relation
     filter not exists {
     ?someConcept ?someProperty $this.}
-    bind(function:getNotation(?someProperty, false) as ?propertyLabel)
+    bind(function:getNotation(?someProperty, true) as ?propertyLabel)
     bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConcept), "\\n") as ?mermaidLabel)
   }    
 
@@ -603,7 +603,7 @@ construct {
     filter (?someProperty != skos:inScheme)
     ?someConceptScheme rdf:type skos:ConceptScheme.
     bind("ConceptScheme" as ?type)
-    bind(function:getNotation(?someProperty, false) as ?propertyLabel)
+    bind(function:getNotation(?someProperty, true) as ?propertyLabel)
     bind(concat(str($this), " -- ", ?propertyLabel," --> ", str(?someConceptScheme), "\\n") as ?mermaidLabel)
   }
 
@@ -613,7 +613,7 @@ construct {
     ?someConceptScheme ?someProperty $this  .
     ?someConceptScheme rdf:type skos:ConceptScheme.
     bind("ConceptScheme" as ?type)
-    bind(function:getNotation(?someProperty, false) as ?propertyLabel)
+    bind(function:getNotation(?someProperty, true) as ?propertyLabel)
     bind(concat(str(?someConceptScheme), " -- ", ?propertyLabel," --> ", str($this), "\\n") as ?mermaidLabel)
   }
 
