@@ -1485,11 +1485,11 @@ construct {
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  {select (group_concat(str(?mermaidClass);separator=' -- or --- ') as ?mermaidDefinition) where {
+  {select $this (group_concat(str(?mermaidClass);separator=' -- or --- ') as ?mermaidDefinition) where {
            $this owl:unionOf/rdf:rest*/rdf:first ?someClass.
 		   
           BIND(IF(function:isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass, true), "))")) as ?mermaidClass)
-    }
+    } group by $this
   }
    
 
@@ -1552,12 +1552,12 @@ construct {
 } where {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
-  {select (group_concat(str(?mermaidClass);separator=' -- and --- ') as ?mermaidDefinition) where {
+  {select $this (group_concat(str(?mermaidClass);separator=' -- and --- ') as ?mermaidDefinition) where {
            $this owl:intersectionOf/rdf:rest*/rdf:first ?someClass.
 		   
 		  BIND(IF(function:isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass, true), "))")) as ?mermaidClass)
 		  
-    }		   
+    } group by $this		   
   }
   
   BIND(IF(function:isBlank($this),"Intersection &cap;",function:getNotation($this, true)) as ?classLabel)
@@ -1620,13 +1620,13 @@ construct {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
 
-  {select (group_concat(str(?mermaidIndividual);separator='\\n') as ?mermaidDefinition) where {
+  {select $this (group_concat(str(?mermaidIndividual);separator='\\n') as ?mermaidDefinition) where {
            $this owl:oneOf/rdf:rest*/rdf:first ?someIndividual.
 		   
           BIND(function:getNotation(?someIndividual, true) as ?mermaidLabelIndividual)
 		  BIND(CONCAT(STR($this), STR(?someIndividual),"((",?mermaidLabelIndividual, "))") as ?mermaidIndividual)
 		  
-    }	   
+    } group by $this	   
   }
   
   BIND(IF(function:isBlank($this),"Enumeration x &cap; y",function:getNotation($this, true)) as ?classLabel)  
@@ -1739,12 +1739,12 @@ construct {
 } where {
   
   bind(iri(concat(str(doc:), struuid())) as ?node)  
-  {select (group_concat(str(?mermaidClass);separator='\\n') as ?mermaidDefinition) where {
+  {select $this (group_concat(str(?mermaidClass);separator='\\n') as ?mermaidDefinition) where {
            $this owl:members/rdf:rest*/rdf:first ?someClass.
 		   
 		  BIND(IF(function:isBlank(?someClass),STR(?someClass),CONCAT(STR($this), STR(?someClass),"((",function:getNotation(?someClass, true), "))")) as ?mermaidClass)
 		  
-    }		   
+    } group by $this		   
   }
   
   BIND(IF(function:isBlank($this),"DisjointClasses",function:getNotation($this, true)) as ?classLabel)
@@ -2245,11 +2245,11 @@ construct {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
   
-  {select (group_concat(str(?mermaidDatatype);separator=' -- or --- ') as ?mermaidDefinition) where {
+  {select $this (group_concat(str(?mermaidDatatype);separator=' -- or --- ') as ?mermaidDefinition) where {
            $this owl:unionOf/rdf:rest*/rdf:first ?someDatatype.
 		   
 		  BIND(IF(function:isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getNotation(?someDatatype, true), "))", ":::Datatype")) as ?mermaidDatatype)
-    }
+    } group by $this
   }
    
 
@@ -2309,12 +2309,12 @@ construct {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
   
-  {select (group_concat(str(?mermaidDatatype);separator=' -- and --- ') as ?mermaidDefinition) where {
+  {select $this (group_concat(str(?mermaidDatatype);separator=' -- and --- ') as ?mermaidDefinition) where {
            $this owl:intersectionOf/rdf:rest*/rdf:first ?someDatatype.
 		   
 		  BIND(IF(function:isBlank(?someDatatype),STR(?someDatatype),CONCAT(STR($this), STR(?someDatatype),"((",function:getNotation(?someDatatype, true), "))", ":::Datatype")) as ?mermaidDatatype)
 		  
-    }		   
+    } group by $this		   
   }
   
   BIND(IF(function:isBlank($this),"Intersection &cap;",function:getNotation($this, true)) as ?datatypeLabel)
@@ -2373,13 +2373,13 @@ construct {
 
   bind(iri(concat(str(doc:), struuid())) as ?node)
 
-  {select (group_concat(str(?mermaidLiteral);separator='\\n') as ?mermaidDefinition) where {
+  {select $this (group_concat(str(?mermaidLiteral);separator='\\n') as ?mermaidDefinition) where {
            $this owl:oneOf/rdf:rest*/rdf:first ?someLiteral.
 		   
           BIND(function:getNotation(?someLiteral, true) as ?mermaidLabelLiteral)
 		  BIND(CONCAT(STR($this), STR(?someLiteral),"((",?mermaidLabelLiteral, ")):::Datatype") as ?mermaidLiteral)
 		  
-    }	   
+    } group by $this	   
   }
   
   BIND(IF(function:isBlank($this),"Enumeration x &cap; y",function:getNotation($this, true)) as ?datatypeLabel)  
@@ -2497,7 +2497,7 @@ construct {
   
   $this owl:onDatatype ?someDatatype.
   
-  {select (group_concat(str(?mermaidDatatype);separator='\\n') as ?mermaidDefinition) where {
+  {select $this (group_concat(str(?mermaidDatatype);separator='\\n') as ?mermaidDefinition) where {
 			
     $this owl:withRestrictions/rdf:rest*/rdf:first ?someRestriction.
 			OPTIONAL
@@ -2523,7 +2523,7 @@ construct {
 	
     # Establish the inner OWL logic	   
 	BIND(CONCAT(STR($this), STR(?someRestriction),'thing((thing)) --> ', STR($this), STR(?someRestriction),STR(?property), '\\n', STR($this), STR(?someRestriction),STR(?property), '[',function:getNotation(?property, true), '] --> ', STR($this), STR(?someRestriction), '(("',?restriction, '")):::Datatype') as ?mermaidDatatype)
-    }		   
+    } group by $this		   
   }
   
   # Establish the label & identifier for the outer OWL logic
