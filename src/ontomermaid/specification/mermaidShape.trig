@@ -894,13 +894,27 @@ CONSTRUCT {
 
 } WHERE {
   
+  # The position of each list element is determined first (number of list cells before it), so that the segments are concatenated in list order.
   {select $this (group_concat(?pathSegmentFragment; separator=" / ") as ?fragment)
    where {
-   $this rdf:rest*/rdf:first ?pathSegment.
-   ?nodePathSegment 
-     rdf:type mermaid:Fragment;
-     mermaid:fragment ?pathSegmentFragment;
-     prov:wasDerivedFrom ?pathSegment.
+    {select $this ?pathSegmentFragment ?pos
+     where {
+      {select $this ?cell ?pathSegmentFragment (count(?prev) as ?pos)
+       where {
+        $this rdf:rest* ?cell.
+        ?cell rdf:first ?pathSegment.
+        ?nodePathSegment 
+          rdf:type mermaid:Fragment;
+          mermaid:fragment ?pathSegmentFragment;
+          prov:wasDerivedFrom ?pathSegment.
+        optional {
+          $this rdf:rest* ?prev.
+          ?prev rdf:rest+ ?cell.
+        }
+       } group by $this ?cell ?pathSegmentFragment
+      }
+     } order by ?pos
+    }
    } group by $this
   }
 
@@ -972,11 +986,24 @@ CONSTRUCT {
   $this sh:alternativePath ?path.
   {select ?path (group_concat(?fragmentSegment; separator="|") as ?fragmentPath)
    where {
-   ?path rdf:rest*/rdf:first ?pathSegment.
-   ?nodeSegment 
-     rdf:type mermaid:Fragment;
-     mermaid:fragment ?fragmentSegment;
-     prov:wasDerivedFrom ?pathSegment.
+    {select ?path ?fragmentSegment ?pos
+     where {
+      {select ?path ?cell ?fragmentSegment (count(?prev) as ?pos)
+       where {
+        ?path rdf:rest* ?cell.
+        ?cell rdf:first ?pathSegment.
+        ?nodeSegment 
+          rdf:type mermaid:Fragment;
+          mermaid:fragment ?fragmentSegment;
+          prov:wasDerivedFrom ?pathSegment.
+        optional {
+          ?path rdf:rest* ?prev.
+          ?prev rdf:rest+ ?cell.
+        }
+       } group by ?path ?cell ?fragmentSegment
+      }
+     } order by ?pos
+    }
    } group by ?path
   }
   
@@ -1487,11 +1514,24 @@ CONSTRUCT {
    bind("in" as ?propertyLabel)
    {select $this (group_concat(?listFragment; separator=",") as ?valueFragment)
     where {
-        $this sh:in ?constraintValue.
-        ?constraintValue rdf:rest*/rdf:first ?listElementValue.
-        bind(if(isIRI(?listElementValue), function:getNotation(?listElementValue, false), str(?listElementValue)) as ?listFragment)
-     } group by $this
-    }
+     {select $this ?listFragment ?pos
+      where {
+       {select $this ?cell ?listFragment (count(?prev) as ?pos)
+        where {
+         $this sh:in ?constraintValue.
+         ?constraintValue rdf:rest* ?cell.
+         ?cell rdf:first ?listElementValue.
+         bind(if(isIRI(?listElementValue), function:getNotation(?listElementValue, false), str(?listElementValue)) as ?listFragment)
+         optional {
+           ?constraintValue rdf:rest* ?prev.
+           ?prev rdf:rest+ ?cell.
+         }
+        } group by $this ?cell ?listFragment
+       }
+      } order by ?pos
+     }
+    } group by $this
+   }
    }
   
   union
@@ -1501,10 +1541,23 @@ CONSTRUCT {
    bind("languageIn" as ?propertyLabel)
    {select $this (group_concat(?listFragment; separator=",") as ?valueFragment)
     where {
-        $this sh:languageIn ?constraintValue.
-        ?constraintValue rdf:rest*/rdf:first ?listFragment.
-     } group by $this
-    }
+     {select $this ?listFragment ?pos
+      where {
+       {select $this ?cell ?listFragment (count(?prev) as ?pos)
+        where {
+         $this sh:languageIn ?constraintValue.
+         ?constraintValue rdf:rest* ?cell.
+         ?cell rdf:first ?listFragment.
+         optional {
+           ?constraintValue rdf:rest* ?prev.
+           ?prev rdf:rest+ ?cell.
+         }
+        } group by $this ?cell ?listFragment
+       }
+      } order by ?pos
+     }
+    } group by $this
+   }
    }     
   
   bind(iri(concat(str(doc:), struuid())) as ?node)
